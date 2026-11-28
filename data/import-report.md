@@ -1,9 +1,9 @@
-# Import report — 2026-11-25 18:37 UTC
+# Import report — 2026-11-28 08:41 UTC
 
 Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, insider owner lists). ZIP centroids: US Census Gazetteer; ZIP names: GeoNames.
 
 - Companies included: **3990**
-- Financial periods: 169791
+- Financial periods: 169800
 - Executive pay rows: 89121 for 23316 people, from 16885 proxy statements
 - People linked by SEC insider id: 22481; matched by name within one company only: 1575
 - CEO pay checked against the pay-versus-performance totals companies tag in their proxies: 18896 match, 278 misread totals corrected to the tagged figure, 41 rows left out, 1895 tagged CEO-years with no table row
@@ -1656,7 +1656,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | PDM | Piedmont Realty Trust, Inc. | Atlanta, GA | NYSE | Real estate | $565.0M | 8 | 2019–2025 |
 | PESI | Perma Fix Environmental Services Inc | Atlanta, GA | Nasdaq | Energy & utilities | $61.7M | 6 | 2020–2025 |
 | PHM | Pultegroup Inc/Mi/ | Atlanta, GA | NYSE | Industrials | $17.31B | 9 | 2019–2025 |
-| PNFP | Pinnacle Financial Partners, Inc. | Atlanta, GA | NYSE | Finance | $2.41B | 5 | 2023–2025 |
+| PNFP | Pinnacle Financial Partners, Inc. | Atlanta, GA | NYSE | Finance | $2.05B | 5 | 2023–2025 |
 | POWW | Outdoor Holding Co | Atlanta, GA | Nasdaq | Business services | $51.1M | 10 | 2021–2026 |
 | PRI | Primerica, Inc. | Duluth, GA | NYSE | Finance | $3.29B | 5 | 2019–2025 |
 | QMLS | QumulusAI, Inc. | Atlanta, GA | Nasdaq | Software & IT | — | 0 | — |
@@ -4868,7 +4868,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 ## Excluded
 
 - 0 filers with no ticker (funds, trusts, shells, private companies with public debt)
-- 1539 listed companies that haven't filed an annual or quarterly report since 2025-08-25
+- 1539 listed companies that haven't filed an annual or quarterly report since 2025-08-28
 - 1220 US-listed companies headquartered outside the US and Canada
 - 0 listed companies in the searched states but outside the covered metros
 - AAAU Goldman Sachs Physical Gold ETF: an exchange-traded fund holding commodities, currencies or bitcoin, not an operating company
