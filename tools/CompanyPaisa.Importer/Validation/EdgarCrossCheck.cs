@@ -64,7 +64,7 @@ public static class EdgarCrossCheck
     }
 
     /// <summary>Same rule as the SEC import: years ending in January or February belong to the previous fiscal year.</summary>
-    public static int FiscalYearOf(DateOnly end) => end.Month <= 2 ? end.Year - 1 : end.Year;
+    public static int FiscalYearOf(DateOnly end) => CompanyPaisa.Core.Domain.FinancialPeriod.FiscalYearOf(end);
 
     public static EdgarCrossCheckResult Compare(CompanyData data, IReadOnlyList<EdgarReport> reports, IReadOnlyDictionary<string, decimal> usdPer)
     {

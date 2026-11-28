@@ -58,6 +58,49 @@ public sealed partial class XbrlFinancialsExtractor : IFinancialsExtractor
         using var doc = JsonDocument.Parse(json);
         if (!doc.RootElement.TryGetProperty("facts", out var facts))
             return new FinancialsResult([], null, ["No XBRL facts."]);
+        _payTables = PayTableFilings(facts);
+        try
+        {
+            return Extract(companyId, cik, facts, years, statement, notes);
+        }
+        finally
+        {
+            _payTables = null;
+        }
+    }
+
+    /// <summary>
+    /// Filings that carry only a pay-versus-performance table (a 10-K/A adding Part III, as Newmark's of April 2026): the
+    /// table tags each year's consolidated net income, which is not the figure the annual report gives (Newmark's 2024
+    /// $85.5M against $61.2M for its shareholders). Like proxy statements, they are no source of financials.
+    /// </summary>
+    [ThreadStatic] private static HashSet<string>? _payTables;
+
+    private static readonly string[] PayTableTags = ["PeoActuallyPaidCompAmt", "NonPeoNeoAvgCompActuallyPaidAmt", "PeoTotalCompAmt", "NonPeoNeoAvgTotalCompAmt"];
+
+    internal static HashSet<string> PayTableFilings(JsonElement facts)
+    {
+        var concepts = new Dictionary<string, int>();
+        var withTable = new HashSet<string>();
+        foreach (var taxonomy in facts.EnumerateObject())
+            foreach (var concept in taxonomy.Value.EnumerateObject())
+            {
+                if (!concept.Value.TryGetProperty("units", out var units)) continue;
+                var seen = new HashSet<string>();
+                foreach (var unit in units.EnumerateObject())
+                    foreach (var f in unit.Value.EnumerateArray())
+                        if (f.TryGetProperty("accn", out var a) && a.GetString() is { } accn && seen.Add(accn))
+                        {
+                            concepts[accn] = concepts.GetValueOrDefault(accn) + 1;
+                            if (PayTableTags.Contains(concept.Name)) withTable.Add(accn);
+                        }
+            }
+        // An annual report that includes the table has hundreds of other tags; one that is only the table has a handful.
+        return withTable.Where(a => concepts[a] < 30).ToHashSet();
+    }
+
+    private FinancialsResult Extract(string companyId, long cik, JsonElement facts, int years, StatementReading? statement, List<string> notes)
+    {
 
         // US GAAP or IFRS, whichever has the newest revenue: a company that switched standards (Agnico Eagle, Alcon)
         // keeps its old US GAAP facts forever, and those would freeze its figures in the year it switched.
@@ -92,6 +135,8 @@ public sealed partial class XbrlFinancialsExtractor : IFinancialsExtractor
         var (netIncome, _) = MergeByFrame(gaap, netIncomeConcepts, currency);
         FixProfitSigns(gaap, currency, netIncome);
         if (statement is not null) UseStatementRevenue(gaap, currency, statement, chosen, netIncome, lenderFrames, notes);
+        // After the statement check, which matches the report's bottom line: that is the group's profit (FG Communities 2024).
+        if (netIncomeConcepts == NetIncomeConcepts) UseShareholdersProfit(gaap, currency, netIncome);
         var revenueConcept = chosen.Values.GroupBy(b => b.Concept).MaxBy(g => g.Count())?.Key;
         var revenue = chosen.ToDictionary(kv => kv.Key, kv => kv.Value.Fact);
         if (revenueConcept == BankRevenue) notes.Add("Revenue = interest & dividend income + non-interest income (bank).");
@@ -209,8 +254,8 @@ public sealed partial class XbrlFinancialsExtractor : IFinancialsExtractor
         return new FinancialsResult(periods, revenueConcept, notes) { LatestPeriodEnd = latestEnd, LatestYearEnd = yearEnd, Currency = currency };
     }
 
-    /// <summary>Retail-style years ending in January/February belong to the previous fiscal year.</summary>
-    internal static int FiscalYearLabel(DateOnly end) => end.Month <= 2 ? end.Year - 1 : end.Year;
+    /// <summary>Retail-style years ending in January/February belong to the previous fiscal year (see <see cref="FinancialPeriod.FiscalYearOf"/>).</summary>
+    internal static int FiscalYearLabel(DateOnly end) => FinancialPeriod.FiscalYearOf(end);
 
     /// <summary>The four quarter labels of the year ending on <paramref name="end"/>.</summary>
     private static IEnumerable<(int Y, int Q)> QuartersOfYear(DateOnly end)
@@ -366,6 +411,29 @@ public sealed partial class XbrlFinancialsExtractor : IFinancialsExtractor
             if (any) first ??= concept;
         }
         return (result, first);
+    }
+
+    /// <summary>
+    /// The profit for the company's own shareholders where a report tags only the group's (ProfitLoss, which includes what
+    /// minority holders earn): that less the minority's share for the same year (Invesco 2025: −$174.8M less $106.9M is
+    /// −$281.7M; Freeport-McMoRan 2024: $4.40bn less $2.51bn; REX American 2025: $95.1M less $12.1M, tagged as the
+    /// minority's share of continuing operations). With no minority figure the group's profit stands: "available to common
+    /// shareholders" is no substitute (PNC tags it for continuing operations only: $2.7bn for 2020's $7.6bn).
+    /// </summary>
+    private static void UseShareholdersProfit(JsonElement gaap, string currency, Dictionary<string, Fact> profit)
+    {
+        Dictionary<string, Fact> Framed(string concept) =>
+            Facts(gaap, concept, currency).Where(f => f.Frame is not null).GroupBy(f => f.Frame!).ToDictionary(g => g.Key, g => g.First());
+        var own = Framed("NetIncomeLoss");
+        var group = Framed("ProfitLoss");
+        var minority = Framed("NetIncomeLossAttributableToNoncontrollingInterest");
+        foreach (var (frame, f) in Framed("IncomeLossFromContinuingOperationsAttributableToNoncontrollingEntity")) minority.TryAdd(frame, f);
+        foreach (var (frame, chosen) in profit.ToList())
+            // Only a share smaller than the whole: before Fluence's listing its whole 2021 loss was the minority's, and the
+            // company's own "zero" says nothing.
+            if (!own.ContainsKey(frame) && group.TryGetValue(frame, out var whole) && chosen == whole && minority.TryGetValue(frame, out var theirs)
+                && Math.Abs(theirs.Value) < 0.95m * Math.Abs(whole.Value))
+                profit[frame] = whole with { Value = whole.Value - theirs.Value };
     }
 
     /// <summary>
@@ -576,17 +644,28 @@ public sealed partial class XbrlFinancialsExtractor : IFinancialsExtractor
         // Every period is keyed by its own dates. The SEC's frames are calendar periods, and an off-calendar year loses
         // periods to them: Sysco's year to June 2025 is framed CY2024, so its year to June 2024 has no frame at all, and
         // Costco's 12-week Q2 and Q3 both fall nearest calendar Q1, so one of them has none.
-        var reports = all.Where(x => !IsProxy(x.Form) && !AnothersStatements.Contains(x.Fact.Accession)).ToList();
+        var reports = all.Where(x => !IsProxy(x.Form) && !AnothersStatements.Contains(x.Fact.Accession) && _payTables?.Contains(x.Fact.Accession) != true).ToList();
         var yearEnds = reports.Where(x => x.Fact.Start is { } s && x.Fact.End.DayNumber - s.DayNumber is >= 330 and <= 395)
             .Select(x => x.Fact.End).Distinct().Order().ToList();
         var usable = reports.Select(x => (x.Fact, x.Form, x.Filed, Key: PeriodKey(x.Fact, yearEnds))).ToList();
+        // Where the company's years end now: its newest annual report's year (a 10-Q's trailing twelve months, as Amazon tags
+        // to September, are no year-end).
+        var currentYearEnd = reports.Where(x => IsAnnualReport(x.Form) && x.Fact.Start is { } s && x.Fact.End.DayNumber - s.DayNumber is >= 330 and <= 395)
+            .Select(x => (DateOnly?)x.Fact.End).Max();
         var picked = new HashSet<(DateOnly?, DateOnly, decimal, string, string)>();
         foreach (var group in usable.Where(x => x.Key is not null).GroupBy(x => x.Key!))
         {
             var annual = AnnualFrame().IsMatch(group.Key);
             var target = annual ? 365 : 91;
+            // Two different years under one label mean the company changed its year-end: the one ending where its years
+            // end now continues its history (Magnera's year to September 2023, not Glatfelter's calendar 2023; ChronoScale's
+            // year to May 2025, not its old calendar 2025; Myriad's calendar 2020, not its old year to June 2020). Then the
+            // SEC's own pick, where it agrees.
             var period = group.GroupBy(x => (x.Fact.Start, x.Fact.End))
-                .OrderByDescending(p => p.Any(x => x.Fact.Frame == group.Key))     // the SEC's own pick, where it agrees
+                // A full year first: Jefferies' eleven months to November 2017, its transition, are no year.
+                .OrderByDescending(p => !annual || p.Key.End.DayNumber - p.Key.Start!.Value.DayNumber >= 350)
+                .ThenByDescending(p => annual && currentYearEnd is { } now && SameTimeOfYear(p.Key.End, now))
+                .ThenByDescending(p => p.Any(x => x.Fact.Frame == group.Key))
                 .ThenByDescending(p => !annual || p.Any(x => !IsQuarterly(x.Form)))
                 .ThenBy(p => Math.Abs(p.Key.End.DayNumber - p.Key.Start!.Value.DayNumber - target))
                 .ThenByDescending(p => p.Key.End).First();
@@ -610,13 +689,15 @@ public sealed partial class XbrlFinancialsExtractor : IFinancialsExtractor
         Fact InReportedUnits(Fact f)
         {
             if (Math.Abs(f.Value) < ScaleSlipFrom) return f;
-            var right = all.Where(x => !IsProxy(x.Form) && x.Fact.Start == f.Start && x.Fact.End == f.End && x.Fact.Value != 0
+            var right = reports.Where(x => x.Fact.Start == f.Start && x.Fact.End == f.End && x.Fact.Value != 0
                     && (Math.Abs(x.Fact.Value) * 1_000m == Math.Abs(f.Value) || Math.Abs(x.Fact.Value) * 1_000_000m == Math.Abs(f.Value)))
                 .OrderByDescending(x => x.Filed, StringComparer.Ordinal).Select(x => x.Fact).FirstOrDefault();
             return right is null ? f : right with { Frame = f.Frame };
         }
 
         static bool IsQuarterly(string form) => form is "10-Q" or "10-Q/A";
+        static bool IsAnnualReport(string form) => form is "10-K" or "10-K/A" or "10-KT" or "10-KT/A" or "20-F" or "20-F/A" or "40-F" or "40-F/A";
+        static bool SameTimeOfYear(DateOnly a, DateOnly b) => Math.Abs(a.DayOfYear - b.DayOfYear) is var d && Math.Min(d, 365 - d) <= 10;
         static bool IsProxy(string form) => form.StartsWith("DEF 14", StringComparison.Ordinal) || form.StartsWith("DEFA14", StringComparison.Ordinal)
                                             || form.StartsWith("PRE 14", StringComparison.Ordinal) || form.StartsWith("DEFM14", StringComparison.Ordinal)
                                             || form.StartsWith("DEFR14", StringComparison.Ordinal) || form.StartsWith("PRER14", StringComparison.Ordinal)   // revised
@@ -628,9 +709,10 @@ public sealed partial class XbrlFinancialsExtractor : IFinancialsExtractor
 
     /// <summary>
     /// Filings that tag another company's statements as the filer's own, found by two companies showing identical years:
-    /// Essential Utilities' 8-K of 25 March 2026 carries American Water's 2023–25.
+    /// Essential Utilities' 8-K of 25 March 2026 carries American Water's 2023–25; Pinnacle Financial's 8-K of 2 March 2026,
+    /// filed beside its 10-K, carries Synovus's (Synovus 2024 net income $482.5M; Pinnacle's own 10-K, $475.1M).
     /// </summary>
-    private static readonly HashSet<string> AnothersStatements = ["0001193125-26-124163"];
+    private static readonly HashSet<string> AnothersStatements = ["0001193125-26-124163", "0002082866-26-000020"];
 
     /// <summary>The revenue ceilings of an "emerging growth company", which cover pages and notes get tagged with as revenue.</summary>
     private static readonly decimal[] GrowthCompanyCeilings = [1_070_000_000m, 1_235_000_000m];

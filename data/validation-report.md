@@ -1,14 +1,14 @@
-# Data validation report — 2026-11-25 20:35 UTC
+# Data validation report — 2026-11-28 08:43 UTC
 
-Checks everything in `companypaisa.db` together, as the website sees it — markets: pk (pk-2026.09.19), anz (anz-2026.11.22), uk (uk-2026.11.24), eu (eu-2026.11.24), sec (sec-2026.11.25).
+Checks everything in `companypaisa.db` together, as the website sees it — markets: pk (pk-2026.09.19), anz (anz-2026.11.22), uk (uk-2026.11.24), eu (eu-2026.11.24), sec (sec-2026.11.28).
 
 **Errors** are values that can't be right. **Warnings** are unusual values worth a look — many are real (big acquisitions, holding-company gains, mega stock grants). Nothing here changes the data.
 
 Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are not counted again; they are listed with their decision at the end. Every open finding is in `data/audit-worklist.csv`.
 
 - Errors: **0**
-- Warnings (open): **590**
-- Reviewed: **716**
+- Warnings (open): **526**
+- Reviewed: **819**
 
 ## Checks
 
@@ -45,8 +45,8 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 | Pay | Tiny total | Warning | ✓ 0 |  |
 | Pay | Name doesn't look like a person | Warning | 3 |  |
 | Pay | Pieces don't add up to the total | Warning | ✓ 0 |  |
-| EdgarTools | Revenue differs from the annual report | Warning | ✓ 0 | 386 |
-| EdgarTools | Net income differs from the annual report | Warning | 64 |  |
+| EdgarTools | Revenue differs from the annual report | Warning | ✓ 0 | 385 |
+| EdgarTools | Net income differs from the annual report | Warning | ✓ 0 | 104 |
 
 ## Overview
 
@@ -158,8 +158,8 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 
 | | Count |
 |---|---|
-| 10+ | 2,470 |
-| 6–9 | 1,737 |
+| 10+ | 2,472 |
+| 6–9 | 1,735 |
 | 3–5 | 1,264 |
 | 1–2 | 329 |
 | 0 (quarters only) | 121 |
@@ -168,8 +168,8 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 
 | | Count |
 |---|---|
-| FY 2025 | 4,795 |
-| FY 2026 | 703 |
+| FY 2025 | 4,796 |
+| FY 2026 | 702 |
 | FY 2024 | 263 |
 | none | 121 |
 | 2023 or older | 39 |
@@ -180,8 +180,8 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 |---|---|
 | Companies | 5,921 |
 | Locations | 5,931 |
-| Annual periods | 42,033 |
-| Quarterly periods | 137,183 |
+| Annual periods | 42,037 |
+| Quarterly periods | 137,188 |
 | Pay rows | 88,799 |
 | People | 23,230 |
 
@@ -290,24 +290,6 @@ Digits, company words or table labels where a person's name should be.
 - JDMT.KA (Janana De Malucho Textile Mills Limited): "Lt. Gen. (Retd.) Ali Kuli Khan Khattak"
 - JACK (Jack In The Box Inc): "Martin"
 - JACK (Jack In The Box Inc): "Tuckerr"
-
-### EdgarTools · Net income differs from the annual report (64)
-
-Our net income is more than 10% away from the report's net income line. Often attributable-to-parent against consolidated (including minority interests); data/edgar-crosscheck.md lists them all.
-
-- SRE (Sempra) FY 2024: ours 2.86bn, 10-K 3.50bn
-- GEF (Greif, Inc) FY 2024: ours 268.8M, 10-K 840.0M
-- SRE (Sempra) FY 2023: ours 3.08bn, 10-K 3.62bn
-- ETR (Entergy Corp /De/) FY 2023: ours 2.36bn, 10-K 1.86bn
-- OPTU (Optimum Communications, Inc.) FY 2025: ours -1.44bn, 10-K -1.87bn
-- ETR (Entergy Corp /De/) FY 2024: ours 1.06bn, 10-K 1.47bn
-- DDC (DDC Enterprise Ltd) FY 2025: ours -48.3M, 20-F -338.0M
-- SRE (Sempra) FY 2025: ours 1.84bn, 10-K 2.07bn
-- MLGO (MicroAlgo Inc.) FY 2023: ours -37.6M, 20-F -266.2M
-- IVZ (Invesco Ltd.) FY 2024: ours 538.0M, 10-K 752.4M
-- CMP (Compass Minerals International Inc) FY 2024: ours -206.1M, 10-K 0
-- IVZ (Invesco Ltd.) FY 2023: ours -333.7M, 10-K -168.2M
-- … and 52 more (all in the worklist)
 
 ## Reviewed
 
@@ -661,7 +643,7 @@ What a person decided about each finding, and why.
 - SEAT (Vivid Seats Inc.) FY 2025: quarters 450.5M vs year 570.8M — **source**: The SEC's quarterly figures carry only contract revenue; the years are total revenues set by hand from the 2025 10-K. (2026-11-25)
 - ZWS (Zurn Elkay Water Solutions Corp) FY 2017: quarters 1.99bn vs year 1.92bn — **real**: Its stored year end is 31 December (from its latest annual report), but earlier years ended in another month (a change of year end, or a predecessor's years), so their calendar-labelled quarters can't add up to them. Figures as filed; the year of the change not yet checked. (2026-11-24)
 
-### EdgarTools · Revenue differs from the annual report (386)
+### EdgarTools · Revenue differs from the annual report (385)
 
 - FCNCA (First Citizens Bancshares Inc /De/) FY 2023: ours 18.79bn, 10-K 1.18bn — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - SLF (Sun Life Financial Inc) FY 2025: ours 41.90bn, 40-F 23.98bn — **real**: IFRS 17 total revenue (ifrs-full:Revenue); EdgarTools read insurance revenue, one line of it. (2026-11-25)
@@ -672,7 +654,6 @@ What a person decided about each finding, and why.
 - NTRS (Northern Trust Corp) FY 2025: ours 8.09bn, 10-K 5.02bn — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - ZION (Zions Bancorporation, National Association /UT/) FY 2025: ours 3.39bn, 10-K 662.0M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - BPOP (Popular, Inc.) FY 2025: ours 3.20bn, 10-K 558.8M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
-- FUBO (FuboTV Inc.) FY 2024: ours 1.62bn, 10-K 4.22bn — **real**: Reverse acquisition: after combining with Hulu + Live TV the latest 10-K presents that business's history as the company's; our earlier years are fuboTV as it reported them. (2026-11-25)
 - ZION (Zions Bancorporation, National Association /UT/) FY 2023: ours 3.12bn, 10-K 616.0M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - ZION (Zions Bancorporation, National Association /UT/) FY 2024: ours 3.13bn, 10-K 639.0M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - NTRS (Northern Trust Corp) FY 2023: ours 6.77bn, 10-K 4.36bn — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
@@ -1049,6 +1030,113 @@ What a person decided about each finding, and why.
 - NTWK (Netsol Technologies Inc) FY 2025: ours 73.1M, 10-K 66.1M — **real**: Total consolidated revenues as tagged for the year; EdgarTools paired another year's column. (2026-11-25)
 - NWGL (CL Workshop Group Ltd) FY 2024: ours 21.5M, 20-F 16.3M — **real**: Total revenue; EdgarTools read the at-a-point-in-time sub-line. (2026-11-25)
 - NCRA (Nocera, Inc.) FY 2025: ours 11.0M, 10-K 13.6M — **gap**: Small company; 2024 is on contract revenue ($17.0M), the latest report says $12.1M. Not yet checked. (2026-11-25)
+
+### EdgarTools · Net income differs from the annual report (104)
+
+- IBKR (Interactive Brokers Group, Inc.) FY 2025: ours 984.0M, 10-K 4.36bn — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- IBKR (Interactive Brokers Group, Inc.) FY 2024: ours 755.0M, 10-K 3.41bn — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- FCX (Freeport-Mcmoran Inc) FY 2024: ours 1.89bn, 10-K 4.40bn — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- IBKR (Interactive Brokers Group, Inc.) FY 2023: ours 600.0M, 10-K 2.81bn — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- FCX (Freeport-Mcmoran Inc) FY 2025: ours 2.20bn, 10-K 4.15bn — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- FCX (Freeport-Mcmoran Inc) FY 2023: ours 1.85bn, 10-K 3.75bn — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- THC (Tenet Healthcare Corp) FY 2025: ours 1.41bn, 10-K 2.37bn — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- THC (Tenet Healthcare Corp) FY 2024: ours 3.20bn, 10-K 4.06bn — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- SPG (Simon Property Group Inc.) FY 2025: ours 4.63bn, 10-K 5.36bn — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- THC (Tenet Healthcare Corp) FY 2023: ours 611.0M, 10-K 1.31bn — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- SRE (Sempra) FY 2024: ours 2.86bn, 10-K 3.50bn — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- GEF (Greif, Inc) FY 2024: ours 268.8M, 10-K 840.0M — **real**: EdgarTools put the figures under the wrong years; each of our years equals the filed figure for that year. (2026-11-28)
+- SRE (Sempra) FY 2023: ours 3.08bn, 10-K 3.62bn — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- QSR (Restaurant Brands International Inc.) FY 2023: ours 1.19bn, 10-K 1.72bn — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- ETR (Entergy Corp /De/) FY 2023: ours 2.36bn, 10-K 1.86bn — **real**: Ours equals Entergy's filed net income attributable to Entergy Corporation; EdgarTools read another line. (2026-11-28)
+- OPTU (Optimum Communications, Inc.) FY 2025: ours -1.44bn, 10-K -1.87bn — **real**: A later 10-K/A restated the year; ours follows the amendment, EdgarTools the original 10-K. The restatement itself not yet checked line by line. (2026-11-28)
+- QSR (Restaurant Brands International Inc.) FY 2024: ours 1.02bn, 10-K 1.45bn — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- ETR (Entergy Corp /De/) FY 2024: ours 1.06bn, 10-K 1.47bn — **real**: Ours equals Entergy's filed net income attributable to Entergy Corporation; EdgarTools read another line. (2026-11-28)
+- SPG (Simon Property Group Inc.) FY 2024: ours 2.37bn, 10-K 2.73bn — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- CF (CF Industries Holdings, Inc.) FY 2025: ours 1.46bn, 10-K 1.80bn — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- SPG (Simon Property Group Inc.) FY 2023: ours 2.28bn, 10-K 2.62bn — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- CF (CF Industries Holdings, Inc.) FY 2023: ours 1.53bn, 10-K 1.84bn — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- QSR (Restaurant Brands International Inc.) FY 2025: ours 776.0M, 10-K 1.08bn — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- DDC (DDC Enterprise Ltd) FY 2025: ours -51.0M, 20-F -338.0M — **real**: EdgarTools compared the yuan column; the filer tags yuan and dollars and we show dollars, equal to its USD figures. (2026-11-28)
+- CF (CF Industries Holdings, Inc.) FY 2024: ours 1.22bn, 10-K 1.48bn — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- SRE (Sempra) FY 2025: ours 1.84bn, 10-K 2.07bn — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- MLGO (MicroAlgo Inc.) FY 2023: ours -37.6M, 20-F -266.2M — **real**: EdgarTools compared the yuan column; the filer tags yuan and dollars and we show dollars, equal to its USD figures. (2026-11-28)
+- IVZ (Invesco Ltd.) FY 2024: ours 538.0M, 10-K 752.4M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- CMP (Compass Minerals International Inc) FY 2024: ours -206.1M, 10-K 0 — **real**: EdgarTools read zero (2024-25) and a sub-line (2023); ours is the filed net income, 2023 as restated in the 10-K/A. (2026-11-28)
+- IVZ (Invesco Ltd.) FY 2023: ours -333.7M, 10-K -168.2M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- ELMES (Elme Communities) FY 2024: ours -13.1M, 10-K -154.2M — **real**: EdgarTools put the figures under the wrong years; each of our years equals the filed figure for that year. (2026-11-28)
+- DDC (DDC Enterprise Ltd) FY 2023: ours -23.4M, 20-F -162.0M — **real**: EdgarTools compared the yuan column; the filer tags yuan and dollars and we show dollars, equal to its USD figures. (2026-11-28)
+- WWW (Wolverine World Wide Inc /De/) FY 2025: ours 95.8M, 10-K -38.5M — **real**: EdgarTools put the figures under the wrong years; each of our years equals the filed figure for that year. (2026-11-28)
+- DDC (DDC Enterprise Ltd) FY 2024: ours -23.3M, 20-F -157.0M — **real**: EdgarTools compared the yuan column; the filer tags yuan and dollars and we show dollars, equal to its USD figures. (2026-11-28)
+- EE (Excelerate Energy, Inc.) FY 2025: ours 39.2M, 10-K 167.0M — **real**: Up-C structure: ours is the profit for Class A shareholders (filed $39.2M for 2025); EdgarTools read the consolidated figure including the LLC unit holders. (2026-11-28)
+- FBYD (Falcon's Beyond Global, Inc.) FY 2024: ours 22.1M, 10-K 149.5M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- EE (Excelerate Energy, Inc.) FY 2024: ours 32.9M, 10-K 153.0M — **real**: Up-C structure: ours is the profit for Class A shareholders (filed $39.2M for 2025); EdgarTools read the consolidated figure including the LLC unit holders. (2026-11-28)
+- MLGO (MicroAlgo Inc.) FY 2025: ours 18.1M, 20-F 127.6M — **real**: EdgarTools compared the yuan column; the filer tags yuan and dollars and we show dollars, equal to its USD figures. (2026-11-28)
+- IVZ (Invesco Ltd.) FY 2025: ours -281.7M, 10-K -174.8M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- CMI (Cummins Inc) FY 2023: ours 735.0M, 10-K 840.0M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- HGTY (Hagerty, Inc.) FY 2025: ours 49.0M, 10-K 149.2M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- AR (ANTERO RESOURCES Corp) FY 2023: ours 198.4M, 10-K 297.3M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- EE (Excelerate Energy, Inc.) FY 2023: ours 30.4M, 10-K 126.8M — **real**: Up-C structure: ours is the profit for Class A shareholders (filed $39.2M for 2025); EdgarTools read the consolidated figure including the LLC unit holders. (2026-11-28)
+- WWW (Wolverine World Wide Inc /De/) FY 2023: ours -38.5M, 10-K 45.2M — **real**: EdgarTools put the figures under the wrong years; each of our years equals the filed figure for that year. (2026-11-28)
+- BALY (Bally's Corp) FY 2024: ours -567.8M, 10-K -650.1M — **real**: Every filing tags 2024 net loss as -$567.8M; EdgarTools read another line (-$650.1M). (2026-11-28)
+- CMP (Compass Minerals International Inc) FY 2025: ours -79.8M, 10-K 0 — **real**: EdgarTools read zero (2024-25) and a sub-line (2023); ours is the filed net income, 2023 as restated in the 10-K/A. (2026-11-28)
+- EVC (Entravision Communications Corp) FY 2024: ours -148.9M, 10-K -70.3M — **real**: EdgarTools read profit from continuing operations; ours is net income including discontinued operations, as filed. (2026-11-28)
+- DOW (Dow Inc.) FY 2023: ours 589.0M, 10-K 660.0M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- HOLO (MicroCloud Hologram Inc.) FY 2023: ours -11.6M, 20-F -81.6M — **real**: EdgarTools compared the yuan column; the filer tags yuan and dollars and we show dollars, equal to its USD figures. (2026-11-28)
+- SBDS (Solo Brands, Inc.) FY 2024: ours -113.4M, 10-K -180.2M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- POWW (Outdoor Holding Co) FY 2025: ours -130.8M, 10-K -65.2M — **real**: EdgarTools read profit from continuing operations; ours is net income including discontinued operations, as filed. (2026-11-28)
+- HGTY (Hagerty, Inc.) FY 2024: ours 17.0M, 10-K 78.3M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- INFQ (Infleqtion, Inc.) FY 2024: ours -55.7M, 10-K -51,910 — **gap**: The 10-K for 2025 is the SPAC's own (Churchill Capital Corp X; 2024 from its inception, -$51,910); a 2026 10-Q gives Infleqtion's 2024 loss of $55.7M. Our years mix the two. Not yet checked. (2026-11-28)
+- HOLO (MicroCloud Hologram Inc.) FY 2024: ours -9.0M, 20-F -64.2M — **real**: EdgarTools compared the yuan column; the filer tags yuan and dollars and we show dollars, equal to its USD figures. (2026-11-28)
+- NHC (National Healthcare Corp) FY 2025: ours 120.0M, 10-K 66.8M — **real**: EdgarTools put the figures under the wrong years; each of our years equals the filed figure for that year. (2026-11-28)
+- FLUT (Flutter Entertainment plc) FY 2024: ours 109.0M, 10-K 162.0M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- CLF (Cleveland-Cliffs Inc.) FY 2023: ours 385.0M, 10-K 436.0M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- WWW (Wolverine World Wide Inc /De/) FY 2024: ours 45.2M, 10-K 95.8M — **real**: EdgarTools put the figures under the wrong years; each of our years equals the filed figure for that year. (2026-11-28)
+- MLGO (MicroAlgo Inc.) FY 2024: ours 7.3M, 20-F 52.4M — **real**: EdgarTools compared the yuan column; the filer tags yuan and dollars and we show dollars, equal to its USD figures. (2026-11-28)
+- FIP (FTAI Infrastructure Inc.) FY 2025: ours -107.2M, 10-K -152.1M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- SBDS (Solo Brands, Inc.) FY 2025: ours -101.3M, 10-K -145.4M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- HOLO (MicroCloud Hologram Inc.) FY 2025: ours -7.0M, 20-F -50.2M — **real**: EdgarTools compared the yuan column; the filer tags yuan and dollars and we show dollars, equal to its USD figures. (2026-11-28)
+- FIP (FTAI Infrastructure Inc.) FY 2024: ours -223.6M, 10-K -266.1M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- ELMES (Elme Communities) FY 2023: ours -53.0M, 10-K -13.1M — **real**: EdgarTools put the figures under the wrong years; each of our years equals the filed figure for that year. (2026-11-28)
+- LEVI (Levi Strauss & Co) FY 2023: ours 249.6M, 10-K 210.6M — **real**: EdgarTools put the figures under the wrong years; each of our years equals the filed figure for that year. (2026-11-28)
+- LEVI (Levi Strauss & Co) FY 2024: ours 210.6M, 10-K 249.6M — **real**: EdgarTools put the figures under the wrong years; each of our years equals the filed figure for that year. (2026-11-28)
+- FIP (FTAI Infrastructure Inc.) FY 2023: ours -121.3M, 10-K -159.8M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- AR (ANTERO RESOURCES Corp) FY 2024: ours 57.2M, 10-K 93.7M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- NHC (National Healthcare Corp) FY 2023: ours 66.8M, 10-K 101.9M — **real**: EdgarTools put the figures under the wrong years; each of our years equals the filed figure for that year. (2026-11-28)
+- RR (Richtech Robotics Inc.) FY 2025: ours -49.1M, 10-K -15.8M — **real**: A later 10-K/A restated the year; ours follows the amendment, EdgarTools the original 10-K. The restatement itself not yet checked line by line. (2026-11-28)
+- TWFG (TWFG, Inc.) FY 2025: ours 8.0M, 10-K 41.2M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- CLPR (Clipper Realty Inc.) FY 2025: ours -19.9M, 10-K -52.3M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- VRTS (Virtus Investment Partners, Inc.) FY 2024: ours 121.7M, 10-K 152.5M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- WETO (Wetour Robotics Ltd) FY 2026: ours -4.6M, 20-F -31.1M — **real**: EdgarTools compared the yuan column; the filer tags yuan and dollars and we show dollars, equal to its USD figures. (2026-11-28)
+- KRC (Kilroy Realty Corp) FY 2023: ours 212.2M, 10-K 238.3M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- TXNM (Txnm Energy Inc) FY 2023: ours 88.3M, 10-K 106.9M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- TXNM (Txnm Energy Inc) FY 2025: ours 151.9M, 10-K 169.8M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- EVC (Entravision Communications Corp) FY 2023: ours -15.4M, 10-K -33.1M — **real**: EdgarTools read profit from continuing operations; ours is net income including discontinued operations, as filed. (2026-11-28)
+- KRP (Kimbell Royalty Partners, LP) FY 2023: ours 66.5M, 10-K 83.0M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- REX (REX AMERICAN RESOURCES Corp) FY 2023: ours 60.9M, 10-K 75.9M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- SMA (SmartStop Self Storage REIT, Inc.) FY 2023: ours -2.7M, 10-K 11.6M — **real**: Ours is the filed net loss attributable to common stockholders (NetIncomeLoss); EdgarTools read the operating partnership's consolidated figure. (2026-11-28)
+- CMP (Compass Minerals International Inc) FY 2023: ours 10.5M, 10-K -3.1M — **real**: EdgarTools read zero (2024-25) and a sub-line (2023); ours is the filed net income, 2023 as restated in the 10-K/A. (2026-11-28)
+- REX (REX AMERICAN RESOURCES Corp) FY 2024: ours 58.2M, 10-K 71.5M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- SMC (Summit Midstream Corp) FY 2023: ours -51.5M, 10-K -38.9M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- SMA (SmartStop Self Storage REIT, Inc.) FY 2024: ours -18.4M, 10-K -5.9M — **real**: Ours is the filed net loss attributable to common stockholders (NetIncomeLoss); EdgarTools read the operating partnership's consolidated figure. (2026-11-28)
+- AMCX (AMC Global Media Inc.) FY 2025: ours 89.4M, 10-K 101.8M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- REX (REX AMERICAN RESOURCES Corp) FY 2025: ours 83.0M, 10-K 95.1M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- WETO (Wetour Robotics Ltd) FY 2025: ours -1.7M, 20-F -12.5M — **real**: EdgarTools compared the yuan column; the filer tags yuan and dollars and we show dollars, equal to its USD figures. (2026-11-28)
+- VTR (Ventas, Inc.) FY 2023: ours -41.0M, 10-K -30.3M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- BTU (Peabody Energy Corp) FY 2025: ours -52.9M, 10-K -42.5M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- TTEC (TTEC Holdings, Inc.) FY 2023: ours 8.4M, 10-K 18.3M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- DCO (Ducommun Inc /De/) FY 2024: ours 21.7M, 10-K 31.5M — **real**: A later 10-K/A restated the year; ours follows the amendment, EdgarTools the original 10-K. The restatement itself not yet checked line by line. (2026-11-28)
+- NXPL (NextPlat Corp) FY 2024: ours -14.0M, 10-K -22.5M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- GLTK (GlobalTech Corp) FY 2025: ours -11.6M, 10-K -3.1M — **real**: A later 10-K/A restated the year; ours follows the amendment, EdgarTools the original 10-K. The restatement itself not yet checked line by line. (2026-11-28)
+- HGTY (Hagerty, Inc.) FY 2023: ours 20.2M, 10-K 28.2M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- GPUS (Hyperscale Data, Inc.) FY 2024: ours -56.2M, 10-K -62.5M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- DCO (Ducommun Inc /De/) FY 2025: ours -37.4M, 10-K -33.9M — **real**: A later 10-K/A restated the year; ours follows the amendment, EdgarTools the original 10-K. The restatement itself not yet checked line by line. (2026-11-28)
+- MKZR (MacKenzie Realty Capital, Inc.) FY 2026: ours -17.5M, 10-K -14.1M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- BLGO (Biolargo, Inc.) FY 2025: ours -11.8M, 10-K -15.2M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- GEG (Great Elm Group, Inc.) FY 2025: ours 12.9M, 10-K 15.6M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- EONR (EON Resources Inc.) FY 2025: ours -7.5M, 10-K -10.1M — **real**: A later 10-K/A restated the year; ours follows the amendment, EdgarTools the original 10-K. The restatement itself not yet checked line by line. (2026-11-28)
+- NABL (N-able, Inc.) FY 2025: ours -18.8M, 10-K -17.0M — **real**: A later 10-K/A restated the year; ours follows the amendment, EdgarTools the original 10-K. The restatement itself not yet checked line by line. (2026-11-28)
+- STSR (Strategic Student & Senior Housing Trust, Inc.) FY 2023: ours -11.1M, 10-K -9.8M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- KRP (Kimbell Royalty Partners, LP) FY 2024: ours 12.3M, 10-K 11.1M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
 
 ## Figures set by hand (7)
 

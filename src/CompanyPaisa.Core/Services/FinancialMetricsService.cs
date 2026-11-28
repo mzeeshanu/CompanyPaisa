@@ -82,8 +82,8 @@ public sealed class FinancialMetricsService(IOptionsMonitor<MetricsOptions> opti
     {
         if (quarter.FiscalYear < year.FiscalYear) return true;
         if (!DateOnly.TryParseExact($"2000-{fiscalYearEnd}", "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var end)) return false;
-        // A year ending in January or February carries the year before's label.
-        var endsIn = new DateOnly(year.FiscalYear + (end.Month <= 2 ? 1 : 0), end.Month, 1);
+        // A year ending in January or February (or the first days of March) carries the year before's label.
+        var endsIn = new DateOnly(year.FiscalYear + (FinancialPeriod.FiscalYearOf(end) == end.Year - 1 ? 1 : 0), end.Month, 1);
         // A year-end still to come means the company changed it, and this one doesn't describe that fiscal year.
         if (endsIn > DateOnly.FromDateTime(DateTime.UtcNow)) return false;
         var middle = endsIn.AddMonths(-1);
