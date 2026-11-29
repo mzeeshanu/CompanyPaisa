@@ -1,4 +1,4 @@
-# Data validation report — 2026-11-29 01:39 UTC
+# Data validation report — 2026-11-29 06:17 UTC
 
 Checks everything in `companypaisa.db` together, as the website sees it — markets: pk (pk-2026.09.19), anz (anz-2026.11.22), uk (uk-2026.11.24), eu (eu-2026.11.24), sec (sec-2026.11.29).
 
@@ -7,8 +7,8 @@ Checks everything in `companypaisa.db` together, as the website sees it — mark
 Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are not counted again; they are listed with their decision at the end. Every open finding is in `data/audit-worklist.csv`.
 
 - Errors: **0**
-- Warnings (open): **304**
-- Reviewed: **920**
+- Warnings (open): **239**
+- Reviewed: **985**
 
 ## Checks
 
@@ -41,7 +41,7 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 | Pay | Salary bigger than total | Warning | ✓ 0 |  |
 | Pay | Impossibly large total | Error | ✓ 0 |  |
 | Pay | Record award checked by hand | Warning | 1 |  |
-| Pay | Very large total | Warning | 65 |  |
+| Pay | Very large total | Warning | ✓ 0 | 65 |
 | Pay | Tiny total | Warning | ✓ 0 |  |
 | Pay | Name doesn't look like a person | Warning | 3 |  |
 | Pay | Pieces don't add up to the total | Warning | ✓ 0 |  |
@@ -243,24 +243,6 @@ Newest annual figures are more than two years old — the company may have stopp
 Above $3bn but checked against the proxy statement: Tesla's 2026 proxy reports Elon Musk's 2025 stock awards (the interim award and the 2025 CEO performance award) at $158,359,009,867.
 
 - TSLA (Tesla, Inc.) Elon Musk 2025: 158.36bn
-
-### Pay · Very large total (65)
-
-Total above $150M (US-dollar equivalent) in one year — happens (mega stock grants), but check it's not a unit error.
-
-- TSLA (Tesla, Inc.) Elon Musk 2025: 158.36bn
-- PLTR (Palantir Technologies Inc.) Alexander Karp 2020: 1.10bn
-- FIG (Figma, Inc.) Dylan Field 2025: 864.4M
-- WELL (Welltower Inc.) Shankh Mitra 2025: 821.1M
-- HOOD (Robinhood Markets, Inc.) Vladimir Tenev 2021: 796.1M
-- OPEN (Opendoor Technologies Inc.) Kaz Nejatian 2025: 741.1M
-- OWL (Blue Owl Capital Inc.) Michael D. Rees 2021: 700.7M
-- ORCL (Oracle Corp) Clayton M. Magouyrk 2026: 627.5M
-- HOOD (Robinhood Markets, Inc.) Baiju Bhatt 2021: 594.0M
-- LCID (Lucid Group, Inc.) Peter Rawlinson 2021: 565.6M
-- AFRM (Affirm Holdings, Inc.) Max Levchin 2021: 451.2M
-- APO (Apollo Global Management, Inc.) Scott Kleinman 2021: 437.0M
-- … and 53 more (all in the worklist)
 
 ### Pay · Name doesn't look like a person (3)
 
@@ -723,6 +705,74 @@ What a person decided about each finding, and why.
 - XNDU (Xanadu Quantum Technologies Ltd) — **gap**: First annual report filed in 2026, but the SEC figures give no full year of revenue and net income for it. Not yet checked. (2026-11-28)
 - XTND (Xtend AI Robotics, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
 - YSS (York Space Systems Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+
+### Pay · Very large total (65)
+
+- TSLA (Tesla, Inc.) Elon Musk 2025: 158.36bn — **real**: Total $158,359,009,867 is the figure in the proxy statement's own pay table (accession 0001104659-26-116700), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- PLTR (Palantir Technologies Inc.) Alexander Karp 2020: 1.10bn — **real**: Total $1,098,513,297 is the figure in the proxy statement's own pay table (accession 0001321655-23-000033), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- FIG (Figma, Inc.) Dylan Field 2025: 864.4M — **real**: Total $864,358,634 is the figure in the proxy statement's own pay table (accession 0001628280-26-026641), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- WELL (Welltower Inc.) Shankh Mitra 2025: 821.1M — **real**: Total $821,090,355 is the figure in the proxy statement's own pay table (accession 0000766704-26-000014), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- HOOD (Robinhood Markets, Inc.) Vladimir Tenev 2021: 796.1M — **real**: Total $796,124,647 is the figure in the proxy statement's own pay table (accession 0001783879-24-000123), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- OPEN (Opendoor Technologies Inc.) Kaz Nejatian 2025: 741.1M — **real**: Total $741,137,105 is the figure in the proxy statement's own pay table (accession 0001140361-26-017460), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- OWL (Blue Owl Capital Inc.) Michael D. Rees 2021: 700.7M — **real**: Total $700,667,493 is the figure in the proxy statement's own pay table (accession 0001823945-24-000028), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- ORCL (Oracle Corp) Clayton M. Magouyrk 2026: 627.5M — **real**: Total $627,472,419 is the figure in the proxy statement's own pay table (accession 0001193125-26-402816), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- HOOD (Robinhood Markets, Inc.) Baiju Bhatt 2021: 594.0M — **real**: Total $593,955,026 is the figure in the proxy statement's own pay table (accession 0001783879-24-000123), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- LCID (Lucid Group, Inc.) Peter Rawlinson 2021: 565.6M — **real**: Total $565,591,512 is the figure in the proxy statement's own pay table (accession 0001104659-24-051463), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- AFRM (Affirm Holdings, Inc.) Max Levchin 2021: 451.2M — **real**: Total $451,207,726 is the figure in the proxy statement's own pay table (accession 0001628280-23-034817), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- APO (Apollo Global Management, Inc.) Scott Kleinman 2021: 437.0M — **real**: Total $436,987,111 is the figure in the proxy statement's own pay table (accession 0001193125-24-118090), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- RIVN (Rivian Automotive, Inc. / DE) Robert J. Scaringe 2021: 422.1M — **real**: Total $422,140,679 is the figure in the proxy statement's own pay table (accession 0001874178-24-000027), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- DASH (DoorDash, Inc.) Tony Xu 2020: 413.7M — **real**: Total $413,669,920 is the figure in the proxy statement's own pay table (accession 0001628280-23-014196), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- APO (Apollo Global Management, Inc.) James Zelter 2021: 403.6M — **real**: Total $403,586,352 is the figure in the proxy statement's own pay table (accession 0001193125-22-225440), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- RIVN (Rivian Automotive, Inc. / DE) Robert J. Scaringe 2025: 402.6M — **real**: Total $402,639,080 is the figure in the proxy statement's own pay table (accession 0001874178-26-000023), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- CLOV (Clover Health Investments, Corp. /De) Vivek Garipalli 2021: 389.6M — **real**: Total $389,569,439 is the figure in the proxy statement's own pay table (accession 0001801170-23-000031), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- DNA (Ginkgo Bioworks Holdings, Inc.) Jason Kelly 2021: 380.7M — **real**: Total $380,742,276 is the figure in the proxy statement's own pay table (accession 0001628280-24-018970), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- DNA (Ginkgo Bioworks Holdings, Inc.) Reshma Shetty 2021: 380.7M — **real**: Total $380,742,276 is the figure in the proxy statement's own pay table (accession 0001628280-24-018970), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- OPEN (Opendoor Technologies Inc.) Eric Wu 2020: 370.2M — **real**: Total $370,240,992 is the figure in the proxy statement's own pay table (accession 0001140361-23-021060), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- EXPE (Expedia Group, Inc.) Peter Kern 2021: 296.2M — **real**: Total $296,247,749 is the figure in the proxy statement's own pay table (accession 0001324424-24-000017), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- OWL (Blue Owl Capital Inc.) Marc Zahr 2021: 285.0M — **real**: Total $284,992,422 is the figure in the proxy statement's own pay table (accession 0001823945-22-000030), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- COTY (Coty Inc.) Sue Nabi 2021: 283.8M — **real**: Total $283,791,455 is the figure in the proxy statement's own pay table (accession 0001024305-23-000069), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- W (Wayfair Inc.) Niraj Shah 2025: 280.8M — **real**: Total $280,847,068 is the figure in the proxy statement's own pay table (accession 0001616707-26-000074), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- GOOGL (Alphabet Inc.) Sundar Pichai 2019: 280.6M — **real**: Total $280,621,552 is the figure in the proxy statement's own pay table (accession 0001308179-22-000262), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- GDRX (GoodRx Holdings, Inc.) Trevor Bezdek 2020: 267.7M — **real**: Total $267,652,442 is the figure in the proxy statement's own pay table (accession 0000950170-23-016311), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- GDRX (GoodRx Holdings, Inc.) Douglas Hirsch 2020: 267.7M — **real**: Total $267,650,186 is the figure in the proxy statement's own pay table (accession 0000950170-23-016311), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- ORCL (Oracle Corp) Michael D. Sicilia 2026: 256.6M — **real**: Total $256,606,752 is the figure in the proxy statement's own pay table (accession 0001193125-26-402816), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- SMMT (Summit Therapeutics Inc.) Manmeet Soni 2025: 249.1M — **real**: Total $249,127,782 is the figure in the proxy statement's own pay table (accession 0001599298-26-000029), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- CRWD (CrowdStrike Holdings, Inc.) George Kurtz 2026: 247.6M — **real**: Total $247,579,143 is the figure in the proxy statement's own pay table (accession 0001104659-26-055599), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- SMMT (Summit Therapeutics Inc.) Mahkam Zanganeh 2025: 246.0M — **real**: Total $246,047,279 is the figure in the proxy statement's own pay table (accession 0001599298-26-000029), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- DKNG (DraftKings Inc.) Jason D. Robins 2020: 236.8M — **real**: Total $236,833,375 is the figure in the proxy statement's own pay table (accession 0001104659-23-036644), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- NTSK (Netskope Inc) Sanjay Beri 2026: 234.5M — **real**: Total $234,528,107 is the figure in the proxy statement's own pay table (accession 0001193125-26-242108), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- FRSH (Freshworks Inc.) Rathna Girish Mathrubootham 2021: 234.0M — **real**: Total $234,027,721 is the figure in the proxy statement's own pay table (accession 0001544522-24-000025), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- RBLX (Roblox Corp) David Baszucki 2021: 232.8M — **real**: Total $232,786,391 is the figure in the proxy statement's own pay table (accession 0001558370-24-004974), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- GOOGL (Alphabet Inc.) Sundar Pichai 2022: 226.0M — **real**: Total $225,985,145 is the figure in the proxy statement's own pay table (accession 0001308179-25-000511), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- MQ (Marqeta, Inc.) Jason Gardner 2021: 224.4M — **real**: Total $224,387,431 is the figure in the proxy statement's own pay table (accession 0001522540-24-000003), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- ZETA (Zeta Global Holdings Corp.) David Steinberg 2021: 216.5M — **real**: Total $216,454,457 is the figure in the proxy statement's own pay table (accession 0000950170-24-049249), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- AMZN (Amazon Com Inc) Andrew R. Jassy 2021: 212.7M — **real**: Total $212,701,169 is the figure in the proxy statement's own pay table (accession 0001104659-24-045910), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- AVGO (Broadcom Inc.) Hock E. Tan 2025: 205.3M — **real**: Total $205,278,006 is the figure in the proxy statement's own pay table (accession 0001193125-26-085691), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- PPLI (People Inc) Joseph Levin 2020: 202.4M — **real**: Total $202,403,426 is the figure in the proxy statement's own pay table (accession 0001104659-23-053634), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- TPG (TPG Inc.) Jon Winkelried 2023: 198.7M — **real**: Total $198,685,926 is the figure in the proxy statement's own pay table (accession 0001193125-26-166834), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- DKNG (DraftKings Inc.) Matthew Kalish 2020: 197.2M — **real**: Total $197,220,479 is the figure in the proxy statement's own pay table (accession 0001104659-23-036644), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- DKNG (DraftKings Inc.) Paul Liberman 2020: 197.2M — **real**: Total $197,220,479 is the figure in the proxy statement's own pay table (accession 0001104659-23-036644), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- RDDT (Reddit, Inc.) Steven L. Huffman 2023: 193.2M — **real**: Total $193,249,486 is the figure in the proxy statement's own pay table (accession 0001713445-26-000060), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- PLTR (Palantir Technologies Inc.) Stephen Cohen 2020: 192.0M — **real**: Total $192,003,669 is the figure in the proxy statement's own pay table (accession 0001321655-23-000033), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- QXO (QXO, Inc.) Brad Jacobs 2024: 189.4M — **real**: Total $189,367,735 is the figure in the proxy statement's own pay table (accession 0001104659-26-033501), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- APLD (Applied Digital Corp.) Wes Cummins 2026: 189.2M — **real**: Total $189,217,520 is the figure in the proxy statement's own pay table (accession 0001493152-26-044325), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- CG (Carlyle Group Inc.) Harvey M. Schwartz 2023: 187.0M — **real**: Total $186,994,098 is the figure in the proxy statement's own pay table (accession 0001527166-26-000017), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- WELL (Welltower Inc.) Nikhil Chaudhri 2025: 185.8M — **real**: Total $185,810,445 is the figure in the proxy statement's own pay table (accession 0000766704-26-000014), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- HTZ (Hertz Global Holdings, Inc) Stephen Scherr 2022: 182.1M — **real**: Total $182,136,137 is the figure in the proxy statement's own pay table (accession 0001104659-24-044996), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- INTC (Intel Corp) Patrick P. Gelsinger 2021: 178.6M — **real**: Total $178,590,400 is the figure in the proxy statement's own pay table (accession 0000050863-24-000057), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- RH (Rh) Gary Friedman 2020: 178.0M — **real**: Total $178,007,868 is the figure in the proxy statement's own pay table (accession 0001558370-23-010410), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- FIG (Figma, Inc.) Kris Rasmussen 2025: 175.0M — **real**: Total $174,981,355 is the figure in the proxy statement's own pay table (accession 0001628280-26-026641), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- OWL (Blue Owl Capital Inc.) Sean Ward 2021: 174.8M — **real**: Total $174,755,979 is the figure in the proxy statement's own pay table (accession 0001823945-24-000028), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- VEEV (Veeva Systems Inc) Peter P. Gassner 2025: 172.4M — **real**: Total $172,436,133 is the figure in the proxy statement's own pay table (accession 0001140361-26-018796), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- PTON (Peloton Interactive, Inc.) Barry McCarthy 2022: 168.1M — **real**: Total $168,073,420 is the figure in the proxy statement's own pay table (accession 0001193125-24-241065), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- WELL (Welltower Inc.) Timothy G. McHugh 2025: 167.0M — **real**: Total $166,955,140 is the figure in the proxy statement's own pay table (accession 0000766704-26-000014), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- NOW (ServiceNow, Inc.) William R. McDermott 2021: 165.8M — **real**: Total $165,802,037 is the figure in the proxy statement's own pay table (accession 0001373715-24-000148), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- AXON (Axon Enterprise, Inc.) Patrick Smith 2024: 164.5M — **real**: Total $164,525,721 is the figure in the proxy statement's own pay table (accession 0001628280-26-025521), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- AVGO (Broadcom Inc.) Hock E. Tan 2023: 161.8M — **real**: Total $161,826,161 is the figure in the proxy statement's own pay table (accession 0001193125-26-085691), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- CORZ (Core Scientific, Inc./tx) Michael Levitt 2021: 160.7M — **real**: Total $160,695,727 is the figure in the proxy statement's own pay table (accession 0001193125-22-099109), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- DELL (Dell Technologies Inc.) Jeffrey W. Clarke 2026: 154.3M — **real**: Total $154,331,619 is the figure in the proxy statement's own pay table (accession 0001193125-26-226734), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- OWL (Blue Owl Capital Inc.) Michael Rees 2020: 152.5M — **real**: Total $152,520,200 is the figure in the proxy statement's own pay table (accession 0001823945-22-000030), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+- PANW (Palo Alto Networks Inc) Nikesh Arora 2023: 151.4M — **real**: Total $151,425,203 is the figure in the proxy statement's own pay table (accession 0001308179-25-000624), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
 
 ### EdgarTools · Revenue differs from the annual report (385)
 
