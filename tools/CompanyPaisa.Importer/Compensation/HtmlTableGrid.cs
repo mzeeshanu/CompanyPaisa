@@ -31,10 +31,10 @@ public static partial class HtmlTableGrid
             foreach (Match td in CellPattern().Matches(tr.Value))
             {
                 while (blocked.Contains(c)) c++;
-                var attrs = td.Groups[1].Value;
+                var attrs = td.Groups["a"].Value;
                 var colspan = Span(attrs, ColspanAttr());
                 var rowspan = Span(attrs, RowspanAttr());
-                row.Add(new GridCell(c, c + colspan - 1, Clean(td.Groups[2].Value)));
+                row.Add(new GridCell(c, c + colspan - 1, Clean(td.Groups["c"].Value)));
                 if (rowspan > 1) for (var k = c; k < c + colspan; k++) next[k] = rowspan - 1;
                 c += colspan;
             }
@@ -60,7 +60,9 @@ public static partial class HtmlTableGrid
     }
 
     [GeneratedRegex(@"<tr\b[\s\S]*?</tr>", RegexOptions.IgnoreCase)] private static partial Regex RowPattern();
-    [GeneratedRegex(@"<t[dh]\b([^>]*)>([\s\S]*?)</t[dh]>", RegexOptions.IgnoreCase)] private static partial Regex CellPattern();
+    // An empty cell can be written self-closed (Carlyle's 2026 proxy: <td rowspan="2" … />); read as such, not as the start
+    // of a cell that runs on to the next one's end.
+    [GeneratedRegex(@"<t[dh]\b(?<a>[^>]*?)/>|<t[dh]\b(?<a>[^>]*)>(?<c>[\s\S]*?)</t[dh]>", RegexOptions.IgnoreCase)] private static partial Regex CellPattern();
     [GeneratedRegex(@"colspan\s*=\s*[""']?(\d+)", RegexOptions.IgnoreCase)] private static partial Regex ColspanAttr();
     [GeneratedRegex(@"rowspan\s*=\s*[""']?(\d+)", RegexOptions.IgnoreCase)] private static partial Regex RowspanAttr();
     [GeneratedRegex(@"<[^>]+>")] private static partial Regex TagPattern();
