@@ -1,14 +1,14 @@
-# Import report — 2026-11-29 06:53 UTC
+# Import report — 2026-11-29 08:32 UTC
 
 Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, insider owner lists). ZIP centroids: US Census Gazetteer; ZIP names: GeoNames.
 
 - Companies included: **4039**
 - Financial periods: 171377
-- Executive pay rows: 89999 for 23572 people, from 17120 proxy statements
-- People linked by SEC insider id: 22716; matched by name within one company only: 1611
-- CEO pay checked against the pay-versus-performance totals companies tag in their proxies: 19046 match, 278 misread totals corrected to the tagged figure, 41 rows left out, 1917 tagged CEO-years with no table row
+- Executive pay rows: 90417 for 23661 people, from 17120 proxy statements
+- People linked by SEC insider id: 22808; matched by name within one company only: 1614
+- CEO pay checked against the pay-versus-performance totals companies tag in their proxies: 19216 match, 257 misread totals corrected to the tagged figure, 36 rows left out, 1773 tagged CEO-years with no table row
 - ZIP table rows written: 41637
-- Network requests this run: 28 (the rest came from the local cache)
+- Network requests this run: 32 (the rest came from the local cache)
 
 | Metro | Companies |
 |---|---|
@@ -311,14 +311,14 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | CLPR | Clipper Realty Inc. | Brooklyn, NY | NYSE | Real estate | $153.2M | 3 | 2020–2025 |
 | CMTG | Claros Mortgage Trust, Inc. | New York, NY | NYSE | Real estate | $187.8M | 6 | 2022–2025 |
 | CNDT | CONDUENT Inc | Florham Park, NJ | Nasdaq | Business services | $3.04B | 12 | 2019–2025 |
-| CNOB | ConnectOne Bancorp, Inc. | Englewood Cliffs, NJ | Nasdaq | Finance | $388.3M | 7 | 2019–2025 |
+| CNOB | ConnectOne Bancorp, Inc. | Englewood Cliffs, NJ | Nasdaq | Finance | $388.3M | 9 | 2019–2025 |
 | CNS | Cohen & Steers, Inc. | New York, NY | NYSE | Finance | $556.1M | 9 | 2019–2025 |
 | CNTN | Canton Strategic Holdings, Inc. | New York, NY | Nasdaq | Finance | $0K | 5 | 2022–2025 |
 | CNVS | Cineverse Corp. | New York, NY | Nasdaq | Business services | $65.7M | 3 | 2021–2026 |
 | COCO | Vita Coco Company, Inc. | New York, NY | Nasdaq | Consumer & retail | $609.8M | 6 | 2020–2025 |
 | CODI | Compass Diversified Holdings | Westport, CT | NYSE | Consumer & retail | $1.87B | 2 | 2019–2025 |
 | COIN | Coinbase Global, Inc. | New York, NY | Nasdaq | Finance | $7.18B | 6 | 2020–2025 |
-| COMP | Compass, Inc. | New York, NY | NYSE | Real estate | $6.96B | 8 | 2020–2022 |
+| COMP | Compass, Inc. | New York, NY | NYSE | Real estate | $6.96B | 10 | 2020–2025 |
 | COTY | Coty Inc. | New York, NY | NYSE | Consumer & retail | $5.81B | 8 | 2021–2026 |
 | CR | Crane Co | Stamford, CT | NYSE | Industrials | $2.31B | 5 | 2021–2025 |
 | CRCL | Circle Internet Group, Inc. | New York, NY | NYSE | Finance | $2.75B | 5 | 2023–2025 |
@@ -396,7 +396,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | GXO | GXO Logistics, Inc. | Greenwich, CT | NYSE | Transportation | $13.18B | 8 | 2021–2025 |
 | HAIN | Hain Celestial Group Inc | Hoboken, NJ | Nasdaq | Consumer & retail | $1.35B | 17 | 2019–2025 |
 | HKHC | Horizon Kinetics Holding Corp | New York, NY | OTC | Finance | $72.8M | 9 | 2020–2025 |
-| HNVR | Hanover Bancorp, Inc. /MD | Mineola, NY | Nasdaq | Finance | $73.3M | 4 | 2021–2025 |
+| HNVR | Hanover Bancorp, Inc. /MD | Mineola, NY | Nasdaq | Finance | $73.3M | 5 | 2020–2025 |
 | HOLO | MicroCloud Hologram Inc. | New York, NY | Nasdaq | Software & IT | $56.5M | 0 | — |
 | HOV | Hovnanian Enterprises Inc | Matawan, NJ | NYSE | Industrials | $2.98B | 5 | 2019–2025 |
 | HSIC | Henry Schein Inc | Melville, NY | Nasdaq | Healthcare | $13.18B | 6 | 2021–2025 |
@@ -1076,7 +1076,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | DINO | HF Sinclair Corp | Dallas, TX | NYSE | Transportation | $26.87B | 9 | 2019–2025 |
 | DIOD | Diodes Inc /Del/ | Plano, TX | Nasdaq | Semiconductors | $1.48B | 8 | 2019–2025 |
 | DMLP | Dorchester Minerals, L.P. | Dallas, TX | Nasdaq | Energy & utilities | $152.8M | 3 | 2020–2025 |
-| DSGR | Distribution Solutions Group, Inc. | Fort Worth, TX | Nasdaq | Consumer & retail | $1.98B | 4 | 2020–2023 |
+| DSGR | Distribution Solutions Group, Inc. | Fort Worth, TX | Nasdaq | Consumer & retail | $1.98B | 7 | 2020–2025 |
 | DYNR | Dynaresource, Inc. | Irving, TX | OTC | Materials | $58.5M | 6 | 2022–2025 |
 | EAT | Brinker International, Inc | Dallas, TX | NYSE | Consumer & retail | $5.81B | 12 | 2020–2026 |
 | ELA | Envela Corp | Irving, TX | NYSE | Consumer & retail | $241.0M | 3 | 2020–2025 |
@@ -1188,7 +1188,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | WING | Wingstop Inc. | Dallas, TX | Nasdaq | Consumer & retail | $696.9M | 9 | 2019–2025 |
 | XBP | XBP Global Holdings, Inc. | Irving, TX | Nasdaq | Business services | $872.7M | 5 | 2022–2025 |
 | XTIA | XTI Aerospace, Inc. | Las Colinas, TX | Nasdaq | Software & IT | $22.5M | 6 | 2020–2025 |
-| YUMC | Yum China Holdings, Inc. | Plano, TX | NYSE | Consumer & retail | $11.80B | 10 | 2019–2025 |
+| YUMC | Yum China Holdings, Inc. | Plano, TX | NYSE | Consumer & retail | $11.80B | 11 | 2019–2025 |
 | ZEO | Zeo Energy Corp. | Dallas, TX | Nasdaq | Industrials | $69.3M | 3 | 2023–2025 |
 | ZSTK | ZeroStack Corp. | Dallas, TX | Nasdaq | Finance | $35.7M | 8 | 2021–2024 |
 
@@ -1374,7 +1374,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | APPN | Appian Corp | Mclean, VA | Nasdaq | Software & IT | $726.9M | 11 | 2019–2025 |
 | AVAV | AeroVironment Inc | Arlington, VA | Nasdaq | Industrials | $1.98B | 9 | 2020–2026 |
 | BA | Boeing Co | Arlington, VA | NYSE | Industrials | $89.46B | 13 | 2020–2025 |
-| BAH | Booz Allen Hamilton Holding Corp | Mclean, VA | NYSE | Business services | $11.22B | 0 | — |
+| BAH | Booz Allen Hamilton Holding Corp | Mclean, VA | NYSE | Business services | $11.22B | 11 | 2020–2026 |
 | BBAI | BigBear.ai Holdings, Inc. | Mclean, VA | NYSE | Software & IT | $127.7M | 7 | 2022–2025 |
 | BFRG | BullFrog AI Holdings, Inc. | Gaithersburg, MD | Nasdaq | Healthcare | $117K | 3 | 2022–2025 |
 | BFS | Saul Centers, Inc. | Bethesda, MD | NYSE | Real estate | $289.8M | 7 | 2019–2025 |
@@ -1384,8 +1384,8 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | BVFL | BV Financial, Inc. | Baltimore, MD | Nasdaq | Finance | $39.6M | 4 | 2022–2025 |
 | CACI | Caci International Inc /De/ | Reston, VA | NYSE | Software & IT | $9.57B | 8 | 2020–2026 |
 | CAVA | Cava Group, Inc. | Washington, DC | NYSE | Consumer & retail | $1.18B | 6 | 2022–2025 |
-| CBNA | Chain Bridge Bancorp Inc | Mclean, VA | NYSE | Finance | $55.0M | 3 | 2024–2025 |
-| CBNK | Capital Bancorp Inc | Rockville, MD | Nasdaq | Finance | $245.2M | 4 | 2020–2023 |
+| CBNA | Chain Bridge Bancorp Inc | Mclean, VA | NYSE | Finance | $55.0M | 4 | 2023–2025 |
+| CBNK | Capital Bancorp Inc | Rockville, MD | Nasdaq | Finance | $245.2M | 4 | 2020–2025 |
 | CCOI | Cogent Communications Holdings, Inc. | Washington, DC | Nasdaq | Media & telecom | $975.8M | 11 | 2019–2025 |
 | CDP | Copt Defense Properties | Columbia, MD | NYSE | Real estate | $763.9M | 4 | 2019–2025 |
 | CEG | Constellation Energy Corp | Baltimore, MD | Nasdaq | Energy & utilities | $25.53B | 6 | 2020–2025 |
@@ -1444,7 +1444,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | LDOS | Leidos Holdings, Inc. | Reston, VA | NYSE | Software & IT | $17.17B | 13 | 2019–2025 |
 | LEU | Centrus Energy Corp | Bethesda, MD | NYSE | Materials | $448.7M | 12 | 2020–2025 |
 | LGL | Lgl Group Inc | Arlington, VA | NYSE | Technology hardware | $4.2M | 10 | 2020–2025 |
-| LMT | Lockheed Martin Corp | Bethesda, MD | NYSE | Industrials | $75.05B | 12 | 2019–2022 |
+| LMT | Lockheed Martin Corp | Bethesda, MD | NYSE | Industrials | $75.05B | 16 | 2019–2025 |
 | LQDT | Liquidity Services Inc | Bethesda, MD | Nasdaq | Business services | $477.9M | 5 | 2019–2025 |
 | LRN | Stride, Inc. | Reston, VA | NYSE | Education | $2.52B | 8 | 2020–2026 |
 | LTBR | LIGHTBRIDGE Corp | Reston, VA | Nasdaq | Materials | $0K | 3 | 2020–2025 |
@@ -1544,7 +1544,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | FMC | Fmc Corp | Philadelphia, PA | NYSE | Materials | $3.47B | 13 | 2019–2025 |
 | GBLI | Global Indemnity Group, LLC | Bala Cynwyd, PA | Nasdaq | Finance | $450.1M | 6 | 2022–2025 |
 | GMED | Globus Medical Inc | Audubon, PA | NYSE | Healthcare | $2.94B | 7 | 2019–2025 |
-| HCSG | Healthcare Services Group Inc | Bensalem, PA | Nasdaq | Healthcare | $1.84B | 6 | 2019–2022 |
+| HCSG | Healthcare Services Group Inc | Bensalem, PA | Nasdaq | Healthcare | $1.84B | 7 | 2019–2025 |
 | HLNE | Hamilton Lane INC | Conshohocken, PA | Nasdaq | Finance | $759.0M | 10 | 2020–2026 |
 | HRMY | Harmony Biosciences Holdings, Inc. | Plymouth Meeting, PA | Nasdaq | Healthcare | $868.5M | 9 | 2019–2025 |
 | HSDT | Solana Co | Philadelphia, PA | Nasdaq | Finance | $6.0M | 4 | 2022–2025 |
@@ -1683,7 +1683,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | UP | Wheels Up Experience Inc. | Chamblee, GA | NYSE | Transportation | $736.5M | 13 | 2020–2025 |
 | UPS | United Parcel Service Inc | Atlanta, GA | NYSE | Transportation | $88.66B | 7 | 2019–2025 |
 | VSTS | Vestis Corp | Roswell, GA | NYSE | Consumer & retail | $2.73B | 11 | 2023–2025 |
-| VYX | NCR Voyix Corp | Atlanta, GA | NYSE | Technology hardware | $2.69B | 12 | 2019–2025 |
+| VYX | NCR Voyix Corp | Atlanta, GA | NYSE | Technology hardware | $2.69B | 16 | 2019–2025 |
 
 ## Included — Miami–South Florida (130)
 
@@ -1715,7 +1715,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | DFDV | DeFi Development Corp. | Boca Raton, FL | Nasdaq | Finance | $11.4M | 6 | 2024–2025 |
 | DLPN | Dolphin Entertainment, Inc. | Coral Gables, FL | Nasdaq | Consumer & retail | $56.7M | 2 | 2021–2025 |
 | DMC | Del Monte Corp | Coral Gables, FL | NYSE | Consumer & retail | $4.32B | 13 | 2019–2025 |
-| DOUG | Douglas Elliman Inc. | Miami, FL | NYSE | Real estate | $1.03B | 9 | 2020–2025 |
+| DOUG | Douglas Elliman Inc. | Miami, FL | NYSE | Real estate | $1.03B | 10 | 2020–2025 |
 | DY | Dycom Industries Inc | West Palm Beach, FL | NYSE | Industrials | $5.55B | 8 | 2020–2026 |
 | DYAI | Dyadic International Inc | Jupiter, FL | Nasdaq | Healthcare | $3.1M | 6 | 2020–2025 |
 | EDVA | Endovia Health Sciences, Inc. | Fort Lauderdale, FL | NYSE | Consumer & retail | $73K | 6 | 2022–2025 |
@@ -1724,7 +1724,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | ETST | Earth Science Tech, Inc. | Miami, FL | OTC | Healthcare | $35.7M | 5 | 2024–2026 |
 | EVI | Evi Industries, Inc. | Miami, FL | NYSE | Consumer & retail | $446.6M | 3 | 2021–2025 |
 | FBIO | Fortress Biotech, Inc. | Bay Harbor Islands, FL | Nasdaq | Healthcare | $63.3M | 5 | 2021–2025 |
-| FIZZ | National Beverage Corp | Ft. Lauderdale, FL | Nasdaq | Consumer & retail | $1.18B | 4 | 2020–2026 |
+| FIZZ | National Beverage Corp | Ft. Lauderdale, FL | Nasdaq | Consumer & retail | $1.18B | 2 | 2020–2026 |
 | FNGR | FingerMotion, Inc. | West Palm Beach, FL | Nasdaq | Software & IT | $24.1M | 0 | — |
 | FOXO | Foxo Technologies Inc. | West Palm Beach, FL | OTC | Business services | $16.4M | 7 | 2021–2023 |
 | FRMM | FORUM MARKETS Inc | Palm Beach, FL | Nasdaq | Finance | $6.5M | 9 | 2022–2025 |
@@ -1956,7 +1956,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | DNA | Ginkgo Bioworks Holdings, Inc. | Boston, MA | NYSE | Healthcare | $170.2M | 4 | 2020–2025 |
 | DT | Dynatrace, Inc. | Boston, MA | NYSE | Software & IT | $2.02B | 8 | 2021–2026 |
 | DXLG | Destination Xl Group, Inc. | Canton, MA | Nasdaq | Consumer & retail | $435.0M | 7 | 2019–2025 |
-| EBC | Eastern Bankshares, Inc. | Boston, MA | Nasdaq | Finance | $722.6M | 5 | 2019–2021 |
+| EBC | Eastern Bankshares, Inc. | Boston, MA | Nasdaq | Finance | $722.6M | 10 | 2019–2025 |
 | ECBK | ECB Bancorp, Inc. /MD/ | Everett, MA | Nasdaq | Finance | $33.2M | 4 | 2021–2025 |
 | EDIT | Editas Medicine, Inc. | Cambridge, MA | Nasdaq | Healthcare | $40.5M | 11 | 2019–2025 |
 | ELOX | Eloxx Pharmaceuticals, Inc. | Arlington, MA | Nasdaq | Healthcare | $0K | 9 | 2018–2022 |
@@ -2425,7 +2425,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | VELO | Velo3D, Inc. | Fremont, CA | Nasdaq | Industrials | $46.0M | 8 | 2020–2025 |
 | VERA | Vera Therapeutics, Inc. | Brisbane, CA | Nasdaq | Healthcare | $0K | 7 | 2020–2025 |
 | VIR | Vir Biotechnology, Inc. | San Francisco, CA | Nasdaq | Healthcare | $68.6M | 13 | 2019–2025 |
-| VTGN | Vistagen Therapeutics, Inc. | South San Francisco, CA | Nasdaq | Healthcare | $1.3M | 5 | 2022–2025 |
+| VTGN | Vistagen Therapeutics, Inc. | South San Francisco, CA | Nasdaq | Healthcare | $1.3M | 7 | 2022–2026 |
 | VXRT | Vaxart, Inc. | South San Francisco, CA | OTC | Healthcare | $237.3M | 7 | 2019–2024 |
 | WABC | Westamerica Bancorporation | San Rafael, CA | Nasdaq | Finance | $258.1M | 7 | 2019–2025 |
 | WATT | Energous Corp | San Jose, CA | Nasdaq | Technology hardware | $5.6M | 7 | 2020–2025 |
@@ -2461,7 +2461,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | GM | General Motors Co | Detroit, MI | Nasdaq | Industrials | $185.02B | 11 | 2019–2025 |
 | INFU | InfuSystem Holdings, Inc | Rochester Hills, MI | NYSE | Healthcare | $143.4M | 5 | 2020–2025 |
 | KELYA | Kelly Services Inc | Troy, MI | Nasdaq | Business services | $4.25B | 11 | 2019–2025 |
-| LEA | Lear Corp | Southfield, MI | NYSE | Industrials | $23.26B | 0 | — |
+| LEA | Lear Corp | Southfield, MI | NYSE | Industrials | $23.26B | 5 | 2019–2022 |
 | LINE | Lineage, Inc. | Novi, MI | Nasdaq | Real estate | $5.36B | 0 | — |
 | MAS | Masco Corp /De/ | Livonia, MI | NYSE | Industrials | $7.56B | 10 | 2019–2025 |
 | MEI | Methode Electronics Inc | Southfiled, MI | NYSE | Technology hardware | $1.02B | 16 | 2020–2026 |
@@ -2629,7 +2629,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | ATEC | Alphatec Holdings, Inc. | Carlsbad, CA | Nasdaq | Healthcare | $764.2M | 6 | 2020–2025 |
 | ATYR | aTYR PHARMA INC | San Diego, CA | Nasdaq | Healthcare | $190K | 3 | 2021–2025 |
 | AVEX | AEVEX Corp. | Solana Beach, CA | NYSE | Industrials | — | 0 | — |
-| BCAL | California BanCorp \ CA | San Diego, CA | Nasdaq | Finance | $180.2M | 6 | 2021–2024 |
+| BCAL | California BanCorp \ CA | San Diego, CA | Nasdaq | Finance | $180.2M | 6 | 2021–2025 |
 | BEEM | Beam Global | San Diego, CA | Nasdaq | Technology hardware | $28.2M | 5 | 2020–2025 |
 | BNGO | Bionano Genomics, Inc. | San Diego, CA | Nasdaq | Industrials | $28.5M | 3 | 2022–2025 |
 | CALY | Callaway Golf Co | Carlsbad, CA | NYSE | Consumer & retail | $2.06B | 6 | 2019–2025 |
@@ -2727,7 +2727,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | APYX | Apyx Medical Corp | Clearwater, FL | Nasdaq | Healthcare | $52.8M | 6 | 2020–2025 |
 | ATCH | AtlasClear Holdings, Inc. | Tampa, FL | NYSE | Finance | $20.1M | 4 | 2024–2025 |
 | BAFN | BayFirst Financial Corp. | St Petersburg, FL | Nasdaq | Finance | $63.1M | 5 | 2019–2025 |
-| BLMN | Bloomin' Brands, Inc. | Tampa, FL | Nasdaq | Consumer & retail | $3.96B | 6 | 2019–2022 |
+| BLMN | Bloomin' Brands, Inc. | Tampa, FL | Nasdaq | Consumer & retail | $3.96B | 15 | 2019–2025 |
 | BSEM | BioStem Technologies, Inc. | Pompano Beach, FL | Nasdaq | Healthcare | $47.5M | 0 | — |
 | BULL | Webull Corp | St. Petersburg, FL | Nasdaq | Finance | $571.0M | 0 | — |
 | BWIN | Baldwin Insurance Group, Inc. | Tampa, FL | Nasdaq | Finance | $1.50B | 9 | 2019–2025 |
@@ -2843,7 +2843,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | STKS | ONE Group Hospitality, Inc. | Denver, CO | Nasdaq | Consumer & retail | $805.7M | 6 | 2020–2025 |
 | TAP | Molson Coors Beverage Co | Golden, CO | NYSE | Consumer & retail | $13.04B | 12 | 2019–2025 |
 | TLSI | TriSalus Life Sciences, Inc. | Westminster, CO | Nasdaq | Healthcare | $45.2M | 7 | 2022–2025 |
-| TRMB | Trimble Inc. | Westminster, CO | Nasdaq | Industrials | $3.59B | 5 | 2019–2021 |
+| TRMB | Trimble Inc. | Westminster, CO | Nasdaq | Industrials | $3.59B | 12 | 2019–2025 |
 | TWAV | TaoWeave, Inc. | Denver, CO | Nasdaq | Software & IT | $2.4M | 4 | 2021–2025 |
 | UDR | UDR, Inc. | Highlands Ranch, CO | NYSE | Real estate | $1.71B | 8 | 2019–2025 |
 | ULCC | Frontier Group Holdings, Inc. | Denver, CO | Nasdaq | Transportation | $3.72B | 10 | 2019–2025 |
@@ -3009,7 +3009,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | Ticker | Company | City | Exchange | Sector | Latest annual revenue | Executives | Pay years |
 |---|---|---|---|---|---|---|---|
 | AIRT | Air T Inc | Charlotte, NC | Nasdaq | Transportation | $327.1M | 4 | 2021–2026 |
-| ALB | Albemarle Corp | Charlotte, NC | NYSE | Materials | $5.14B | 0 | — |
+| ALB | Albemarle Corp | Charlotte, NC | NYSE | Materials | $5.14B | 11 | 2019–2025 |
 | AMOD | Alpha Modus Holdings, Inc. | Cornelius, NC | Nasdaq | Finance | $7K | 2 | 2024–2024 |
 | BAC | Bank Of America Corp /De/ | Charlotte, NC | NYSE | Finance | $113.10B | 8 | 2019–2025 |
 | BHF | Brighthouse Financial, Inc. | Charlotte, NC | Nasdaq | Finance | $6.77B | 8 | 2019–2025 |
@@ -3084,7 +3084,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | Ticker | Company | City | Exchange | Sector | Latest annual revenue | Executives | Pay years |
 |---|---|---|---|---|---|---|---|
 | AA | Alcoa Corp | Pittsburgh, PA | NYSE | Materials | $12.83B | 11 | 2019–2025 |
-| AEO | American Eagle Outfitters Inc | Pittsburgh, PA | NYSE | Consumer & retail | $5.55B | 0 | — |
+| AEO | American Eagle Outfitters Inc | Pittsburgh, PA | NYSE | Consumer & retail | $5.55B | 7 | 2019–2025 |
 | AP | Ampco Pittsburgh Corp | Carnegie, PA | NYSE | Industrials | $434.2M | 5 | 2020–2025 |
 | AUR | Aurora Innovation, Inc. | Pittsburgh, PA | Nasdaq | Software & IT | $3.0M | 7 | 2020–2025 |
 | CNR | Core Natural Resources, Inc. | Canonsburg, PA | NYSE | Materials | $4.16B | 10 | 2019–2025 |
@@ -3137,7 +3137,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | PGR | Progressive Corp/Oh/ | Mayfield Village, OH | NYSE | Finance | $87.67B | 7 | 2019–2025 |
 | PH | Parker-Hannifin Corp | Cleveland, OH | NYSE | Industrials | $21.50B | 11 | 2020–2026 |
 | PKOH | Park Ohio Holdings Corp | Cleveland, OH | Nasdaq | Industrials | $1.60B | 3 | 2020–2025 |
-| PLPC | Preformed Line Products Co | Cleveland, OH | Nasdaq | Industrials | $669.3M | 6 | 2019–2023 |
+| PLPC | Preformed Line Products Co | Cleveland, OH | Nasdaq | Industrials | $669.3M | 6 | 2019–2025 |
 | SHC | Sotera Health Co | Broadview Heights, OH | Nasdaq | Healthcare | $1.16B | 8 | 2019–2025 |
 | SHW | Sherwin Williams Co | Cleveland, OH | NYSE | Consumer & retail | $23.57B | 7 | 2019–2025 |
 | SIF | Sifco Industries Inc | Cleveland, OH | NYSE | Industrials | $84.8M | 4 | 2020–2025 |
@@ -3497,7 +3497,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | EROK | EagleRock Land, LLC | Midland, TX | NYSE | Finance | — | 0 | — |
 | FANG | Diamondback Energy, Inc. | Midland, TX | Nasdaq | Energy & utilities | $15.03B | 8 | 2019–2025 |
 | MXC | Mexco Energy Corp | Midland, TX | NYSE | Energy & utilities | $6.6M | 2 | 2020–2026 |
-| NGS | Natural Gas Services Group Inc | Midland, TX | NYSE | Energy & utilities | $172.3M | 9 | 2019–2024 |
+| NGS | Natural Gas Services Group Inc | Midland, TX | NYSE | Energy & utilities | $172.3M | 9 | 2019–2025 |
 | NUAI | New ERA Energy & Digital, Inc. | Midland, TX | Nasdaq | Energy & utilities | $885K | 2 | 2023–2025 |
 | PR | Permian Resources Corp | Midland, TX | NYSE | Energy & utilities | $5.07B | 17 | 2019–2025 |
 | PUMP | ProPetro Holding Corp. | Midland, TX | NYSE | Energy & utilities | $1.27B | 9 | 2019–2025 |
@@ -3754,7 +3754,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | ARAY | Accuray Inc | Madison, WI | Nasdaq | Healthcare | $401.9M | 7 | 2021–2026 |
 | FBIZ | First Business Financial Services, Inc. | Madison, WI | Nasdaq | Finance | $168.6M | 7 | 2019–2025 |
 | LNT | Alliant Energy Corp | Madison, WI | Nasdaq | Energy & utilities | $4.36B | 12 | 2019–2025 |
-| MGEE | Mge Energy Inc | Madison, WI | Nasdaq | Energy & utilities | $743.7M | 0 | — |
+| MGEE | Mge Energy Inc | Madison, WI | Nasdaq | Energy & utilities | $743.7M | 7 | 2019–2025 |
 | SPB | Spectrum Brands Holdings, Inc. | Middleton, WI | NYSE | Technology hardware | $2.85B | 7 | 2019–2025 |
 
 ## Included — Des Moines (6)
@@ -4656,7 +4656,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | Ticker | Company | City | Exchange | Sector | Latest annual revenue | Executives | Pay years |
 |---|---|---|---|---|---|---|---|
 | APEI | American Public Education Inc | Charles Town, WV | Nasdaq | Education | $648.9M | 13 | 2019–2025 |
-| CHCO | City Holding Co | Charleston, WV | Nasdaq | Finance | $314.2M | 5 | 2019–2022 |
+| CHCO | City Holding Co | Charleston, WV | Nasdaq | Finance | $314.2M | 5 | 2019–2025 |
 | ESOA | Energy Services of America CORP | Huntington, WV | Nasdaq | Industrials | $197.6M | 3 | 2020–2025 |
 | INR | Infinity Natural Resources, Inc. | Morgantown, WV | NYSE | Energy & utilities | $356.4M | 3 | 2024–2025 |
 | MVBF | Mvb Financial Corp | Fairmont, WV | Nasdaq | Finance | $167.7M | 8 | 2019–2025 |
@@ -4672,7 +4672,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | CZWI | Citizens Community Bancorp Inc. | Eau Claire, WI | Nasdaq | Finance | $62.3M | 0 | — |
 | DLTH | Duluth Holdings Inc. | Mount Horeb, WI | Nasdaq | Consumer & retail | $565.2M | 0 | — |
 | LE | Lands' End, Inc. | Dodgeville, WI | Nasdaq | Consumer & retail | $1.34B | 10 | 2019–2025 |
-| MBBC | Marathon Bancorp, Inc. /MD/ | Wausau, WI | Nasdaq | Finance | $9.0M | 0 | — |
+| MBBC | Marathon Bancorp, Inc. /MD/ | Wausau, WI | Nasdaq | Finance | $9.0M | 3 | 2022–2026 |
 | MEC | Mayville Engineering Company, Inc. | Mayville, WI | NYSE | Industrials | $546.5M | 9 | 2021–2025 |
 | MRTN | Marten Transport Ltd | Mondovi, WI | Nasdaq | Transportation | $883.7M | 7 | 2019–2025 |
 | NPK | National Presto Industries Inc | Eau Claire, WI | NYSE | Industrials | $503.5M | 6 | 2019–2024 |
@@ -4849,7 +4849,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | ASTL | Algoma Steel Group Inc. | Sault Ste., ON | Nasdaq | Materials | $2.09B | 0 | — |
 | ATS | ATS Corp /ATS | Cambridge, ON | NYSE | Industrials | $2.97B | 0 | — |
 | AUPH | Aurinia Pharmaceuticals Inc. | Edmonton, AB | Nasdaq | Healthcare | $283.1M | 12 | 2019–2025 |
-| BB | BLACKBERRY Ltd | Kitchener, ON | NYSE | Software & IT | $549.1M | 0 | — |
+| BB | BLACKBERRY Ltd | Kitchener, ON | NYSE | Software & IT | $549.1M | 10 | 2020–2026 |
 | CGC | Canopy Growth Corp | Smiths Falls, ON | Nasdaq | Healthcare | $284.6M | 6 | 2021–2026 |
 | CRON | Cronos Group Inc. | Georgian Bay South Shore, ON | Nasdaq | Healthcare | $146.6M | 12 | 2019–2025 |
 | CSIQ | Canadian Solar Inc. | Kitchener, ON | Nasdaq | Semiconductors | $5.60B | 0 | — |
@@ -6256,7 +6256,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - XXII: proxy 12/30/2025: no compensation table recognised
 - XXII: proxy 10/25/2024: no compensation table recognised
 - SCWO: proxy 11/3/2025: no compensation table recognised
-- DDD: proxy 4/4/2025: Jeffrey Graves 2024: components 2,101,862 ≠ total 2,126,755; difference shown as Other.
 - SXTP: proxy 10/15/2024: no compensation table recognised
 - ATEN: proxy 3/27/2024: Scott Weber 2023: components 599,702 ≠ total 559,702; difference shown as Other.
 - AAON: proxy 3/31/2023: Gary D. Fields 2022: components 2,710,766 ≠ total 3,401,462; difference shown as Other.
@@ -6265,21 +6264,9 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - AAON: proxy 3/31/2022: Gary D. Fields 2021: components 2,514,991 ≠ total 2,912,108; difference shown as Other.
 - AAON: proxy 3/31/2022: Norman H. Asbjornson 2021: components 1,508,021 ≠ total 1,646,275; difference shown as Other.
 - AAON: proxy 3/31/2022: Scott M. Asbjornson Retired 2021: components 769,814 ≠ total 913,071; difference shown as Other.
-- ABX: proxy 4/28/2025: Jay Jackson 2024: components 3,076,314 ≠ total 1,538,157; difference shown as Other.
-- ABX: proxy 4/28/2025: William McCauley 2023: components 6,772,334 ≠ total 3,661,167; difference shown as Other.
-- ABX: proxy 4/28/2025: Sean McNealy 2024: components 2,175,504 ≠ total 639,312; difference shown as Other.
+- ABX: proxy 4/28/2025: Sean McNealy 2024: components 1,536,192 ≠ total 639,312; difference shown as Other.
 - ABX: proxy 12/30/2022: no compensation table recognised
 - ABX: proxy 7/1/2022: no compensation table recognised
-- ABT: proxy 3/13/2026: Robert B. Ford 2025: components 37,623,484 ≠ total 23,173,052; difference shown as Other.
-- ABT: proxy 3/13/2026: Robert B. Ford 2024: components 10,346,439 ≠ total 22,591,322; difference shown as Other.
-- ABT: proxy 3/13/2026: Robert B. Ford 2023: components 9,221,041 ≠ total 20,373,964; difference shown as Other.
-- ABT: proxy 3/15/2024: Robert B. Ford 2022: components 30,691,347 ≠ total 21,722,152; difference shown as Other.
-- ABT: proxy 3/15/2024: Robert B. Ford 2021: components 33,929,728 ≠ total 22,485,091; difference shown as Other.
-- ABT: proxy 3/15/2024: Robert E. Funck, Jr. 2023: components 12,214,882 ≠ total 7,992,913; difference shown as Other.
-- ABT: Robert B. Ford 2025: table read total 23,173,052; the filing tags the CEO's total as 24,198,660 — corrected
-- ABT: Robert B. Ford 2024: table read total 22,591,322; the filing tags the CEO's total as 22,777,075 — corrected
-- ABT: Robert B. Ford 2023: table read total 20,373,964; the filing tags the CEO's total as 23,268,171 — corrected
-- ABT: Robert B. Ford 2021: table read total 22,485,091; the filing tags the CEO's total as 24,914,886 — corrected
 - ABBV: proxy 3/23/2026: Robert A. Michael 2025: components 23,883,903 ≠ total 32,530,984; difference shown as Other.
 - ABBV: proxy 3/23/2026: Robert A. Michael 2024: components 16,483,531 ≠ total 18,492,517; difference shown as Other.
 - ABBV: proxy 3/23/2026: Robert A. Michael 2023: components 11,422,208 ≠ total 14,441,320; difference shown as Other.
@@ -6295,7 +6282,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - ABBV: proxy 3/21/2022: Richard A. Gonzalez 2021: components 23,131,161 ≠ total 23,912,154; difference shown as Other.
 - ABBV: proxy 3/21/2022: Richard A. Gonzalez 2020: components 21,783,456 ≠ total 24,007,591; difference shown as Other.
 - ABBV: proxy 3/21/2022: Richard A. Gonzalez 2019: components 18,243,878 ≠ total 21,610,598; difference shown as Other.
-- ANF: proxy 4/28/2025: Samir Desai 2022: components 5,155,484 ≠ total 2,577,742; difference shown as Other.
 - ABSI: proxy 4/26/2022: Matthew Weinstock 2020: components 459,863 ≠ total 453,459; difference shown as Other.
 - AGIG: proxy 4/2/2026: John Terwilliger 2024: components 240,021 ≠ total 261,225; difference shown as Other.
 - AGIG: proxy 4/11/2025: no compensation table recognised
@@ -6307,15 +6293,11 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - AKR: Kenneth F. Bernstein 2020: table read total 5,205,726; the filing tags the CEO's total as 5,250,726 — corrected
 - AAMI: Kelly Young 2025: table read total 10,519,228; the filing tags the CEO's total as 10,504,228 — corrected
 - ACH: proxy 10/29/2026: no compensation table recognised
-- ACH: proxy 3/27/2024: Daniel J. Starck 2023: components 652,023 ≠ total 3,153,991; difference shown as Other.
 - ACCS: proxy 4/30/2025: Steven Knerr 2024: components 1,927,682 ≠ total 261,646; difference shown as Other.
 - ACCO: proxy 4/1/2022: Boris Elisman 2021: components 6,091,807 ≠ total 7,276,781; difference shown as Other.
 - ACCO: proxy 4/1/2022: Boris Elisman 2019: components 3,995,362 ≠ total 4,587,097; difference shown as Other.
 - ACCO: proxy 4/1/2022: Neal V. Fenwick 2021: components 1,852,233 ≠ total 2,280,098; difference shown as Other.
 - ARAY: proxy 8/24/2026: no compensation table recognised
-- ACIW: proxy 4/21/2025: Thomas W. Warsop, III 2024: components 752,024 ≠ total 12,152,420; difference shown as Other.
-- ACIW: proxy 4/22/2024: Scott W. Behrens 2022: components 475,000 ≠ total 3,531,569; difference shown as Other.
-- ACIW: proxy 4/22/2024: Debbie L. Guerra 2022: components 373,831 ≠ total 1,524,768; difference shown as Other.
 - ACON: proxy 2/3/2025: no compensation table recognised
 - ACON: proxy 8/26/2024: no compensation table recognised
 - GOLF: proxy 4/14/2022: David Maher 2019: components 6,629,377 ≠ total 5,909,377; difference shown as Other.
@@ -6323,16 +6305,7 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - ADGM: proxy 10/13/2026: no compensation table recognised
 - ADUS: proxy 4/24/2024: Darby Anderson 2021: components 1,029,369 ≠ total 974,294; difference shown as Other.
 - ADUS: proxy 4/24/2024: Sean Gaffney 2021: components 914,446 ≠ total 969,521; difference shown as Other.
-- ADT: proxy 4/14/2026: Donald M. Young 2025: components 5,974,454 ≠ total 2,987,227; difference shown as Other.
-- ADT: proxy 4/14/2026: Donald M. Young 2024: components 12,381,262 ≠ total 6,190,631; difference shown as Other.
-- ADT: proxy 4/14/2026: Donald M. Young 2023: components 3,837,458 ≠ total 1,918,729; difference shown as Other.
 - ADTN: Thomas R. Stanton 2024: table read total 3,819,284; the filing tags the CEO's total as 3,973,485 — corrected
-- AAP: proxy 3/21/2025: Shane M. O'Kelly 2024: components 7,380,449 ≠ total 129,464; difference shown as Other.
-- AAP: proxy 3/21/2025: Shane M. O'Kelly 2023: components 1,302,885 ≠ total 9,439,086; difference shown as Other.
-- AAP: proxy 3/21/2025: Ryan P. Grimsland 2024: components 732,375 ≠ total 2,814,194; difference shown as Other.
-- AAP: proxy 4/8/2024: Shane M. O'Kelly 2023: components 4,896,478 ≠ total 19,108; difference shown as Other.
-- AAP: proxy 4/8/2024: Thomas R. Greco 2023: components 1,125,000 ≠ total 4,139,044; difference shown as Other.
-- AAP: proxy 4/8/2024: Thomas R. Greco 2022: components 1,870,911 ≠ total 8,384,948; difference shown as Other.
 - ADVB: proxy 6/4/2026: no compensation table recognised
 - AEIS: Stephen Kelley 2023: table read total 8,607,231; the filing tags the CEO's total as 8,296,122 — corrected
 - AEIS: Stephen Kelley 2022: table read total 7,666,604; the filing tags the CEO's total as 7,484,931 — corrected
@@ -6353,11 +6326,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - AEMD: proxy 4/18/2025: no compensation table recognised
 - LIDR: proxy 10/31/2023: no compensation table recognised
 - AFRM: proxy 5/12/2025: no compensation table recognised
-- AFRM: proxy 10/25/2024: Libor Michalek 2022: components 14,317,339 ≠ total 7,347,345; difference shown as Other.
-- AFL: proxy 3/19/2026: Bradley E. Dyslin 2023: components 7,088,510 ≠ total 4,313,447; difference shown as Other.
-- AFL: proxy 3/19/2026: Virgil R. Miller 2024: components 5,355,686 ≠ total 3,613,104; difference shown as Other.
-- AFL: Daniel P. Amos 2023: table read total 17,982,988; the filing tags the CEO's total as 20,703,253 — corrected
-- AGCO: proxy 3/25/2024: Luis F.S. Felli 2023: components 3,881,644 ≠ total 2,485,223; difference shown as Other.
 - AGCO: proxy 3/27/2023: Andrew H. Beck 2020: components 4,972,825 ≠ total 5,129,162; difference shown as Other.
 - AGCO: proxy 3/27/2023: Robert B. Crain 2020: components 4,246,671 ≠ total 4,372,233; difference shown as Other.
 - AGCO: proxy 3/27/2023: Torsten R.W. Dehner 2020: components 2,359,180 ≠ total 2,484,742; difference shown as Other.
@@ -6388,19 +6356,12 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - APD: proxy 12/9/2022: Sean D. Major 2021: components 2,410,259 ≠ total 2,835,399; difference shown as Other.
 - APD: proxy 12/9/2022: Sean D. Major 2020: components 2,835,399 ≠ total 2,454,755; difference shown as Other.
 - APD: proxy 12/9/2022: Samir J. Serhan 2021: components 3,482,606 ≠ total 3,611,324; difference shown as Other.
-- AIRT: proxy 7/10/2026: Nick Swenson 2026: components 50,000 ≠ total 181,879; difference shown as Other.
-- AIRT: proxy 7/10/2026: Tracy Kennedy 2026: components 380,335 ≠ total 446,274; difference shown as Other.
-- AIRT: proxy 7/10/2026: Tracy Kennedy 2025: components 117,346 ≠ total 180,389; difference shown as Other.
-- AIRT: proxy 7/3/2025: Brian Ochocki 2025: components 385,000 ≠ total 410,000; difference shown as Other.
-- AIRT: proxy 7/3/2025: Tracy Kennedy 2025: components 247,442 ≠ total 123,721; difference shown as Other.
-- ABNB: proxy 4/24/2026: Brian Chesky 2023: components 590,250 ≠ total 295,125; difference shown as Other.
-- ABNB: proxy 4/25/2025: Brian Chesky 2023: components 1 ≠ total 295,125; difference shown as Other.
+- AIRT: proxy 7/3/2025: Tracy Kennedy 2025: components 180,389 ≠ total 123,721; difference shown as Other.
 - AISP: proxy 11/6/2026: no compensation table recognised
 - AISP: proxy 10/27/2025: no compensation table recognised
 - AISP: proxy 11/12/2024: no compensation table recognised
 - AISP: proxy 9/11/2023: no compensation table recognised
 - AISP: proxy 11/28/2022: no compensation table recognised
-- YYAI: proxy 4/6/2026: Thomas Tarala 2025: components 320,000 ≠ total 1,620,000; difference shown as Other.
 - YYAI: proxy 8/11/2023: no compensation table recognised
 - YYAI: Thomas Tarala 2025: table read total 1,620,000; the filing tags the CEO's total as 2,520,000 — corrected
 - AKAM: proxy 3/31/2026: no compensation table recognised
@@ -6415,16 +6376,8 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - AKBA: proxy 3/1/2023: no compensation table recognised
 - AKBA: John P. Butler 2022: table read total 3,072,538; the filing tags the CEO's total as 3,036,388 — corrected
 - ALG: proxy 3/17/2022: no compensation table recognised
-- TCRT: proxy 5/21/2025: Kevin S. Boyle, Sr. 2023: components 887,836 ≠ total 1,986,946; difference shown as Other.
 - TCRT: proxy 4/27/2022: Raffaele Baffa 2020: components 1,513,584 ≠ total 1,673,584; difference shown as Other.
-- AIN: proxy 3/28/2024: Daniel Halftermeyer 2023: components 3,755,224 ≠ total 3,984,079; difference shown as Other.
-- AIN: proxy 3/28/2024: Daniel Halftermeyer 2022: components 1,968,273 ≠ total 2,170,939; difference shown as Other.
-- AIN: proxy 3/28/2024: Daniel Halftermeyer 2021: components 1,787,901 ≠ total 1,988,820; difference shown as Other.
-- ALB: proxy 3/24/2026: no compensation table recognised
-- ALB: proxy 3/27/2025: no compensation table recognised
-- ALB: proxy 3/26/2024: no compensation table recognised
-- ALB: proxy 3/21/2023: no compensation table recognised
-- ALB: proxy 3/22/2022: no compensation table recognised
+- ALB: proxy 3/26/2024: Scott A. Tozier 2023: components 3,318,867 ≠ total 3,360,008; difference shown as Other.
 - ANNA: proxy 4/30/2026: no compensation table recognised
 - ANNA: proxy 3/4/2024: no compensation table recognised
 - ANNA: proxy 5/15/2023: no compensation table recognised
@@ -6441,7 +6394,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - RIME: proxy 12/19/2024: no compensation table recognised
 - ALCO: proxy 1/15/2025: Brad Heine 2023: components 45,336 ≠ total 46,615; difference shown as Other.
 - ALCO: John E. Kiernan 2023: table read total 952,442; the filing tags the CEO's total as 840,943 — corrected
-- ALIT: proxy 6/4/2024: Martin T. Felli 2023: components 6,515,548 ≠ total 3,257,774; difference shown as Other.
 - ALIT: proxy 4/5/2023: Cesar Jelvez 2020: components 2,768,044 ≠ total 3; difference shown as Other.
 - ALIT: proxy 4/5/2023: left out 1 row(s) that can't be right (Cesar Jelvez 2020: salary 3, total 3)
 - ALHC: proxy 4/24/2026: no compensation table recognised
@@ -6467,18 +6419,10 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - ALNT: proxy 3/26/2026: James A. Michaud 2024: components 331,191 ≠ total 321,191; difference shown as Other.
 - ALNT: proxy 3/26/2025: James A. Michaud 2024: components 331,191 ≠ total 321,191; difference shown as Other.
 - ALNT: proxy 6/30/2023: no compensation table recognised
-- ALLO: proxy 4/30/2026: David Chang 2024: components 7,947,456 ≠ total 3,465,248; difference shown as Other.
+- ALLO: proxy 4/30/2026: David Chang 2024: components 4,482,208 ≠ total 3,465,248; difference shown as Other.
 - ALLO: proxy 4/30/2026: Zachary J. Roberts 2025: components 2,325,114 ≠ total 1,987,723; difference shown as Other.
-- ALLO: proxy 4/30/2026: Zachary J. Roberts 2024: components 4,441,514 ≠ total 2,220,757; difference shown as Other.
+- ALLO: proxy 4/30/2026: Geoffrey Parker 2025: components 2,281,353 ≠ total 1,943,962; difference shown as Other.
 - ALLO: David Chang 2024: table read total 3,465,248; the filing tags the CEO's total as 4,482,208 — corrected
-- ALL: proxy 4/10/2026: Thomas J. Wilson 2025: components 35,272,683 ≠ total 22,920,898; difference shown as Other.
-- ALL: proxy 4/10/2026: Thomas J. Wilson 2024: components 40,061,211 ≠ total 26,147,468; difference shown as Other.
-- ALL: proxy 4/10/2026: Thomas J. Wilson 2023: components 25,756,122 ≠ total 16,487,957; difference shown as Other.
-- ALL: proxy 4/17/2025: Thomas J. Wilson 2024: components 36,164,641 ≠ total 26,147,468; difference shown as Other.
-- ALL: proxy 4/17/2025: Thomas J. Wilson 2023: components 19,950,457 ≠ total 16,487,957; difference shown as Other.
-- ALL: proxy 4/17/2025: Thomas J. Wilson 2022: components 18,779,126 ≠ total 15,005,001; difference shown as Other.
-- ALL: proxy 4/1/2024: John Dugenske 2023: components 0 ≠ total 4,485,886; difference shown as Other.
-- ALL: proxy 4/1/2024: Mario Rizzo 2023: components 0 ≠ total 4,486,586; difference shown as Other.
 - AMOD: proxy 12/3/2025: left out 1 row(s) that can't be right (Rodney Sperry 2023: salary 3,000, total 3,000)
 - AMOD: proxy 12/3/2024: no compensation table recognised
 - AMOD: proxy 5/20/2024: no compensation table recognised
@@ -6514,9 +6458,7 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - AMCI: proxy 12/4/2024: no compensation table recognised
 - AMCI: proxy 12/8/2023: no compensation table recognised
 - AMTB: proxy 3/29/2024: Gerald P. Plush 2023: components 2,117,559 ≠ total 2,927,559; difference shown as Other.
-- AMRC: proxy 4/24/2025: Michael T. Bakas 2024: components 3,060,740 ≠ total 1,530,370; difference shown as Other.
-- AMRC: proxy 4/24/2025: Nicole A. Bulgarino 2024: components 3,060,740 ≠ total 1,530,370; difference shown as Other.
-- AMRC: proxy 4/24/2025: Spencer Doran Hole 2024: components 655,092 ≠ total 593,068; difference shown as Other.
+- AMRC: proxy 4/24/2025: Spencer Doran Hole 2024: components 653,068 ≠ total 593,068; difference shown as Other.
 - ABAT: proxy 9/22/2026: no compensation table recognised
 - ABAT: proxy 9/19/2025: no compensation table recognised
 - ABAT: proxy 10/4/2024: no compensation table recognised
@@ -6529,20 +6471,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - ACIC: proxy 4/2/2024: no compensation table recognised
 - ACIC: proxy 4/18/2023: no compensation table recognised
 - ACIC: proxy 3/21/2022: no compensation table recognised
-- AEO: proxy 5/15/2026: no compensation table recognised
-- AEO: proxy 5/15/2025: no compensation table recognised
-- AEO: proxy 5/17/2024: no compensation table recognised
-- AEO: proxy 4/26/2023: no compensation table recognised
-- AEO: proxy 4/26/2022: no compensation table recognised
-- AEP: proxy 3/13/2024: David M. Feinberg 2023: components 3,840,650 ≠ total 2,831,150; difference shown as Other.
-- AEP: proxy 3/13/2024: David M. Feinberg 2022: components 2,400,873 ≠ total 3,205,873; difference shown as Other.
-- AEP: proxy 3/13/2024: David M. Feinberg 2021: components 2,322,321 ≠ total 3,105,946; difference shown as Other.
-- AXP: proxy 3/14/2025: C.Y. Le Caillec 2024: components 18,406,305 ≠ total 9,643,144; difference shown as Other.
-- AXP: proxy 3/14/2025: C.Y. Le Caillec 2023: components 12,490,308 ≠ total 6,245,154; difference shown as Other.
-- AXP: proxy 3/14/2025: L.E. Seeger 2024: components 21,600,211 ≠ total 11,270,084; difference shown as Other.
-- AXP: proxy 3/15/2024: C.Y. Le Caillec 2023: components 9,781,420 ≠ total 6,245,154; difference shown as Other.
-- AXP: proxy 3/15/2024: J.C. Campbell 2023: components 21,895,800 ≠ total 13,840,920; difference shown as Other.
-- AXP: proxy 3/15/2024: J.C. Campbell 2022: components 23,895,475 ≠ total 14,838,640; difference shown as Other.
 - AII: proxy 4/17/2026: Ben Lurie 2025: components 3,378,708 ≠ total 3,555,319; difference shown as Other.
 - AIG: proxy 3/29/2022: Kevin T. Hogan 2019: components 7,044,833 ≠ total 8,294,833; difference shown as Other.
 - ARL: proxy 10/14/2026: no compensation table recognised
@@ -6560,12 +6488,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - AWR: proxy 4/8/2022: Bryan K. Switzer 2020: components 1,109,658 ≠ total 1,019,658; difference shown as Other.
 - CRMT: proxy 7/19/2023: no compensation table recognised
 - CRMT: proxy 7/12/2022: no compensation table recognised
-- COLD: proxy 4/8/2026: Robert S. Chambers 2025: components 6,139,603 ≠ total 3,524,308; difference shown as Other.
-- COLD: proxy 4/8/2026: Robert S. Chambers 2024: components 5,693,770 ≠ total 3,194,204; difference shown as Other.
-- COLD: proxy 4/8/2026: Robert S. Chambers 2023: components 4,079,230 ≠ total 2,357,580; difference shown as Other.
-- COLD: proxy 4/7/2025: George F. Chappelle Jr. 2024: components 3,173,081 ≠ total 10,980,578; difference shown as Other.
-- COLD: proxy 4/7/2025: George F. Chappelle Jr. 2023: components 14,076,964 ≠ total 8,109,662; difference shown as Other.
-- COLD: proxy 4/7/2025: George F. Chappelle Jr. 2022: components 12,141,857 ≠ total 7,689,546; difference shown as Other.
 - AMP: proxy 3/20/2026: James M. Cracchiolo 2025: components 11,392,356 ≠ total 30,828,468; difference shown as Other.
 - AMP: proxy 3/20/2026: James M. Cracchiolo 2024: components 9,979,446 ≠ total 28,144,215; difference shown as Other.
 - AMP: proxy 3/20/2026: James M. Cracchiolo 2023: components 10,066,318 ≠ total 28,378,031; difference shown as Other.
@@ -6586,14 +6508,11 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - ATLO: proxy 3/13/2023: no compensation table recognised
 - ATLO: proxy 3/11/2022: no compensation table recognised
 - AMST: proxy 5/15/2024: no compensation table recognised
-- AME: proxy 3/11/2026: Dalip M. Puri 2024: components 2,128,494 ≠ total 3,072,774; difference shown as Other.
-- AME: proxy 3/12/2025: Dalip M. Puri 2024: components 2,128,494 ≠ total 3,072,774; difference shown as Other.
 - AME: proxy 3/12/2025: Thomas C. Marecic 2022: components 2,180,772 ≠ total 2,287,532; difference shown as Other.
 - AMGN: proxy 4/7/2026: no compensation table recognised
 - AMGN: proxy 4/17/2024: no compensation table recognised
 - AMGN: proxy 4/6/2023: no compensation table recognised
 - AMGN: proxy 4/5/2022: no compensation table recognised
-- AMN: proxy 3/5/2024: Jeffrey R. Knudson PFO 2022: components 6,511,706 ≠ total 3,255,853; difference shown as Other.
 - APH: proxy 4/8/2026: C.A. Lampo 2023: components 3,778,717 ≠ total 3,715,717; difference shown as Other.
 - APH: proxy 4/4/2025: C.A. Lampo 2023: components 3,778,717 ≠ total 3,715,717; difference shown as Other.
 - AXR: proxy 8/4/2026: no compensation table recognised
@@ -6606,7 +6525,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - ANGX: proxy 10/2/2024: no compensation table recognised
 - ANGX: proxy 3/7/2024: no compensation table recognised
 - ANGX: proxy 5/22/2023: no compensation table recognised
-- ANGO: proxy 9/26/2024: Laura Piccinini 2022: components 967,265 ≠ total 1,628,976; difference shown as Other.
 - ANIK: proxy 5/1/2023: Thomas Finnerty 2022: components 98,729 ≠ total 131,287; difference shown as Other.
 - ANIK: proxy 5/1/2023: Thomas Finnerty 2021: components 1,104,448 ≠ total 1,075,610; difference shown as Other.
 - ANVS: proxy 9/11/2026: no compensation table recognised
@@ -6614,23 +6532,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - ATEX: proxy 6/30/2022: Christopher Guttman-McCabe 2021: components 4,049,177 ≠ total 4,402,332; difference shown as Other.
 - ATEX: proxy 6/21/2021: Christopher Guttman-McCabe 2021: components 4,049,177 ≠ total 4,402,332; difference shown as Other.
 - APG: proxy 4/29/2022: Andrea M. Fike 2020: components 756,953 ≠ total 722,319; difference shown as Other.
-- APPN: proxy 4/22/2026: Mark Lynch 2024: components 1,175,556 ≠ total 587,811; difference shown as Other.
-- APPN: proxy 4/23/2025: Mark Lynch 2024: components 412,879 ≠ total 587,811; difference shown as Other.
-- APLE: proxy 4/2/2026: Justin G. Knight 2025: components 1,274,570 ≠ total 5,075,148; difference shown as Other.
-- APLE: proxy 4/2/2026: Justin G. Knight 2024: components 2,246,157 ≠ total 5,788,558; difference shown as Other.
-- APLE: proxy 4/2/2026: Justin G. Knight 2023: components 2,649,594 ≠ total 6,973,468; difference shown as Other.
-- APLE: proxy 4/3/2025: Justin G. Knight 2024: components 2,246,157 ≠ total 5,788,558; difference shown as Other.
-- APLE: proxy 4/3/2025: Justin G. Knight 2023: components 2,649,594 ≠ total 6,973,468; difference shown as Other.
-- APLE: proxy 4/3/2025: Justin G. Knight 2022: components 2,602,734 ≠ total 6,736,235; difference shown as Other.
-- APLE: proxy 4/9/2024: Justin G. Knight 2023: components 2,649,594 ≠ total 6,973,468; difference shown as Other.
-- APLE: proxy 4/9/2024: Justin G. Knight 2022: components 2,602,734 ≠ total 6,736,235; difference shown as Other.
-- APLE: proxy 4/9/2024: Justin G. Knight 2021: components 2,455,290 ≠ total 6,092,030; difference shown as Other.
-- APLE: proxy 3/31/2023: Justin G. Knight 2022: components 2,602,734 ≠ total 6,736,235; difference shown as Other.
-- APLE: proxy 3/31/2023: Justin G. Knight 2021: components 2,455,290 ≠ total 6,092,030; difference shown as Other.
-- APLE: proxy 3/31/2023: Justin G. Knight 2020: components 583,438 ≠ total 3,914,027; difference shown as Other.
-- APLE: proxy 3/31/2022: Justin G. Knight 2021: components 2,455,290 ≠ total 6,092,030; difference shown as Other.
-- APLE: proxy 3/31/2022: Justin G. Knight 2020: components 583,438 ≠ total 3,914,027; difference shown as Other.
-- APLE: proxy 3/31/2022: Justin G. Knight 2019: components 1,987,076 ≠ total 4,588,609; difference shown as Other.
 - AMAT: proxy 1/28/2026: no compensation table recognised
 - AMAT: proxy 1/22/2025: no compensation table recognised
 - AMAT: proxy 1/24/2024: no compensation table recognised
@@ -6658,7 +6559,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - AQB: D. Melbourne 2024: table read total 314,546; the filing tags the CEO's total as 439,799 — corrected
 - AQST: proxy 4/28/2023: Lori J. Braender 2022: components 947,393 ≠ total 935,909; difference shown as Other.
 - AQST: Daniel Barber 2023: table read total 2,416,088; the filing tags the CEO's total as 2,496,141 — corrected
-- ARMK: proxy 12/12/2024: James Tarangelo 2024: components 1,118,923 ≠ total 2,821,138; difference shown as Other.
 - RKDA: proxy 1/6/2023: no compensation table recognised
 - ACHR: proxy 11/14/2024: no compensation table recognised
 - ARCT: proxy 5/2/2022: Steven Hughes 2019: components 548,873 ≠ total 299,873; difference shown as Other.
@@ -6675,51 +6575,25 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - ARHS: John Reed 2024: the filing tags the CEO's total as 2,257,528, far from the table's 877,958; kept the table figure
 - ARHS: John Reed 2023: table read total 2,130,453; the filing tags the CEO's total as 2,873,977 — corrected
 - AWI: proxy 4/27/2022: Ellen R. Romano 2021: components 1,197,203 ≠ total 912,939; difference shown as Other.
-- AD: proxy 4/9/2024: Laurent C. Therivel 2022: components 13,066,876 ≠ total 6,908,886; difference shown as Other.
-- ARW: proxy 3/30/2026: William F. Austen 2025: components 8,694,590 ≠ total 4,347,295; difference shown as Other.
-- ARW: proxy 3/30/2026: Rajesh K. Agrawal 2025: components 7,376,176 ≠ total 3,996,353; difference shown as Other.
-- ARW: proxy 3/30/2026: Rajesh K. Agrawal 2024: components 6,818,408 ≠ total 3,839,503; difference shown as Other.
-- ARW: proxy 3/25/2025: Sean J. Kerins 2024: components 11,447,180 ≠ total 8,229,294; difference shown as Other.
-- ARW: proxy 3/25/2025: Sean J. Kerins 2023: components 11,388,416 ≠ total 8,891,814; difference shown as Other.
-- ARW: proxy 3/25/2025: Sean J. Kerins 2022: components 11,375,806 ≠ total 7,478,225; difference shown as Other.
-- ARW: proxy 3/26/2024: Sean J. Kerins 2023: components 11,388,416 ≠ total 8,891,814; difference shown as Other.
-- ARW: proxy 3/26/2024: Sean J. Kerins 2022: components 11,375,806 ≠ total 7,478,225; difference shown as Other.
-- ARW: proxy 3/26/2024: Sean J. Kerins 2021: components 7,408,474 ≠ total 5,369,166; difference shown as Other.
+- ARW: proxy 3/30/2026: Rajesh K. Agrawal 2025: components 3,688,088 ≠ total 3,996,353; difference shown as Other.
+- ARW: proxy 3/30/2026: Rajesh K. Agrawal 2024: components 3,409,204 ≠ total 3,839,503; difference shown as Other.
+- ARW: proxy 3/30/2026: Rajesh K. Agrawal 2023: components 3,389,323 ≠ total 3,759,692; difference shown as Other.
+- ARW: proxy 3/25/2025: Sean J. Kerins 2024: components 5,018,790 ≠ total 8,229,294; difference shown as Other.
+- ARW: proxy 3/25/2025: Sean J. Kerins 2023: components 5,014,108 ≠ total 8,891,814; difference shown as Other.
+- ARW: proxy 3/25/2025: Sean J. Kerins 2022: components 4,430,611 ≠ total 7,478,225; difference shown as Other.
+- ARW: proxy 3/26/2024: Sean J. Kerins 2023: components 5,014,108 ≠ total 8,891,814; difference shown as Other.
+- ARW: proxy 3/26/2024: Sean J. Kerins 2022: components 4,430,611 ≠ total 7,478,225; difference shown as Other.
+- ARW: proxy 3/26/2024: Sean J. Kerins 2021: components 3,066,737 ≠ total 5,369,166; difference shown as Other.
 - ARW: proxy 4/5/2023: Michael J. Long 2020: components 10,724,413 ≠ total 11,703,943; difference shown as Other.
 - ARW: proxy 4/5/2023: Sean J. Kerins 2022: components 6,945,195 ≠ total 7,478,225; difference shown as Other.
 - ARW: proxy 4/5/2023: Sean J. Kerins 2021: components 4,341,737 ≠ total 5,369,166; difference shown as Other.
 - ARW: proxy 3/30/2022: Michael J. Long 2020: components 10,533,562 ≠ total 11,513,092; difference shown as Other.
 - ARW: proxy 3/30/2022: Michael J. Long 2019: components 9,799,348 ≠ total 11,671,842; difference shown as Other.
 - ARW: proxy 3/30/2022: Sean J. Kerins 2021: components 4,341,737 ≠ total 5,369,166; difference shown as Other.
-- ARWR: proxy 1/27/2026: Christopher Anzalone 2023: components 18,933,664 ≠ total 9,918,093; difference shown as Other.
 - ARWR: proxy 1/27/2026: Daniel Apel 2025: components 1,954,912 ≠ total 1,754,912; difference shown as Other.
-- ARWR: proxy 1/27/2026: Patrick O'Brien 2025: components 6,060,390 ≠ total 3,030,195; difference shown as Other.
-- APAM: proxy 4/17/2026: Jason A. Gottlieb 2025: components 0 ≠ total 95; difference shown as Other.
-- APAM: proxy 4/17/2026: Jason A. Gottlieb 2024: components 300,000 ≠ total 5,248,400; difference shown as Other.
-- APAM: proxy 4/17/2026: Jason A. Gottlieb 2023: components 3,200,000 ≠ total 5,006,868; difference shown as Other.
-- APAM: proxy 4/17/2026: left out 1 row(s) that can't be right (Jason A. Gottlieb 2025: salary 0, total 95)
-- APAM: proxy 4/17/2025: Eric R. Colson 2024: components 500,000 ≠ total 93; difference shown as Other.
-- APAM: proxy 4/17/2025: Eric R. Colson 2023: components 4,500,000 ≠ total 6,006,868; difference shown as Other.
-- APAM: proxy 4/17/2025: Eric R. Colson 2022: components 5,232,040 ≠ total 6,729,080; difference shown as Other.
-- APAM: proxy 4/17/2025: left out 1 row(s) that can't be right (Eric R. Colson 2024: salary 0, total 93)
-- APAM: proxy 4/29/2024: Eric R. Colson 2023: components 500,000 ≠ total 92; difference shown as Other.
-- APAM: proxy 4/29/2024: Eric R. Colson 2022: components 4,735,000 ≠ total 6,729,080; difference shown as Other.
-- APAM: proxy 4/29/2024: Eric R. Colson 2021: components 6,462,358 ≠ total 7,924,716; difference shown as Other.
-- APAM: proxy 4/29/2024: left out 1 row(s) that can't be right (Eric R. Colson 2023: salary 0, total 92)
-- APAM: proxy 4/17/2023: Eric R. Colson 2022: components 4,735,000 ≠ total 6,729,080; difference shown as Other.
-- APAM: proxy 4/17/2023: Eric R. Colson 2021: components 6,000,000 ≠ total 7,924,716; difference shown as Other.
-- APAM: proxy 4/17/2023: Eric R. Colson 2020: components 5,725,000 ≠ total 7,659,599; difference shown as Other.
-- APAM: proxy 4/18/2022: Eric R. Colson 2021: components 6,000,000 ≠ total 7,924,716; difference shown as Other.
-- APAM: proxy 4/18/2022: Eric R. Colson 2020: components 5,725,000 ≠ total 7,659,599; difference shown as Other.
-- APAM: proxy 4/18/2022: Eric R. Colson 2019: components 5,250,000 ≠ total 6,823,500; difference shown as Other.
-- APAM: Eric R. Colson 2025: table read total 7,098,708; the filing tags the CEO's total as 7,244,256 — corrected
-- APAM: Eric R. Colson 2024: table read total 6,991,880; the filing tags the CEO's total as 6,789,609 — corrected
-- APAM: Eric R. Colson 2023: table read total 6,006,868; the filing tags the CEO's total as 6,670,285 — corrected
-- APAM: Eric R. Colson 2022: table read total 6,729,080; the filing tags the CEO's total as 6,756,387 — corrected
-- ARTV: proxy 4/29/2025: Fred Aslan 2024: components 621,583 ≠ total 7,827,554; difference shown as Other.
-- ARTV: proxy 4/29/2025: Jennifer Bush 2024: components 478,194 ≠ total 1,505,605; difference shown as Other.
-- ARTV: proxy 4/29/2025: Neha Krishnamohan 2024: components 340,879 ≠ total 2,176,102; difference shown as Other.
 - ARTW: proxy 3/14/2025: David King 2024: components 325,795 ≠ total 342,004; difference shown as Other.
+- ASAN: proxy 4/20/2026: left out 3 row(s) that can't be right (Dustin Moskovitz 2026: salary 1, total 1; Dustin Moskovitz 2025: salary 1, total 1; Dustin Moskovitz 2024: salary 1, total 1)
+- ASAN: proxy 4/30/2025: left out 3 row(s) that can't be right (Dustin Moskovitz 2025: salary 1, total 1; Dustin Moskovitz 2024: salary 1, total 1; Dustin Moskovitz 2023: salary 1, total 1)
 - ASAN: proxy 5/3/2024: left out 3 row(s) that can't be right (Dustin Moskovitz 2024: salary 1, total 1; Dustin Moskovitz 2023: salary 1, total 1; Dustin Moskovitz 2022: salary 1, total 1)
 - ASAN: proxy 4/28/2023: left out 3 row(s) that can't be right (Dustin Moskovitz 2023: salary 1, total 1; Dustin Moskovitz 2022: salary 1, total 1; Dustin Moskovitz 2021: salary 1, total 1)
 - ASAN: proxy 4/29/2022: left out 3 row(s) that can't be right (Dustin Moskovitz 2022: salary 1, total 1; Dustin Moskovitz 2021: salary 1, total 1; Dustin Moskovitz 2020: salary 1, total 1)
@@ -6752,7 +6626,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - ASBP: proxy 5/1/2024: no compensation table recognised
 - ASBP: proxy 4/21/2023: no compensation table recognised
 - ASMB: proxy 12/21/2023: no compensation table recognised
-- AIZ: proxy 4/8/2025: Biju Nair 2024: components 6,306,304 ≠ total 3,153,152; difference shown as Other.
 - ASTS: proxy 7/6/2023: left out 1 row(s) that can't be right (Abel Avellan 2021: salary 8,995, total 8,995)
 - ASTS: proxy 8/5/2022: left out 1 row(s) that can't be right (Abel Avellan 2021: salary 8,995, total 8,995)
 - ASTE: proxy 3/12/2024: Rebecca A. Weyenberg 2023: components 1,817,758 ≠ total 1,187,758; difference shown as Other.
@@ -6769,21 +6642,9 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - ATLC: proxy 4/14/2025: left out 1 row(s) that can't be right (Jeffrey A. Howard 2024: salary 2, total 2)
 - ATCH: proxy 12/19/2024: no compensation table recognised
 - ATCH: proxy 10/8/2024: no compensation table recognised
-- ATMU: proxy 3/27/2024: Stephanie J. Disher 2023: components 17,241,414 ≠ total 8,783,500; difference shown as Other.
-- ATMU: proxy 3/27/2024: Jack Kienzler 2023: components 4,780,959 ≠ total 2,446,773; difference shown as Other.
-- ATMU: proxy 3/27/2024: Renee Swan 2023: components 3,391,492 ≠ total 1,757,066; difference shown as Other.
 - ATNI: proxy 4/29/2026: Justin M. Leon 2025: components 1,149,586 ≠ total 1,194,586; difference shown as Other.
 - ATOM: proxy 3/11/2022: Robert Mears 2020: components 641,682 ≠ total 845,452; difference shown as Other.
 - ATOS: proxy 12/22/2025: no compensation table recognised
-- ATRC: proxy 4/6/2026: Michael H. Carrel 2025: components 828,439 ≠ total 1,171,703; difference shown as Other.
-- ATRC: proxy 4/6/2026: Michael H. Carrel 2024: components 10,188,361 ≠ total 11,070,400; difference shown as Other.
-- ATRC: proxy 4/6/2026: Michael H. Carrel 2023: components 7,555,975 ≠ total 8,749,289; difference shown as Other.
-- ATRC: proxy 4/7/2025: Michael H. Carrel 2024: components 824,417 ≠ total 882,039; difference shown as Other.
-- ATRC: proxy 4/7/2025: Michael H. Carrel 2023: components 7,555,975 ≠ total 8,749,289; difference shown as Other.
-- ATRC: proxy 4/7/2025: Michael H. Carrel 2022: components 7,530,594 ≠ total 8,346,968; difference shown as Other.
-- ATRC: proxy 4/3/2024: Michael H. Carrel 2023: components 804,310 ≠ total 1,193,314; difference shown as Other.
-- ATRC: proxy 4/3/2024: Michael H. Carrel 2022: components 7,530,594 ≠ total 8,346,968; difference shown as Other.
-- ATRC: proxy 4/3/2024: Michael H. Carrel 2021: components 6,385,594 ≠ total 7,535,074; difference shown as Other.
 - ATYR: proxy 9/11/2026: no compensation table recognised
 - AUBN: proxy 4/2/2026: no compensation table recognised
 - AUBN: proxy 4/3/2025: no compensation table recognised
@@ -6796,25 +6657,15 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - AUUD: proxy 11/25/2024: Peter Shoebridge 2022: components 229,074 ≠ total 326,828; difference shown as Other.
 - AEYE: proxy 4/10/2025: left out 1 row(s) that can't be right (David Moradi 2023: salary 1, total 1)
 - AEYE: proxy 4/10/2024: left out 1 row(s) that can't be right (David Moradi 2023: salary 1, total 1)
-- AUPH: proxy 4/17/2025: Scott Habig 2024: components 5,367,228 ≠ total 2,683,614; difference shown as Other.
-- AUPH: proxy 4/17/2025: Scott Habig 2023: components 6,182,370 ≠ total 3,091,185; difference shown as Other.
 - AUR: proxy 4/2/2026: left out 1 row(s) that can't be right (Nolan Shenai 2025: salary 6,538, total 6,538)
-- AUR: proxy 4/4/2025: David Maday 2024: components 523,750 ≠ total 1,494,895; difference shown as Other.
-- AUR: proxy 4/4/2025: Ossa Fisher 2024: components 519,769 ≠ total 1,005,344; difference shown as Other.
 - COOT: proxy 7/14/2025: no compensation table recognised
 - AUID: proxy 6/1/2026: Rhoniel Daguro 2025: components 746,770 ≠ total 531,230; difference shown as Other.
 - AUID: proxy 6/1/2026: Edward Sellitto 2024: components 449,964 ≠ total 450; difference shown as Other.
 - AUID: proxy 6/1/2026: left out 1 row(s) that can't be right (Edward Sellitto 2024: salary 450, total 450)
 - AUID: proxy 5/16/2025: Edward Sellitto 2024: components 449,964 ≠ total 450; difference shown as Other.
 - AUID: proxy 5/16/2025: left out 1 row(s) that can't be right (Edward Sellitto 2024: salary 450, total 450)
-- ADSK: proxy 5/6/2025: Elizabeth (Betsy) Rafael 2025: components 5,044,061 ≠ total 2,646,910; difference shown as Other.
-- ADSK: proxy 6/14/2024: Deborah L. Clifford 2022: components 10,483,303 ≠ total 10,903,603; difference shown as Other.
-- ADSK: proxy 6/14/2024: Ruth Ann Keene 2023: components 5,782,415 ≠ total 2,921,196; difference shown as Other.
-- ADSK: proxy 6/14/2024: Rebecca Pearce 2023: components 4,976,174 ≠ total 2,563,894; difference shown as Other.
 - ALV: proxy 3/25/2025: Kevin Fox 2023: components 1,271,646 ≠ total 1,347,446; difference shown as Other.
 - ALV: proxy 3/25/2025: Anthony Nellis 2023: components 1,221,168 ≠ total 1,304,068; difference shown as Other.
-- AN: proxy 3/17/2026: Jeff Parent 2025: components 6,133,180 ≠ total 3,995,261; difference shown as Other.
-- AN: proxy 3/12/2025: Michael Manley 2022: components 5,746,000 ≠ total 13,499,193; difference shown as Other.
 - AWX: proxy 3/20/2026: Waste Management Services 2025: components 205,000 ≠ total 207,303; difference shown as Other.
 - AWX: proxy 3/11/2022: Ronald E. Klingle 2020: components 240,000 ≠ total 247,889; difference shown as Other.
 - AVTR: proxy 3/28/2025: no compensation table recognised
@@ -6832,13 +6683,10 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - AVX: proxy 8/20/2024: Richard S. Wong 2022: components 460,484 ≠ total 546,940; difference shown as Other.
 - AVX: proxy 8/20/2024: Mauro Pennella 2023: components 286,654 ≠ total 444,759; difference shown as Other.
 - AVPT: proxy 3/14/2025: Tianyi Jiang 2022: components 2,202,003 ≠ total 1,202,003; difference shown as Other.
-- AVNT: proxy 3/27/2024: Robert M. Patterson 2021: components 12,370,172 ≠ total 9,382,531; difference shown as Other.
 - CAR: proxy 4/2/2026: no compensation table recognised
 - CAR: proxy 3/27/2025: no compensation table recognised
 - CAR: proxy 4/5/2023: no compensation table recognised
 - CAR: proxy 4/8/2022: no compensation table recognised
-- AVA: proxy 4/1/2026: G. C. Hesler 2025: components 2,621,357 ≠ total 1,462,504; difference shown as Other.
-- AVA: proxy 4/1/2026: G. C. Hesler 2024: components 1,877,141 ≠ total 1,032,302; difference shown as Other.
 - AVT: proxy 10/6/2026: Ken E. Arnold 2025: components 1,944,300 ≠ total 2,246,398; difference shown as Other.
 - AVT: proxy 10/6/2026: Ken E. Arnold 2024: components 1,802,972 ≠ total 2,021,154; difference shown as Other.
 - AVT: proxy 10/7/2025: Ken E. Arnold 2025: components 1,944,300 ≠ total 2,246,398; difference shown as Other.
@@ -6886,9 +6734,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - BKR: proxy 3/30/2026: Lorenzo Simonelli 2024: components 20,239,220 ≠ total 19,897,221; difference shown as Other.
 - BKR: proxy 3/31/2025: Lorenzo Simonelli 2024: components 20,239,220 ≠ total 19,897,221; difference shown as Other.
 - BKR: Lorenzo Simonelli 2023: table read total 22,186,164; the filing tags the CEO's total as 21,680,736 — corrected
-- BKKT: proxy 4/30/2026: Karen Alexander 2024: components 1,959,692 ≠ total 979,846; difference shown as Other.
-- BKKT: proxy 4/30/2026: Karen Alexander 2023: components 1,489,104 ≠ total 944,552; difference shown as Other.
-- BKKT: proxy 4/30/2026: Andrew Main 2025: components 12,320,530 ≠ total 6,160,265; difference shown as Other.
 - BKKT: proxy 9/9/2025: no compensation table recognised
 - BKKT: proxy 7/16/2025: no compensation table recognised
 - BKKT: proxy 4/19/2024: no compensation table recognised
@@ -6910,7 +6755,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - BANF: proxy 4/5/2022: David R. Harlow 2021: components 676,734 ≠ total 796,734; difference shown as Other.
 - BANF: proxy 4/5/2022: David R. Harlow 2020: components 1,358,109 ≠ total 1,451,109; difference shown as Other.
 - BANF: proxy 4/5/2022: David R. Harlow 2019: components 604,282 ≠ total 711,282; difference shown as Other.
-- BAND: proxy 4/9/2024: Rebecca G. Bottorff 2023: components 383,943 ≠ total 1,330,685; difference shown as Other.
 - BAND: David A. Morken 2024: table read total 2,093,184; the filing tags the CEO's total as 2,073,558 — corrected
 - BFC: proxy 4/25/2025: Michael B. Molepske 2024: components 1,278,245 ≠ total 1,699,536; difference shown as Other.
 - BFC: proxy 4/25/2025: Michael B. Molepske 2023: components 1,084,030 ≠ total 1,434,645; difference shown as Other.
@@ -6933,18 +6777,17 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - BATL: proxy 4/30/2025: Walter R. Mayer 2024: components 539,720 ≠ total 521,720; difference shown as Other.
 - BHC: proxy 8/27/2025: no compensation table recognised
 - BCBP: proxy 10/9/2026: no compensation table recognised
-- BBT: proxy 4/5/2024: Brett Brbovic 2023: components 689,759 ≠ total 436,184; difference shown as Other.
 - BEEM: proxy 9/8/2025: left out 2 row(s) that can't be right (Officers as a 2024: salary 1,136,369, total 2,682,971; Officers as a 2023: salary 620,833, total 1,622,789)
 - BEEM: proxy 8/9/2024: left out 2 row(s) that can't be right (Officers as a 2023: salary 920,833, total 2,222,789; Officers as a 2022: salary 815,000, total 5,372,210)
 - BEEM: proxy 7/10/2023: left out 2 row(s) that can't be right (Officers as a 2022: salary 815,000, total 5,372,210; Officers as a 2021: salary 715,000, total 1,004,239)
 - BEEM: proxy 6/24/2022: left out 2 row(s) that can't be right (Officers as a 2021: salary 715,000, total 1,004,239; Officers as a 2020: salary 715,000, total 1,221,135)
 - BBGI: proxy 4/12/2022: no compensation table recognised
-- BDX: proxy 12/18/2025: Thomas E. Polen 2025: components 11,624,017 ≠ total 17,129,140; difference shown as Other.
-- BDX: proxy 12/18/2025: Thomas E. Polen 2024: components 10,943,035 ≠ total 17,314,606; difference shown as Other.
-- BDX: proxy 12/18/2025: Thomas E. Polen 2023: components 11,120,653 ≠ total 17,309,938; difference shown as Other.
-- BDX: proxy 12/19/2024: Thomas E. Polen 2024: components 10,599,366 ≠ total 17,314,606; difference shown as Other.
-- BDX: proxy 12/19/2024: Thomas E. Polen 2023: components 10,807,607 ≠ total 17,309,938; difference shown as Other.
-- BDX: proxy 12/19/2024: Thomas E. Polen 2022: components 10,166,096 ≠ total 16,711,236; difference shown as Other.
+- BDX: proxy 12/18/2025: Thomas E. Polen 2025: components 13,817,278 ≠ total 17,129,140; difference shown as Other.
+- BDX: proxy 12/18/2025: Thomas E. Polen 2024: components 13,321,334 ≠ total 17,314,606; difference shown as Other.
+- BDX: proxy 12/18/2025: Thomas E. Polen 2023: components 13,265,903 ≠ total 17,309,938; difference shown as Other.
+- BDX: proxy 12/19/2024: Thomas E. Polen 2024: components 13,321,334 ≠ total 17,314,606; difference shown as Other.
+- BDX: proxy 12/19/2024: Thomas E. Polen 2023: components 13,265,903 ≠ total 17,309,938; difference shown as Other.
+- BDX: proxy 12/19/2024: Thomas E. Polen 2022: components 12,971,234 ≠ total 16,711,236; difference shown as Other.
 - BDX: proxy 12/14/2023: Thomas E. Polen 2023: components 13,265,903 ≠ total 17,309,938; difference shown as Other.
 - BDX: proxy 12/14/2023: Thomas E. Polen 2022: components 12,971,234 ≠ total 16,711,236; difference shown as Other.
 - BDX: proxy 12/14/2023: Thomas E. Polen 2021: components 10,093,148 ≠ total 14,189,333; difference shown as Other.
@@ -6959,7 +6802,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - BELFA: proxy 4/10/2023: no compensation table recognised
 - BELFA: proxy 4/14/2022: Daniel Bernstein 2021: components 393,814 ≠ total 723,014; difference shown as Other.
 - BELFA: proxy 4/14/2022: left out 1 row(s) that can't be right (Daniel Bernstein 2021: salary 250,264, total 723,014)
-- BDC: proxy 4/9/2026: Brian Lieser 2023: components 1,309,055 ≠ total 3,285,841; difference shown as Other.
 - BDC: proxy 4/11/2023: Roel Vestjens 2022: components 4,848,237 ≠ total 6,936,527; difference shown as Other.
 - BDC: proxy 4/11/2023: Roel Vestjens 2021: components 4,751,406 ≠ total 6,831,323; difference shown as Other.
 - BDC: proxy 4/11/2023: Roel Vestjens 2020: components 1,755,939 ≠ total 2,648,191; difference shown as Other.
@@ -7019,10 +6861,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - BNGO: proxy 12/5/2024: no compensation table recognised
 - BNGO: proxy 8/21/2024: no compensation table recognised
 - BRTX: proxy 4/13/2026: no compensation table recognised
-- BTMD: proxy 4/2/2026: Bret Christensen 2025: components 642,308 ≠ total 5,017,267; difference shown as Other.
-- BTMD: proxy 4/2/2026: Teresa S. Weber 2025: components 86,162 ≠ total 945,910; difference shown as Other.
-- BTMD: proxy 4/2/2026: Teresa S. Weber 2024: components 618,643 ≠ total 3,821,727; difference shown as Other.
-- BVS: proxy 4/22/2025: Anthony Bihl, III 2023: components 2,286,554 ≠ total 1,614,108; difference shown as Other.
 - BIVI: proxy 6/2/2025: no compensation table recognised
 - BIVI: proxy 6/17/2024: no compensation table recognised
 - BCHT: proxy 11/27/2024: no compensation table recognised
@@ -7032,9 +6870,9 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - BTBT: proxy 6/8/2026: Erke Huang 2025: components 5,150,900 ≠ total 4,065,900; difference shown as Other.
 - BTBT: proxy 6/8/2026: Erke Huang 2024: components 6,266,613 ≠ total 5,221,613; difference shown as Other.
 - BTBT: proxy 8/5/2025: no compensation table recognised
-- BTBT: proxy 4/9/2025: Erke Huang 2024: components 1,697,963 ≠ total 5,221,613; difference shown as Other.
-- BTBT: proxy 4/9/2025: Erke Huang 2023: components 699,459 ≠ total 3,536,459; difference shown as Other.
-- BTBT: proxy 4/9/2025: Sam Tabar 2024: components 1,600,000 ≠ total 4,822,650; difference shown as Other.
+- BTBT: proxy 4/9/2025: Erke Huang 2024: components 2,742,963 ≠ total 5,221,613; difference shown as Other.
+- BTBT: proxy 4/9/2025: Erke Huang 2023: components 1,449,459 ≠ total 3,536,459; difference shown as Other.
+- BTBT: proxy 4/9/2025: Sam Tabar 2024: components 2,545,000 ≠ total 4,822,650; difference shown as Other.
 - BJ: proxy 5/6/2026: no compensation table recognised
 - BJ: proxy 5/9/2025: no compensation table recognised
 - BJ: proxy 5/9/2024: no compensation table recognised
@@ -7052,12 +6890,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - BSM: proxy 5/2/2022: Thomas L. Carter, Jr. 2020: components 744,861 ≠ total 2,808,371; difference shown as Other.
 - BSM: proxy 5/2/2022: Jeffrey P. Wood 2020: components 694,250 ≠ total 2,481,272; difference shown as Other.
 - BSM: proxy 5/2/2022: L. Steve Putman 2020: components 574,000 ≠ total 1,535,228; difference shown as Other.
-- BB: proxy 5/11/2026: no compensation table recognised
-- BB: proxy 5/12/2025: no compensation table recognised
-- BB: proxy 5/13/2024: no compensation table recognised
-- BB: proxy 5/16/2023: no compensation table recognised
-- BB: proxy 5/10/2022: no compensation table recognised
-- BL: proxy 3/25/2026: Therese Tucker 2025: components 910,979 ≠ total 9,588,905; difference shown as Other.
 - BXMT: proxy 4/28/2021: Stephen D. Plavin 2020: components 1,857,112 ≠ total 928,556; difference shown as Other.
 - BXMT: proxy 4/28/2021: Katharine A. Keenan 2020: components 3,207,944 ≠ total 1,603,972; difference shown as Other.
 - BXMT: proxy 4/28/2021: Douglas N. Armer 2020: components 1,115,400 ≠ total 557,700; difference shown as Other.
@@ -7066,9 +6898,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - BSTT: proxy 4/23/2024: no compensation table recognised
 - BSTT: proxy 4/18/2023: no compensation table recognised
 - BSTT: proxy 4/13/2022: no compensation table recognised
-- BZAI: proxy 10/20/2025: Dinakar Munagala 2024: components 4,990,142 ≠ total 4,394,285; difference shown as Other.
-- BZAI: proxy 10/20/2025: Dinakar Munagala 2023: components 1,937,192 ≠ total 1,637,167; difference shown as Other.
-- BZAI: proxy 10/20/2025: Val Cook 2024: components 1,576,902 ≠ total 1,179,308; difference shown as Other.
 - BZAI: proxy 11/14/2024: no compensation table recognised
 - BZAI: proxy 11/24/2023: no compensation table recognised
 - BZAI: proxy 2/10/2023: no compensation table recognised
@@ -7078,24 +6907,13 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - XYZ: proxy 4/28/2023: left out 3 row(s) that can't be right (Jack Dorsey 2022: salary 3, total 3; Jack Dorsey 2021: salary 3, total 3; Jack Dorsey 2020: salary 3, total 3)
 - XYZ: proxy 4/28/2022: left out 3 row(s) that can't be right (Cash App Lead 2021: salary 3, total 3; Cash App Lead 2020: salary 3, total 3; Cash App Lead 2019: salary 3, total 3)
 - BE: proxy 4/8/2026: Maciej Kurzymski 2025: components 1,325,730 ≠ total 1,664,930; difference shown as Other.
-- BE: proxy 4/2/2025: KR Sridhar 2024: components 88,233,468 ≠ total 44,961,745; difference shown as Other.
-- BE: proxy 4/2/2025: KR Sridhar 2023: components 813,846 ≠ total 1,704,008; difference shown as Other.
-- BE: proxy 4/2/2025: KR Sridhar 2022: components 4,393,916 ≠ total 2,632,248; difference shown as Other.
 - BE: proxy 3/31/2022: KR Sridhar 2019: components 6,933,765 ≠ total 6,633,765; difference shown as Other.
 - BE: proxy 3/31/2022: Swaminathan Venkataraman 2019: components 2,274,821 ≠ total 2,239,104; difference shown as Other.
 - TULP: proxy 10/9/2026: no compensation table recognised
 - TULP: proxy 10/6/2025: no compensation table recognised
 - TULP: proxy 4/19/2022: Kristine A. Glancy 2020: components 395,241 ≠ total 383,141; difference shown as Other.
 - TULP: proxy 4/19/2022: Adam D. May 2020: components 297,644 ≠ total 289,227; difference shown as Other.
-- BLMN: proxy 3/3/2026: no compensation table recognised
-- BLMN: proxy 3/4/2025: no compensation table recognised
-- BLMN: proxy 3/5/2024: no compensation table recognised
-- BLBD: proxy 1/27/2025: Philip Horlock 2024: components 2,501,500 ≠ total 4,783,785; difference shown as Other.
-- BLBD: proxy 1/27/2025: Philip Horlock 2023: components 378,846 ≠ total 4,456,161; difference shown as Other.
-- BLBD: proxy 1/27/2025: Philip Horlock 2022: components 200,000 ≠ total 656,020; difference shown as Other.
-- BLBD: proxy 1/29/2024: Philip Horlock 2023: components 378,846 ≠ total 4,456,161; difference shown as Other.
-- BLBD: proxy 1/29/2024: Philip Horlock 2022: components 200,000 ≠ total 656,020; difference shown as Other.
-- BLBD: proxy 1/29/2024: Philip Horlock 2021: components 2,221,127 ≠ total 5,424,963; difference shown as Other.
+- BLMN: David J. Deno 2023: table read total 6,825,003; the filing tags the CEO's total as 6,251,632 — corrected
 - BDCO: proxy 5/11/2026: no compensation table recognised
 - BDCO: proxy 5/16/2025: no compensation table recognised
 - BDCO: proxy 6/4/2024: no compensation table recognised
@@ -7118,11 +6936,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - BNKK: proxy 10/6/2025: no compensation table recognised
 - BNKK: proxy 11/9/2023: Richard Miller 2021: components 230,831 ≠ total 124,000; difference shown as Other.
 - BKNG: Glenn D. Fogel 2022: table read total 31,519,648; the filing tags the CEO's total as 30,774,922 — corrected
-- BAH: proxy 6/11/2026: no compensation table recognised
-- BAH: proxy 6/12/2025: no compensation table recognised
-- BAH: proxy 6/13/2024: no compensation table recognised
-- BAH: proxy 6/15/2023: no compensation table recognised
-- BAH: proxy 6/16/2022: no compensation table recognised
 - BRLS: proxy 6/2/2026: no compensation table recognised
 - BRLS: proxy 11/20/2023: no compensation table recognised
 - BRLS: proxy 2/10/2023: no compensation table recognised
@@ -7131,9 +6944,9 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - SAM: proxy 4/10/2026: left out 1 row(s) that can't be right (Jim Koch 2025: salary 0, total 5,695)
 - BOC: proxy 6/30/2025: Alex B. Rozek 2024: components 3,609,462 ≠ total 3,879,462; difference shown as Other.
 - BOC: Alex B. Rozek 2024: table read total 3,879,462; the filing tags the CEO's total as 3,246,962 — corrected
-- BSX: proxy 3/19/2025: Arthur C. Butcher 2023: components 5,528,239 ≠ total 4,256,164; difference shown as Other.
-- BSX: proxy 3/19/2025: Arthur C. Butcher 2022: components 7,391,280 ≠ total 5,956,967; difference shown as Other.
-- BSX: proxy 3/20/2024: Arthur C. Butcher 2022: components 7,391,280 ≠ total 5,956,967; difference shown as Other.
+- BSX: proxy 3/19/2025: Arthur C. Butcher 2023: components 4,211,358 ≠ total 4,256,164; difference shown as Other.
+- BSX: proxy 3/19/2025: Arthur C. Butcher 2022: components 3,878,033 ≠ total 5,956,967; difference shown as Other.
+- BSX: proxy 3/20/2024: Arthur C. Butcher 2022: components 3,878,033 ≠ total 5,956,967; difference shown as Other.
 - BSX: proxy 3/23/2022: no compensation table recognised
 - BOW: proxy 8/5/2026: no compensation table recognised
 - BOW: proxy 8/3/2026: no compensation table recognised
@@ -7142,27 +6955,12 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - BOXL: proxy 5/5/2026: Jens Holstebro 2024: components 302,792 ≠ total 452,792; difference shown as Other.
 - BOXL: proxy 4/24/2023: Mark Starkey 2021: components 801,043 ≠ total 469,313; difference shown as Other.
 - BOXL: proxy 4/24/2023: Henry Nance 2021: components 550,000 ≠ total 379,022; difference shown as Other.
-- BYD: proxy 3/20/2026: Josh Hirsberg 2025: components 8,388,544 ≠ total 4,703,022; difference shown as Other.
-- BYD: proxy 3/20/2026: Stephen Thompson 2025: components 6,566,072 ≠ total 3,717,536; difference shown as Other.
-- BYD: proxy 3/20/2026: Theodore Bogich 2025: components 6,560,082 ≠ total 3,714,541; difference shown as Other.
 - BOF: proxy 12/6/2023: no compensation table recognised
 - BNAI: proxy 11/16/2023: no compensation table recognised
 - BNAI: proxy 2/21/2023: no compensation table recognised
-- BDN: proxy 4/7/2026: Gerard H. Sweeney 2025: components 2,339,691 ≠ total 5,812,631; difference shown as Other.
-- BDN: proxy 4/7/2026: Gerard H. Sweeney 2024: components 2,419,575 ≠ total 4,929,748; difference shown as Other.
-- BDN: proxy 4/7/2026: Gerard H. Sweeney 2023: components 2,414,038 ≠ total 6,102,885; difference shown as Other.
-- BDN: proxy 4/4/2025: Gerard H. Sweeney 2024: components 2,419,575 ≠ total 4,929,748; difference shown as Other.
-- BDN: proxy 4/4/2025: Gerard H. Sweeney 2023: components 2,414,308 ≠ total 6,102,885; difference shown as Other.
-- BDN: proxy 4/4/2025: Gerard H. Sweeney 2022: components 2,485,705 ≠ total 6,355,107; difference shown as Other.
-- BDN: proxy 4/4/2024: Gerard H. Sweeney 2023: components 2,414,308 ≠ total 6,102,885; difference shown as Other.
-- BDN: proxy 4/4/2024: Gerard H. Sweeney 2022: components 2,485,975 ≠ total 6,355,107; difference shown as Other.
-- BDN: proxy 4/4/2024: Gerard H. Sweeney 2021: components 2,714,038 ≠ total 6,089,044; difference shown as Other.
-- BDN: proxy 3/31/2023: Gerard H. Sweeney 2022: components 2,485,975 ≠ total 6,355,107; difference shown as Other.
-- BDN: proxy 3/31/2023: Gerard H. Sweeney 2021: components 2,714,038 ≠ total 6,089,044; difference shown as Other.
-- BDN: proxy 3/31/2023: Gerard H. Sweeney 2020: components 2,113,948 ≠ total 5,301,445; difference shown as Other.
-- BDN: proxy 3/31/2022: Gerard H. Sweeney 2021: components 2,714,038 ≠ total 6,089,044; difference shown as Other.
-- BDN: proxy 3/31/2022: Gerard H. Sweeney 2020: components 2,113,948 ≠ total 5,301,445; difference shown as Other.
-- BDN: proxy 3/31/2022: Gerard H. Sweeney 2019: components 2,467,701 ≠ total 5,335,186; difference shown as Other.
+- BDN: proxy 4/7/2026: Gerard H. Sweeney 2023: components 6,012,615 ≠ total 6,102,885; difference shown as Other.
+- BDN: proxy 4/4/2025: Gerard H. Sweeney 2023: components 6,012,885 ≠ total 6,102,885; difference shown as Other.
+- BDN: proxy 4/4/2024: Gerard H. Sweeney 2023: components 6,012,885 ≠ total 6,102,885; difference shown as Other.
 - BDN: Gerard H. Sweeney 2023: table read total 6,102,885; the filing tags the CEO's total as 6,012,885 — corrected
 - RILY: proxy 4/19/2022: no compensation table recognised
 - BAER: proxy 4/29/2024: Timothy Sheehy 2023: components 37,965,650 ≠ total 20,212,815; difference shown as Other.
@@ -7180,12 +6978,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - BRID: proxy 2/27/2024: Cindy Matthews-Morales 2023: components 541,929 ≠ total 520,729; difference shown as Other.
 - BRID: proxy 9/8/2022: John V. 2021: components 316,659 ≠ total 326,001; difference shown as Other.
 - BTLN: proxy 10/31/2022: Lyron Bentovim 2022: components 365,917 ≠ total 357,500; difference shown as Other.
-- BRSP: proxy 4/1/2026: Michael J. Mazzei 2024: components 5,833,905 ≠ total 15,974; difference shown as Other.
-- BRSP: proxy 4/1/2026: Michael J. Mazzei 2023: components 5,816,959 ≠ total 15,419; difference shown as Other.
-- BRSP: proxy 4/1/2026: Andrew E. Witt 2023: components 2,885,483 ≠ total 15,065; difference shown as Other.
-- BRSP: proxy 4/1/2025: Michael J. Mazzei 2023: components 5,816,959 ≠ total 15,419; difference shown as Other.
-- BRSP: proxy 4/1/2025: Michael J. Mazzei 2022: components 5,864,851 ≠ total 13,269; difference shown as Other.
-- BRSP: proxy 4/1/2025: Andrew E. Witt 2022: components 2,792,705 ≠ total 13,055; difference shown as Other.
 - BRSP: proxy 3/27/2024: no compensation table recognised
 - BRSP: proxy 3/31/2023: no compensation table recognised
 - BRSP: proxy 3/18/2022: no compensation table recognised
@@ -7195,7 +6987,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - BCO: proxy 3/23/2022: Douglas A. Pertz 2020: components 12,585,539 ≠ total 13,901,789; difference shown as Other.
 - BCO: proxy 3/23/2022: Douglas A. Pertz 2019: components 7,091,439 ≠ total 8,401,209; difference shown as Other.
 - VTOL: Christopher S. Bradshaw 2022: table read total 4,415,807; the filing tags the CEO's total as 4,569,959 — corrected
-- BNL: proxy 3/20/2026: Kevin M. Fennell 2023: components 4,047,927 ≠ total 2,201,374; difference shown as Other.
 - BWEN: proxy 8/30/2024: no compensation table recognised
 - BF-B: proxy 6/20/2025: Lawson E. Whiting 2025: components 1,276,083 ≠ total 10,026,083; difference shown as Other.
 - BF-B: proxy 6/20/2025: Leanne D. Cunningham 2025: components 729,190 ≠ total 3,229,190; difference shown as Other.
@@ -7240,12 +7031,7 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - CFFI: proxy 3/11/2022: Thomas F. Cherry 2021: components 813,635 ≠ total 1,157,133; difference shown as Other.
 - CFFI: proxy 3/11/2022: Thomas F. Cherry 2020: components 697,592 ≠ total 977,599; difference shown as Other.
 - CFFI: proxy 3/11/2022: Thomas F. Cherry 2019: components 643,947 ≠ total 939,650; difference shown as Other.
-- CHRW: proxy 3/25/2025: Michael D. Castagnetto 2024: components 1,118,582 ≠ total 2,463,659; difference shown as Other.
-- AI: proxy 8/22/2024: Edward Y. Abbo 2022: components 64,528,694 ≠ total 32,264,347; difference shown as Other.
 - CCCC: Andrew J. Hirsch 2024: table read total 4,633,005; the filing tags the CEO's total as 5,239,784 — corrected
-- CBT: proxy 1/27/2026: Erica McLaughlin 2023: components 4,273,470 ≠ total 2,355,485; difference shown as Other.
-- CACI: proxy 9/6/2024: Jeffrey D. MacLauchlan 2023: components 7,395,194 ≠ total 3,697,597; difference shown as Other.
-- CACI: proxy 9/6/2024: Todd Probert 2022: components 8,185,656 ≠ total 4,092,828; difference shown as Other.
 - CDNS: proxy 3/25/2026: Paul Scannell 2024: components 4,994,992 ≠ total 5,172,527; difference shown as Other.
 - CDNS: proxy 3/25/2025: Paul Scannell 2024: components 4,994,992 ≠ total 5,172,527; difference shown as Other.
 - CDNS: Anirudh Devgan 2025: table read total 56,683,576; the filing tags the CEO's total as 56,547,667 — corrected
@@ -7260,7 +7046,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - CWD: proxy 3/27/2025: no compensation table recognised
 - CLDI: proxy 5/9/2024: no compensation table recognised
 - CLDI: proxy 8/23/2022: no compensation table recognised
-- BCAL: proxy 4/14/2026: no compensation table recognised
 - CRC: proxy 3/19/2025: Michael L. Preston 2022: components 1,377,757 ≠ total 1,407,801; difference shown as Other.
 - CRC: proxy 3/21/2024: Michael L. Preston 2022: components 1,377,757 ≠ total 1,407,801; difference shown as Other.
 - CRC: proxy 3/21/2024: Shawn M. Kerns 2022: components 1,342,757 ≠ total 1,368,117; difference shown as Other.
@@ -7293,16 +7078,16 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - CFTR-PA: proxy 10/4/2024: no compensation table recognised
 - CFTR-PA: proxy 10/5/2023: no compensation table recognised
 - CFTR-PA: proxy 9/20/2022: no compensation table recognised
-- CBNK: proxy 4/7/2026: no compensation table recognised
-- CBNK: proxy 4/1/2025: no compensation table recognised
+- CBNK: proxy 4/7/2026: Edward F. Barry 2025: components 1,350,010 ≠ total 1,380,010; difference shown as Other.
+- CBNK: proxy 4/7/2026: Steven M. Poynot 2025: components 718,568 ≠ total 748,568; difference shown as Other.
 - CCBG: proxy 3/13/2025: William G. Smith, Jr. 2022: components 3,060,005 ≠ total 774,965; difference shown as Other.
 - CCBG: proxy 3/13/2025: Thomas A. Barron 2022: components 2,392,856 ≠ total 474,044; difference shown as Other.
-- CCBG: proxy 3/14/2024: William G. Smith, Jr. 2023: components 2,914,558 ≠ total 1,890,467; difference shown as Other.
-- CCBG: proxy 3/14/2024: William G. Smith, Jr. 2022: components 2,303,372 ≠ total 765,799; difference shown as Other.
-- CCBG: proxy 3/14/2024: William G. Smith, Jr. 2021: components 2,049,162 ≠ total 1,238,364; difference shown as Other.
-- CCBG: proxy 3/15/2023: William G. Smith, Jr. 2022: components 2,420,764 ≠ total 707,103; difference shown as Other.
-- CCBG: proxy 3/15/2023: William G. Smith, Jr. 2021: components 2,049,162 ≠ total 1,238,364; difference shown as Other.
-- CCBG: proxy 3/15/2023: William G. Smith, Jr. 2020: components 2,126,772 ≠ total 2,637,979; difference shown as Other.
+- CCBG: proxy 3/14/2024: William G. Smith, Jr. 2023: components 1,457,279 ≠ total 1,890,467; difference shown as Other.
+- CCBG: proxy 3/14/2024: William G. Smith, Jr. 2022: components 1,151,686 ≠ total 765,799; difference shown as Other.
+- CCBG: proxy 3/14/2024: William G. Smith, Jr. 2021: components 1,025,081 ≠ total 1,238,364; difference shown as Other.
+- CCBG: proxy 3/15/2023: William G. Smith, Jr. 2022: components 1,210,382 ≠ total 707,103; difference shown as Other.
+- CCBG: proxy 3/15/2023: William G. Smith, Jr. 2021: components 1,025,081 ≠ total 1,238,364; difference shown as Other.
+- CCBG: proxy 3/15/2023: William G. Smith, Jr. 2020: components 1,063,386 ≠ total 2,637,979; difference shown as Other.
 - CCBG: proxy 3/17/2022: Thomas A. Barron 2021: components 811,621 ≠ total 787,751; difference shown as Other.
 - CCBG: William G. Smith, Jr. 2023: table read total 1,884,634; the filing tags the CEO's total as 1,890,467 — corrected
 - CFFN: proxy 12/18/2025: John B. Dicus 2025: components 794,770 ≠ total 1,324,805; difference shown as Other.
@@ -7341,7 +7126,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - CASS: Eric H. Brunngraber 2022: table read total 2,378,274; the filing tags the CEO's total as 2,277,000 — corrected
 - CTM: proxy 4/7/2026: David T. Bell 2024: components 2,683,955 ≠ total 2,653,764; difference shown as Other.
 - CTM: proxy 4/11/2025: David T. Bell 2024: components 2,683,955 ≠ total 2,653,764; difference shown as Other.
-- CSTL: proxy 4/9/2025: Frank Stokes 2024: components 4,186,347 ≠ total 2,306,525; difference shown as Other.
 - CLST: proxy 4/12/2022: no compensation table recognised
 - CATY: proxy 4/16/2026: Dunson K. Cheng 2025: components 2,252,642 ≠ total 2,297,967; difference shown as Other.
 - CATY: proxy 4/16/2026: Diana G. Deen 2025: components 733,472 ≠ total 758,472; difference shown as Other.
@@ -7381,32 +7165,29 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - CNP: proxy 3/10/2023: Gregory E. Knight 2021: components 1,904,946 ≠ total 1,866,547; difference shown as Other.
 - CNP: Jason P. Wells 2024: table read total 9,250,795; the filing tags the CEO's total as 9,231,166 — corrected
 - CNP: David J. Lesar 2022: table read total 13,943,974; the filing tags the CEO's total as 13,868,875 — corrected
-- CSR: proxy 4/3/2026: Anne Olson 2025: components 617,500 ≠ total 3,105,197; difference shown as Other.
-- CSR: proxy 4/3/2026: Anne Olson 2024: components 592,250 ≠ total 2,992,339; difference shown as Other.
-- CSR: proxy 4/3/2026: Anne Olson 2023: components 673,963 ≠ total 2,209,687; difference shown as Other.
-- CSR: proxy 4/4/2025: Anne Olson 2024: components 592,250 ≠ total 2,992,339; difference shown as Other.
-- CSR: proxy 4/4/2025: Anne Olson 2023: components 673,963 ≠ total 2,209,687; difference shown as Other.
-- CSR: proxy 4/4/2025: Anne Olson 2022: components 523,879 ≠ total 1,325,664; difference shown as Other.
-- CSR: proxy 4/9/2024: Anne Olson 2023: components 673,963 ≠ total 2,209,687; difference shown as Other.
-- CSR: proxy 4/9/2024: Anne Olson 2022: components 523,879 ≠ total 1,325,664; difference shown as Other.
-- CSR: proxy 4/9/2024: Anne Olson 2021: components 455,890 ≠ total 1,467,021; difference shown as Other.
-- CSR: proxy 4/5/2023: Mark O. Decker, Jr. 2022: components 723,723 ≠ total 2,012,036; difference shown as Other.
-- CSR: proxy 4/5/2023: Mark O. Decker, Jr. 2021: components 633,925 ≠ total 2,307,770; difference shown as Other.
-- CSR: proxy 4/5/2023: Mark O. Decker, Jr. 2020: components 971,557 ≠ total 1,675,270; difference shown as Other.
-- CSR: proxy 4/4/2022: Mark O. Decker, Jr 2021: components 633,925 ≠ total 2,307,770; difference shown as Other.
-- CSR: proxy 4/4/2022: Mark O. Decker, Jr 2020: components 971,557 ≠ total 1,675,269; difference shown as Other.
-- CSR: proxy 4/4/2022: Mark O. Decker, Jr 2019: components 478,760 ≠ total 1,609,755; difference shown as Other.
+- CSR: proxy 4/3/2026: Anne Olson 2025: components 2,008,878 ≠ total 3,105,197; difference shown as Other.
+- CSR: proxy 4/3/2026: Anne Olson 2024: components 1,998,849 ≠ total 2,992,339; difference shown as Other.
+- CSR: proxy 4/3/2026: Anne Olson 2023: components 1,557,187 ≠ total 2,209,687; difference shown as Other.
+- CSR: proxy 4/4/2025: Anne Olson 2024: components 1,998,849 ≠ total 2,992,339; difference shown as Other.
+- CSR: proxy 4/4/2025: Anne Olson 2023: components 1,557,187 ≠ total 2,209,687; difference shown as Other.
+- CSR: proxy 4/4/2025: Anne Olson 2022: components 1,090,197 ≠ total 1,325,664; difference shown as Other.
+- CSR: proxy 4/9/2024: Anne Olson 2023: components 1,557,187 ≠ total 2,209,687; difference shown as Other.
+- CSR: proxy 4/9/2024: Anne Olson 2022: components 1,090,197 ≠ total 1,325,664; difference shown as Other.
+- CSR: proxy 4/9/2024: Anne Olson 2021: components 993,009 ≠ total 1,467,021; difference shown as Other.
+- CSR: proxy 4/5/2023: Mark O. Decker, Jr. 2022: components 1,729,556 ≠ total 2,012,036; difference shown as Other.
+- CSR: proxy 4/5/2023: Mark O. Decker, Jr. 2021: components 1,620,160 ≠ total 2,307,770; difference shown as Other.
+- CSR: proxy 4/5/2023: Mark O. Decker, Jr. 2020: components 1,268,015 ≠ total 1,675,270; difference shown as Other.
+- CSR: proxy 4/4/2022: Mark O. Decker, Jr 2021: components 1,620,160 ≠ total 2,307,770; difference shown as Other.
+- CSR: proxy 4/4/2022: Mark O. Decker, Jr 2020: components 1,268,015 ≠ total 1,675,269; difference shown as Other.
+- CSR: proxy 4/4/2022: Mark O. Decker, Jr 2019: components 1,049,279 ≠ total 1,609,755; difference shown as Other.
 - CENT: proxy 12/27/2021: Timothy P. Cofer 2021: components 2,408,113 ≠ total 3,514,006; difference shown as Other.
 - CPBI: proxy 10/24/2024: Steven D. Kunzman 2024: components 231,986 ≠ total 385,027; difference shown as Other.
 - CPBI: proxy 10/24/2024: Steven D. Kunzman 2023: components 223,867 ≠ total 327,810; difference shown as Other.
 - CPBI: proxy 10/24/2024: Kurt A. Haecker 2024: components 180,249 ≠ total 282,754; difference shown as Other.
 - LEU: Daniel B. Poneman 2023: the filing tags the CEO's total as 1,929,231, far from the table's 5,606,490; kept the table figure
-- CTRI: proxy 4/6/2026: Jason S. Wilcock 2023: components 542,258 ≠ total 1,419,639; difference shown as Other.
-- CTRI: proxy 3/5/2025: Jason S. Wilcock 2023: components 927,553 ≠ total 1,419,639; difference shown as Other.
 - CNTY: Peter Hoetzinger 2023: table read total 3,446,059; the filing tags the CEO's total as 3,473,062 — corrected
 - IPSC: proxy 4/27/2026: Brent Pfeiffenberger 2025: components 3,064,022 ≠ total 2,381,022; difference shown as Other.
 - IPSC: proxy 12/2/2025: no compensation table recognised
-- CRNC: proxy 1/2/2026: Antonio Rodriquez 2025: components 10,743,653 ≠ total 5,735,685; difference shown as Other.
 - CRNC: Stefan Ortmanns 2024: table read total 832,937; the filing tags the CEO's total as 861,734 — corrected
 - CNSY: proxy 3/31/2026: no compensation table recognised
 - CNSY: proxy 7/21/2025: no compensation table recognised
@@ -7416,7 +7197,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - CERT: proxy 4/10/2023: Robert Aspbury 2021: components 1,755,055 ≠ total 1,855,055; difference shown as Other.
 - CRVO: proxy 3/28/2022: no compensation table recognised
 - CRVO: proxy 2/28/2022: no compensation table recognised
-- CBNA: proxy 4/29/2025: no compensation table recognised
 - CHGA: proxy 9/29/2026: no compensation table recognised
 - CHGA: proxy 3/2/2026: no compensation table recognised
 - CHPT: proxy 5/27/2022: Christopher Burghardt 2022: components 3,426,257 ≠ total 34,262,574; difference shown as Other.
@@ -7426,21 +7206,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - CWBHF: proxy 4/28/2023: Jacques Tortoroli 2021: components 698,570 ≠ total 678,954; difference shown as Other.
 - CWBHF: proxy 4/29/2022: Jacques Tortoroli 2021: components 698,570 ≠ total 678,954; difference shown as Other.
 - CHTR: proxy 3/16/2023: Thomas M. Rutledge 2022: components 39,712,578 ≠ total 39,213,350; difference shown as Other.
-- CLDT: proxy 3/31/2026: Jeffrey H. Fisher 2025: components 2,368,704 ≠ total 5,222,872; difference shown as Other.
-- CLDT: proxy 3/31/2026: Jeffrey H. Fisher 2024: components 2,353,294 ≠ total 5,258,562; difference shown as Other.
-- CLDT: proxy 3/31/2026: Jeffrey H. Fisher 2023: components 2,123,547 ≠ total 5,254,928; difference shown as Other.
-- CLDT: proxy 3/25/2025: Jeffrey H. Fisher 2024: components 5,677,256 ≠ total 5,258,962; difference shown as Other.
-- CLDT: proxy 3/25/2025: Jeffrey H. Fisher 2023: components 5,609,945 ≠ total 5,254,928; difference shown as Other.
-- CLDT: proxy 3/25/2025: Jeffrey H. Fisher 2022: components 6,415,734 ≠ total 5,392,867; difference shown as Other.
-- CLDT: proxy 4/2/2024: Jeffrey H. Fisher 2023: components 5,609,945 ≠ total 5,254,928; difference shown as Other.
-- CLDT: proxy 4/2/2024: Jeffrey H. Fisher 2022: components 5,501,685 ≠ total 5,392,867; difference shown as Other.
-- CLDT: proxy 4/2/2024: Jeffrey H. Fisher 2021: components 5,135,802 ≠ total 4,737,901; difference shown as Other.
-- CLDT: proxy 4/5/2023: Jeffrey H. Fisher 2022: components 2,293,818 ≠ total 5,392,867; difference shown as Other.
-- CLDT: proxy 4/5/2023: Jeffrey H. Fisher 2021: components 2,350,251 ≠ total 4,737,901; difference shown as Other.
-- CLDT: proxy 4/5/2023: Jeffrey H. Fisher 2020: components 1,662,232 ≠ total 3,824,632; difference shown as Other.
-- CLDT: proxy 4/11/2022: Jeffrey H. Fisher 2021: components 2,350,251 ≠ total 4,737,901; difference shown as Other.
-- CLDT: proxy 4/11/2022: Jeffrey H. Fisher 2020: components 1,662,232 ≠ total 3,824,632; difference shown as Other.
-- CLDT: proxy 4/11/2022: Jeffrey H. Fisher 2019: components 2,476,864 ≠ total 4,639,264; difference shown as Other.
 - CLDT: Jeffrey H. Fisher 2023: table read total 5,254,928; the filing tags the CEO's total as 5,235,398 — corrected
 - CTNT: proxy 12/18/2025: no compensation table recognised
 - CTNT: proxy 8/30/2024: no compensation table recognised
@@ -7453,9 +7218,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - CC: proxy 3/11/2022: left out 1 row(s) that can't be right (Mark Newman 2021: salary 5,538, total 5,538)
 - CC: Mark Newman 2023: the filing tags the CEO's total as 7,335,430, far from the table's 2,999,990; kept the table figure
 - CHMG: proxy 4/27/2023: Anders M. Tomson 2020: components 913,777 ≠ total 902,748; difference shown as Other.
-- CPK: proxy 3/26/2024: Jeffry M. Householder 2023: components 2,593,472 ≠ total 3,269,505; difference shown as Other.
-- CPK: proxy 3/26/2024: Jeffry M. Householder 2022: components 1,956,353 ≠ total 2,768,416; difference shown as Other.
-- CPK: proxy 3/26/2024: Jeffry M. Householder 2021: components 1,837,109 ≠ total 2,916,989; difference shown as Other.
 - CPK: Jeffry M. Householder 2023: table read total 3,428,139; the filing tags the CEO's total as 3,269,505 — corrected
 - CPK: Jeffry M. Householder 2022: table read total 2,843,149; the filing tags the CEO's total as 2,768,416 — corrected
 - CVX: M.K. Wirth 2023: table read total 27,385,655; the filing tags the CEO's total as 26,489,856 — corrected
@@ -7475,53 +7237,22 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - PLCE: proxy 5/6/2024: Jared Shure 2021: components 1,224,471 ≠ total 1,524,471; difference shown as Other.
 - PLCE: proxy 3/31/2023: Jared Shure 2021: components 1,224,471 ≠ total 1,524,471; difference shown as Other.
 - COFS: proxy 4/21/2022: Bradley A. Henion 2020: components 254,204 ≠ total 260,369; difference shown as Other.
-- CHRD: proxy 3/17/2022: Daniel E. Brown 2021: components 6,509,607 ≠ total 15,109,345; difference shown as Other.
-- CHRD: proxy 3/17/2022: Taylor L. Reid 2021: components 4,030,307 ≠ total 6,963,001; difference shown as Other.
-- CHRD: proxy 3/17/2022: Taylor L. Reid 2020: components 2,367,445 ≠ total 4,126,309; difference shown as Other.
 - CHRD: Daniel Brown 2025: the filing tags the CEO's total as 3,608,619, far from the table's 8,567,235; kept the table figure
 - CHRD: Daniel Brown 2024: the filing tags the CEO's total as 3,350,803, far from the table's 8,179,724; kept the table figure
 - CHRD: Daniel Brown 2022: table read total 1,862,495; the filing tags the CEO's total as 1,517,316 — corrected
 - CHRN: proxy 9/25/2026: no compensation table recognised
 - CHD: Matthew T. Farrell 2024: table read total 12,284,216; the filing tags the CEO's total as 12,253,425 — corrected
 - CHD: Matthew T. Farrell 2023: table read total 11,220,766; the filing tags the CEO's total as 11,182,166 — corrected
-- CBUS: proxy 4/20/2026: Greg Gocal 2025: components 587,021 ≠ total 805,422; difference shown as Other.
 - CMRF: proxy 4/26/2024: no compensation table recognised
 - CMRF: proxy 4/28/2023: no compensation table recognised
 - CMRF: proxy 4/29/2022: no compensation table recognised
-- CINF: proxy 3/20/2024: Steven J. Johnston 2022: components 13,486,308 ≠ total 7,596,511; difference shown as Other.
-- CINF: proxy 3/20/2024: Steven J. Johnston 2021: components 11,945,619 ≠ total 6,490,767; difference shown as Other.
 - CNK: Mark Zoradi 2021: table read total 7,553,272; the filing tags the CEO's total as 7,753,272 — corrected
 - CNVS: proxy 8/10/2026: no compensation table recognised
 - CIFR: proxy 10/6/2025: no compensation table recognised
 - CIRC: proxy 11/4/2025: no compensation table recognised
-- CRUS: proxy 6/3/2026: John M. Forsyth 2026: components 12,525,455 ≠ total 10,769,395; difference shown as Other.
-- CRUS: proxy 6/3/2026: John M. Forsyth 2025: components 8,708,213 ≠ total 9,852,387; difference shown as Other.
-- CRUS: proxy 6/3/2026: John M. Forsyth 2024: components 5,353,340 ≠ total 8,486,669; difference shown as Other.
-- CRUS: proxy 6/4/2025: John M. Forsyth 2025: components 11,691,561 ≠ total 9,852,387; difference shown as Other.
-- CRUS: proxy 6/4/2025: John M. Forsyth 2024: components 5,353,340 ≠ total 8,486,669; difference shown as Other.
-- CRUS: proxy 6/4/2025: John M. Forsyth 2023: components 5,045,094 ≠ total 8,393,825; difference shown as Other.
-- CRUS: proxy 6/3/2024: John M. Forsyth 2024: components 12,295,617 ≠ total 8,486,669; difference shown as Other.
-- CRUS: proxy 6/3/2024: John M. Forsyth 2023: components 5,045,094 ≠ total 8,393,825; difference shown as Other.
-- CRUS: proxy 6/3/2024: John M. Forsyth 2022: components 3,627,159 ≠ total 6,624,468; difference shown as Other.
-- CSCO: proxy 10/29/2026: Charles H. Robbins 2026: components 88,958,664 ≠ total 41,287,067; difference shown as Other.
-- CSCO: proxy 10/29/2026: Charles H. Robbins 2025: components 100,099,441 ≠ total 41,266,351; difference shown as Other.
-- CSCO: proxy 10/29/2026: Charles H. Robbins 2024: components 75,966,546 ≠ total 39,848,592; difference shown as Other.
-- CSCO: proxy 10/28/2025: Charles H. Robbins 2025: components 100,099,441 ≠ total 41,266,351; difference shown as Other.
-- CSCO: proxy 10/28/2025: Charles H. Robbins 2024: components 75,966,546 ≠ total 39,848,592; difference shown as Other.
-- CSCO: proxy 10/28/2025: Charles H. Robbins 2023: components 57,342,687 ≠ total 38,734,840; difference shown as Other.
-- CSCO: Charles H. Robbins 2026: table read total 41,287,067; the filing tags the CEO's total as 48,527,813 — corrected
-- CSCO: R. Scott Herren 2025: the filing tags the CEO's total as 52,838,751, far from the table's 19,240,877; kept the table figure
-- CSCO: R. Scott Herren 2024: the filing tags the CEO's total as 39,202,654, far from the table's 18,758,624; kept the table figure
-- CSCO: R. Scott Herren 2023: table read total 19,013,898; the filing tags the CEO's total as 31,843,708 — corrected
-- CSCO: Charles H. Robbins 2024: table read total 39,848,592, but the filing tags the CEO's total as 39,202,654; row left out
 - CTOR: proxy 1/8/2024: no compensation table recognised
 - CTXR: proxy 4/28/2025: no compensation table recognised
-- CZNC: proxy 3/13/2026: J. BRADLEY SCOVILL 2025: components 2,013,731 ≠ total 69,267; difference shown as Other.
-- CZNC: proxy 3/13/2026: J. BRADLEY SCOVILL 2024: components 2,820,049 ≠ total 70,441; difference shown as Other.
-- CZNC: proxy 3/13/2026: J. BRADLEY SCOVILL 2023: components 2,079,056 ≠ total 372,118; difference shown as Other.
-- CZNC: J. BRADLEY SCOVILL 2025: the filing tags the CEO's total as 1,049,149, far from the table's 69,267; kept the table figure
-- CZNC: J. BRADLEY SCOVILL 2024: the filing tags the CEO's total as 1,445,245, far from the table's 70,441; kept the table figure
-- CZNC: J. BRADLEY SCOVILL 2023: the filing tags the CEO's total as 1,225,587, far from the table's 372,118; kept the table figure
+- CZNC: J. BRADLEY SCOVILL 2025: table read total 1,041,499; the filing tags the CEO's total as 1,049,149 — corrected
 - CZWI: proxy 4/29/2026: no compensation table recognised
 - CZWI: proxy 4/29/2025: no compensation table recognised
 - CZWI: proxy 4/29/2024: no compensation table recognised
@@ -7530,21 +7261,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - CZFS: proxy 3/9/2023: no compensation table recognised
 - CZFS: proxy 3/10/2022: no compensation table recognised
 - CZFS: Randall E. Black 2024: the filing tags the CEO's total as 1,399,597, far from the table's 318,974; kept the table figure
-- CHCO: proxy 3/27/2026: no compensation table recognised
-- CHCO: proxy 3/28/2025: no compensation table recognised
-- CHCO: proxy 3/25/2024: no compensation table recognised
-- CVEO: proxy 4/13/2026: Bradley J. Dodson 2025: components 4,525,348 ≠ total 3,775,348; difference shown as Other.
-- CVEO: proxy 4/13/2026: Bradley J. Dodson 2024: components 4,637,328 ≠ total 3,887,328; difference shown as Other.
-- CVEO: proxy 4/13/2026: E. Collin Gerry 2024: components 1,712,202 ≠ total 1,382,481; difference shown as Other.
-- CVEO: proxy 4/11/2025: Bradley J. Dodson 2024: components 4,637,328 ≠ total 3,887,328; difference shown as Other.
-- CVEO: proxy 4/11/2025: Peter L. McCann 2024: components 1,413,113 ≠ total 1,099,755; difference shown as Other.
-- CVEO: proxy 4/11/2025: Allan D. Schoening 2024: components 1,667,624 ≠ total 1,295,273; difference shown as Other.
-- CVEO: proxy 3/31/2023: Bradley J. Dodson 2022: components 1,878,484 ≠ total 4,717,785; difference shown as Other.
-- CVEO: proxy 3/31/2023: Bradley J. Dodson 2021: components 2,098,254 ≠ total 5,058,691; difference shown as Other.
-- CVEO: proxy 3/31/2023: Bradley J. Dodson 2020: components 1,713,820 ≠ total 2,970,075; difference shown as Other.
-- CVEO: proxy 4/7/2022: Bradley J. Dodson 2021: components 2,098,254 ≠ total 5,058,691; difference shown as Other.
-- CVEO: proxy 4/7/2022: Bradley J. Dodson 2020: components 1,713,820 ≠ total 2,970,075; difference shown as Other.
-- CVEO: proxy 4/7/2022: Bradley J. Dodson 2019: components 1,495,754 ≠ total 4,396,882; difference shown as Other.
 - CIVB: proxy 4/7/2026: no compensation table recognised
 - CIVB: proxy 3/10/2025: no compensation table recognised
 - CIVB: proxy 3/14/2024: no compensation table recognised
@@ -7558,7 +7274,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - CTEV: proxy 3/13/2024: no compensation table recognised
 - CTEV: proxy 7/10/2023: no compensation table recognised
 - CMTG: proxy 4/21/2022: no compensation table recognised
-- CLH: proxy 4/11/2025: Sharon M. Gabriel 2024: components 3,325,433 ≠ total 1,977,922; difference shown as Other.
 - CLSK: proxy 9/9/2024: no compensation table recognised
 - CLRO: proxy 12/17/2025: no compensation table recognised
 - CLRO: proxy 5/13/2025: no compensation table recognised
@@ -7569,21 +7284,16 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - CLIR: proxy 4/25/2023: Colin J. Deller 2022: components 462,985 ≠ total 498,205; difference shown as Other.
 - CLIR: proxy 4/25/2023: Colin J. Deller 2021: components 449,712 ≠ total 524,909; difference shown as Other.
 - CLIR: proxy 4/25/2023: Brent Hinds 2022: components 299,127 ≠ total 329,847; difference shown as Other.
-- CLW: proxy 3/29/2024: Michael S. Gadd 2023: components 1,590,170 ≠ total 1,608,565; difference shown as Other.
 - CLW: Arsen S. Kitch 2023: table read total 5,288,096; the filing tags the CEO's total as 5,076,406 — corrected
 - CLW: Arsen S. Kitch 2022: table read total 4,693,688; the filing tags the CEO's total as 4,665,888 — corrected
 - CWEN: proxy 3/15/2024: Christopher S. Sotos 2023: components 3,438,999 ≠ total 3,459; difference shown as Other.
 - CWEN: proxy 3/15/2024: left out 1 row(s) that can't be right (Christopher S. Sotos 2023: salary 3,459, total 3,459)
-- NET: proxy 6/9/2026: Matthew Prince 2025: components 58,788,601 ≠ total 60,551,052; difference shown as Other.
-- NET: proxy 6/9/2026: Thomas Seifert 2025: components 750,000 ≠ total 10,741,505; difference shown as Other.
-- NET: proxy 6/9/2026: Thomas Seifert 2023: components 21,346,639 ≠ total 17,117,115; difference shown as Other.
 - CLOV: proxy 7/21/2023: no compensation table recognised
 - UCFI: proxy 5/30/2025: no compensation table recognised
 - UCFI: proxy 11/26/2024: no compensation table recognised
 - CNA: proxy 3/18/2022: Kevin G. Smith 2019: components 3,425,940 ≠ total 3,375,940; difference shown as Other.
 - CCNE: proxy 3/11/2022: no compensation table recognised
 - CODX: proxy 11/10/2025: no compensation table recognised
-- CCB: proxy 4/13/2026: Andrew G. Stines 2025: components 2,494,717 ≠ total 1,247,359; difference shown as Other.
 - KO: proxy 3/16/2026: James Quincey 2025: components 25,074,679 ≠ total 31,208,165; difference shown as Other.
 - KO: proxy 3/16/2026: James Quincey 2024: components 20,640,610 ≠ total 28,002,284; difference shown as Other.
 - KO: proxy 3/16/2026: James Quincey 2023: components 17,741,626 ≠ total 24,742,908; difference shown as Other.
@@ -7599,9 +7309,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - CODA: proxy 8/12/2024: Nathan Parker 2023: components 205,767 ≠ total 105,767; difference shown as Other.
 - CODA: proxy 8/22/2022: Michael Midgley 2021: components 184,079 ≠ total 236,879; difference shown as Other.
 - CODA: proxy 8/22/2022: left out 1 row(s) that can't be right (Michael Midgley 2021: salary 193,846, total 236,879)
-- CDXS: proxy 4/27/2023: Kevin Norrett 2022: components 112,500 ≠ total 2,275,835; difference shown as Other.
-- CDXS: proxy 4/27/2023: Ross Taylor 2022: components 426,430 ≠ total 1,320,473; difference shown as Other.
-- CDXS: proxy 4/27/2023: John J. Nicols 2022: components 603,208 ≠ total 3,419,955; difference shown as Other.
 - JVA: proxy 10/6/2023: Andrew Gordon 2022: components 398,234 ≠ total 383,234; difference shown as Other.
 - CCOI: proxy 3/20/2026: Thaddeus Weed 2023: components 2,389,379 ≠ total 2,332,668; difference shown as Other.
 - CCOI: proxy 3/20/2026: John Chang 2023: components 1,031,660 ≠ total 976,326; difference shown as Other.
@@ -7617,21 +7324,10 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - CNS: proxy 3/22/2024: Matthew Stadler 2023: components 6,496,332 ≠ total 3,895,812; difference shown as Other.
 - CNS: proxy 3/24/2023: Robert Steers 2021: components 22,491,784 ≠ total 12,375,738; difference shown as Other.
 - CNS: proxy 3/25/2022: Robert Steers 2021: components 22,491,784 ≠ total 12,375,738; difference shown as Other.
-- COLB: proxy 3/31/2026: Andrew H. Ognall 2025: components 5,900,952 ≠ total 2,950,476; difference shown as Other.
 - CLBK: Earlier periods from the predecessor filer (CIK 1723596): years 2016–2025, 40 quarter(s).
 - CMCO: proxy 6/10/2024: no compensation table recognised
 - CMCO: proxy 9/7/2022: no compensation table recognised
 - CMCO: David J. Wilson 2022: table read total 4,075,929; the filing tags the CEO's total as 4,067,021 — corrected
-- CBSH: proxy 3/13/2026: John W. Kemper 2025: components 3,137,232 ≠ total 6,498,082; difference shown as Other.
-- CBSH: proxy 3/13/2026: John W. Kemper 2024: components 7,997,332 ≠ total 6,032,891; difference shown as Other.
-- CBSH: proxy 3/13/2026: Charles G. Kim 2025: components 2,854,735 ≠ total 2,052,252; difference shown as Other.
-- CBSH: proxy 3/14/2025: John W. Kemper 2024: components 3,026,848 ≠ total 6,032,891; difference shown as Other.
-- CBSH: proxy 3/14/2025: John W. Kemper 2023: components 5,627,198 ≠ total 4,721,639; difference shown as Other.
-- CBSH: proxy 3/14/2025: Charles G. Kim 2024: components 2,576,310 ≠ total 1,870,406; difference shown as Other.
-- CBSH: proxy 3/8/2024: John W. Kemper 2023: components 2,785,264 ≠ total 4,721,639; difference shown as Other.
-- CBSH: proxy 3/8/2024: John W. Kemper 2022: components 6,959,399 ≠ total 5,316,890; difference shown as Other.
-- CBSH: proxy 3/8/2024: Charles G. Kim 2023: components 1,857,606 ≠ total 1,530,007; difference shown as Other.
-- CMRC: proxy 4/3/2024: Robert Alvarez 2021: components 6,541,770 ≠ total 3,270,885; difference shown as Other.
 - CBK: proxy 3/31/2026: Terry L. Lee 2025: components 3,829,352 ≠ total 2,629,352; difference shown as Other.
 - CMTV: proxy 4/9/2026: Christopher L Caldwell 2025: components 435,000 ≠ total 641,473; difference shown as Other.
 - CMTV: proxy 4/9/2026: Christopher L Caldwell 2024: components 307,500 ≠ total 420,136; difference shown as Other.
@@ -7650,39 +7346,21 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - CMTV: proxy 4/5/2022: Louise M. Bonvechio 2021: components 225,000 ≠ total 355,385; difference shown as Other.
 - CBU: proxy 3/29/2024: left out 1 row(s) that can't be right (Mark E. Tryniski 2022: salary 887,337, total 349,619)
 - CBU: proxy 3/27/2023: left out 1 row(s) that can't be right (Mark E. Tryniski 2022: salary 887,337, total 349,619)
-- CYH: proxy 3/28/2024: Chad A. Campbell 2023: components 640,025 ≠ total 1,657,282; difference shown as Other.
-- CHCT: proxy 3/12/2026: David H. Dupuy 2025: components 643,335 ≠ total 2,448,171; difference shown as Other.
-- CHCT: proxy 3/12/2026: David H. Dupuy 2024: components 333,334 ≠ total 3,123,257; difference shown as Other.
-- CHCT: proxy 3/12/2026: David H. Dupuy 2023: components 0 ≠ total 3,533,747; difference shown as Other.
-- CHCT: proxy 3/13/2025: David H. Dupuy 2024: components 333,334 ≠ total 3,123,257; difference shown as Other.
-- CHCT: proxy 3/13/2025: David H. Dupuy 2023: components 0 ≠ total 3,533,747; difference shown as Other.
-- CHCT: proxy 3/13/2025: David H. Dupuy 2022: components 0 ≠ total 2,785,183; difference shown as Other.
-- CHCT: proxy 3/14/2024: Timothy G. Wallace 2023: components 0 ≠ total 24,793,238; difference shown as Other.
-- CHCT: proxy 3/14/2024: Timothy G. Wallace 2022: components 0 ≠ total 4,540,328; difference shown as Other.
-- CHCT: proxy 3/14/2024: Timothy G. Wallace 2021: components 0 ≠ total 4,788,861; difference shown as Other.
-- CWBC: proxy 4/10/2026: James J. Kim 2024: components 845,781 ≠ total 1,120,506; difference shown as Other.
-- CWBC: proxy 4/10/2026: James J. Kim 2023: components 718,325 ≠ total 933,986; difference shown as Other.
-- CWBC: proxy 4/10/2026: Shannon R. Livingston 2025: components 1,193,086 ≠ total 720,394; difference shown as Other.
-- CWBC: proxy 4/4/2025: Timothy J. Stronks 2024: components 1,548,030 ≠ total 1,306,107; difference shown as Other.
 - CMPX: proxy 4/29/2026: Barry Shin 2024: components 1,488,142 ≠ total 1,220,942; difference shown as Other.
 - CMPX: proxy 4/29/2026: Jonathan Anderman 2025: components 1,406,800 ≠ total 1,427,800; difference shown as Other.
-- COMP: proxy 4/3/2026: no compensation table recognised
-- COMP: proxy 4/4/2025: no compensation table recognised
-- COMP: proxy 4/18/2024: no compensation table recognised
+- COMP: proxy 4/4/2025: Robert Reffkin 2024: components 13,601,990 ≠ total 14,951,990; difference shown as Other.
+- COMP: proxy 4/4/2025: Robert Reffkin 2023: components 7,600,000 ≠ total 7,678,320; difference shown as Other.
+- COMP: proxy 4/4/2025: Robert Reffkin 2022: components 400,000 ≠ total 411,156; difference shown as Other.
+- COMP: proxy 4/18/2024: Robert Reffkin 2023: components 7,600,000 ≠ total 7,678,320; difference shown as Other.
+- COMP: proxy 4/18/2024: Robert Reffkin 2022: components 400,000 ≠ total 411,156; difference shown as Other.
+- COMP: proxy 4/18/2024: Greg Hart 2023: components 5,611,437 ≠ total 6,357,882; difference shown as Other.
 - COMP: proxy 4/12/2023: Joseph Sirosh 2021: components 650,000 ≠ total 600,273; difference shown as Other.
 - COMP: proxy 4/15/2022: no compensation table recognised
-- COMP: Robert Reffkin 2022: table read total 400,000; the filing tags the CEO's total as 411,156 — corrected
 - SCOR: proxy 11/7/2025: no compensation table recognised
 - SCOR: proxy 10/31/2023: no compensation table recognised
 - LODE: proxy 1/23/2025: no compensation table recognised
 - CMTL: John Ratigan 2025: table read total 3,535,785; the filing tags the CEO's total as 3,929,785 — corrected
 - CAG: Sean Connolly 2025: table read total 13,120,822; the filing tags the CEO's total as 13,140,480 — corrected
-- CNDT: proxy 4/3/2026: Clifford Skelton 2025: components 835,000 ≠ total 6,851,997; difference shown as Other.
-- CNDT: proxy 4/3/2026: Clifford Skelton 2024: components 1,736,800 ≠ total 6,751,797; difference shown as Other.
-- CNDT: proxy 4/3/2026: Clifford Skelton 2023: components 1,473,775 ≠ total 6,473,771; difference shown as Other.
-- CNDT: proxy 4/8/2025: Clifford Skelton 2024: components 1,736,800 ≠ total 6,751,797; difference shown as Other.
-- CNDT: proxy 4/8/2025: Clifford Skelton 2023: components 1,473,775 ≠ total 6,473,771; difference shown as Other.
-- CNDT: proxy 4/8/2025: Clifford Skelton 2022: components 1,615,883 ≠ total 5,865,878; difference shown as Other.
 - CNTM: proxy 12/30/2025: no compensation table recognised
 - CNTM: proxy 9/3/2025: no compensation table recognised
 - CNTM: proxy 3/25/2025: no compensation table recognised
@@ -7691,16 +7369,10 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - CNOB: proxy 4/9/2026: Elizabeth Magennis 2023: components 1,323,212 ≠ total 1,308,290; difference shown as Other.
 - CNOB: proxy 4/9/2026: Laura Criscione 2023: components 642,693 ≠ total 631,575; difference shown as Other.
 - CNOB: proxy 4/10/2025: Laura Criscione 2023: components 631,026 ≠ total 619,908; difference shown as Other.
-- CNOB: proxy 4/11/2024: no compensation table recognised
+- CNOB: proxy 4/11/2024: Elizabeth Magennis 2023: components 1,320,520 ≠ total 1,305,598; difference shown as Other.
 - CEG: proxy 3/19/2026: Joseph Dominguez 2025: components 13,959,871 ≠ total 17,115,179; difference shown as Other.
 - CEG: proxy 3/19/2026: Joseph Dominguez 2024: components 12,234,714 ≠ total 16,216,964; difference shown as Other.
 - CEG: proxy 3/19/2026: Joseph Dominguez 2023: components 11,404,911 ≠ total 15,185,385; difference shown as Other.
-- ROAD: proxy 1/27/2026: Fred J. (Jule) Smith, III 2025: components 1,827,493 ≠ total 6,410,129; difference shown as Other.
-- ROAD: proxy 1/27/2026: Fred J. (Jule) Smith, III 2024: components 689,438 ≠ total 3,096,521; difference shown as Other.
-- ROAD: proxy 1/27/2026: Fred J. (Jule) Smith, III 2023: components 432,599 ≠ total 2,446,392; difference shown as Other.
-- ROAD: proxy 1/24/2025: Fred J. (Jule) Smith, III 2024: components 1,034,103 ≠ total 3,441,186; difference shown as Other.
-- ROAD: proxy 1/24/2025: Fred J. (Jule) Smith, III 2023: components 432,599 ≠ total 2,446,392; difference shown as Other.
-- ROAD: proxy 1/24/2025: Fred J. (Jule) Smith, III 2022: components 1,429,480 ≠ total 287,500; difference shown as Other.
 - ROAD: proxy 1/26/2024: John L. Harper 2021: components 2,296,957 ≠ total 2,231,708; difference shown as Other.
 - ROAD: proxy 1/26/2024: Robert P. Flowers 2021: components 2,256,378 ≠ total 2,193,378; difference shown as Other.
 - ROAD: proxy 1/24/2023: John L. Harper 2021: components 2,296,957 ≠ total 2,231,708; difference shown as Other.
@@ -7709,22 +7381,16 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - ROAD: proxy 1/12/2022: Robert P. Flowers 2021: components 2,256,378 ≠ total 2,193,378; difference shown as Other.
 - CPSS: proxy 8/4/2022: Charles E. Bradley, Jr. 2021: components 3,795,160 ≠ total 4,690,660; difference shown as Other.
 - CBKM: proxy 9/7/2023: Renee K. Wood 2022: components 436,859 ≠ total 443,378; difference shown as Other.
-- CPS: proxy 4/2/2026: JONATHAN P. BANAS 2025: components 3,653,948 ≠ total 1,826,971; difference shown as Other.
-- CPS: proxy 4/2/2026: LARRY E. OTT 2025: components 2,604,367 ≠ total 1,302,179; difference shown as Other.
-- CPS: proxy 4/2/2026: LARRY E. OTT 2024: components 2,977,764 ≠ total 1,730,882; difference shown as Other.
-- CPS: proxy 4/3/2025: JEFFREY S. EDWARDS 2024: components 10,043,670 ≠ total 6,947,862; difference shown as Other.
-- CPS: proxy 4/3/2025: JONATHAN P. BANAS 2024: components 3,341,897 ≠ total 2,214,275; difference shown as Other.
-- CPS: proxy 4/3/2025: PATRICK R. CLARK 2024: components 2,971,820 ≠ total 1,959,163; difference shown as Other.
 - CPRT: proxy 11/2/2022: Jeffrey Liaw 2020: components 6,881,101 ≠ total 4,346,546; difference shown as Other.
-- CDP: proxy 3/30/2026: Stephen E. Budorick 2025: components 6,765,417 ≠ total 7,582,340; difference shown as Other.
-- CDP: proxy 3/30/2026: Stephen E. Budorick 2024: components 6,777,676 ≠ total 7,576,091; difference shown as Other.
-- CDP: proxy 3/30/2026: Stephen E. Budorick 2023: components 2,203,635 ≠ total 6,168,342; difference shown as Other.
-- CDP: proxy 3/31/2025: Stephen E. Budorick 2024: components 9,224,591 ≠ total 7,576,091; difference shown as Other.
-- CDP: proxy 3/31/2025: Stephen E. Budorick 2023: components 7,596,977 ≠ total 6,168,342; difference shown as Other.
-- CDP: proxy 3/31/2025: Stephen E. Budorick 2022: components 6,321,098 ≠ total 5,547,060; difference shown as Other.
-- CDP: proxy 3/28/2024: Stephen E. Budorick 2023: components 7,596,977 ≠ total 6,168,342; difference shown as Other.
-- CDP: proxy 3/28/2024: Stephen E. Budorick 2022: components 6,724,828 ≠ total 5,547,060; difference shown as Other.
-- CDP: proxy 3/28/2024: Stephen E. Budorick 2021: components 6,252,274 ≠ total 5,502,562; difference shown as Other.
+- CDP: proxy 3/30/2026: Stephen E. Budorick 2025: components 2,496,923 ≠ total 7,582,340; difference shown as Other.
+- CDP: proxy 3/30/2026: Stephen E. Budorick 2024: components 2,446,915 ≠ total 7,576,091; difference shown as Other.
+- CDP: proxy 3/30/2026: Stephen E. Budorick 2023: components 2,216,835 ≠ total 6,168,342; difference shown as Other.
+- CDP: proxy 3/31/2025: Stephen E. Budorick 2024: components 2,446,915 ≠ total 7,576,091; difference shown as Other.
+- CDP: proxy 3/31/2025: Stephen E. Budorick 2023: components 2,216,835 ≠ total 6,168,342; difference shown as Other.
+- CDP: proxy 3/31/2025: Stephen E. Budorick 2022: components 1,964,006 ≠ total 5,547,060; difference shown as Other.
+- CDP: proxy 3/28/2024: Stephen E. Budorick 2023: components 2,216,835 ≠ total 6,168,342; difference shown as Other.
+- CDP: proxy 3/28/2024: Stephen E. Budorick 2022: components 1,964,006 ≠ total 5,547,060; difference shown as Other.
+- CDP: proxy 3/28/2024: Stephen E. Budorick 2021: components 2,224,362 ≠ total 5,502,562; difference shown as Other.
 - CDP: proxy 3/30/2023: Stephen E. Budorick 2022: components 1,964,006 ≠ total 5,547,060; difference shown as Other.
 - CDP: proxy 3/30/2023: Stephen E. Budorick 2021: components 2,224,362 ≠ total 5,502,562; difference shown as Other.
 - CDP: proxy 3/30/2023: Stephen E. Budorick 2020: components 1,807,613 ≠ total 4,548,812; difference shown as Other.
@@ -7737,13 +7403,10 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - CMT: proxy 4/11/2024: no compensation table recognised
 - CMT: proxy 4/7/2023: no compensation table recognised
 - CMT: proxy 4/8/2022: no compensation table recognised
-- CORZ: proxy 3/28/2025: Adam Sullivan 2024: components 40,058,321 ≠ total 41,938,321; difference shown as Other.
-- CORZ: proxy 3/28/2025: Todd M. DuChene 2024: components 14,553,680 ≠ total 15,428,680; difference shown as Other.
 - CRBG: proxy 5/27/2025: no compensation table recognised
 - CXW: proxy 3/31/2026: no compensation table recognised
 - CRWV: proxy 4/22/2026: Brannin McBee 2025: components 79,798,263 ≠ total 1,977,521; difference shown as Other.
 - CRMD: proxy 10/24/2025: no compensation table recognised
-- CTVA: proxy 3/15/2024: Charles V. Magro 2023: components 26,469,744 ≠ total 13,234,872; difference shown as Other.
 - CTVA: proxy 3/18/2022: Gregory R. Friedman 2021: components 4,091,106 ≠ total 4,370,354; difference shown as Other.
 - CRVL: proxy 6/30/2023: V. Gordon Clemons 2023: components 150,635 ≠ total 152,523; difference shown as Other.
 - COTY: proxy 9/21/2023: Laurent Mercier 2021: components 1,166,308 ≠ total 1,178,725; difference shown as Other.
@@ -7801,9 +7464,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - CXDO: proxy 10/19/2026: no compensation table recognised
 - CXDO: proxy 10/20/2025: no compensation table recognised
 - CXDO: proxy 6/24/2024: no compensation table recognised
-- CRON: proxy 4/24/2026: James Holm 2024: components 1,872,265 ≠ total 1,483,714; difference shown as Other.
-- CRON: proxy 4/25/2025: James Holm 2024: components 2,960,326 ≠ total 1,480,163; difference shown as Other.
-- CRON: proxy 4/26/2024: James Holm 2023: components 2,684,760 ≠ total 1,342,380; difference shown as Other.
 - CRWS: proxy 6/26/2026: Donna E. Sheridan 2025: components 576,825 ≠ total 586,825; difference shown as Other.
 - CRWS: proxy 6/28/2024: Donna E. Sheridan 2024: components 365,828 ≠ total 366; difference shown as Other.
 - CRWS: proxy 6/28/2024: left out 1 row(s) that can't be right (Donna E. Sheridan 2024: salary 366, total 366)
@@ -7820,9 +7480,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - CUBE: proxy 4/1/2022: no compensation table recognised
 - CUE: proxy 5/21/2026: no compensation table recognised
 - CUE: proxy 9/10/2024: no compensation table recognised
-- CFR: proxy 3/20/2026: Phillip D. Green 2024: components 9,776,535 ≠ total 6,732,410; difference shown as Other.
-- CFR: proxy 3/20/2026: Phillip D. Green 2023: components 9,145,854 ≠ total 6,487,854; difference shown as Other.
-- CFR: proxy 3/20/2026: Paul H. Bracher 2024: components 3,573,240 ≠ total 2,239,940; difference shown as Other.
 - CULP: proxy 8/13/2026: no compensation table recognised
 - CULP: proxy 8/15/2025: no compensation table recognised
 - CULP: proxy 8/22/2024: no compensation table recognised
@@ -7875,15 +7532,12 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - DRIO: proxy 5/1/2024: no compensation table recognised
 - DRK: proxy 7/13/2026: no compensation table recognised
 - DRK: proxy 12/5/2025: no compensation table recognised
-- DAR: proxy 3/19/2026: John F. Sterling 2023: components 1,419,109 ≠ total 1,888,111; difference shown as Other.
 - DAIO: William Wentworth 2024: the filing tags the CEO's total as 926,843, far from the table's 353,112; kept the table figure
 - DTST: proxy 10/4/2022: Chris Panagiotakos 2021: components 2,886,936 ≠ total 146,936; difference shown as Other.
 - DTST: proxy 10/4/2022: Harold Schwartz 2021: components 213,650 ≠ total 190,747; difference shown as Other.
 - MEDS: proxy 5/4/2026: no compensation table recognised
 - DVLT: proxy 4/17/2024: no compensation table recognised
 - DVLT: proxy 2/15/2024: no compensation table recognised
-- PLAY: proxy 5/8/2025: John B. Mulleady ( 2024: components 649,208 ≠ total 841,688; difference shown as Other.
-- PLAY: proxy 5/8/2025: Tony Wehner ( 2024: components 654,488 ≠ total 898,194; difference shown as Other.
 - DAVE: proxy 11/21/2022: no compensation table recognised
 - DWSN: proxy 4/30/2025: Anthony Clark 2024: components 350,384 ≠ total 365,732; difference shown as Other.
 - DWSN: proxy 4/30/2025: Anthony Clark 2023: components 234,230 ≠ total 252,108; difference shown as Other.
@@ -7956,8 +7610,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - DIOD: proxy 4/14/2022: Francis Tang 2019: components 2,322,244 ≠ total 2,224,028; difference shown as Other.
 - DRCT: proxy 12/15/2025: no compensation table recognised
 - DRCT: proxy 9/29/2025: no compensation table recognised
-- DSGR: proxy 4/1/2026: no compensation table recognised
-- DSGR: proxy 4/10/2025: no compensation table recognised
 - DHC: proxy 3/26/2024: left out 1 row(s) that can't be right (Richard W. Siedel Jr . 2023: salary 0, total 2,200)
 - DLHC: Zachary C. Parker 2024: table read total 2,437,099; the filing tags the CEO's total as 2,165,999 — corrected
 - BOOM: proxy 4/2/2024: Kevin T. Longe 2023: components 174,167 ≠ total 1,333,600; difference shown as Other.
@@ -7974,29 +7626,9 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - DLPN: proxy 12/20/2024: no compensation table recognised
 - DOMH: proxy 11/6/2026: Anthony Hayes 2025: components 19,544,100 ≠ total 32,609,100; difference shown as Other.
 - DOMH: proxy 11/6/2026: Kyle Wool 2025: components 17,351,667 ≠ total 30,416,667; difference shown as Other.
-- D: proxy 3/22/2024: Robert M. Blue 2023: components 1,225,000 ≠ total 6,278,835; difference shown as Other.
-- D: proxy 3/22/2024: Robert M. Blue 2022: components 1,225,000 ≠ total 6,794,985; difference shown as Other.
-- D: proxy 3/22/2024: Robert M. Blue 2021: components 1,225,000 ≠ total 8,161,083; difference shown as Other.
 - DCI: Tod E. Carpenter 2024: table read total 7,841,468; the filing tags the CEO's total as 7,181,607 — corrected
-- DFIN: proxy 4/5/2023: Craig Clay 2022: components 450,000 ≠ total 2,544,731; difference shown as Other.
-- DFIN: proxy 4/5/2023: Eric Johnson 2022: components 420,000 ≠ total 2,298,404; difference shown as Other.
-- DASH: proxy 4/29/2025: Tony Xu 2022: components 600,130 ≠ total 300,065; difference shown as Other.
-- DASH: proxy 4/29/2025: Prabir Adarkar 2022: components 10,684,188 ≠ total 10,334,123; difference shown as Other.
-- DASH: proxy 4/29/2025: Keith Yandell 2022: components 5,692,065 ≠ total 5,342,022; difference shown as Other.
 - DASH: proxy 4/28/2023: Christopher Payne 2021: components 9,784,461 ≠ total 9,684,461; difference shown as Other.
 - PLOW: proxy 3/22/2024: Sarah C. Lauber 2023: components 1,028,177 ≠ total 10,281,773; difference shown as Other.
-- DOUG: proxy 4/30/2026: Michael S. Liebowitz 2024: components 957,949 ≠ total 9,027,449; difference shown as Other.
-- DOUG: proxy 4/30/2026: J. Bryant Kirkland III 2025: components 1,011,863 ≠ total 54,200; difference shown as Other.
-- DOUG: proxy 4/30/2026: J. Bryant Kirkland III 2024: components 446,297 ≠ total 20,614; difference shown as Other.
-- DOUG: proxy 4/30/2025: Michael S. Liebowitz 2024: components 957,949 ≠ total 9,027,449; difference shown as Other.
-- DOUG: proxy 4/30/2025: J. Bryant Kirkland III 2024: components 446,297 ≠ total 20,614; difference shown as Other.
-- DOUG: proxy 4/30/2025: J. Bryant Kirkland III 2023: components 0 ≠ total 12,248; difference shown as Other.
-- DOUG: proxy 4/30/2025: left out 1 row(s) that can't be right (Stephen T. Larkin 2024: salary 0, total 5,100)
-- DOUG: proxy 7/11/2024: Howard M. Lorber 2021: components 29,539,305 ≠ total 32,246,658; difference shown as Other.
-- DOUG: proxy 7/11/2024: Richard J. Lampen 2021: components 10,481,468 ≠ total 10,801,700; difference shown as Other.
-- DOUG: proxy 7/11/2024: J. Bryant Kirkland III 2021: components 3,657,644 ≠ total 3,735,790; difference shown as Other.
-- DOUG: Howard M. Lorber 2024: the filing tags the CEO's total as 4,182,455, far from the table's 36,317; kept the table figure
-- DOUG: Howard M. Lorber 2023: the filing tags the CEO's total as 8,768,490, far from the table's 45,000; kept the table figure
 - DKNG: Jason D. Robins 2023: table read total 20,757,991; the filing tags the CEO's total as 20,800,000 — corrected
 - DFLI: proxy 3/24/2025: no compensation table recognised
 - DFLI: proxy 10/21/2024: Denis Phares 2022: components 3,019,752 ≠ total 30,197,524; difference shown as Other.
@@ -8004,9 +7636,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - DFLI: proxy 1/23/2023: no compensation table recognised
 - DTI: proxy 3/13/2026: no compensation table recognised
 - DTI: proxy 5/18/2023: no compensation table recognised
-- DRVN: proxy 4/10/2025: Michael Beland 2024: components 414,866 ≠ total 597,082; difference shown as Other.
-- DBX: proxy 4/2/2024: Timothy Regan 2023: components 11,350,400 ≠ total 5,675,200; difference shown as Other.
-- DBX: proxy 4/2/2024: Timothy Regan 2022: components 10,974,086 ≠ total 5,487,043; difference shown as Other.
 - DSS: proxy 10/22/2024: Frank D. Heuszel 2022: components 434,638 ≠ total 314,639; difference shown as Other.
 - DSS: proxy 10/22/2024: Jason T. Grady 2023: components 675,973 ≠ total 555,973; difference shown as Other.
 - DTE: proxy 3/23/2023: Gerardo Norcia 2022: components 8,520,918 ≠ total 10,458,218; difference shown as Other.
@@ -8020,8 +7649,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - DLTH: proxy 4/5/2024: no compensation table recognised
 - DLTH: proxy 4/7/2023: no compensation table recognised
 - DLTH: proxy 4/8/2022: no compensation table recognised
-- BROS: proxy 3/31/2026: Travis Boersma 2023: components 59 ≠ total 1,500,059; difference shown as Other.
-- BROS: proxy 4/1/2024: Travis Boersma 2021: components 60 ≠ total 1,500,060; difference shown as Other.
 - DYAI: Mark A. Emalfarb ( ) 2023: table read total 1,033,297; the filing tags the CEO's total as 1,044,244 — corrected
 - DY: Steven E. Nielsen 2024: table read total 7,207,277; the filing tags the CEO's total as 8,496,043 — corrected
 - DYNR: proxy 10/5/2026: Alonso Sotomayor 2024: components 369,333 ≠ total 409,333; difference shown as Other.
@@ -8053,10 +7680,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - EXP: Michael R. Haack 2024: table read total 8,464,214; the filing tags the CEO's total as 8,056,077 — corrected
 - EXP: Michael R. Haack 2023: table read total 7,997,493; the filing tags the CEO's total as 7,614,788 — corrected
 - ETST: proxy 7/29/2026: left out 1 row(s) that can't be right (Ernesto L. Flores 2024: salary 6,154, total 6,154)
-- EBC: proxy 3/26/2026: no compensation table recognised
-- EBC: proxy 3/27/2025: no compensation table recognised
-- EBC: proxy 4/1/2024: no compensation table recognised
-- EBC: proxy 4/3/2023: no compensation table recognised
 - EML: proxy 3/23/2026: Nicholas Vlahos 2025: components 549,777 ≠ total 528,360; difference shown as Other.
 - EML: proxy 3/12/2025: Mark Hernandez 2023: components 588,186 ≠ total 558,186; difference shown as Other.
 - EBAY: proxy 4/28/2023: Steve Priest 2021: components 13,289,541 ≠ total 13,527,975; difference shown as Other.
@@ -8131,9 +7754,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - EDVA: proxy 10/18/2024: William Meissner 2022: components 675,000 ≠ total 415,000; difference shown as Other.
 - NDRA: proxy 9/16/2024: no compensation table recognised
 - NDRA: proxy 10/17/2022: no compensation table recognised
-- ENR: proxy 12/12/2024: Mark S. LaVigne 2024: components 13,427,305 ≠ total 10,819,861; difference shown as Other.
-- ENR: proxy 12/12/2024: John J. Drabik 2024: components 3,992,239 ≠ total 2,729,776; difference shown as Other.
-- ENR: proxy 12/12/2024: Michael A. Lampman 2024: components 2,836,076 ≠ total 1,940,778; difference shown as Other.
 - ENR: proxy 12/15/2022: Susan K. Drath 2022: components 1,496,989 ≠ total 1,469,989; difference shown as Other.
 - EFOI: proxy 4/28/2026: left out 2 row(s) that can't be right (Jay (Chiao-Chieh) Huang 2024: salary 12, total 12; Jay (Chiao-Chieh) Huang 2025: salary 7, total 7)
 - EFOI: proxy 4/28/2025: left out 3 row(s) that can't be right (Gregory S. Galluccio 2023: salary 3,964, total 3,964; Jay (Chiao Chieh) Huang 2023: salary 3, total 3; Jay (Chiao Chieh) Huang 2024: salary 12, total 12)
@@ -8148,9 +7768,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - UUUU: Mark S. Chalmers 2024: the filing tags the CEO's total as 2,445,027, far from the table's 1,068,266; kept the table figure
 - ERII: David W. Moon 2023: the filing tags the CEO's total as 2,159,000, far from the table's 365,216; kept the table figure
 - NRGV: proxy 11/2/2022: no compensation table recognised
-- EPAC: proxy 12/18/2024: Paul E. Sternlieb 2024: components 891,346 ≠ total 6,043,435; difference shown as Other.
-- EPAC: proxy 12/18/2024: Paul E. Sternlieb 2023: components 774,519 ≠ total 9,608,506; difference shown as Other.
-- EPAC: proxy 12/18/2024: Paul E. Sternlieb 2022: components 977,500 ≠ total 6,913,268; difference shown as Other.
 - ESYN: proxy 10/27/2026: no compensation table recognised
 - ESYN: proxy 10/9/2025: no compensation table recognised
 - ESYN: proxy 11/4/2024: no compensation table recognised
@@ -8172,20 +7789,13 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - EBF: proxy 5/26/2022: Keith S. Walters 2021: components 1,681,724 ≠ total 2,347,282; difference shown as Other.
 - EBF: proxy 5/26/2022: Keith S. Walters 2020: components 2,203,590 ≠ total 3,141,222; difference shown as Other.
 - ENOV: proxy 4/11/2025: Brady Shirley 2024: components 2,684,933 ≠ total 2,556,943; difference shown as Other.
-- ENPH: proxy 4/4/2024: Mandy Yang 2022: components 23,981,162 ≠ total 11,990,581; difference shown as Other.
+- ENPH: proxy 4/4/2024: Mandy Yang 2022: components 350,000 ≠ total 11,990,581; difference shown as Other.
 - ENSC: proxy 11/13/2023: no compensation table recognised
-- ETR: proxy 3/27/2026: Andrew S. Marsh 2025: components 29,533,078 ≠ total 12,780,489; difference shown as Other.
-- ETR: proxy 3/22/2024: Andrew S. Marsh 2023: components 28,827,386 ≠ total 9,390,808; difference shown as Other.
-- ETR: proxy 3/22/2024: Andrew S. Marsh 2022: components 20,064,670 ≠ total 6,861,760; difference shown as Other.
-- ETR: proxy 3/22/2024: Andrew S. Marsh 2021: components 11,040,728 ≠ total 3,676,327; difference shown as Other.
 - ETR: proxy 3/24/2023: A. Christopher Bakken, III 2021: components 3,964,963 ≠ total 3,442,338; difference shown as Other.
 - EPD: proxy 10/24/2022: A. James Teague 2021: components 5,219,014 ≠ total 10,416,514; difference shown as Other.
 - EPD: proxy 10/24/2022: A. James Teague 2020: components 4,853,369 ≠ total 10,649,369; difference shown as Other.
 - EPD: proxy 10/24/2022: A. James Teague 2019: components 4,710,161 ≠ total 10,537,661; difference shown as Other.
 - NVRI: Earlier periods from the predecessor filer (CIK 45876): years 2016–2025, 40 quarter(s).
-- NVST: proxy 4/24/2025: Mark Nance 2024: components 5,105,715 ≠ total 3,103,878; difference shown as Other.
-- NVST: proxy 4/24/2025: Robert Befidi 2024: components 3,977,194 ≠ total 2,314,339; difference shown as Other.
-- NVST: proxy 4/24/2025: Mischa Reis 2024: components 3,629,654 ≠ total 2,214,783; difference shown as Other.
 - NVST: Paul Keel 2024: table read total 23,825,973; the filing tags the CEO's total as 24,236,357 — corrected
 - COCH: proxy 8/31/2026: no compensation table recognised
 - COCH: proxy 4/2/2026: David R. Wells 2025: components 440,654 ≠ total 4,406,564; difference shown as Other.
@@ -8203,21 +7813,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - EONR: proxy 10/30/2023: no compensation table recognised
 - EOSE: proxy 9/2/2025: no compensation table recognised
 - EOSE: proxy 8/8/2024: no compensation table recognised
-- EPR: proxy 3/26/2026: Gregory K. Silvers 2025: components 14,537,211 ≠ total 10,901,683; difference shown as Other.
-- EPR: proxy 3/26/2026: Gregory K. Silvers 2024: components 6,094,311 ≠ total 7,925,091; difference shown as Other.
-- EPR: proxy 3/26/2026: Gregory K. Silvers 2023: components 6,327,378 ≠ total 8,672,259; difference shown as Other.
-- EPR: proxy 3/27/2025: Gregory K. Silvers 2024: components 1,019,685 ≠ total 7,925,091; difference shown as Other.
-- EPR: proxy 3/27/2025: Gregory K. Silvers 2023: components 11,782,582 ≠ total 8,672,259; difference shown as Other.
-- EPR: proxy 3/27/2025: Gregory K. Silvers 2022: components 11,416,525 ≠ total 8,774,991; difference shown as Other.
-- EPR: proxy 4/17/2024: Gregory K. Silvers 2023: components 3,220,381 ≠ total 8,672,259; difference shown as Other.
-- EPR: proxy 4/17/2024: Gregory K. Silvers 2022: components 2,723,940 ≠ total 8,774,991; difference shown as Other.
-- EPR: proxy 4/17/2024: Gregory K. Silvers 2021: components 2,504,948 ≠ total 8,282,082; difference shown as Other.
-- EPR: proxy 4/12/2023: Gregory K. Silvers 2022: components 2,718,740 ≠ total 8,769,791; difference shown as Other.
-- EPR: proxy 4/12/2023: Gregory K. Silvers 2021: components 2,499,748 ≠ total 8,276,882; difference shown as Other.
-- EPR: proxy 4/12/2023: Gregory K. Silvers 2020: components 1,864,516 ≠ total 5,771,358; difference shown as Other.
-- EPR: proxy 4/14/2022: Gregory K. Silvers 2021: components 2,499,748 ≠ total 8,276,882; difference shown as Other.
-- EPR: proxy 4/14/2022: Gregory K. Silvers 2020: components 1,864,516 ≠ total 5,771,358; difference shown as Other.
-- EPR: proxy 4/14/2022: Gregory K. Silvers 2019: components 2,765,222 ≠ total 4,159,755; difference shown as Other.
 - EPSN: proxy 4/17/2026: Jason Stabell 2025: components 584,760 ≠ total 1,381,758; difference shown as Other.
 - EPSN: proxy 4/17/2026: Jason Stabell 2024: components 504,446 ≠ total 1,056,447; difference shown as Other.
 - EPSN: proxy 4/17/2026: Jason Stabell 2023: components 502,350 ≠ total 1,353,353; difference shown as Other.
@@ -8234,29 +7829,18 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - EFX: proxy 3/27/2026: Jamil Farshchi 2024: components 2,279,821 ≠ total 4,340,453; difference shown as Other.
 - EFX: proxy 3/28/2025: Jamil Farshchi 2024: components 2,279,821 ≠ total 4,340,453; difference shown as Other.
 - EQ: proxy 4/10/2025: Bruce D. Steel 2024: components 684,392 ≠ total 648,392; difference shown as Other.
-- EQIX: proxy 4/10/2025: Keith Taylor 2022: components 9,289,333 ≠ total 34,517; difference shown as Other.
-- EQIX: proxy 4/10/2025: Mike Campbell 2022: components 6,645,033 ≠ total 9,222; difference shown as Other.
-- EQIX: proxy 4/10/2025: left out 1 row(s) that can't be right (Mike Campbell 2022: salary 2,022, total 9,222)
-- EQIX: proxy 4/12/2024: Keith Taylor 2022: components 9,289,333 ≠ total 34,517; difference shown as Other.
-- EQIX: proxy 4/12/2024: Mike Campbell 2022: components 6,645,033 ≠ total 9,222; difference shown as Other.
-- EQIX: proxy 4/12/2024: Scott Crenshaw 2022: components 7,882,360 ≠ total 14,902; difference shown as Other.
-- EQIX: proxy 4/12/2024: left out 1 row(s) that can't be right (Mike Campbell 2022: salary 2,022, total 9,222)
 - EQH: proxy 8/10/2026: no compensation table recognised
 - EQH: proxy 4/4/2025: no compensation table recognised
 - EQH: proxy 4/9/2024: no compensation table recognised
 - EQH: proxy 4/11/2023: no compensation table recognised
 - EQH: proxy 4/6/2022: no compensation table recognised
 - EQBK: Brad S. Elliott 2022: table read total 2,513,347; the filing tags the CEO's total as 2,497,938 — corrected
-- ESAB: proxy 3/28/2025: Eleanor L. Lukens 2023: components 2,886,338 ≠ total 2,612,403; difference shown as Other.
 - ESAB: proxy 3/31/2023: Shyam P. Kambeyanda 2022: components 9,316,993 ≠ total 9,508,798; difference shown as Other.
 - ESAB: proxy 3/31/2023: Kevin J. Johnson 2022: components 3,508,748 ≠ total 3,564,629; difference shown as Other.
 - ESAB: proxy 3/31/2023: Olivier Biebuyck 2022: components 2,563,908 ≠ total 2,596,456; difference shown as Other.
 - ESCA: proxy 3/27/2026: Walter P. Glazer, Jr. 2025: components 432,573 ≠ total 550,573; difference shown as Other.
 - ESCA: proxy 3/29/2024: no compensation table recognised
 - ESCA: proxy 3/27/2023: no compensation table recognised
-- ESE: proxy 12/10/2025: Bryan H. Sayler 2025: components 3,883,386 ≠ total 5,586,139; difference shown as Other.
-- ESE: proxy 12/10/2025: Bryan H. Sayler 2024: components 2,406,551 ≠ total 3,112,060; difference shown as Other.
-- ESE: proxy 12/10/2025: Bryan H. Sayler 2023: components 2,113,842 ≠ total 3,647,641; difference shown as Other.
 - ESE: proxy 12/16/2024: Bryan H. Sayler 2023: components 3,061,217 ≠ total 3,647,641; difference shown as Other.
 - ESE: proxy 12/16/2024: Christopher L. 2024: components 1,600,788 ≠ total 1,627,783; difference shown as Other.
 - ESE: proxy 12/16/2024: Christopher L. 2023: components 1,825,359 ≠ total 1,938,633; difference shown as Other.
@@ -8277,9 +7861,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - WTRG: proxy 3/21/2022: Christopher H. Franklin 2020: components 5,120,184 ≠ total 7,173,359; difference shown as Other.
 - WTRG: proxy 3/21/2022: Christopher H. Franklin 2019: components 5,362,142 ≠ total 5,811,026; difference shown as Other.
 - ESS: proxy 3/27/2026: no compensation table recognised
-- ETSY: proxy 4/28/2025: Rachel Glaser 2024: components 944,510 ≠ total 9,133,740; difference shown as Other.
-- ETSY: proxy 4/28/2025: Rachana Kumar 2024: components 790,470 ≠ total 7,465,477; difference shown as Other.
-- ETSY: proxy 4/28/2025: Colin Stretch 2024: components 750,570 ≠ total 7,514,099; difference shown as Other.
 - EEFT: proxy 4/4/2025: Rick L. Weller 2022: components 4,508,053 ≠ total 4,933,053; difference shown as Other.
 - EEFT: proxy 4/4/2025: Kevin J. Caponecchi 2024: components 3,504,581 ≠ total 4,553,531; difference shown as Other.
 - EVCM: proxy 4/29/2024: Matt Feierstein 2023: components 3,182,001 ≠ total 3,362,001; difference shown as Other.
@@ -8288,12 +7869,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - EVR: proxy 4/26/2024: no compensation table recognised
 - EVR: proxy 4/28/2023: no compensation table recognised
 - EVR: proxy 4/29/2022: no compensation table recognised
-- EFOR: proxy 4/24/2025: Theodore S. Hanson 2024: components 16,673,272 ≠ total 8,336,636; difference shown as Other.
-- EFOR: proxy 4/24/2025: Theodore S. Hanson 2023: components 13,716,516 ≠ total 6,858,258; difference shown as Other.
-- EFOR: proxy 4/24/2025: Theodore S. Hanson 2022: components 16,840,730 ≠ total 8,420,365; difference shown as Other.
-- EFOR: proxy 4/25/2024: Theodore S. Hanson 2023: components 13,716,516 ≠ total 6,858,258; difference shown as Other.
-- EFOR: proxy 4/25/2024: Theodore S. Hanson 2022: components 16,840,730 ≠ total 8,420,365; difference shown as Other.
-- EFOR: proxy 4/25/2024: Theodore S. Hanson 2021: components 19,092,556 ≠ total 9,546,278; difference shown as Other.
 - ES: proxy 3/22/2024: Gregory B. Butler 2021: components 5,237,650 ≠ total 5,327,650; difference shown as Other.
 - ES: proxy 3/24/2023: Gregory B. Butler 2021: components 5,237,650 ≠ total 5,327,650; difference shown as Other.
 - ES: proxy 3/25/2022: Gregory B. Butler 2021: components 3,091,830 ≠ total 2,860,830; difference shown as Other.
@@ -8309,8 +7884,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - EPM: proxy 10/26/2023: left out 1 row(s) that can't be right (Kelly W. Loyd 2022: salary 3,750, total 3,750)
 - EPM: proxy 10/27/2022: left out 1 row(s) that can't be right (Kelly W. Loyd 2022: salary 3,750, total 3,750)
 - EVLV: Michael Ellenbogen 2024: table read total 1,648,028; the filing tags the CEO's total as 1,727,316 — corrected
-- EXEL: proxy 4/15/2026: Patrick J. Haley 2025: components 18,042,832 ≠ total 9,021,416; difference shown as Other.
-- EXEL: proxy 4/18/2024: Product Development & Medical Affairs 2023: components 4,215,255 ≠ total 768,425; difference shown as Other.
 - EXEL: proxy 4/14/2022: Jeffrey J. Hessekiel 2021: components 2,174,751 ≠ total 2,147,751; difference shown as Other.
 - EXC: proxy 3/18/2026: no compensation table recognised
 - EXC: proxy 3/19/2025: no compensation table recognised
@@ -8321,9 +7894,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - XCUR: proxy 9/23/2025: left out 1 row(s) that can't be right (Seung Ik Baik 2024: salary 3,611, total 5,778)
 - XCUR: proxy 12/2/2024: no compensation table recognised
 - XCUR: proxy 7/30/2024: no compensation table recognised
-- EXLS: proxy 4/29/2025: Rohit Kapoor 2024: components 26,893,996 ≠ total 14,166,996; difference shown as Other.
-- EXLS: proxy 4/29/2025: Maurizio Nicolelli 2024: components 5,410,904 ≠ total 2,902,557; difference shown as Other.
-- EXLS: proxy 4/29/2025: Vikas Bhalla 2024: components 7,794,709 ≠ total 4,031,959; difference shown as Other.
 - EXLS: proxy 4/28/2023: Maurizio Nicolelli 2022: components 2,304,896 ≠ total 2,859,270; difference shown as Other.
 - EXE: proxy 4/24/2026: no compensation table recognised
 - EXE: proxy 4/25/2025: no compensation table recognised
@@ -8353,12 +7923,7 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - FMFG: proxy 3/26/2026: Paul B. Susie 2025: components 196,923 ≠ total 231,786; difference shown as Other.
 - FMFG: proxy 3/18/2022: no compensation table recognised
 - FMFG: proxy 3/19/2021: no compensation table recognised
-- FMNB: proxy 3/18/2025: Kevin J. Helmick 2024: components 2,568,578 ≠ total 1,435,778; difference shown as Other.
-- FMNB: proxy 3/18/2025: Kevin J. Helmick 2023: components 2,062,304 ≠ total 1,159,314; difference shown as Other.
-- FMNB: proxy 3/18/2025: Kevin J. Helmick 2022: components 2,367,069 ≠ total 1,471,138; difference shown as Other.
-- FMNB: proxy 3/19/2024: Kevin J. Helmick 2023: components 1,080,378 ≠ total 1,159,314; difference shown as Other.
-- FMNB: proxy 3/19/2024: Kevin J. Helmick 2022: components 1,399,673 ≠ total 1,471,138; difference shown as Other.
-- FMNB: proxy 3/19/2024: Kevin J. Helmick 2021: components 1,457,276 ≠ total 1,528,022; difference shown as Other.
+- FMNB: proxy 3/19/2024: Timothy F. Shaffer 2021: components 523,009 ≠ total 569,872; difference shown as Other.
 - FMNB: proxy 3/17/2022: Kevin J. Helmick 2019: components 1,074,748 ≠ total 1,053,544; difference shown as Other.
 - FMNB: proxy 3/17/2022: Carl D. Culp 2020: components 565,045 ≠ total 558,044; difference shown as Other.
 - FMNB: proxy 3/17/2022: Carl D. Culp 2019: components 553,244 ≠ total 539,163; difference shown as Other.
@@ -8370,9 +7935,9 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - FBLA: proxy 3/30/2026: no compensation table recognised
 - FBK: proxy 4/6/2026: no compensation table recognised
 - FBK: proxy 4/7/2025: no compensation table recognised
-- AGM: proxy 4/13/2026: Bradford T. Nordholm 2025: components 7,417,252 ≠ total 4,025,608; difference shown as Other.
-- AGM: proxy 4/13/2026: Bradford T. Nordholm 2024: components 6,001,699 ≠ total 3,316,471; difference shown as Other.
-- AGM: proxy 4/13/2026: Bradford T. Nordholm 2023: components 10,892,266 ≠ total 5,684,472; difference shown as Other.
+- AGM: proxy 4/13/2026: Bradford T. Nordholm 2025: components 3,632,196 ≠ total 4,025,608; difference shown as Other.
+- AGM: proxy 4/13/2026: Bradford T. Nordholm 2024: components 2,908,053 ≠ total 3,316,471; difference shown as Other.
+- AGM: proxy 4/13/2026: Bradford T. Nordholm 2023: components 5,412,930 ≠ total 5,684,472; difference shown as Other.
 - AGM: proxy 4/16/2025: Bradford T. Nordholm 2024: components 2,852,458 ≠ total 3,260,876; difference shown as Other.
 - AGM: proxy 4/16/2025: Bradford T. Nordholm 2023: components 5,359,691 ≠ total 5,631,233; difference shown as Other.
 - AGM: proxy 4/16/2025: Bradford T. Nordholm 2022: components 3,286,727 ≠ total 3,532,666; difference shown as Other.
@@ -8416,36 +7981,19 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - FFR: proxy 10/20/2025: no compensation table recognised
 - FFR: proxy 9/10/2024: no compensation table recognised
 - FGC: proxy 10/31/2022: no compensation table recognised
-- FGI: proxy 4/30/2026: David Bruce 2025: components 522,923 ≠ total 28,630; difference shown as Other.
-- FGI: proxy 4/30/2026: David Bruce 2024: components 506,539 ≠ total 30,650; difference shown as Other.
-- FGI: proxy 4/30/2026: John Chen 2025: components 393,169 ≠ total 610,369; difference shown as Other.
-- FGI: proxy 4/28/2025: David Bruce 2024: components 506,539 ≠ total 30,650; difference shown as Other.
-- FGI: proxy 4/28/2025: David Bruce 2023: components 435,000 ≠ total 27,844; difference shown as Other.
-- FGI: proxy 4/28/2025: John Chen 2024: components 387,692 ≠ total 12,702; difference shown as Other.
-- FGI: proxy 4/28/2025: left out 2 row(s) that can't be right (Robert Kermelewicz 2024: salary 8,901, total 8,901; Robert Kermelewicz 2023: salary 8,571, total 8,571)
-- FGI: proxy 4/29/2024: David Bruce 2023: components 462,844 ≠ total 552,844; difference shown as Other.
-- FGI: proxy 4/29/2024: David Bruce 2022: components 498,426 ≠ total 717,126; difference shown as Other.
-- FGI: proxy 4/29/2024: John Chen 2023: components 290,000 ≠ total 350,000; difference shown as Other.
 - FDBC: proxy 3/22/2023: no compensation table recognised
 - FDBC: proxy 3/23/2022: no compensation table recognised
 - FNF: proxy 4/27/2023: Raymond R. Quirk 2020: components 9,716,868 ≠ total 9,717; difference shown as Other.
 - FNF: proxy 4/27/2023: left out 1 row(s) that can't be right (Raymond R. Quirk 2020: salary 9,717, total 9,717)
-- FIS: proxy 4/28/2026: James Kehoe 2024: components 17,399,788 ≠ total 8,699,894; difference shown as Other.
 - FIS: proxy 4/26/2024: no compensation table recognised
 - FIS: proxy 4/14/2023: no compensation table recognised
 - FIS: proxy 4/15/2022: no compensation table recognised
-- FITB: proxy 3/9/2026: Jude A. Schramm 2024: components 7,982,644 ≠ total 4,318,296; difference shown as Other.
-- FITB: proxy 3/9/2026: Jude A. Schramm 2023: components 3,972,816 ≠ total 2,265,158; difference shown as Other.
 - FITB: proxy 3/6/2023: Howard Hammond 2022: components 2,396,904 ≠ total 2,367,904; difference shown as Other.
 - FITB: proxy 3/1/2022: Timothy N. Spence 2021: components 3,466,642 ≠ total 3,572,570; difference shown as Other.
-- FIG: proxy 4/22/2026: Dylan Field 2025: components 2,447,440 ≠ total 864,358,634; difference shown as Other.
-- FIG: proxy 4/22/2026: Dylan Field 2024: components 17,913,482 ≠ total 90,683,674; difference shown as Other.
-- FIG: proxy 4/22/2026: Kris Rasmussen 2025: components 1,157,433 ≠ total 174,981,355; difference shown as Other.
-- FIGS: proxy 4/23/2026: Heather Hasson 2025: components 6,284,395 ≠ total 8,084,271; difference shown as Other.
-- FIGS: proxy 4/23/2026: left out 1 row(s) that can't be right (Heather Hasson 2023: salary 0, total 351)
+- FIG: proxy 4/22/2026: Shaunt Voskanian 2025: components 858,405 ≠ total 878,405; difference shown as Other.
+- FIGS: proxy 4/23/2026: left out 2 row(s) that can't be right (Heather Hasson 2024: salary 0, total 42; Heather Hasson 2023: salary 0, total 351)
 - FIGS: proxy 4/24/2025: left out 2 row(s) that can't be right (Heather Hasson 2024: salary 0, total 42; Heather Hasson 2023: salary 0, total 351)
 - FIGS: proxy 4/24/2024: left out 1 row(s) that can't be right (Heather Hasson 2023: salary 0, total 351)
-- FIGR: proxy 4/24/2026: Todd Stevens 2025: components 350,000 ≠ total 607,797; difference shown as Other.
 - FOA: proxy 4/26/2023: Patricia L. Cook 2022: components 6,932,334 ≠ total 4,460,742; difference shown as Other.
 - FOA: proxy 4/26/2023: Patricia L. Cook 2021: components 34,886,070 ≠ total 19,163,010; difference shown as Other.
 - FOA: proxy 4/26/2023: Graham A. Fleming 2022: components 4,609,148 ≠ total 3,109,149; difference shown as Other.
@@ -8474,9 +8022,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - FCAP: proxy 4/12/2022: Michael C. Frederick 2021: components 169,191 ≠ total 221,498; difference shown as Other.
 - FCAP: Michael C. Frederick 2023: table read total 330,317; the filing tags the CEO's total as 375,698 — corrected
 - FCNCA: proxy 3/15/2024: Lorie K. Rupp 2021: components 1,771,413 ≠ total 2,466,660; difference shown as Other.
-- FCNCA: proxy 3/13/2023: Frank B. Holding, Jr. 2022: components 0 ≠ total 8,031,975; difference shown as Other.
-- FCNCA: proxy 3/13/2023: Frank B. Holding, Jr. 2021: components 0 ≠ total 5,629,478; difference shown as Other.
-- FCNCA: proxy 3/13/2023: Craig L. Nix 2022: components 7,177,582 ≠ total 3,926,291; difference shown as Other.
 - FCBC: proxy 3/11/2026: William P. Stafford, II 2025: components 730,274 ≠ total 1,122,497; difference shown as Other.
 - FCBC: proxy 3/11/2026: William P. Stafford, II 2024: components 705,114 ≠ total 855,786; difference shown as Other.
 - FCBC: proxy 3/11/2026: William P. Stafford, II 2023: components 714,307 ≠ total 1,200,029; difference shown as Other.
@@ -8499,18 +8044,12 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - FCCO: proxy 4/8/2025: Michael C. Crapps 2023: components 764,548 ≠ total 891,500; difference shown as Other.
 - FCCO: proxy 4/8/2025: J. Ted Nissen 2024: components 729,554 ≠ total 781,494; difference shown as Other.
 - FFIN: proxy 3/17/2022: no compensation table recognised
-- THFF: proxy 3/17/2026: First Financial Corporation 2025: components 1,058,744 ≠ total 529,372; difference shown as Other.
 - THFF: proxy 3/17/2026: First Financial Corporation 2024: components 324,044 ≠ total 298,950; difference shown as Other.
-- THFF: proxy 3/17/2026: First Financial Bank 2025: components 1,197,804 ≠ total 598,902; difference shown as Other.
 - THFF: proxy 3/17/2025: First Financial Corporation 2024: components 324,044 ≠ total 298,950; difference shown as Other.
 - THFF: proxy 3/17/2025: First Financial Bank 2024: components 861,026 ≠ total 557,954; difference shown as Other.
 - THFF: proxy 3/17/2025: First Financial Bank 2023: components 1,019,714 ≠ total 534,912; difference shown as Other.
-- THFF: proxy 3/15/2024: First Financial Corporation 2022: components 798,350 ≠ total 399,175; difference shown as Other.
-- INBK: proxy 3/27/2026: Kenneth J. Lovik 2023: components 927,140 ≠ total 13,087; difference shown as Other.
+- INBK: proxy 3/27/2026: Kenneth J. Lovik 2023: components 713,257 ≠ total 940,227; difference shown as Other.
 - INBK: proxy 3/28/2023: Kenneth J. Lovik 2021: components 729,217 ≠ total 744,217; difference shown as Other.
-- FIBK: proxy 4/11/2024: Kevin P. Riley 2023: components 6,769,792 ≠ total 3,384,896; difference shown as Other.
-- FIBK: proxy 4/11/2024: Kevin P. Riley 2022: components 9,234,168 ≠ total 4,617,084; difference shown as Other.
-- FIBK: proxy 4/11/2024: Kevin P. Riley 2021: components 6,402,486 ≠ total 3,201,243; difference shown as Other.
 - FIBK: proxy 4/14/2022: no compensation table recognised
 - FKYS: proxy 4/8/2026: Elaine A. Woodland 2025: components 173,317 ≠ total 186,611; difference shown as Other.
 - FKYS: proxy 3/24/2023: Elaine A. Woodland 2021: components 407,652 ≠ total 431,551; difference shown as Other.
@@ -8522,8 +8061,12 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - FCFS: proxy 4/28/2026: Rick L. Wessel 2025: components 11,159,600 ≠ total 15,658,761; difference shown as Other.
 - FCFS: proxy 4/28/2026: Rick L. Wessel 2024: components 9,767,892 ≠ total 12,069,657; difference shown as Other.
 - FCFS: proxy 4/28/2026: Rick L. Wessel 2023: components 8,337,930 ≠ total 12,256,895; difference shown as Other.
-- FCFS: proxy 4/25/2025: no compensation table recognised
-- FCFS: proxy 4/26/2024: no compensation table recognised
+- FCFS: proxy 4/25/2025: Rick L. Wessel 2024: components 9,767,892 ≠ total 12,069,657; difference shown as Other.
+- FCFS: proxy 4/25/2025: Rick L. Wessel 2023: components 8,337,930 ≠ total 12,256,895; difference shown as Other.
+- FCFS: proxy 4/25/2025: Rick L. Wessel 2022: components 6,413,937 ≠ total 9,836,835; difference shown as Other.
+- FCFS: proxy 4/26/2024: Rick L. Wessel 2023: components 8,337,930 ≠ total 12,256,895; difference shown as Other.
+- FCFS: proxy 4/26/2024: Rick L. Wessel 2022: components 6,413,937 ≠ total 9,836,835; difference shown as Other.
+- FCFS: proxy 4/26/2024: Rick L. Wessel 2021: components 4,664,154 ≠ total 7,175,467; difference shown as Other.
 - FCFS: proxy 4/28/2023: Rick L. Wessel 2022: components 6,413,937 ≠ total 9,836,835; difference shown as Other.
 - FCFS: proxy 4/28/2023: Rick L. Wessel 2021: components 4,664,154 ≠ total 7,175,467; difference shown as Other.
 - FCFS: proxy 4/28/2023: T. Brent Stuart 2022: components 2,565,152 ≠ total 3,997,403; difference shown as Other.
@@ -8532,12 +8075,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - FCFS: proxy 4/29/2022: T. Brent Stuart 2021: components 1,942,414 ≠ total 2,971,529; difference shown as Other.
 - NOTE: proxy 4/16/2025: Timothy Hwang 2024: components 590,885 ≠ total 607,625; difference shown as Other.
 - FISV: Frank J. Bisignano 2022: table read total 17,822,560; the filing tags the CEO's total as 17,882,560 — corrected
-- FIVE: proxy 5/2/2024: Joel D. Anderson 2023: components 1,250,000 ≠ total 10,185,354; difference shown as Other.
-- FIVE: proxy 5/2/2024: Joel D. Anderson 2022: components 1,211,538 ≠ total 7,026,551; difference shown as Other.
-- FIVE: proxy 5/2/2024: Joel D. Anderson 2021: components 1,000,000 ≠ total 9,047,922; difference shown as Other.
-- FIVE: proxy 5/3/2023: Joel D. Anderson 2022: components 1,211,538 ≠ total 7,026,551; difference shown as Other.
-- FIVE: proxy 5/3/2023: Joel D. Anderson 2021: components 1,000,000 ≠ total 9,047,922; difference shown as Other.
-- FIVE: proxy 5/3/2023: Kenneth R. Bull 2022: components 654,615 ≠ total 1,788,729; difference shown as Other.
 - FIVE: proxy 5/5/2022: Judy Werthauser 2019: components 2,159,077 ≠ total 2,659,077; difference shown as Other.
 - BDL: proxy 1/23/2026: James G. Flanigan 2025: components 1,509,000 ≠ total 1,574,000; difference shown as Other.
 - BDL: proxy 1/23/2026: James G. Flanigan 2024: components 1,226,000 ≠ total 1,297,000; difference shown as Other.
@@ -8550,21 +8087,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - BDL: proxy 1/28/2022: James G. Flanigan 2021: components 2,796,000 ≠ total 2,865,000; difference shown as Other.
 - BDL: proxy 1/28/2022: Christopher O'Neil 2021: components 263,000 ≠ total 260,000; difference shown as Other.
 - FLZH: proxy 5/14/2026: no compensation table recognised
-- FLEX: proxy 10/5/2026: Revathi Advaithi 2026: components 5,944,790 ≠ total 44,391,138; difference shown as Other.
-- FLEX: proxy 10/5/2026: Kevin Krumm 2026: components 2,780,652 ≠ total 5,879,939; difference shown as Other.
-- FLEX: proxy 10/5/2026: Hooi Tan 2026: components 2,382,075 ≠ total 5,481,362; difference shown as Other.
-- FLEX: proxy 6/24/2026: Revathi Advaithi 2026: components 5,944,790 ≠ total 44,391,138; difference shown as Other.
-- FLEX: proxy 6/24/2026: Revathi Advaithi 2025: components 5,069,062 ≠ total 16,422,136; difference shown as Other.
-- FLEX: proxy 6/24/2026: Revathi Advaithi 2024: components 3,736,109 ≠ total 15,118,250; difference shown as Other.
-- FLEX: proxy 6/24/2025: Revathi Advaithi 2025: components 5,069,062 ≠ total 16,422,136; difference shown as Other.
-- FLEX: proxy 6/24/2025: Revathi Advaithi 2024: components 3,736,109 ≠ total 15,118,250; difference shown as Other.
-- FLEX: proxy 6/24/2025: Revathi Advaithi 2023: components 4,577,192 ≠ total 15,597,911; difference shown as Other.
-- FLEX: proxy 6/25/2024: Revathi Advaithi 2024: components 3,728,956 ≠ total 15,111,097; difference shown as Other.
-- FLEX: proxy 6/25/2024: Revathi Advaithi 2023: components 4,577,192 ≠ total 15,597,911; difference shown as Other.
-- FLEX: proxy 6/25/2024: Revathi Advaithi 2022: components 3,891,475 ≠ total 14,375,624; difference shown as Other.
-- FLEX: proxy 6/21/2023: Revathi Advaithi 2023: components 4,577,192 ≠ total 15,597,911; difference shown as Other.
-- FLEX: proxy 6/21/2023: Revathi Advaithi 2022: components 3,891,475 ≠ total 14,375,624; difference shown as Other.
-- FLEX: proxy 6/21/2023: Revathi Advaithi 2021: components 2,926,896 ≠ total 11,897,879; difference shown as Other.
 - FSI: proxy 9/30/2025: Daniel B. O'Brien 2023: components 1,445,368 ≠ total 125,368; difference shown as Other.
 - FSI: proxy 12/2/2024: Daniel B. O'Brien 2023: components 1,445,368 ≠ total 125,368; difference shown as Other.
 - FTK: proxy 5/29/2025: no compensation table recognised
@@ -8600,8 +8122,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - FORR: proxy 3/28/2023: George F. Colony 2021: components 629,768 ≠ total 1,552,268; difference shown as Other.
 - FORR: proxy 3/28/2023: L. Christian Finn 2022: components 931,381 ≠ total 1,077,117; difference shown as Other.
 - FTV: James A. Lico 2023: table read total 17,809,164; the filing tags the CEO's total as 17,659,164 — corrected
-- FTRE: proxy 4/27/2026: Anshul Thakral 2025: components 23,168,966 ≠ total 11,584,483; difference shown as Other.
-- FTRE: proxy 4/27/2026: Jill McConnell 2025: components 2,498,752 ≠ total 1,680,873; difference shown as Other.
 - FTRE: Thomas Pike 2025: table read total 7,791,722; the filing tags the CEO's total as 7,984,877 — corrected
 - FTRE: Thomas Pike 2024: table read total 1,119,906; the filing tags the CEO's total as 1,713,906 — corrected
 - FBIO: proxy 8/25/2023: no compensation table recognised
@@ -8621,12 +8141,9 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - FOSL: proxy 4/12/2023: Jeffrey N. Boyer 2020: components 1,681,250 ≠ total 1,701,574; difference shown as Other.
 - FOSL: proxy 4/7/2022: no compensation table recognised
 - FSTR: proxy 4/11/2025: Gregory W. Lippard 2023: components 511,487 ≠ total 843,704; difference shown as Other.
-- FOXF: proxy 3/25/2026: Michael C. Dennison 2025: components 6,947,275 ≠ total 8,234,801; difference shown as Other.
-- FOXF: proxy 3/25/2026: Michael C. Dennison 2024: components 6,256,307 ≠ total 7,506,321; difference shown as Other.
-- FOXF: proxy 3/25/2026: Michael C. Dennison 2023: components 11,093,368 ≠ total 6,033,703; difference shown as Other.
-- FOXF: proxy 3/26/2025: Michael C. Dennison 2024: components 4,849,548 ≠ total 7,506,321; difference shown as Other.
-- FOXF: proxy 3/26/2025: Michael C. Dennison 2023: components 3,474,053 ≠ total 6,033,703; difference shown as Other.
-- FOXF: proxy 3/26/2025: Michael C. Dennison 2022: components 12,193,672 ≠ total 7,701,102; difference shown as Other.
+- FOXF: proxy 3/26/2025: Michael C. Dennison 2024: components 6,256,307 ≠ total 7,506,321; difference shown as Other.
+- FOXF: proxy 3/26/2025: Dennis C. Schemm 2024: components 1,868,741 ≠ total 2,468,752; difference shown as Other.
+- FOXF: proxy 3/26/2025: Brendan R. Enick 2024: components 781,121 ≠ total 1,131,166; difference shown as Other.
 - FOXO: proxy 1/6/2025: no compensation table recognised
 - FOXO: proxy 11/15/2024: no compensation table recognised
 - FOXO: proxy 8/26/2022: no compensation table recognised
@@ -8653,15 +8170,11 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - FRAF: proxy 3/16/2022: Timothy G. Henry 2021: components 482,562 ≠ total 701,729; difference shown as Other.
 - FRAF: proxy 3/16/2022: Timothy G. Henry 2020: components 498,800 ≠ total 607,328; difference shown as Other.
 - FRAF: proxy 3/16/2022: Mark R. Hollar 2021: components 268,402 ≠ total 344,468; difference shown as Other.
-- FRHC: proxy 7/29/2026: Askar Tashtitov 2026: components 4,500,000 ≠ total 5,036,592; difference shown as Other.
 - FRHC: proxy 7/29/2022: Evgeny Ler 2022: components 1,288,308 ≠ total 1,228,307; difference shown as Other.
 - FRNM: proxy 5/14/2026: no compensation table recognised
 - FCX: proxy 4/25/2025: Kathleen L. Quirk 2024: components 13,112,869 ≠ total 13,286,084; difference shown as Other.
 - FRPT: proxy 4/27/2026: Todd Cunfer 2023: components 1,620,727 ≠ total 1,450,283; difference shown as Other.
 - FRPT: proxy 4/30/2025: Todd Cunfer 2023: components 1,620,727 ≠ total 1,450,283; difference shown as Other.
-- FRSH: proxy 4/9/2026: Dennis Woodside 2025: components 14,934,783 ≠ total 15,623,481; difference shown as Other.
-- FRSH: proxy 4/9/2026: Tyler Sloat 2025: components 6,466,570 ≠ total 6,904,654; difference shown as Other.
-- FRSH: proxy 4/9/2026: Mika Yamamoto 2025: components 5,301,587 ≠ total 5,759,237; difference shown as Other.
 - FIP: proxy 4/12/2024: Scott Christopher 2023: components 1,160,310 ≠ total 1,060,310; difference shown as Other.
 - FTCI: proxy 7/25/2025: no compensation table recognised
 - FTCI: proxy 10/11/2024: no compensation table recognised
@@ -8670,8 +8183,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - FCN: proxy 4/24/2023: no compensation table recognised
 - FCN: proxy 4/15/2022: no compensation table recognised
 - FUBO: proxy 6/16/2026: no compensation table recognised
-- FUBO: proxy 4/29/2025: Edgar Bronfman Jr. 2023: components 193,994 ≠ total 96,997; difference shown as Other.
-- FUBO: proxy 4/26/2024: Edgar Bronfman Jr. 2023: components 193,994 ≠ total 96,997; difference shown as Other.
 - FTEK: proxy 4/13/2026: Ellen T. Albrecht. 2024: components 345,720 ≠ total 369,548; difference shown as Other.
 - FTEK: proxy 4/21/2025: Ellen T. Albrecht. 2024: components 345,720 ≠ total 369,548; difference shown as Other.
 - FCEL: proxy 2/18/2026: Jason Few 2025: components 2,002,416 ≠ total 2,752,725; difference shown as Other.
@@ -8686,7 +8197,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - FCEL: proxy 2/16/2024: Jason Few 2021: components 3,153,475 ≠ total 3,585,248; difference shown as Other.
 - FCEL: proxy 8/22/2023: no compensation table recognised
 - MEHA: proxy 4/27/2026: no compensation table recognised
-- FNKO: proxy 4/24/2024: Brian Mariotti 2023: components 3,702,644 ≠ total 2,247,043; difference shown as Other.
 - FTFT: proxy 10/19/2026: no compensation table recognised
 - FTFT: proxy 10/20/2025: no compensation table recognised
 - FTFT: proxy 8/8/2025: no compensation table recognised
@@ -8711,29 +8221,20 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - GLXZ: proxy 5/5/2023: no compensation table recognised
 - GLXZ: proxy 1/4/2021: no compensation table recognised
 - GAME: proxy 7/15/2026: no compensation table recognised
-- GLPI: proxy 4/24/2026: Peter M. Carlino 2025: components 16,419,470 ≠ total 14,054,918; difference shown as Other.
-- GLPI: proxy 4/24/2026: Peter M. Carlino 2024: components 17,506,759 ≠ total 14,853,214; difference shown as Other.
-- GLPI: proxy 4/24/2026: Peter M. Carlino 2023: components 18,303,050 ≠ total 15,947,667; difference shown as Other.
+- GLPI: proxy 4/24/2026: Peter M. Carlino 2025: components 5,454,018 ≠ total 14,054,918; difference shown as Other.
+- GLPI: proxy 4/24/2026: Peter M. Carlino 2024: components 5,818,364 ≠ total 14,853,214; difference shown as Other.
+- GLPI: proxy 4/24/2026: Peter M. Carlino 2023: components 5,972,317 ≠ total 15,947,667; difference shown as Other.
 - GAP: proxy 3/30/2022: left out 3 row(s) that can't be right (Gap Inc. 2021: salary 1,100,000, total 7,566,267; Gap Inc. 2020: salary 1,024,808, total 12,112,062; Gap Inc. 2019: salary 1,025,000, total 4,955,102)
 - GTES: proxy 5/27/2026: no compensation table recognised
-- GTES: proxy 4/20/2026: Ivo Jurek 2025: components 2,972,832 ≠ total 9,911,358; difference shown as Other.
-- GTES: proxy 4/20/2026: Ivo Jurek 2024: components 3,685,695 ≠ total 9,962,639; difference shown as Other.
-- GTES: proxy 4/20/2026: Ivo Jurek 2023: components 2,603,530 ≠ total 9,711,014; difference shown as Other.
-- GTES: proxy 4/17/2025: Ivo Jurek 2024: components 3,685,695 ≠ total 9,962,640; difference shown as Other.
-- GTES: proxy 4/17/2025: Ivo Jurek 2023: components 1,402,056 ≠ total 9,711,014; difference shown as Other.
-- GTES: proxy 4/17/2025: Ivo Jurek 2022: components 255,667 ≠ total 14,402,390; difference shown as Other.
-- GTES: proxy 4/26/2024: Ivo Jurek 2023: components 1,402,056 ≠ total 9,711,014; difference shown as Other.
-- GTES: proxy 4/26/2024: Ivo Jurek 2022: components 1,346,501 ≠ total 14,402,390; difference shown as Other.
-- GTES: proxy 4/26/2024: Ivo Jurek 2021: components 1,457,726 ≠ total 8,772,299; difference shown as Other.
-- GATX: proxy 3/13/2026: Robert C. Lyons 2025: components 12,214,796 ≠ total 8,178,380; difference shown as Other.
-- GATX: proxy 3/13/2026: Robert C. Lyons 2024: components 11,044,109 ≠ total 6,846,635; difference shown as Other.
-- GATX: proxy 3/13/2026: Robert C. Lyons 2023: components 9,862,289 ≠ total 6,472,498; difference shown as Other.
-- GATX: proxy 3/14/2025: Robert C. Lyons 2024: components 11,044,109 ≠ total 6,846,635; difference shown as Other.
-- GATX: proxy 3/14/2025: Robert C. Lyons 2023: components 9,862,289 ≠ total 6,472,498; difference shown as Other.
-- GATX: proxy 3/14/2025: Robert C. Lyons 2022: components 8,399,030 ≠ total 4,559,380; difference shown as Other.
-- GATX: proxy 3/15/2024: Robert C. Lyons 2023: components 9,862,289 ≠ total 6,472,498; difference shown as Other.
-- GATX: proxy 3/15/2024: Robert C. Lyons 2022: components 8,399,030 ≠ total 4,559,380; difference shown as Other.
-- GATX: proxy 3/15/2024: Robert C. Lyons 2021: components 3,667,185 ≠ total 2,218,367; difference shown as Other.
+- GATX: proxy 3/13/2026: Robert C. Lyons 2025: components 5,601,352 ≠ total 8,178,380; difference shown as Other.
+- GATX: proxy 3/13/2026: Robert C. Lyons 2024: components 5,032,554 ≠ total 6,846,635; difference shown as Other.
+- GATX: proxy 3/13/2026: Robert C. Lyons 2023: components 4,471,637 ≠ total 6,472,498; difference shown as Other.
+- GATX: proxy 3/14/2025: Robert C. Lyons 2024: components 5,032,554 ≠ total 6,846,635; difference shown as Other.
+- GATX: proxy 3/14/2025: Robert C. Lyons 2023: components 4,471,637 ≠ total 6,472,498; difference shown as Other.
+- GATX: proxy 3/14/2025: Robert C. Lyons 2022: components 3,839,650 ≠ total 4,559,380; difference shown as Other.
+- GATX: proxy 3/15/2024: Robert C. Lyons 2023: components 4,471,637 ≠ total 6,472,498; difference shown as Other.
+- GATX: proxy 3/15/2024: Robert C. Lyons 2022: components 3,839,650 ≠ total 4,559,380; difference shown as Other.
+- GATX: proxy 3/15/2024: Robert C. Lyons 2021: components 1,588,485 ≠ total 2,218,367; difference shown as Other.
 - GXAI: proxy 6/30/2025: Steven Shorr 2023: components 118,407 ≠ total 1,118,407; difference shown as Other.
 - GXAI: proxy 1/23/2024: no compensation table recognised
 - GCTS: proxy 10/13/2023: no compensation table recognised
@@ -8744,16 +8245,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - GEMI: proxy 4/30/2026: Marshall Beard 2024: components 1,217,461 ≠ total 953,661; difference shown as Other.
 - GNK: proxy 4/2/2021: Arthur L. Regan 2020: components 602,808 ≠ total 609,808; difference shown as Other.
 - GNK: John C. Wobensmith 2020: table read total 2,184,845; the filing tags the CEO's total as 2,171,564 — corrected
-- GENC: proxy 1/28/2026: Eric Mellen 2025: components 350,000 ≠ total 357,398; difference shown as Other.
-- GENC: proxy 1/28/2026: Eric Mellen 2024: components 350,000 ≠ total 358,070; difference shown as Other.
-- GENC: proxy 1/28/2026: Eric Mellen 2023: components 350,000 ≠ total 358,594; difference shown as Other.
-- GENC: proxy 8/12/2025: Eric Mellen 2024: components 350,000 ≠ total 358,070; difference shown as Other.
-- GENC: proxy 8/12/2025: Eric Mellen 2023: components 325,000 ≠ total 333,594; difference shown as Other.
-- GENC: proxy 8/12/2025: EJ Elliott 2024: components 600,000 ≠ total 607,000; difference shown as Other.
-- GENC: proxy 1/29/2024: Marc Elliott 2022: components 1,097,685 ≠ total 1,109,171; difference shown as Other.
-- GENC: proxy 1/29/2024: Eric Mellen 2023: components 325,000 ≠ total 333,594; difference shown as Other.
-- GENC: proxy 1/29/2024: Eric Mellen 2022: components 250,000 ≠ total 256,618; difference shown as Other.
-- WGS: proxy 4/30/2026: Bryan Dechairo 2025: components 7,089,750 ≠ total 3,582,375; difference shown as Other.
 - GNLX: proxy 4/29/2026: Thomas D. Zindrick 2024: components 1,578,376 ≠ total 1,578; difference shown as Other.
 - GNLX: proxy 4/29/2026: left out 1 row(s) that can't be right (Thomas D. Zindrick 2024: salary 1,578, total 1,578)
 - GNLX: proxy 6/14/2024: Thomas Zindrick 2022: components 500,000 ≠ total 516,893; difference shown as Other.
@@ -8770,11 +8261,8 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - GNPX: proxy 11/3/2023: no compensation table recognised
 - THRM: proxy 3/27/2025: no compensation table recognised
 - THRM: proxy 4/6/2023: Hui (Helen) Xu 2022: components 1,664,523 ≠ total 1,644,523; difference shown as Other.
-- GNW: proxy 4/8/2024: Brian K. Haendiges 2021: components 3,482,654 ≠ total 2,682,654; difference shown as Other.
 - GNW: proxy 11/1/2018: no compensation table recognised
 - GEO: proxy 3/22/2024: George C. Zoley 2021: components 12,402,712 ≠ total 11,270,248; difference shown as Other.
-- GEO: proxy 3/22/2024: Jose Gordo 2022: components 9,000,546 ≠ total 4,531,272; difference shown as Other.
-- GEO: proxy 3/22/2024: Jose Gordo 2021: components 3,078,945 ≠ total 1,601,207; difference shown as Other.
 - GEO: proxy 3/17/2023: George C. Zoley 2021: components 12,402,712 ≠ total 11,270,248; difference shown as Other.
 - GEO: proxy 3/17/2023: George C. Zoley 2020: components 8,821,560 ≠ total 2,041,894; difference shown as Other.
 - GEO: proxy 3/17/2022: George C. Zoley 2021: components 12,402,712 ≠ total 11,270,248; difference shown as Other.
@@ -8793,12 +8281,8 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - GERN: John A. Scarlett 2023: table read total 4,924,092; the filing tags the CEO's total as 4,950,424 — corrected
 - GEVO: proxy 4/9/2026: Patrick R. Gruber 2024: components 3,164,438 ≠ total 3,103,849; difference shown as Other.
 - GEVO: proxy 4/9/2025: Patrick R. Gruber 2024: components 3,164,438 ≠ total 3,103,849; difference shown as Other.
-- ROCK: proxy 4/1/2022: William T. Bosway 2021: components 8,007,694 ≠ total 23,078; difference shown as Other.
-- ROCK: proxy 4/1/2022: William T. Bosway 2020: components 8,933,394 ≠ total 23,242; difference shown as Other.
-- ROCK: proxy 4/1/2022: William T. Bosway 2019: components 9,861,293 ≠ total 521,327; difference shown as Other.
 - GIFT: proxy 10/20/2026: no compensation table recognised
 - GIFT: proxy 9/2/2025: no compensation table recognised
-- GCT: proxy 4/30/2026: Erica Xiaoyang Wei 2025: components 470,142 ≠ total 665,142; difference shown as Other.
 - DNA: proxy 7/5/2024: no compensation table recognised
 - GTLB: proxy 5/15/2023: no compensation table recognised
 - GTLB: Sytse Sijbrandij 2024: the filing tags the CEO's total as 3,600, far from the table's 23,538,462; kept the table figure
@@ -8818,9 +8302,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - GBLI: proxy 4/28/2023: no compensation table recognised
 - GBLI: proxy 4/29/2022: no compensation table recognised
 - GIC: proxy 4/23/2025: Claudia Hughes 2024: components 961,201 ≠ total 1,428,590; difference shown as Other.
-- GIC: proxy 4/24/2024: Richard B. Leeds 2023: components 1,930,000 ≠ total 980,000; difference shown as Other.
-- GIC: proxy 4/24/2024: Richard B. Leeds 2022: components 1,930,000 ≠ total 980,000; difference shown as Other.
-- GIC: proxy 4/24/2024: Richard B. Leeds 2021: components 1,930,000 ≠ total 980,000; difference shown as Other.
 - GIC: proxy 4/27/2022: Thomas Clark 2021: components 924,900 ≠ total 912,900; difference shown as Other.
 - GPN: proxy 3/17/2026: no compensation table recognised
 - SELF: proxy 4/29/2026: no compensation table recognised
@@ -8835,9 +8316,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - GS: David Solomon 2022: table read total 32,165,331; the filing tags the CEO's total as 31,609,420 — corrected
 - GTIM: proxy 1/12/2024: Matthew Karnes 2023: components 163,383 ≠ total 173,383; difference shown as Other.
 - GT: MARK W. STEWART 2024: table read total 25,789,964; the filing tags the CEO's total as 25,706,039 — corrected
-- GPRO: proxy 4/22/2025: Dean Jahnke 2024: components 1,673,248 ≠ total 908,463; difference shown as Other.
-- GRC: proxy 3/25/2024: James C. Kerr 2023: components 1,012,984 ≠ total 1,045,015; difference shown as Other.
-- GRC: proxy 3/25/2024: Brigette A. Burnell 2023: components 903,194 ≠ total 928,681; difference shown as Other.
 - GOSS: proxy 9/16/2026: no compensation table recognised
 - GOVB: proxy 1/7/2026: Charles C. Van Vleet, Jr. 2025: components 187,223 ≠ total 206,327; difference shown as Other.
 - GOVB: proxy 1/2/2025: Kimberly A. Adams 2024: components 128,699 ≠ total 215,722; difference shown as Other.
@@ -8852,24 +8330,10 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - GHM: James R. Lines 2021: table read total 1,893,309; the filing tags the CEO's total as 1,064,678 — corrected
 - GRAL: proxy 4/15/2025: no compensation table recognised
 - GTE: Gary S. Guidry 2024: table read total 2,970,393; the filing tags the CEO's total as 3,017,224 — corrected
-- GVA: proxy 4/23/2026: Kyle T. Larkin 2025: components 1,000,000 ≠ total 9,861,425; difference shown as Other.
-- GVA: proxy 4/23/2026: Kyle T. Larkin 2024: components 975,000 ≠ total 7,726,356; difference shown as Other.
-- GVA: proxy 4/23/2026: Kyle T. Larkin 2023: components 925,000 ≠ total 4,224,356; difference shown as Other.
-- GVA: proxy 4/24/2025: Kyle T. Larkin 2024: components 975,000 ≠ total 7,726,356; difference shown as Other.
-- GVA: proxy 4/24/2025: Kyle T. Larkin 2023: components 925,000 ≠ total 4,224,356; difference shown as Other.
-- GVA: proxy 4/24/2025: Kyle T. Larkin 2022: components 900,000 ≠ total 2,122,477; difference shown as Other.
-- GVA: proxy 4/25/2024: Kyle T. Larkin 2023: components 925,000 ≠ total 4,224,356; difference shown as Other.
-- GVA: proxy 4/25/2024: Kyle T. Larkin 2022: components 900,000 ≠ total 2,122,477; difference shown as Other.
-- GVA: proxy 4/25/2024: Kyle T. Larkin 2021: components 854,615 ≠ total 2,363,579; difference shown as Other.
 - GRNT: proxy 6/25/2026: no compensation table recognised
-- GPK: proxy 4/8/2024: Michael P. Doss 2021: components 13,723,138 ≠ total 7,309,269; difference shown as Other.
-- GPK: proxy 4/8/2024: Stephen R. Scherger 2023: components 7,530,215 ≠ total 3,765,107; difference shown as Other.
-- GPK: proxy 4/8/2024: Stephen R. Scherger 2022: components 5,621,111 ≠ total 3,706,619; difference shown as Other.
-- GDOT: proxy 4/11/2025: Teresa Watkins 2022: components 1,192,603 ≠ total 844,562; difference shown as Other.
 - GPRE: Todd Becker 2024: table read total 5,676,017; the filing tags the CEO's total as 5,988,846 — corrected
 - GPRE: Todd Becker 2023: table read total 5,583,187; the filing tags the CEO's total as 5,836,449 — corrected
 - GTBIF: proxy 4/27/2026: no compensation table recognised
-- GBX: proxy 11/17/2025: MICHAEL J. DONFRIS 2025: components 632,025 ≠ total 2,886,867; difference shown as Other.
 - GCBC: proxy 9/25/2026: no compensation table recognised
 - GCBC: proxy 9/19/2025: no compensation table recognised
 - GCBC: proxy 9/20/2024: no compensation table recognised
@@ -8883,8 +8347,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - GWAV: Danny Meeks 2024: table read total 2,305,995; the filing tags the CEO's total as 2,150,000 — corrected
 - GEF: proxy 1/14/2022: Peter G. Watson 2019: components 7,974,525 ≠ total 10,187,093; difference shown as Other.
 - GHI: proxy 4/30/2025: no compensation table recognised
-- GRI: proxy 9/28/2026: W. Marc Hertz 2025: components 1,621,329 ≠ total 1,027,220; difference shown as Other.
-- GRI: proxy 9/28/2026: W. Marc Hertz 2024: components 458,851 ≠ total 617,224; difference shown as Other.
 - GRI: proxy 12/29/2025: no compensation table recognised
 - GRI: proxy 1/17/2025: no compensation table recognised
 - GRDX: proxy 11/13/2023: no compensation table recognised
@@ -8893,7 +8355,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - GRDX: proxy 5/15/2023: James Pennington 2022: components 227,885 ≠ total 212,885; difference shown as Other.
 - GRDX: proxy 12/16/2022: no compensation table recognised
 - GRND: proxy 4/28/2023: Austin “AJ” Balance 2022: components 1,361,332 ≠ total 401,959; difference shown as Other.
-- GRWG: proxy 4/26/2024: Monty Lamirato 2021: components 4,467 ≠ total 129,114; difference shown as Other.
 - GH: proxy 4/28/2026: no compensation table recognised
 - GH: proxy 4/29/2025: no compensation table recognised
 - GUER: proxy 4/9/2024: John Berg 2023: components 496,275 ≠ total 496; difference shown as Other.
@@ -8912,9 +8373,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - HGTY: proxy 4/27/2022: no compensation table recognised
 - HNRG: proxy 4/17/2025: Lawrence D. Martin 2024: components 1,240,658 ≠ total 981,492; difference shown as Other.
 - HNRG: proxy 4/26/2022: Brent K. Bilsland 2019: components 680,454 ≠ total 68,045; difference shown as Other.
-- HALO: proxy 3/23/2026: Michael J. LaBarre 2023: components 6,487,882 ≠ total 3,243,941; difference shown as Other.
-- HALO: proxy 3/18/2025: Michael J. LaBarre 2022: components 5,726,560 ≠ total 3,123,280; difference shown as Other.
-- HALO: proxy 3/15/2024: Michael J. LaBarre 2021: components 4,065,200 ≠ total 2,279,600; difference shown as Other.
 - HWC: proxy 3/15/2022: no compensation table recognised
 - HAFC: proxy 4/15/2026: Bonita I. Lee 2025: components 1,679,949 ≠ total 2,558,296; difference shown as Other.
 - HAFC: proxy 4/15/2026: Bonita I. Lee 2024: components 1,664,409 ≠ total 2,268,302; difference shown as Other.
@@ -8925,9 +8383,7 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - HNVR: proxy 4/23/2026: Michael P. Puorro 2024: components 1,131,468 ≠ total 1,301,062; difference shown as Other.
 - HNVR: proxy 4/23/2026: Michael P. Puorro 2023: components 1,140,445 ≠ total 1,065,049; difference shown as Other.
 - HNVR: proxy 4/23/2026: McClelland Wilcox 2024: components 821,724 ≠ total 929,053; difference shown as Other.
-- HNVR: proxy 1/27/2023: no compensation table recognised
 - HLIT: proxy 4/30/2025: Ian Graham 2022: components 1,508,218 ≠ total 1,389,552; difference shown as Other.
-- HHS: proxy 4/9/2026: Kirk Davis 2024: components 693,750 ≠ total 706,950; difference shown as Other.
 - HHS: proxy 4/25/2022: Andrew B. Benett 2021: components 244,231 ≠ total 580,208; difference shown as Other.
 - HHS: proxy 4/25/2022: Andrew B. Benett 2020: components 972,500 ≠ total 1,092,500; difference shown as Other.
 - HHS: Kirk Davis 2024: table read total 706,950; the filing tags the CEO's total as 1,031,938 — corrected
@@ -8960,15 +8416,11 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - HCWB: proxy 4/28/2025: Rebecca Byam 2023: components 300,300 ≠ total 330,300; difference shown as Other.
 - HCWB: proxy 2/21/2025: no compensation table recognised
 - HCAT: proxy 6/3/2026: Jason Alger 2023: components 769,615 ≠ total 823,615; difference shown as Other.
-- HCSG: proxy 4/15/2026: no compensation table recognised
-- HCSG: proxy 4/14/2025: no compensation table recognised
-- HCSG: proxy 4/26/2024: no compensation table recognised
 - HCTI: proxy 10/13/2026: no compensation table recognised
 - HCTI: proxy 6/26/2026: no compensation table recognised
 - HCTI: proxy 1/20/2026: no compensation table recognised
 - HCTI: proxy 11/17/2025: no compensation table recognised
 - HCTI: proxy 10/15/2025: no compensation table recognised
-- HQY: proxy 5/17/2024: Tyson Murdock 2022: components 5,409,078 ≠ total 2,704,539; difference shown as Other.
 - HSTM: proxy 4/11/2024: Robert A. Frist, Jr. 2023: components 537,109 ≠ total 727,109; difference shown as Other.
 - HSTM: proxy 4/11/2024: Robert A. Frist, Jr. 2022: components 589,813 ≠ total 749,901; difference shown as Other.
 - HSTM: proxy 4/11/2024: Robert A. Frist, Jr. 2021: components 495,950 ≠ total 641,950; difference shown as Other.
@@ -8982,23 +8434,11 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - HSCS: proxy 3/17/2026: no compensation table recognised
 - HSCS: proxy 9/18/2024: no compensation table recognised
 - HSCS: proxy 12/8/2023: no compensation table recognised
-- HLIO: proxy 4/25/2024: Josef Matosevic 2023: components 950,000 ≠ total 5,715,278; difference shown as Other.
-- HLIO: proxy 4/25/2024: Josef Matosevic 2022: components 900,000 ≠ total 6,544,281; difference shown as Other.
-- HLIO: proxy 4/25/2024: Sean Bagan 2023: components 796,575 ≠ total 834,571; difference shown as Other.
 - HP: proxy 1/18/2023: no compensation table recognised
 - HSIC: proxy 4/8/2026: Stanley M. Bergman 2025: components 15,052,817 ≠ total 3,367,196; difference shown as Other.
 - HSIC: proxy 4/9/2025: no compensation table recognised
 - HSIC: proxy 4/6/2022: no compensation table recognised
 - HSIC: Stanley M. Bergman 2025: the filing tags the CEO's total as 12,013,915, far from the table's 3,367,196; kept the table figure
-- HRI: proxy 3/27/2026: Lawrence H. Silber 2025: components 6,805,126 ≠ total 8,289,126; difference shown as Other.
-- HRI: proxy 3/27/2026: Lawrence H. Silber 2024: components 5,448,492 ≠ total 6,921,392; difference shown as Other.
-- HRI: proxy 3/27/2026: Lawrence H. Silber 2023: components 3,846,664 ≠ total 6,117,875; difference shown as Other.
-- HRI: proxy 3/28/2025: Lawrence H. Silber 2024: components 5,448,492 ≠ total 6,921,392; difference shown as Other.
-- HRI: proxy 3/28/2025: Lawrence H. Silber 2023: components 4,813,299 ≠ total 6,117,875; difference shown as Other.
-- HRI: proxy 3/28/2025: Lawrence H. Silber 2022: components 3,340,873 ≠ total 6,321,515; difference shown as Other.
-- HRI: proxy 3/29/2024: Lawrence H. Silber 2023: components 4,813,299 ≠ total 6,117,875; difference shown as Other.
-- HRI: proxy 3/29/2024: Lawrence H. Silber 2022: components 4,312,508 ≠ total 6,321,515; difference shown as Other.
-- HRI: proxy 3/29/2024: Lawrence H. Silber 2021: components 2,793,993 ≠ total 5,630,292; difference shown as Other.
 - HRTX: proxy 9/19/2025: no compensation table recognised
 - HSY: proxy 3/26/2024: no compensation table recognised
 - HSY: proxy 4/5/2023: no compensation table recognised
@@ -9038,44 +8478,26 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - HTB: proxy 4/7/2026: no compensation table recognised
 - HTB: proxy 4/8/2025: no compensation table recognised
 - HTB: proxy 4/8/2024: no compensation table recognised
-- HON: proxy 4/6/2023: Darius Adamczyk 2022: components 33,468,830 ≠ total 25,437,598; difference shown as Other.
-- HON: proxy 4/6/2023: Darius Adamczyk 2021: components 32,179,926 ≠ total 26,100,120; difference shown as Other.
-- HON: proxy 4/6/2023: Darius Adamczyk 2020: components 28,048,043 ≠ total 19,075,281; difference shown as Other.
 - HOFT: proxy 5/6/2022: Paul A. Huckfeldt 2022: components 563,477 ≠ total 541,297; difference shown as Other.
 - HOFT: proxy 5/6/2022: Anne J. Smith 2022: components 544,520 ≠ total 538,254; difference shown as Other.
-- HMN: proxy 4/2/2025: Bret A. Conklin 2023: components 2,129,465 ≠ total 1,424,465; difference shown as Other.
-- HMN: proxy 4/9/2024: Bret A. Conklin 2023: components 2,129,465 ≠ total 1,424,465; difference shown as Other.
 - HMN: Marita Zuraitis 2023: table read total 6,135,530; the filing tags the CEO's total as 5,081,705 — corrected
-- HBNC: proxy 3/20/2026: Thomas M. Prame 2025: components 3,331,167 ≠ total 1,965,115; difference shown as Other.
-- HBNC: proxy 3/20/2026: Thomas M. Prame 2024: components 1,235,847 ≠ total 1,640,847; difference shown as Other.
-- HBNC: proxy 3/20/2026: Thomas M. Prame 2023: components 352,517 ≠ total 1,110,056; difference shown as Other.
-- HBNC: proxy 3/17/2025: Thomas M. Prame 2024: components 2,878,718 ≠ total 1,640,847; difference shown as Other.
-- HBNC: proxy 3/17/2025: Thomas M. Prame 2023: components 933,286 ≠ total 1,110,056; difference shown as Other.
-- HBNC: proxy 3/17/2025: Kathie A. DeRuiter 2024: components 1,159,527 ≠ total 623,842; difference shown as Other.
-- HBNC: proxy 3/18/2024: Craig M. Dwight 2023: components 4,025,381 ≠ total 1,993,309; difference shown as Other.
-- HBNC: proxy 3/18/2024: Craig M. Dwight 2022: components 2,803,848 ≠ total 1,328,910; difference shown as Other.
-- HBNC: proxy 3/18/2024: Craig M. Dwight 2021: components 2,577,319 ≠ total 1,402,359; difference shown as Other.
+- HBNC: proxy 3/18/2024: Thomas M. Prame 2022: components 456,361 ≠ total 406,361; difference shown as Other.
 - HKHC: proxy 5/13/2024: no compensation table recognised
 - HOST: proxy 8/6/2026: no compensation table recognised
 - HOST: proxy 12/11/2025: no compensation table recognised
 - HLI: Scott L. Beiser 2024: table read total 7,000,000; the filing tags the CEO's total as 6,500,000 — corrected
 - HOV: proxy 2/9/2026: Alexander A. Hovnanian 2025: components 3,234,083 ≠ total 3,324,083; difference shown as Other.
-- HOV: proxy 2/2/2024: Ara K. Hovnanian 2023: components 15,138,294 ≠ total 9,482,398; difference shown as Other.
-- HOV: proxy 2/2/2024: J. Larry Sorsby 2023: components 9,356,979 ≠ total 5,612,421; difference shown as Other.
-- HOV: proxy 2/2/2024: Brad G. O'Connor 2023: components 2,981,340 ≠ total 1,785,483; difference shown as Other.
 - HHH: proxy 8/15/2025: Carlos A. Olea 2022: components 1,228,559 ≠ total 1,723,578; difference shown as Other.
 - HHH: proxy 8/15/2025: Anton Nikodemus 2023: components 4,204,828 ≠ total 2,404,828; difference shown as Other.
 - HWM: proxy 4/6/2026: Neil E. Marchuk 2024: components 8,556,108 ≠ total 4,459,105; difference shown as Other.
 - HYNE: proxy 4/23/2026: Thomas S. Manfre 2024: components 261,411 ≠ total 264,411; difference shown as Other.
-- HPQ: proxy 2/26/2024: Marie Myers 2022: components 2,609,909 ≠ total 6,888,877; difference shown as Other.
-- HPQ: proxy 2/26/2024: Alex Cho 2021: components 5,292,982 ≠ total 9,007,783; difference shown as Other.
 - HUCK: proxy 4/22/2022: Joshua G. James 2020: components 776,546 ≠ total 759,767; difference shown as Other.
 - HPP: proxy 4/23/2026: Victor J. Coleman 2024: components 22,964,133 ≠ total 24,801,634; difference shown as Other.
 - HPP: proxy 4/23/2026: Victor J. Coleman 2023: components 7,625,929 ≠ total 8,369,679; difference shown as Other.
 - HPP: proxy 4/23/2026: Mark T. Lammas 2024: components 10,407,444 ≠ total 11,447,575; difference shown as Other.
-- HUMA: proxy 4/29/2025: Laura E. Niklason 2024: components 891,042 ≠ total 905,436; difference shown as Other.
-- HUMA: proxy 4/29/2025: Laura E. Niklason 2023: components 3,511,160 ≠ total 2,625,702; difference shown as Other.
-- HUMA: proxy 4/29/2025: Dale A. Sander 2024: components 689,843 ≠ total 704,189; difference shown as Other.
+- HUMA: proxy 4/29/2025: Laura E. Niklason 2023: components 899,252 ≠ total 2,625,702; difference shown as Other.
+- HUMA: proxy 4/29/2025: Dale A. Sander 2023: components 704,333 ≠ total 1,351,483; difference shown as Other.
+- HUMA: proxy 4/29/2025: Heather Prichard 2023: components 647,783 ≠ total 1,271,283; difference shown as Other.
 - HUMA: proxy 4/29/2024: Laura E. Niklason 2023: components 899,252 ≠ total 2,625,702; difference shown as Other.
 - HUMA: proxy 4/29/2024: Laura E. Niklason 2022: components 717,848 ≠ total 1,749,088; difference shown as Other.
 - HUMA: proxy 4/29/2024: Dale A. Sander 2023: components 704,333 ≠ total 1,351,483; difference shown as Other.
@@ -9102,18 +8524,15 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - GPUS: proxy 5/2/2025: no compensation table recognised
 - GPUS: proxy 2/24/2025: no compensation table recognised
 - GPUS: proxy 8/6/2024: no compensation table recognised
-- HY: proxy 3/24/2026: Rajiv K. Prasad 2025: components 4,047,439 ≠ total 352,515; difference shown as Other.
 - HY: proxy 3/24/2026: Alfred M. Rankin 2025: components 3,484,122 ≠ total 3,484; difference shown as Other.
 - HY: proxy 3/24/2026: left out 1 row(s) that can't be right (Alfred M. Rankin 2025: salary 3,484, total 3,484)
-- IAUX: proxy 4/29/2026: Richard Young 2025: components 521,939 ≠ total 2,064,712; difference shown as Other.
-- IAUX: proxy 4/29/2026: Richard Young 2024: components 141,438 ≠ total 1,894,978; difference shown as Other.
-- IAUX: proxy 4/29/2026: Ryan Snow 2025: components 357,133 ≠ total 1,073,624; difference shown as Other.
+- IAUX: proxy 4/29/2026: Richard Young 2025: components 1,269,448 ≠ total 2,064,712; difference shown as Other.
+- IAUX: proxy 4/29/2026: Richard Young 2024: components 282,565 ≠ total 1,894,978; difference shown as Other.
+- IAUX: proxy 4/29/2026: Ryan Snow 2025: components 718,406 ≠ total 1,073,624; difference shown as Other.
 - IAUX: proxy 5/2/2025: Richard Young 2024: components 282,565 ≠ total 2,526,746; difference shown as Other.
 - IAUX: proxy 5/2/2025: Ewan Downie 2023: components 1,136,745 ≠ total 1,620,185; difference shown as Other.
 - IAUX: proxy 5/2/2025: Ewan Downie 2022: components 1,405,483 ≠ total 1,792,203; difference shown as Other.
 - ITHUF: proxy 5/19/2026: left out 1 row(s) that can't be right (Philippe Faraut 2025: salary 0, total 4,437)
-- ITHUF: proxy 5/30/2025: Richard Proud 2024: components 2,014,000 ≠ total 1,007,000; difference shown as Other.
-- ITHUF: proxy 5/30/2025: Justin Vu 2023: components 722,538 ≠ total 361,269; difference shown as Other.
 - ITHUF: proxy 5/31/2024: Richard Proud 2023: components 3,866,869 ≠ total 3,529,369; difference shown as Other.
 - ITHUF: proxy 5/31/2024: Robert Galvin 2021: components 966,825 ≠ total 925,000; difference shown as Other.
 - ITHUF: proxy 10/13/2023: Randy Maslow 2022: components 515,840 ≠ total 12,731,509; difference shown as Other.
@@ -9130,7 +8549,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - IBIO: proxy 10/26/2023: Martin B. Brenner 2022: components 1,174,189 ≠ total 1,336,189; difference shown as Other.
 - IBIO: proxy 10/26/2023: Felipe Duran 2023: components 626,560 ≠ total 699,660; difference shown as Other.
 - ICHR: proxy 4/7/2021: no compensation table recognised
-- IDA: proxy 4/2/2026: Brian R. Buckham 2023: components 4,229,476 ≠ total 1,776,665; difference shown as Other.
 - IEX: proxy 3/26/2025: no compensation table recognised
 - IEHC: proxy 11/23/2020: no compensation table recognised
 - IEHC: proxy 10/31/2019: no compensation table recognised
@@ -9145,9 +8563,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - IMA: proxy 9/25/2023: no compensation table recognised
 - IMA: proxy 4/28/2023: no compensation table recognised
 - IMA: proxy 4/27/2022: no compensation table recognised
-- IMAX: proxy 4/25/2025: Natasha Fernandes 2024: components 2,631,352 ≠ total 1,457,818; difference shown as Other.
-- IMAX: proxy 4/25/2025: Robert D. Lister 2024: components 4,003,252 ≠ total 2,774,468; difference shown as Other.
-- IMAX: proxy 4/25/2025: Robert D. Lister 2023: components 1,416,335 ≠ total 3,003,197; difference shown as Other.
 - IMMR: proxy 8/28/2026: no compensation table recognised
 - IMMR: proxy 3/12/2026: no compensation table recognised
 - IMMR: proxy 4/4/2024: Eric Singer 2023: components 2,555,296 ≠ total 3,902,822; difference shown as Other.
@@ -9159,15 +8574,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - IOR: proxy 11/14/2024: no compensation table recognised
 - IOR: proxy 11/14/2023: no compensation table recognised
 - IOR: proxy 11/10/2022: no compensation table recognised
-- INDB: proxy 3/26/2026: Jeffrey Tengel 2025: components 2,221,054 ≠ total 3,606,962; difference shown as Other.
-- INDB: proxy 3/26/2026: Jeffrey Tengel 2024: components 1,872,909 ≠ total 2,924,622; difference shown as Other.
-- INDB: proxy 3/26/2026: Jeffrey Tengel 2023: components 2,912,632 ≠ total 5,213,225; difference shown as Other.
-- INDB: proxy 3/27/2025: Jeffrey Tengel 2024: components 1,872,909 ≠ total 2,924,622; difference shown as Other.
-- INDB: proxy 3/27/2025: Jeffrey Tengel 2023: components 2,912,632 ≠ total 5,213,225; difference shown as Other.
-- INDB: proxy 3/27/2025: Mark Ruggiero 2024: components 1,024,550 ≠ total 1,476,444; difference shown as Other.
-- INDB: proxy 3/28/2024: Jeffrey Tengel 2023: components 2,912,632 ≠ total 5,213,225; difference shown as Other.
-- INDB: proxy 3/28/2024: Christopher Oddleifson 2023: components 488,563 ≠ total 2,735,396; difference shown as Other.
-- INDB: proxy 3/28/2024: Christopher Oddleifson 2022: components 2,005,042 ≠ total 2,939,498; difference shown as Other.
 - III: proxy 3/14/2024: Michael A. Sherrick 2023: components 1,262,092 ≠ total 1,062,092; difference shown as Other.
 - III: proxy 3/14/2024: Todd D. Lavieri 2021: components 8,538,993 ≠ total 1,788,993; difference shown as Other.
 - NGVT: proxy 3/17/2026: David H. Li 2025: components 11,546,119 ≠ total 12,839,719; difference shown as Other.
@@ -9203,9 +8609,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - ICR-PA: proxy 6/18/2024: no compensation table recognised
 - ICR-PA: proxy 6/28/2023: no compensation table recognised
 - ICR-PA: proxy 6/28/2022: no compensation table recognised
-- NSIT: proxy 4/4/2024: Joyce A. Mullen 2023: components 2,458,188 ≠ total 10,693,722; difference shown as Other.
-- NSIT: proxy 4/4/2024: Glynis A. Bryan 2023: components 1,422,980 ≠ total 5,034,723; difference shown as Other.
-- NSIT: proxy 4/4/2024: Samuel C. Cowley 2023: components 969,238 ≠ total 3,040,987; difference shown as Other.
 - IMDX: proxy 9/25/2024: no compensation table recognised
 - IMDX: proxy 7/10/2023: no compensation table recognised
 - INSM: proxy 4/1/2022: no compensation table recognised
@@ -9215,25 +8618,15 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - NSPR: proxy 4/20/2026: Shane Gleason 2024: components 1,430,544 ≠ total 1,517,341; difference shown as Other.
 - NSPR: proxy 4/15/2025: Shane Gleason 2024: components 1,430,544 ≠ total 1,517,341; difference shown as Other.
 - PODD: proxy 4/9/2024: Lauren Budden 2023: components 1,443,471 ≠ total 1,461,137; difference shown as Other.
-- IART: proxy 4/6/2026: Robert T. Davis, Jr 2025: components 1,490,066 ≠ total 1,912,633; difference shown as Other.
-- IART: proxy 4/6/2026: Michael J. McBreen 2025: components 1,985,514 ≠ total 2,713,278; difference shown as Other.
-- IART: proxy 4/4/2025: Lea Knight 2024: components 6,290,932 ≠ total 3,145,466; difference shown as Other.
 - INBP: proxy 10/28/2025: Dina Masi 2024: components 327,573 ≠ total 343,719; difference shown as Other.
-- INTC: proxy 3/28/2024: Patrick P. Gelsinger 2023: components 13,857,400 ≠ total 16,855,400; difference shown as Other.
 - INBS: proxy 10/20/2023: no compensation table recognised
 - IPM: Jason Katz 2022: table read total 447,724; the filing tags the CEO's total as 461,202 — corrected
 - INLX: proxy 5/1/2023: James F. DeSocio 2021: components 355,557 ≠ total 276,674; difference shown as Other.
 - TRNR: proxy 8/17/2026: no compensation table recognised
 - TRNR: proxy 8/5/2024: no compensation table recognised
-- IDCC: proxy 4/30/2026: Liren Chen 2025: components 4,823,224 ≠ total 7,847,557; difference shown as Other.
-- IDCC: proxy 4/30/2026: Liren Chen 2024: components 4,766,868 ≠ total 7,257,868; difference shown as Other.
-- IDCC: proxy 4/30/2026: Liren Chen 2023: components 3,024,190 ≠ total 4,773,160; difference shown as Other.
-- IDCC: proxy 4/25/2025: Liren Chen 2024: components 710,000 ≠ total 7,257,868; difference shown as Other.
-- IDCC: proxy 4/25/2025: Richard J. Brezski 2024: components 440,000 ≠ total 2,704,961; difference shown as Other.
-- IDCC: proxy 4/25/2025: Richard J. Brezski 2023: components 433,221 ≠ total 2,035,025; difference shown as Other.
-- IDCC: proxy 4/23/2024: Liren Chen 2023: components 706,000 ≠ total 4,773,160; difference shown as Other.
-- IDCC: proxy 4/23/2024: Richard J. Brezski 2023: components 433,221 ≠ total 2,035,025; difference shown as Other.
-- IDCC: proxy 4/23/2024: Richard J. Brezski 2022: components 402,500 ≠ total 1,913,386; difference shown as Other.
+- IDCC: proxy 4/25/2025: Eeva K. Hakoranta 2022: components 1,899,970 ≠ total 1,864,255; difference shown as Other.
+- IDCC: proxy 4/23/2024: Eeva K. Hakoranta 2022: components 1,899,970 ≠ total 1,864,255; difference shown as Other.
+- IDCC: proxy 4/23/2024: Eeva K. Hakoranta 2021: components 1,309,570 ≠ total 1,339,547; difference shown as Other.
 - IDCC: proxy 4/18/2022: Eeva K. Hakoranta 2021: components 1,309,570 ≠ total 1,339,547; difference shown as Other.
 - TILE: proxy 4/5/2022: Daniel T. Hendrix 2021: components 6,671,551 ≠ total 4,164,641; difference shown as Other.
 - INTG: proxy 4/8/2026: John V. Winfield 2025: components 838,000 ≠ total 897,000; difference shown as Other.
@@ -9270,21 +8663,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - INTZ: proxy 1/25/2024: no compensation table recognised
 - INTZ: proxy 4/14/2023: T. Joe 2021: components 360,789 ≠ total 381,542; difference shown as Other.
 - INUV: proxy 5/2/2022: Wallace D. Ruiz 2020: components 364,968 ≠ total 357,210; difference shown as Other.
-- IVZ: proxy 4/2/2026: Andrew R. Schlossberg 2025: components 6,214,946 ≠ total 16,299,849; difference shown as Other.
-- IVZ: proxy 4/2/2026: Andrew R. Schlossberg 2024: components 4,992,972 ≠ total 11,232,341; difference shown as Other.
-- IVZ: proxy 4/2/2026: Andrew R. Schlossberg 2023: components 3,541,850 ≠ total 11,864,931; difference shown as Other.
-- IVZ: proxy 3/28/2025: Andrew R. Schlossberg 2024: components 4,992,972 ≠ total 11,232,341; difference shown as Other.
-- IVZ: proxy 3/28/2025: Andrew R. Schlossberg 2023: components 3,541,850 ≠ total 11,864,931; difference shown as Other.
-- IVZ: proxy 3/28/2025: Andrew R. Schlossberg 2022: components 2,034,285 ≠ total 5,484,277; difference shown as Other.
-- IVZ: proxy 3/28/2024: Andrew R. Schlossberg 2023: components 3,541,850 ≠ total 11,864,931; difference shown as Other.
-- IVZ: proxy 3/28/2024: Andrew R. Schlossberg 2022: components 2,034,285 ≠ total 5,484,277; difference shown as Other.
-- IVZ: proxy 3/28/2024: Andrew R. Schlossberg 2021: components 2,617,322 ≠ total 5,074,285; difference shown as Other.
-- IVZ: proxy 3/31/2023: Martin L. Flanagan 2022: components 3,973,166 ≠ total 15,173,146; difference shown as Other.
-- IVZ: proxy 3/31/2023: Martin L. Flanagan 2021: components 5,680,754 ≠ total 12,897,752; difference shown as Other.
-- IVZ: proxy 3/31/2023: Martin L. Flanagan 2020: components 3,991,118 ≠ total 11,747,102; difference shown as Other.
-- IVZ: proxy 3/25/2022: Martin L. Flanagan 2021: components 5,680,754 ≠ total 12,897,752; difference shown as Other.
-- IVZ: proxy 3/25/2022: Martin L. Flanagan 2020: components 3,991,118 ≠ total 11,747,102; difference shown as Other.
-- IVZ: proxy 3/25/2022: Martin L. Flanagan 2019: components 4,608,987 ≠ total 11,518,949; difference shown as Other.
 - ITIC: proxy 4/12/2022: no compensation table recognised
 - INVH: proxy 3/26/2026: no compensation table recognised
 - INVH: proxy 4/3/2025: no compensation table recognised
@@ -9313,7 +8691,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - IRIX: proxy 4/24/2026: Bassem BouHabib 2024: components 564,788 ≠ total 529,307; difference shown as Other.
 - IRIX: Patrick Mercer 2024: table read total 1,106,642, but the filing tags the CEO's total as 795,842; row left out
 - IRM: William L. Meaney 2023: table read total 14,899,851; the filing tags the CEO's total as 14,867,140 — corrected
-- ISBA: proxy 3/25/2024: Neil M. McDonnell 2022: components 379,283 ≠ total 415,419; difference shown as Other.
 - ISPC: proxy 9/14/2026: no compensation table recognised
 - ISPC: proxy 10/14/2025: no compensation table recognised
 - ISPR: proxy 5/12/2026: Michael Wang 2025: components 7,891,998 ≠ total 3,183,808; difference shown as Other.
@@ -9323,8 +8700,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - IVDA: proxy 10/7/2024: left out 2 row(s) that can't be right (Gregory Omi 2023: salary 0, total 2,130; Gregory Omi 2022: salary 0, total 2,825)
 - IVDA: proxy 9/15/2023: left out 1 row(s) that can't be right (Gregory Omi 2022: salary 0, total 2,825)
 - IVDA: proxy 12/21/2021: no compensation table recognised
-- IZEA: proxy 10/28/2026: Patrick J. Venetucci 2024: components 3,276,171 ≠ total 1,724,788; difference shown as Other.
-- IZEA: proxy 10/29/2025: Patrick J. Venetucci 2024: components 1,898,143 ≠ total 1,724,788; difference shown as Other.
 - SJM: proxy 6/27/2025: no compensation table recognised
 - SJM: proxy 6/28/2024: no compensation table recognised
 - SJM: proxy 7/7/2022: no compensation table recognised
@@ -9345,18 +8720,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - JAGX: proxy 11/10/2025: no compensation table recognised
 - JAKK: proxy 4/22/2026: John L. Kimble 2025: components 3,081,592 ≠ total 3,049,694; difference shown as Other.
 - JAKK: proxy 10/25/2024: Stephen G. Berman 2023: components 10,522,375 ≠ total 10,552; difference shown as Other.
-- JRVR: proxy 9/17/2025: Frank N. D'Orazio 2024: components 1,742,640 ≠ total 2,709,253; difference shown as Other.
-- JRVR: proxy 9/17/2025: Frank N. D'Orazio 2023: components 1,795,724 ≠ total 2,720,691; difference shown as Other.
-- JRVR: proxy 9/17/2025: Frank N. D'Orazio 2022: components 1,846,937 ≠ total 3,121,935; difference shown as Other.
-- JRVR: proxy 9/18/2024: Frank N. D'Orazio 2023: components 1,795,724 ≠ total 2,720,691; difference shown as Other.
-- JRVR: proxy 9/18/2024: Frank N. D'Orazio 2022: components 1,846,937 ≠ total 3,121,935; difference shown as Other.
-- JRVR: proxy 9/18/2024: Sarah C. Doran 2023: components 1,067,103 ≠ total 1,617,088; difference shown as Other.
-- JRVR: proxy 6/22/2023: Frank N. D'Orazio 2022: components 1,846,937 ≠ total 3,121,935; difference shown as Other.
-- JRVR: proxy 6/22/2023: Frank N. D'Orazio 2020: components 341,780 ≠ total 3,341,745; difference shown as Other.
-- JRVR: proxy 6/22/2023: Sarah C. Doran 2022: components 1,116,834 ≠ total 1,707,070; difference shown as Other.
-- JRVR: proxy 9/20/2022: Frank N. D'Orazio 2020: components 341,780 ≠ total 3,341,745; difference shown as Other.
-- JRVR: proxy 9/20/2022: Sarah C. Doran 2021: components 805,570 ≠ total 1,055,564; difference shown as Other.
-- JRVR: proxy 9/20/2022: Sarah C. Doran 2020: components 809,009 ≠ total 1,908,959; difference shown as Other.
 - JSPR: proxy 10/19/2026: no compensation table recognised
 - JSPR: proxy 9/4/2026: no compensation table recognised
 - JBGS: proxy 3/18/2026: W. Matthew Kelly 2025: components 2,010,000 ≠ total 5,521,861; difference shown as Other.
@@ -9368,15 +8731,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - JBGS: proxy 3/13/2024: W. Matthew Kelly 2023: components 1,875,000 ≠ total 7,884,883; difference shown as Other.
 - JBGS: proxy 3/13/2024: W. Matthew Kelly 2022: components 1,875,000 ≠ total 7,884,144; difference shown as Other.
 - JBGS: proxy 3/13/2024: W. Matthew Kelly 2021: components 1,875,000 ≠ total 16,099,515; difference shown as Other.
-- JBGS: proxy 3/22/2023: W. Matthew Kelly 2022: components 1,884,150 ≠ total 7,884,144; difference shown as Other.
-- JBGS: proxy 3/22/2023: W. Matthew Kelly 2021: components 1,883,700 ≠ total 16,099,515; difference shown as Other.
-- JBGS: proxy 3/22/2023: W. Matthew Kelly 2020: components 1,396,050 ≠ total 7,396,015; difference shown as Other.
-- JBGS: proxy 3/17/2022: W. Matthew Kelly 2021: components 1,883,700 ≠ total 16,099,515; difference shown as Other.
-- JBGS: proxy 3/17/2022: W. Matthew Kelly 2020: components 1,396,050 ≠ total 7,396,015; difference shown as Other.
-- JBGS: proxy 3/17/2022: W. Matthew Kelly 2019: components 1,695,900 ≠ total 4,893,799; difference shown as Other.
-- JBTM: proxy 4/1/2025: Brian A. Deck 2024: components 1,172,747 ≠ total 6,452,960; difference shown as Other.
-- JBTM: proxy 4/1/2025: Brian A. Deck 2023: components 1,072,275 ≠ total 6,176,099; difference shown as Other.
-- JBTM: proxy 4/1/2025: Brian A. Deck 2022: components 1,074,013 ≠ total 4,791,475; difference shown as Other.
 - JBTM: proxy 3/31/2023: James L. Marvin 2022: components 1,086,671 ≠ total 1,016,351; difference shown as Other.
 - JBTM: proxy 3/31/2023: Carlos Fernandez 2022: components 1,141,819 ≠ total 988,845; difference shown as Other.
 - JBTM: proxy 3/31/2023: Carlos Fernandez 2021: components 1,661,298 ≠ total 1,643,219; difference shown as Other.
@@ -9398,7 +8752,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - JTAI: proxy 8/5/2024: no compensation table recognised
 - JTAI: proxy 8/2/2023: no compensation table recognised
 - JTAI: proxy 10/21/2022: no compensation table recognised
-- JBLU: proxy 4/2/2026: Carol Clements 2023: components 5,439,002 ≠ total 2,719,501; difference shown as Other.
 - JBLU: proxy 4/2/2025: Joanna Geraghty 2024: components 4,840,308 ≠ total 6,757,308; difference shown as Other.
 - JBLU: proxy 4/2/2025: Joanna Geraghty 2023: components 7,975,797 ≠ total 8,993,997; difference shown as Other.
 - JBLU: proxy 4/2/2025: Marty St. George 2024: components 2,806,416 ≠ total 3,587,666; difference shown as Other.
@@ -9407,47 +8760,19 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - JCTC: proxy 1/25/2024: no compensation table recognised
 - JCTC: proxy 1/19/2023: no compensation table recognised
 - JCTC: proxy 1/7/2022: no compensation table recognised
-- FROG: proxy 4/7/2026: SHLOMI BEN HAIM 2025: components 1,608,106 ≠ total 16,808,937; difference shown as Other.
-- FROG: proxy 4/7/2026: SHLOMI BEN HAIM 2024: components 1,192,959 ≠ total 10,292,799; difference shown as Other.
-- FROG: proxy 4/7/2026: SHLOMI BEN HAIM 2023: components 526,890 ≠ total 7,165,030; difference shown as Other.
-- FROG: proxy 4/7/2025: Shlomi Ben Haim 2024: components 1,192,959 ≠ total 10,292,799; difference shown as Other.
-- FROG: proxy 4/7/2025: Shlomi Ben Haim 2023: components 526,890 ≠ total 7,165,030; difference shown as Other.
-- FROG: proxy 4/7/2025: Shlomi Ben Haim 2022: components 756,394 ≠ total 3,808,122; difference shown as Other.
-- JOBY: proxy 4/21/2026: Kate DeHoff 2023: components 1,276,211 ≠ total 1,699,826; difference shown as Other.
-- JOBY: proxy 4/23/2025: Kate DeHoff 2022: components 2,349,998 ≠ total 2,752,075; difference shown as Other.
 - JOBY: JoeBen Bevirt 2023: table read total 4,028,762; the filing tags the CEO's total as 4,095,534 — corrected
 - JOBY: JoeBen Bevirt 2022: table read total 10,196,308, but the filing tags the CEO's total as 8,612,643; row left out
 - WLY: proxy 8/13/2026: table read as thousands of dollars (every total was under $25,000)
-- WLY: proxy 8/14/2025: Matthew S. Kissner ( 2025: components 11,097 ≠ total 5,548; difference shown as Other.
-- WLY: proxy 8/14/2025: Christopher F. Caridi ( 2025: components 2,268 ≠ total 1,134; difference shown as Other.
-- WLY: proxy 8/14/2025: Christina Van Tassell ( 2025: components 5,480 ≠ total 2,740; difference shown as Other.
 - WLY: proxy 8/14/2025: table read as thousands of dollars (every total was under $25,000)
 - WLY: proxy 8/14/2024: table read as thousands of dollars (every total was under $25,000)
 - WLY: proxy 8/17/2023: table read as thousands of dollars (every total was under $25,000)
 - WLY: proxy 8/17/2022: no compensation table recognised
-- JLL: proxy 4/17/2026: Christian Ulbrich 2025: components 4,744,576 ≠ total 14,675,352; difference shown as Other.
-- JLL: proxy 4/17/2026: Christian Ulbrich 2024: components 5,674,300 ≠ total 16,993,053; difference shown as Other.
-- JLL: proxy 4/17/2026: Christian Ulbrich 2023: components 3,353,205 ≠ total 12,041,383; difference shown as Other.
 - JLL: proxy 4/14/2023: no compensation table recognised
 - JLL: proxy 4/15/2022: no compensation table recognised
 - JSDA: Paul Norman 2024: the filing tags the CEO's total as 439,255, far from the table's 80,000; kept the table figure
 - JSDA: David Knight 2023: table read total 1,353,731; the filing tags the CEO's total as 2,233,531 — corrected
-- JPM: proxy 4/7/2025: James Dimon 2024: components 34,000,000 ≠ total 39,000,000; difference shown as Other.
-- JPM: proxy 4/7/2025: James Dimon 2023: components 1,500,000 ≠ total 36,000,000; difference shown as Other.
-- JPM: proxy 4/7/2025: James Dimon 2022: components 1,500,000 ≠ total 34,500,000; difference shown as Other.
-- JPM: proxy 4/8/2024: James Dimon 2023: components 29,500,000 ≠ total 36,000,000; difference shown as Other.
-- JPM: proxy 4/8/2024: James Dimon 2022: components 1,500,000 ≠ total 34,500,000; difference shown as Other.
-- JPM: proxy 4/8/2024: James Dimon 2021: components 1,500,000 ≠ total 34,500,000; difference shown as Other.
-- JPM: proxy 4/4/2023: James Dimon 2022: components 29,500,000 ≠ total 34,500,000; difference shown as Other.
-- JPM: proxy 4/4/2023: James Dimon 2021: components 29,500,000 ≠ total 34,500,000; difference shown as Other.
-- JPM: proxy 4/4/2023: James Dimon 2020: components 26,500,000 ≠ total 31,500,000; difference shown as Other.
-- JPM: proxy 4/4/2022: James Dimon 2021: components 29,500,000 ≠ total 34,500,000; difference shown as Other.
-- JPM: proxy 4/4/2022: James Dimon 2020: components 26,500,000 ≠ total 31,500,000; difference shown as Other.
-- JPM: proxy 4/4/2022: James Dimon 2019: components 26,500,000 ≠ total 31,500,000; difference shown as Other.
-- JPM: James Dimon 2022: table read total 34,500,000; the filing tags the CEO's total as 35,610,013 — corrected
-- JPM: James Dimon 2021: the filing tags the CEO's total as 85,159,860, far from the table's 34,500,000; kept the table figure
-- JPM: James Dimon 2020: table read total 31,500,000; the filing tags the CEO's total as 32,249,183 — corrected
-- JUNS: proxy 6/22/2026: Christer Rosén 2025: components 651,000 ≠ total 671,407; difference shown as Other.
+- JPM: James Dimon 2021: table read total 84,428,145; the filing tags the CEO's total as 85,159,860 — corrected
+- JPM: James Dimon 2020: table read total 31,664,554; the filing tags the CEO's total as 32,249,183 — corrected
 - KLRS: proxy 12/6/2024: no compensation table recognised
 - KLTR: proxy 4/29/2024: Ron Yekutiel 2022: components 1,514,059 ≠ total 729,596; difference shown as Other.
 - KLTR: proxy 4/29/2024: Michal Tsur 2022: components 793,320 ≠ total 525,607; difference shown as Other.
@@ -9469,9 +8794,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - KBSR: proxy 4/25/2024: no compensation table recognised
 - KBSR: proxy 4/27/2023: no compensation table recognised
 - KBSR: proxy 12/22/2022: no compensation table recognised
-- KRNY: proxy 9/6/2024: Craig L. Montanaro 2024: components 2,793,066 ≠ total 1,396,533; difference shown as Other.
-- KRNY: proxy 9/6/2024: Keith Suchodolski 2024: components 1,599,768 ≠ total 799,884; difference shown as Other.
-- KRNY: proxy 9/6/2024: Patrick M. Joyce 2024: components 1,213,982 ≠ total 606,991; difference shown as Other.
 - KMT: proxy 9/14/2026: Sanjay Chowbey 2026: components 5,844,750 ≠ total 7,356,246; difference shown as Other.
 - KMT: proxy 9/14/2026: Sanjay Chowbey 2025: components 4,051,573 ≠ total 4,694,633; difference shown as Other.
 - KMT: proxy 9/14/2026: Sanjay Chowbey 2024: components 1,449,795 ≠ total 1,794,097; difference shown as Other.
@@ -9494,29 +8816,11 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - KIDZ: proxy 8/21/2026: no compensation table recognised
 - KIDZ: proxy 12/10/2025: no compensation table recognised
 - KIDZ: proxy 6/30/2025: no compensation table recognised
-- KE: proxy 9/30/2026: Richard D. Phillips 2026: components 916,423 ≠ total 993,403; difference shown as Other.
-- KE: proxy 9/30/2026: Richard D. Phillips 2025: components 873,654 ≠ total 178,225; difference shown as Other.
-- KE: proxy 9/30/2026: Richard D. Phillips 2024: components 1,793,500 ≠ total 26,244; difference shown as Other.
-- KE: proxy 9/25/2025: Richard D. Phillips 2025: components 873,654 ≠ total 178,225; difference shown as Other.
-- KE: proxy 9/25/2025: Richard D. Phillips 2024: components 850,000 ≠ total 943,500; difference shown as Other.
-- KE: proxy 9/25/2025: Richard D. Phillips 2023: components 610,529 ≠ total 27,799; difference shown as Other.
-- KE: proxy 9/26/2024: Richard D. Phillips 2024: components 850,000 ≠ total 943,500; difference shown as Other.
-- KE: proxy 9/26/2024: Richard D. Phillips 2023: components 271,346 ≠ total 339,183; difference shown as Other.
-- KE: proxy 9/26/2024: Jana T. Croom 2024: components 450,000 ≠ total 202,500; difference shown as Other.
 - KMB: proxy 3/7/2022: Jeffrey Melucci 2019: components 3,542,912 ≠ total 3,068,516; difference shown as Other.
 - KIM: proxy 11/4/2024: no compensation table recognised
-- KMI: proxy 4/2/2026: Sital K. Mody (f) 2025: components 8,272,176 ≠ total 4,136,088; difference shown as Other.
-- KMI: proxy 4/2/2026: John W. Schlosser (f) 2025: components 7,549,600 ≠ total 3,774,800; difference shown as Other.
-- KMI: proxy 3/29/2024: Steven J. Kean (f)(g) 2021: components 254 ≠ total 18,000,259; difference shown as Other.
 - KMI: proxy 3/29/2024: left out 2 row(s) that can't be right (Steven J. Kean (f)(g) 2023: salary 1, total 9,414; Steven J. Kean (f)(g) 2022: salary 1, total 1,462)
 - KMI: proxy 3/31/2023: left out 2 row(s) that can't be right (Steven J. Kean 2022: salary 1, total 1,462; Steven J. Kean 2020: salary 1, total 1)
 - KMI: proxy 4/1/2022: left out 2 row(s) that can't be right (Steven J. Kean 2020: salary 1, total 1; Steven J. Kean 2019: salary 1, total 7,270)
-- KNTK: proxy 4/3/2025: Jamie Welch 2022: components 2,369,720 ≠ total 1,184,860; difference shown as Other.
-- KNTK: proxy 4/3/2025: Matthew Wall 2022: components 1,436,120 ≠ total 718,060; difference shown as Other.
-- KNTK: proxy 4/3/2025: Steven Stellato 2022: components 1,436,112 ≠ total 718,056; difference shown as Other.
-- KNTK: proxy 4/8/2024: Jamie Welch 2022: components 2,369,720 ≠ total 1,184,860; difference shown as Other.
-- KNTK: proxy 4/8/2024: Matthew Wall 2022: components 1,436,120 ≠ total 718,060; difference shown as Other.
-- KNTK: proxy 4/8/2024: Steven Stellato 2022: components 1,436,112 ≠ total 718,056; difference shown as Other.
 - KNTK: Jamie Welch 2023: table read total 2,321,989; the filing tags the CEO's total as 2,231,989 — corrected
 - KINS: proxy 7/1/2022: Barry B. Goldstein 2021: components 500,000 ≠ total 1,921,435; difference shown as Other.
 - KINS: proxy 7/1/2022: Barry B. Goldstein 2020: components 500,000 ≠ total 1,919,109; difference shown as Other.
@@ -9531,7 +8835,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - KLAC: proxy 9/22/2022: Bren Higgins 2021: components 5,162,068 ≠ total 5,075,228; difference shown as Other.
 - KSCP: proxy 2/23/2024: no compensation table recognised
 - KDK: proxy 4/4/2025: no compensation table recognised
-- KTB: proxy 3/6/2025: Joseph A. Alkire 2024: components 6,735,042 ≠ total 3,367,521; difference shown as Other.
 - KTB: proxy 3/8/2022: no compensation table recognised
 - KRSA: proxy 10/15/2026: no compensation table recognised
 - KRSA: proxy 4/29/2024: Cheryl Gault 2023: components 543,586 ≠ total 757,586; difference shown as Other.
@@ -9570,7 +8873,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - LAKE: Charles D. Roberson 2024: table read total 1,022,679; the filing tags the CEO's total as 956,513 — corrected
 - LAKE: James M. Jenkins 2025: table read total 2,055,038; the filing tags the CEO's total as 1,930,038 — corrected
 - LAMR: proxy 4/8/2022: Jay L. Johnson 2020: components 3,052,059 ≠ total 2,452,059; difference shown as Other.
-- LW: proxy 8/9/2024: Marc J.P.H. Schroeder 2024: components 1,842,527 ≠ total 2,672,453; difference shown as Other.
 - LB: proxy 4/30/2025: no compensation table recognised
 - LE: proxy 3/27/2026: Bernard McCracken 2024: components 1,358,735 ≠ total 1,378,735; difference shown as Other.
 - LE: proxy 3/31/2025: Bernard McCracken 2024: components 1,358,735 ≠ total 1,378,735; difference shown as Other.
@@ -9591,9 +8893,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - LSCC: proxy 3/24/2022: no compensation table recognised
 - LAUR: proxy 4/19/2024: no compensation table recognised
 - LAUR: proxy 4/14/2023: no compensation table recognised
-- LAZ: proxy 4/7/2026: Peter R. Orszag 2025: components 27,190,000 ≠ total 13,723,452; difference shown as Other.
-- LAZ: proxy 4/7/2026: Peter R. Orszag 2024: components 22,631,318 ≠ total 11,395,756; difference shown as Other.
-- LAZ: proxy 4/7/2026: Peter R. Orszag 2023: components 61,579,279 ≠ total 30,834,841; difference shown as Other.
 - LCNB: proxy 4/21/2025: Robert C. Haines II 2024: components 352,691 ≠ total 366,778; difference shown as Other.
 - LCNB: proxy 3/18/2024: no compensation table recognised
 - LCNB: proxy 3/17/2023: no compensation table recognised
@@ -9601,8 +8900,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - LEA: proxy 4/2/2026: no compensation table recognised
 - LEA: proxy 4/3/2025: no compensation table recognised
 - LEA: proxy 4/3/2024: no compensation table recognised
-- LEA: proxy 4/4/2023: no compensation table recognised
-- LEA: proxy 4/4/2022: no compensation table recognised
 - LEE: proxy 3/5/2026: no compensation table recognised
 - LEE: proxy 1/20/2026: no compensation table recognised
 - LEE: proxy 11/13/2025: no compensation table recognised
@@ -9624,7 +8921,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - LESLQ: proxy 2/2/2026: Moyo LaBode 2025: components 812,890 ≠ total 607,653; difference shown as Other.
 - LESLQ: proxy 2/2/2026: Naomi Cramer 2025: components 1,122,575 ≠ total 1,016,338; difference shown as Other.
 - LESLQ: proxy 7/28/2025: no compensation table recognised
-- LESLQ: proxy 1/23/2025: Moyo LaBode 2023: components 2,701,138 ≠ total 1,361,702; difference shown as Other.
 - LEXX: proxy 12/10/2025: no compensation table recognised
 - LEXX: proxy 11/27/2024: no compensation table recognised
 - LEXX: proxy 3/6/2024: no compensation table recognised
@@ -9638,7 +8934,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - LGL: proxy 11/7/2023: left out 1 row(s) that can't be right (Ivan Arteaga 2022: salary 6,250, total 6,250)
 - LLYVA: proxy 3/26/2026: no compensation table recognised
 - LFCR: proxy 2/27/2025: no compensation table recognised
-- LFCR: proxy 7/19/2024: Albert D. Bolles 2023: components 1,880,294 ≠ total 1,341,438; difference shown as Other.
 - LCTC: proxy 4/30/2026: Michelle Heim – Controller 2024: components 117,201 ≠ total 122,201; difference shown as Other.
 - LFST: proxy 4/21/2022: no compensation table recognised
 - LFWD: proxy 12/1/2025: no compensation table recognised
@@ -9659,10 +8954,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - LMNR: proxy 2/27/2025: no compensation table recognised
 - LMNR: proxy 2/12/2024: no compensation table recognised
 - LMNR: proxy 2/13/2023: no compensation table recognised
-- LNC: proxy 4/10/2025: Kenneth S. Solon 2022: components 1,026,346 ≠ total 7,726,259; difference shown as Other.
-- LNC: proxy 4/10/2025: Matthew Grove 2024: components 5,574,674 ≠ total 10,374,868; difference shown as Other.
-- LNC: proxy 4/10/2025: Matthew Grove 2023: components 1,244,361 ≠ total 5,863,899; difference shown as Other.
-- LNC: proxy 4/11/2024: Matthew Grove 2023: components 1,038,462 ≠ total 5,863,899; difference shown as Other.
 - LIND: proxy 5/31/2024: no compensation table recognised
 - LCTX: proxy 12/9/2024: no compensation table recognised
 - LINE: proxy 4/23/2026: no compensation table recognised
@@ -9674,12 +8965,8 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - LAD: proxy 3/11/2022: no compensation table recognised
 - LFUS: David W. Heinzmann 2022: table read total 6,932,546; the filing tags the CEO's total as 6,850,271 — corrected
 - LVO: proxy 7/29/2022: Aaron Sullivan 2022: components 222,100 ≠ total 22,100; difference shown as Other.
-- LDI: proxy 4/23/2026: Anthony Hsieh 2025: components 3,259,986 ≠ total 2,082,493; difference shown as Other.
 - LOCL: proxy 9/21/2026: no compensation table recognised
 - LOCL: proxy 8/25/2025: no compensation table recognised
-- LMT: proxy 3/26/2026: no compensation table recognised
-- LMT: proxy 3/27/2025: no compensation table recognised
-- LMT: proxy 3/15/2024: no compensation table recognised
 - L: proxy 4/1/2026: no compensation table recognised
 - L: proxy 4/2/2025: no compensation table recognised
 - L: proxy 4/3/2024: no compensation table recognised
@@ -9690,9 +8977,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - LGVN: proxy 5/20/2024: Paul Lehr 2022: components 903,158 ≠ total 983,158; difference shown as Other.
 - LGVN: proxy 2/5/2024: no compensation table recognised
 - LGVN: proxy 11/14/2023: no compensation table recognised
-- LPLA: proxy 3/25/2025: Richard Steinmeier 2024: components 9,403,961 ≠ total 4,717,883; difference shown as Other.
-- LPLA: proxy 3/25/2025: Richard Steinmeier 2023: components 5,783,732 ≠ total 3,729,366; difference shown as Other.
-- LPLA: proxy 3/25/2025: Richard Steinmeier 2022: components 5,327,228 ≠ total 3,313,614; difference shown as Other.
 - LXU: Mark T. Behrman 2023: table read total 4,474,648; the filing tags the CEO's total as 4,487,833 — corrected
 - LYTS: proxy 9/14/2023: no compensation table recognised
 - LYTS: proxy 9/14/2022: no compensation table recognised
@@ -9700,18 +8984,12 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - LYTS: James A. Clark 2022: table read total 2,451,233; the filing tags the CEO's total as 2,641,256 — corrected
 - LTC: Wendy L. Simpson 2023: table read total 5,079,210; the filing tags the CEO's total as 5,248,068 — corrected
 - LTC: Wendy L. Simpson 2022: table read total 4,512,891; the filing tags the CEO's total as 4,662,529 — corrected
-- LCID: proxy 4/23/2026: Marc Winterhoff 2024: components 13,291,584 ≠ total 6,645,792; difference shown as Other.
-- LCID: proxy 4/23/2026: Taoufiq Boussaid 2025: components 24,106,184 ≠ total 12,053,092; difference shown as Other.
 - LCID: proxy 7/28/2025: no compensation table recognised
 - LUCK: proxy 10/23/2026: Thomas F. Shannon 2025: components 2,489,551 ≠ total 2,559,551; difference shown as Other.
 - LUCK: proxy 10/24/2025: Thomas F. Shannon 2025: components 2,489,551 ≠ total 2,559,551; difference shown as Other.
 - LUCK: proxy 10/24/2025: Robert M. Lavan 2024: components 944,962 ≠ total 994,962; difference shown as Other.
 - LUCK: proxy 10/25/2024: Thomas F. Shannon 2024: components 2,984,871 ≠ total 2,886,771; difference shown as Other.
 - LUCK: proxy 10/25/2024: Robert M. Lavan 2024: components 944,962 ≠ total 994,962; difference shown as Other.
-- LULU: proxy 4/29/2025: Meghan Frank 2024: components 6,121,650 ≠ total 4,407,239; difference shown as Other.
-- LITE: proxy 10/3/2024: Alan Lowe 2024: components 11,017,232 ≠ total 12,077,066; difference shown as Other.
-- LITE: proxy 10/3/2024: Alan Lowe 2023: components 12,542,643 ≠ total 13,905,732; difference shown as Other.
-- LITE: proxy 10/3/2024: Alan Lowe 2022: components 8,906,523 ≠ total 10,793,744; difference shown as Other.
 - LITE: proxy 11/8/2023: no compensation table recognised
 - MPTI: Michael J. Ferrantino, Jr. 2025: the filing tags the CEO's total as 1,182,127, far from the table's 256,561; kept the table figure
 - MHO: proxy 4/6/2023: Phillip G. Creek 2022: components 2,496,162 ≠ total 4,558,660; difference shown as Other.
@@ -9756,23 +9034,13 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - MGRX: proxy 3/1/2024: no compensation table recognised
 - MTEX: proxy 4/22/2025: no compensation table recognised
 - MNKD: proxy 3/30/2022: Stuart Tross 2020: components 1,671,175 ≠ total 1,309,684; difference shown as Other.
-- MARA: proxy 4/30/2025: Fred Thiel 2024: components 72,664,627 ≠ total 31,619,771; difference shown as Other.
-- MARA: proxy 4/30/2025: Fred Thiel 2023: components 34,306,720 ≠ total 36,116,620; difference shown as Other.
-- MARA: proxy 4/30/2025: Fred Thiel 2022: components 6,546,932 ≠ total 7,109,432; difference shown as Other.
 - MARA: proxy 10/13/2023: no compensation table recognised
 - MARA: proxy 8/28/2023: no compensation table recognised
-- MBBC: proxy 10/13/2026: no compensation table recognised
-- MBBC: proxy 4/24/2026: no compensation table recognised
-- MBBC: proxy 10/15/2025: no compensation table recognised
-- MBBC: proxy 10/11/2024: no compensation table recognised
-- MBBC: proxy 10/17/2023: no compensation table recognised
+- MBBC: Nicholas W. Zillges 2026: the filing tags the CEO's total as 999,312, far from the table's 361,192; kept the table figure
 - MGTE: proxy 4/29/2026: no compensation table recognised
-- MCS: proxy 4/12/2024: Chad M. Paris 2021: components 211,754 ≠ total 147,036; difference shown as Other.
 - MRMD: proxy 9/22/2026: no compensation table recognised
-- MKL: proxy 4/2/2026: Simon Wilson b 2025: components 3,508,220 ≠ total 4,772,772; difference shown as Other.
-- MKL: proxy 4/3/2025: Richard R. Grinnan 2024: components 4,189,170 ≠ total 2,445,690; difference shown as Other.
-- MKL: proxy 4/3/2025: Brian J. Costanzo 2024: components 2,857,352 ≠ total 1,708,226; difference shown as Other.
-- MKL: proxy 4/4/2024: Teresa S. Gendron 2023: components 5,066,935 ≠ total 2,604,435; difference shown as Other.
+- MKL: proxy 4/2/2026: Simon Wilson b 2025: components 3,612,875 ≠ total 4,772,772; difference shown as Other.
+- MKL: proxy 4/4/2024: Teresa S. Gendron 2023: components 2,209,435 ≠ total 2,604,435; difference shown as Other.
 - MKL: Thomas S. Gayner 2021: table read total 4,624,603; the filing tags the CEO's total as 4,639,603 — corrected
 - MKL: Richard R. Whitt, III 2021: table read total 4,615,441; the filing tags the CEO's total as 4,630,441 — corrected
 - MKL: Richard R. Whitt, III 2020: table read total 4,177,972; the filing tags the CEO's total as 4,192,222 — corrected
@@ -9783,7 +9051,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - MRAI: proxy 10/23/2026: table read as thousands of dollars (every total was under $25,000)
 - MRAI: proxy 7/3/2025: table read as thousands of dollars (every total was under $25,000)
 - MRAI: proxy 6/5/2023: no compensation table recognised
-- MQ: proxy 4/25/2024: Randy Kern 2023: components 1,946,616 ≠ total 5,319,120; difference shown as Other.
 - MAR: proxy 3/27/2026: Anthony G. Capuano 2025: components 18,845,721 ≠ total 22,970,926; difference shown as Other.
 - MAR: proxy 3/27/2026: Anthony G. Capuano 2024: components 18,058,920 ≠ total 21,934,093; difference shown as Other.
 - MAR: proxy 3/27/2026: Anthony G. Capuano 2023: components 18,913,917 ≠ total 22,664,045; difference shown as Other.
@@ -9804,13 +9071,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - VAC: proxy 3/21/2024: no compensation table recognised
 - VAC: proxy 3/30/2023: no compensation table recognised
 - VAC: proxy 3/31/2022: no compensation table recognised
-- MRSH: proxy 3/29/2024: Martine Ferland 2023: components 1,000,000 ≠ total 7,401,838; difference shown as Other.
-- MLM: proxy 4/15/2025: C. Howard Nye 2024: components 1,285,000 ≠ total 17,716,763; difference shown as Other.
-- MLM: proxy 4/15/2025: C. Howard Nye 2023: components 1,285,000 ≠ total 18,488,885; difference shown as Other.
-- MLM: proxy 4/15/2025: James A. J. Nickolas 2024: components 713,387 ≠ total 4,373,488; difference shown as Other.
-- MLM: proxy 4/15/2024: C. Howard Nye 2023: components 1,285,000 ≠ total 18,488,885; difference shown as Other.
-- MLM: proxy 4/15/2024: C. Howard Nye 2022: components 1,285,000 ≠ total 12,784,251; difference shown as Other.
-- MLM: proxy 4/15/2024: James A. J. Nickolas 2023: components 680,500 ≠ total 4,295,560; difference shown as Other.
 - MGLD: proxy 10/6/2023: no compensation table recognised
 - MAMO: proxy 4/29/2026: David Shan 2024: components 513,384 ≠ total 505,134; difference shown as Other.
 - MAMO: proxy 4/29/2026: Michael Smith Then 2024: components 727,142 ≠ total 714,852; difference shown as Other.
@@ -9842,24 +9102,12 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - MATX: proxy 3/14/2022: Matthew J. Cox 2021: components 5,844,916 ≠ total 5,957,058; difference shown as Other.
 - MATX: proxy 3/14/2022: Matthew J. Cox 2020: components 5,115,089 ≠ total 5,477,333; difference shown as Other.
 - MATX: proxy 3/14/2022: Matthew J. Cox 2019: components 4,173,727 ≠ total 4,475,035; difference shown as Other.
-- MAT: proxy 4/14/2026: Ynon Kreiz 2025: components 30,121,242 ≠ total 15,060,621; difference shown as Other.
-- MAT: proxy 4/14/2026: Paul Ruh 2025: components 15,634,320 ≠ total 7,817,160; difference shown as Other.
-- MAT: proxy 4/14/2026: Steve Totzke 2025: components 9,234,022 ≠ total 4,617,011; difference shown as Other.
 - MAYS: proxy 10/19/2023: Ward N. Lyke, Jr. 2022: components 282,528 ≠ total 332,609; difference shown as Other.
 - MAYS: Lloyd J. Shulman. 2025: table read total 390,228; the filing tags the CEO's total as 330,055 — corrected
 - MEC: proxy 3/4/2022: no compensation table recognised
 - MGRC: proxy 4/28/2023: no compensation table recognised
 - MGRC: proxy 4/29/2022: no compensation table recognised
 - MGRC: Joseph F. Hanna 2024: table read total 5,477,843; the filing tags the CEO's total as 5,337,471 — corrected
-- MCK: proxy 6/12/2026: Brian S. Tyler 2026: components 19,756,376 ≠ total 24,213,044; difference shown as Other.
-- MCK: proxy 6/12/2026: Brian S. Tyler 2025: components 16,492,547 ≠ total 20,161,714; difference shown as Other.
-- MCK: proxy 6/12/2026: Brian S. Tyler 2024: components 15,855,133 ≠ total 18,997,543; difference shown as Other.
-- MCK: proxy 6/20/2025: Brian S. Tyler 2025: components 16,492,547 ≠ total 20,161,714; difference shown as Other.
-- MCK: proxy 6/20/2025: Brian S. Tyler 2024: components 15,855,133 ≠ total 18,997,543; difference shown as Other.
-- MCK: proxy 6/20/2025: Brian S. Tyler 2023: components 15,204,658 ≠ total 20,221,325; difference shown as Other.
-- MCK: proxy 6/21/2024: Brian S. Tyler 2024: components 15,855,133 ≠ total 18,997,543; difference shown as Other.
-- MCK: proxy 6/21/2024: Brian S. Tyler 2023: components 15,204,658 ≠ total 20,221,325; difference shown as Other.
-- MCK: proxy 6/21/2024: Brian S. Tyler 2022: components 13,941,144 ≠ total 18,152,082; difference shown as Other.
 - MDRR: proxy 5/15/2026: Francis P. Kavanaugh 2025: components 75,000 ≠ total 274,060; difference shown as Other.
 - MDRR: proxy 5/15/2026: Francis P. Kavanaugh 2024: components 75,000 ≠ total 265,000; difference shown as Other.
 - MDRR: proxy 5/15/2026: C. Brent Winn, Jr. 2025: components 175,000 ≠ total 274,067; difference shown as Other.
@@ -9868,12 +9116,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - MAX: proxy 4/5/2022: Tigran Sinanyan 2021: components 318,107 ≠ total 306,613; difference shown as Other.
 - MDIA: proxy 2/24/2025: no compensation table recognised
 - MNOV: Yuichi Iwaki 2025: table read total 1,736,711; the filing tags the CEO's total as 1,756,864 — corrected
-- MED: proxy 4/6/2026: Daniel R. Chard 2025: components 11,169,101 ≠ total 5,584,551; difference shown as Other.
-- MED: proxy 4/6/2026: Daniel R. Chard 2024: components 11,219,710 ≠ total 5,609,855; difference shown as Other.
-- MED: proxy 4/6/2026: Daniel R. Chard 2023: components 14,078,124 ≠ total 7,039,062; difference shown as Other.
-- MED: proxy 4/29/2025: Daniel R. Chard 2024: components 11,219,710 ≠ total 5,609,855; difference shown as Other.
-- MED: proxy 4/29/2025: Daniel R. Chard 2023: components 14,078,124 ≠ total 7,039,062; difference shown as Other.
-- MED: proxy 4/29/2025: Daniel R. Chard 2022: components 11,880,471 ≠ total 5,940,235; difference shown as Other.
 - MGTX: proxy 4/30/2026: Robert K. Zeldin 2025: components 1,595,123 ≠ total 1,616,123; difference shown as Other.
 - MGTX: proxy 4/27/2023: Stuart Naylor 2021: components 3,239,150 ≠ total 3,284,525; difference shown as Other.
 - MTRI: proxy 11/3/2025: no compensation table recognised
@@ -9893,33 +9135,15 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - MBIN: proxy 4/8/2022: Michael F. Petrie 2020: components 922,419 ≠ total 1,578,683; difference shown as Other.
 - MBIN: proxy 4/8/2022: Michael J. Dunlap 2021: components 882,700 ≠ total 1,487,502; difference shown as Other.
 - MBIN: Michael F. Petrie 2024: the filing tags the CEO's total as 2,939,929, far from the table's 887,622; kept the table figure
-- MRCY: proxy 9/12/2024: Charles R. Wells, IV 2023: components 1,076,729 ≠ total 661,729; difference shown as Other.
-- MRCY: proxy 9/12/2024: Charles R. Wells, IV 2022: components 8,109,325 ≠ total 4,245,303; difference shown as Other.
 - MRBK: proxy 4/6/2026: Christopher J. Annas 2025: components 1,413,997 ≠ total 1,677,997; difference shown as Other.
 - MRBK: proxy 4/6/2026: Christopher J. Annas 2024: components 1,061,629 ≠ total 1,364,062; difference shown as Other.
 - MRBK: proxy 4/6/2026: Christopher J. Annas 2023: components 972,276 ≠ total 1,019,076; difference shown as Other.
-- MRBK: proxy 4/4/2025: Christopher J. Annas 2024: components 2,282,062 ≠ total 1,364,062; difference shown as Other.
-- MRBK: proxy 4/4/2025: Christopher J. Annas 2023: components 232,076 ≠ total 1,019,076; difference shown as Other.
-- MRBK: proxy 4/4/2025: Christopher J. Annas 2022: components 384,325 ≠ total 1,300,325; difference shown as Other.
-- MMSI: proxy 3/31/2026: Raul Parra 2025: components 4,212,175 ≠ total 549,177; difference shown as Other.
-- MMSI: proxy 3/31/2026: Raul Parra 2024: components 2,754,680 ≠ total 374,535; difference shown as Other.
-- MMSI: proxy 3/31/2026: Raul Parra 2023: components 2,333,488 ≠ total 372,078; difference shown as Other.
-- MMSI: proxy 4/1/2025: Fred P. Lampropoulos 2024: components 9,022,948 ≠ total 1,348,326; difference shown as Other.
-- MMSI: proxy 4/1/2025: Fred P. Lampropoulos 2023: components 8,704,483 ≠ total 1,339,481; difference shown as Other.
-- MMSI: proxy 4/1/2025: Fred P. Lampropoulos 2022: components 6,320,133 ≠ total 8,700; difference shown as Other.
-- MMSI: proxy 4/1/2025: left out 1 row(s) that can't be right (Fred P. Lampropoulos 2022: salary 0, total 8,700)
-- MMSI: proxy 4/2/2024: Fred P. Lampropoulos 2023: components 8,704,483 ≠ total 1,339,481; difference shown as Other.
-- MMSI: proxy 4/2/2024: Fred P. Lampropoulos 2022: components 7,130,097 ≠ total 990,036; difference shown as Other.
-- MMSI: proxy 4/2/2024: Fred P. Lampropoulos 2021: components 5,737,100 ≠ total 7,537,100; difference shown as Other.
-- MMSI: Fred P. Lampropoulos 2024: the filing tags the CEO's total as 10,381,624, far from the table's 1,348,326; kept the table figure
-- MMSI: Fred P. Lampropoulos 2023: the filing tags the CEO's total as 10,052,664, far from the table's 1,339,481; kept the table figure
-- MMSI: Fred P. Lampropoulos 2022: the filing tags the CEO's total as 8,128,833, far from the table's 990,036; kept the table figure
+- MRBK: proxy 4/4/2025: Christopher J. Annas 2024: components 1,061,629 ≠ total 1,364,062; difference shown as Other.
+- MRBK: proxy 4/4/2025: Christopher J. Annas 2023: components 972,276 ≠ total 1,019,076; difference shown as Other.
+- MRBK: proxy 4/4/2025: Christopher J. Annas 2022: components 1,067,745 ≠ total 1,300,325; difference shown as Other.
 - MRLN: proxy 9/26/2025: no compensation table recognised
 - MLAB: proxy 7/14/2022: Gary Owens 2022: components 18,076,981 ≠ total 17,306,341; difference shown as Other.
 - MSB: proxy 11/9/2018: no compensation table recognised
-- META: proxy 4/16/2026: Mark Zuckerberg 2023: components 48,799,935 ≠ total 24,399,968; difference shown as Other.
-- META: proxy 4/17/2025: Mark Zuckerberg 2022: components 54,220,835 ≠ total 27,110,418; difference shown as Other.
-- META: proxy 4/19/2024: Mark Zuckerberg 2021: components 53,646,121 ≠ total 26,823,061; difference shown as Other.
 - MEI: proxy 7/29/2024: Kevin M. Martin 2022: components 738,796 ≠ total 20,546; difference shown as Other.
 - MEI: proxy 7/27/2023: Andrea J. Barry 2021: components 2,193,078 ≠ total 20,819; difference shown as Other.
 - MEI: proxy 7/26/2022: Andrea J. Barry 2021: components 2,193,078 ≠ total 20,819; difference shown as Other.
@@ -9931,19 +9155,9 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - MXC: proxy 7/22/2024: left out 3 row(s) that can't be right (Donna Gail Yanko 2024: salary 1,200, total 1,200; Donna Gail Yanko 2023: salary 1,200, total 1,200; Donna Gail Yanko 2022: salary 1,200, total 1,200)
 - MXC: proxy 7/20/2023: left out 3 row(s) that can't be right (Donna Gail Yanko 2023: salary 1,200, total 1,200; Donna Gail Yanko 2022: salary 1,200, total 1,200; Donna Gail Yanko 2021: salary 1,200, total 1,200)
 - MXC: proxy 7/21/2022: left out 3 row(s) that can't be right (Donna Gail Yanko 2022: salary 1,200, total 1,200; Donna Gail Yanko 2021: salary 1,200, total 1,200; Donna Gail Yanko 2020: salary 1,200, total 1,200)
-- MGEE: proxy 4/2/2026: no compensation table recognised
-- MGEE: proxy 4/4/2025: no compensation table recognised
-- MGEE: proxy 4/5/2024: no compensation table recognised
-- MGEE: proxy 3/29/2023: no compensation table recognised
-- MGEE: proxy 3/30/2022: no compensation table recognised
+- MGEE: proxy 3/30/2022: Lynn K. Hobbie 2019: components 1,228,495 ≠ total 1,513,084; difference shown as Other.
 - MLGO: proxy 10/20/2022: no compensation table recognised
 - MBOT: proxy 2/28/2025: no compensation table recognised
-- MCHP: proxy 7/6/2026: Steve Sanghi 2026: components 2,197,085 ≠ total 40,501,951; difference shown as Other.
-- MCHP: proxy 7/6/2026: Steve Sanghi 2025: components 416,602 ≠ total 21,414,531; difference shown as Other.
-- MCHP: proxy 7/6/2026: Steve Sanghi 2024: components 428,619 ≠ total 3,796,914; difference shown as Other.
-- MCHP: proxy 7/7/2025: Steve Sanghi 2025: components 416,602 ≠ total 21,414,531; difference shown as Other.
-- MCHP: proxy 7/7/2025: Steve Sanghi 2024: components 428,619 ≠ total 3,796,914; difference shown as Other.
-- MCHP: proxy 7/7/2025: Steve Sanghi 2023: components 561,332 ≠ total 8,640,495; difference shown as Other.
 - MVST: proxy 7/1/2022: left out 1 row(s) that can't be right (Yang Wu 2020: salary 0, total 6,681)
 - MVIS: Glen DeVos 2025: table read total 3,387,845, but the filing tags the CEO's total as 2,486,790; row left out
 - MVIS: Sumit Sharma 2023: table read total 4,762,817; the filing tags the CEO's total as 4,726,729 — corrected
@@ -9954,8 +9168,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - MIDD: proxy 3/31/2023: no compensation table recognised
 - MIDD: proxy 3/31/2022: no compensation table recognised
 - MIDD: Timothy J. FitzGerald 2021: table read total 9,406,995, but the filing tags the CEO's total as 5,345,193; row left out
-- MSEX: proxy 4/6/2026: Jay L. Kooper 2025: components 1,172,486 ≠ total 586,243; difference shown as Other.
-- MSEX: proxy 4/6/2026: Georgia M. Simpson 2025: components 935,176 ≠ total 467,588; difference shown as Other.
 - MSEX: Nadine Leslie 2024: table read total 1,249,576; the filing tags the CEO's total as 1,828,153 — corrected
 - MIST: Joseph Oliveto 2024: table read total 854,266; the filing tags the CEO's total as 882,261 — corrected
 - MRP: proxy 4/2/2026: no compensation table recognised
@@ -9982,11 +9194,9 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - MG: proxy 4/4/2024: no compensation table recognised
 - MG: proxy 4/12/2023: no compensation table recognised
 - MG: proxy 4/13/2022: no compensation table recognised
-- MITK: proxy 8/14/2024: Frank Teruel 2022: components 361,470 ≠ total 739,016; difference shown as Other.
 - MKSI: John T.C. Lee 2022: table read total 8,058,382; the filing tags the CEO's total as 8,148,398 — corrected
 - BEEP: proxy 5/1/2023: no compensation table recognised
 - MRNA: proxy 10/15/2025: no compensation table recognised
-- MRNA: proxy 3/11/2025: James Mock 2024: components 841,725 ≠ total 17,212,582; difference shown as Other.
 - MRNA: Stéphane Bancel 2020: table read total 12,885,275; the filing tags the CEO's total as 12,855,275 — corrected
 - MOD: proxy 10/13/2026: no compensation table recognised
 - MOD: proxy 7/10/2026: Neil D. Brinker 2026: components 7,306,368 ≠ total 10,159,548; difference shown as Other.
@@ -9996,8 +9206,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - MOD: proxy 7/9/2025: Neil D. Brinker 2024: components 4,684,623 ≠ total 8,505,827; difference shown as Other.
 - MOD: proxy 7/9/2025: Neil D. Brinker 2023: components 2,367,761 ≠ total 4,824,132; difference shown as Other.
 - MODD: proxy 1/24/2025: left out 1 row(s) that can't be right (James E. Besser 2023: salary 0, total 1)
-- MHK: proxy 4/5/2024: James F. Brunk 2023: components 683,100 ≠ total 1,871,742; difference shown as Other.
-- MHK: proxy 4/5/2024: James F. Brunk 2022: components 621,000 ≠ total 1,604,467; difference shown as Other.
 - MHK: proxy 4/7/2023: Bernard P. Thiers 2022: components 1,841,133 ≠ total 1,814,133; difference shown as Other.
 - MHK: proxy 4/1/2022: Paul F. De Cock 2019: components 2,403,999 ≠ total 2,653,999; difference shown as Other.
 - MBRX: proxy 3/9/2026: no compensation table recognised
@@ -10009,21 +9217,14 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - MNTS: proxy 8/19/2025: no compensation table recognised
 - MPWR: proxy 4/29/2024: no compensation table recognised
 - MNRO: proxy 7/3/2025: Cindy L Donovan 2024: components 558,327 ≠ total 545,650; difference shown as Other.
-- MNRO: proxy 7/6/2023: Michael T. Broderick 2023: components 3,073,840 ≠ total 1,559,720; difference shown as Other.
-- MNRO: proxy 7/6/2023: Michael T. Broderick 2022: components 8,716,786 ≠ total 4,366,643; difference shown as Other.
-- MNRO: proxy 7/6/2023: Brian J. D'Ambrosia 2023: components 2,250,864 ≠ total 1,142,782; difference shown as Other.
 - MNST: proxy 4/25/2025: no compensation table recognised
 - MNST: Hilton H. Schlosberg 2025: the filing tags the CEO's total as 19,282,630, far from the table's 2,995,503; kept the table figure
-- MCO: proxy 3/6/2024: Robert Fauber 2023: components 1,000,000 ≠ total 14,387,659; difference shown as Other.
-- MCO: proxy 3/6/2024: Mark Kaye 2023: components 525,609 ≠ total 3,349,028; difference shown as Other.
-- MCO: proxy 3/6/2024: Caroline Sullivan 2023: components 455,000 ≠ total 1,378,752; difference shown as Other.
 - MOG-A: Pat Roche 2025: table read total 5,598,110; the filing tags the CEO's total as 8,404,872 — corrected
 - MOG-A: John R. Scannell 2023: table read total 1,136,559; the filing tags the CEO's total as 2,252,909 — corrected
 - MOG-A: Pat Roche 2024: the filing tags the CEO's total as 10,187,189, far from the table's 4,615,800; kept the table figure
 - MOG-A: Pat Roche 2023: table read total 3,746,037; the filing tags the CEO's total as 6,015,785 — corrected
 - MOS: proxy 4/16/2026: Karen A. Swager 2024: components 2,817,627 ≠ total 2,588,145; difference shown as Other.
 - MOS: proxy 4/16/2025: Karen A. Swager 2024: components 2,817,627 ≠ total 2,588,145; difference shown as Other.
-- MOS: proxy 4/16/2025: Jenny Wang 2024: components 842,841 ≠ total 2,925,596; difference shown as Other.
 - MOS: proxy 4/16/2025: Walter F. Precourt III 2024: components 2,663,260 ≠ total 2,455,020; difference shown as Other.
 - MSGM: proxy 3/16/2026: Stanley Beckley 2025: components 260,703 ≠ total 310,703; difference shown as Other.
 - MSGM: proxy 9/9/2025: no compensation table recognised
@@ -10038,21 +9239,12 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - MSAI: proxy 4/24/2026: Stuart V. Flavin III 2025: components 222,009 ≠ total 279,529; difference shown as Other.
 - MSAI: proxy 12/1/2025: no compensation table recognised
 - MSAI: proxy 8/5/2024: no compensation table recognised
-- MUR: proxy 3/28/2025: Roger W. Jenkins 2024: components 1,119,054 ≠ total 10,376,263; difference shown as Other.
-- MUR: proxy 3/28/2025: Roger W. Jenkins 2023: components 1,067,512 ≠ total 13,261,841; difference shown as Other.
-- MUR: proxy 3/28/2025: Thomas J. Mireles 2024: components 597,931 ≠ total 4,502,378; difference shown as Other.
 - MYE: proxy 3/21/2022: left out 1 row(s) that can't be right (Thomas Harmon 2020: salary 261,538, total 641,974)
 - MYE: proxy 3/26/2021: Kevin Brackman 2018: components 868,528 ≠ total 869; difference shown as Other.
 - MYE: proxy 3/26/2021: left out 2 row(s) that can't be right (Kevin Brackman 2018: salary 869, total 869; Thomas Harmon 2020: salary 261,538, total 641,974)
 - MYE: Michael McGaugh 2022: table read total 3,952,085; the filing tags the CEO's total as 3,892,778 — corrected
 - MYE: Andrean Horton 2020: table read total 1,059,081; the filing tags the CEO's total as 1,048,702 — corrected
 - MYO: proxy 10/28/2022: no compensation table recognised
-- MYGN: proxy 4/9/2025: Paul J. Diaz 2022: components 22,782,376 ≠ total 11,391,188; difference shown as Other.
-- MYGN: proxy 4/9/2025: Scott J. Leffler 2024: components 12,306,340 ≠ total 6,153,170; difference shown as Other.
-- MYGN: proxy 4/9/2025: Samraat S. Raha 2023: components 10,034,832 ≠ total 5,017,416; difference shown as Other.
-- MYGN: proxy 4/17/2024: Paul J. Diaz 2022: components 22,782,376 ≠ total 11,391,188; difference shown as Other.
-- MYGN: proxy 4/17/2024: Paul J. Diaz 2021: components 25,575,338 ≠ total 12,787,669; difference shown as Other.
-- MYGN: proxy 4/17/2024: R. Bryan Riggsbee 2022: components 5,741,558 ≠ total 2,870,779; difference shown as Other.
 - MYGN: R. Bryan Riggsbee 2020: the filing tags the CEO's total as 1,816,406, far from the table's 4,203,341; kept the table figure
 - MYSE: proxy 6/16/2025: Brett Blumberg 2023: components 60,000 ≠ total 75,543; difference shown as Other.
 - NAKA: proxy 4/17/2026: no compensation table recognised
@@ -10067,21 +9259,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - NKSH: proxy 3/28/2024: no compensation table recognised
 - NKSH: proxy 3/30/2022: no compensation table recognised
 - NKSH: proxy 3/30/2021: no compensation table recognised
-- FIZZ: proxy 8/28/2026: Joseph G. Caporella 2026: components 1,988,632 ≠ total 1,900,000; difference shown as Other.
-- FIZZ: proxy 8/28/2026: Joseph G. Caporella 2025: components 1,936,440 ≠ total 1,825,000; difference shown as Other.
-- FIZZ: proxy 8/28/2026: Joseph G. Caporella 2024: components 1,727,671 ≠ total 1,625,000; difference shown as Other.
-- FIZZ: proxy 8/26/2025: Joseph G. Caporella 2025: components 1,936,440 ≠ total 1,825,000; difference shown as Other.
-- FIZZ: proxy 8/26/2025: Joseph G. Caporella 2024: components 1,727,671 ≠ total 1,625,000; difference shown as Other.
-- FIZZ: proxy 8/26/2025: Joseph G. Caporella 2023: components 1,723,912 ≠ total 1,625,000; difference shown as Other.
-- FIZZ: proxy 8/23/2024: Joseph G. 2024: components 1,727,671 ≠ total 1,625,000; difference shown as Other.
-- FIZZ: proxy 8/23/2024: Joseph G. 2023: components 1,723,912 ≠ total 1,625,000; difference shown as Other.
-- FIZZ: proxy 8/23/2024: Joseph G. 2022: components 1,748,839 ≠ total 1,650,000; difference shown as Other.
-- FIZZ: proxy 8/25/2023: Joseph G. 2023: components 1,723,912 ≠ total 1,625,000; difference shown as Other.
-- FIZZ: proxy 8/25/2023: Joseph G. 2022: components 1,748,839 ≠ total 1,650,000; difference shown as Other.
-- FIZZ: proxy 8/25/2023: Joseph G. 2021: components 1,960,222 ≠ total 1,490,000; difference shown as Other.
-- FIZZ: proxy 8/26/2022: Joseph G. Caporella 2022: components 1,748,839 ≠ total 1,650,000; difference shown as Other.
-- FIZZ: proxy 8/26/2022: Joseph G. Caporella 2021: components 1,960,222 ≠ total 1,490,000; difference shown as Other.
-- FIZZ: proxy 8/26/2022: Joseph G. Caporella 2020: components 1,479,142 ≠ total 1,440,000; difference shown as Other.
 - FIZZ: Joseph G. Caporella 2026: the filing tags the CEO's total as 11,805,522, far from the table's 1,900,000; kept the table figure
 - FIZZ: Joseph G. Caporella 2025: the filing tags the CEO's total as 12,013,239, far from the table's 1,825,000; kept the table figure
 - NCMI: proxy 7/5/2023: no compensation table recognised
@@ -10089,20 +9266,9 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - NPK: proxy 4/14/2026: no compensation table recognised
 - EYE: proxy 4/29/2025: Mark S. Banner 2024: components 1,407,105 ≠ total 1,456,101; difference shown as Other.
 - EYE: proxy 4/26/2023: Bill Clark 2020: components 747,775 ≠ total 817,813; difference shown as Other.
-- NGS: proxy 4/28/2026: no compensation table recognised
 - NGS: John W. Chisholm 2022: the filing tags the CEO's total as 1,379,126, far from the table's 429,129; kept the table figure
 - NGS: Justin C. Jacobs 2024: table read total 2,284,275; the filing tags the CEO's total as 2,546,910 — corrected
 - NGVC: proxy 1/20/2022: Todd Dissinger 2020: components 813,339 ≠ total 798,235; difference shown as Other.
-- NATR: proxy 3/20/2025: Terrence Moorehead 2024: components 875,492 ≠ total 1,456,000; difference shown as Other.
-- NATR: proxy 3/20/2025: Terrence Moorehead 2023: components 842,677 ≠ total 1,400,002; difference shown as Other.
-- NATR: proxy 3/20/2025: Terrence Moorehead 2022: components 762,119 ≠ total 2,023,328; difference shown as Other.
-- NATR: proxy 3/15/2024: Terrence Moorehead 2023: components 2,200,002 ≠ total 3,521,879; difference shown as Other.
-- NATR: proxy 3/15/2024: Terrence Moorehead 2022: components 2,746,887 ≠ total 2,785,447; difference shown as Other.
-- NATR: proxy 3/15/2024: Terrence Moorehead 2021: components 2,516,031 ≠ total 3,563,563; difference shown as Other.
-- NATR: proxy 3/24/2023: Terrence Moorehead 2022: components 2,746,887 ≠ total 2,785,447; difference shown as Other.
-- NATR: proxy 3/24/2023: Terrence Moorehead 2021: components 2,516,031 ≠ total 3,563,563; difference shown as Other.
-- NATR: proxy 3/24/2023: Terrence Moorehead 2020: components 1,969,732 ≠ total 2,849,911; difference shown as Other.
-- NATR: Terrence Moorehead 2022: table read total 2,023,328; the filing tags the CEO's total as 2,785,447 — corrected
 - KITT: proxy 4/17/2026: John Symington 2024: components 119,956 ≠ total 113,077; difference shown as Other.
 - KITT: proxy 12/29/2025: no compensation table recognised
 - KITT: proxy 9/25/2025: no compensation table recognised
@@ -10122,8 +9288,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - NBBK: proxy 4/12/2024: Joseph Campanelli 2022: components 1,750,000 ≠ total 3,557,400; difference shown as Other.
 - NBBK: proxy 4/12/2024: Salvatore Rinaldi 2023: components 2,468,527 ≠ total 4,770,733; difference shown as Other.
 - NATL: Timothy C. Oliver 2024: table read total 8,670,022; the filing tags the CEO's total as 8,728,822 — corrected
-- VYX: proxy 4/22/2025: no compensation table recognised
-- VYX: proxy 4/17/2024: no compensation table recognised
 - NXH: proxy 8/19/2026: no compensation table recognised
 - NXH: proxy 3/28/2024: Jonathan E. Johnson III 2021: components 2,807,912 ≠ total 2,855,412; difference shown as Other.
 - NXH: proxy 3/31/2023: Jonathan E. Johnson III 2021: components 2,807,912 ≠ total 2,855,412; difference shown as Other.
@@ -10132,6 +9296,8 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - NEO: proxy 4/14/2022: no compensation table recognised
 - NTHI: proxy 6/23/2026: Josh Neman 2024: components 0 ≠ total 195,000; difference shown as Other.
 - NRDY: proxy 7/13/2026: no compensation table recognised
+- NRDY: proxy 3/10/2026: left out 2 row(s) that can't be right (Charles Cohn 2025: salary 1, total 1; Charles Cohn 2024: salary 1, total 1)
+- NRDY: proxy 3/10/2025: left out 2 row(s) that can't be right (Charles Cohn 2024: salary 1, total 1; Charles Cohn 2023: salary 1, total 1)
 - NRDY: proxy 4/2/2024: left out 2 row(s) that can't be right (Charles Cohn 2023: salary 1, total 1; Charles Cohn 2022: salary 1, total 1)
 - NRDY: proxy 3/21/2023: left out 1 row(s) that can't be right (Charles Cohn 2022: salary 1, total 1)
 - NLOP: proxy 4/16/2026: no compensation table recognised
@@ -10160,9 +9326,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - NWL: Ravichandra K. Saligram 2022: the filing tags the CEO's total as 10,296,665, far from the table's 1,816,473; kept the table figure
 - NMRK: proxy 8/16/2023: no compensation table recognised
 - NMRK: proxy 8/15/2022: no compensation table recognised
-- NEU: proxy 3/12/2025: William Skrobacz 2023: components 400,000 ≠ total 973,643; difference shown as Other.
-- NEU: proxy 3/12/2025: Bryce D. Jewett, III 2022: components 428,958 ≠ total 934,827; difference shown as Other.
-- NEU: proxy 3/11/2024: Bryce D. Jewett, III 2021: components 410,000 ≠ total 956,217; difference shown as Other.
 - NEU: Thomas E. Gottwald 2022: table read total 2,090,768; the filing tags the CEO's total as 2,098,436 — corrected
 - NEM: proxy 3/26/2026: TOM PALMER 2025: components 11,591,047 ≠ total 15,625,168; difference shown as Other.
 - NEM: proxy 3/26/2026: TOM PALMER 2024: components 10,855,061 ≠ total 12,965,126; difference shown as Other.
@@ -10198,39 +9361,15 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - NXST: proxy 4/28/2023: no compensation table recognised
 - NXST: proxy 4/28/2022: no compensation table recognised
 - NEXT: proxy 8/8/2023: no compensation table recognised
-- NXDR: proxy 4/26/2024: Michael Doyle 2021: components 4,888,926 ≠ total 2,444,463; difference shown as Other.
 - NEE: proxy 4/1/2026: John W. Ketchum 2023: components 19,017,699 ≠ total 20,591,124; difference shown as Other.
 - NXXT: proxy 4/28/2023: Yehuda Levy 2021: components 99,108 ≠ total 142,065; difference shown as Other.
 - NXPL: proxy 3/16/2026: no compensation table recognised
 - NXPL: David Phipps 2025: table read total 652,980; the filing tags the CEO's total as 980,980 — corrected
 - NXPL: Charles M. Fernandez 2024: table read total 1,504,050; the filing tags the CEO's total as 1,906,050 — corrected
-- NXT: proxy 7/7/2026: Daniel Shugar 2026: components 27,436,684 ≠ total 22,204,244; difference shown as Other.
-- NXT: proxy 7/7/2026: Daniel Shugar 2025: components 36,314,327 ≠ total 20,097,412; difference shown as Other.
-- NXT: proxy 7/7/2026: Daniel Shugar 2024: components 36,596,480 ≠ total 20,725,590; difference shown as Other.
-- NXT: proxy 6/25/2025: Daniel Shugar 2025: components 5,953,121 ≠ total 20,097,412; difference shown as Other.
-- NXT: proxy 6/25/2025: Daniel Shugar 2024: components 15,885,857 ≠ total 20,725,590; difference shown as Other.
-- NXT: proxy 6/25/2025: Daniel Shugar 2023: components 6,197,849 ≠ total 9,178,856; difference shown as Other.
-- NXT: proxy 6/26/2024: Daniel Shugar 2023: components 3,405,827 ≠ total 9,178,856; difference shown as Other.
-- NXT: proxy 6/26/2024: David Bennett 2024: components 2,987,852 ≠ total 9,021,872; difference shown as Other.
-- NXT: proxy 6/26/2024: David Bennett 2023: components 1,623,583 ≠ total 3,303,273; difference shown as Other.
-- NXT: proxy 7/31/2023: Daniel Shugar 2023: components 3,405,827 ≠ total 9,178,856; difference shown as Other.
-- NXT: proxy 7/31/2023: David Bennett 2023: components 1,623,583 ≠ total 3,303,273; difference shown as Other.
-- NXT: proxy 7/31/2023: David Bennett 2022: components 945,078 ≠ total 1,370,078; difference shown as Other.
 - NGL: proxy 12/29/2025: no compensation table recognised
-- NAGE: proxy 4/29/2026: Ozan Pamir 2025: components 953,475 ≠ total 716,475; difference shown as Other.
-- NAGE: proxy 4/29/2026: Carlos Lopez 2025: components 708,670 ≠ total 558,014; difference shown as Other.
 - NKE: proxy 7/20/2023: Mark Parker 2021: components 27,477,982 ≠ total 24,477,982; difference shown as Other.
 - NI: proxy 4/1/2024: Melody Birmingham 2022: components 941,506 ≠ total 3,339,225; difference shown as Other.
 - NIXX: proxy 11/24/2023: no compensation table recognised
-- NMIH: proxy 3/26/2026: Adam S. Pollitzer 2025: components 20,419,230 ≠ total 10,209,615; difference shown as Other.
-- NMIH: proxy 3/26/2026: Bradley M. Shuster 2025: components 6,984,220 ≠ total 3,492,110; difference shown as Other.
-- NMIH: proxy 3/26/2026: Aurora Swithenbank 2025: components 5,148,878 ≠ total 2,574,439; difference shown as Other.
-- NMIH: proxy 3/27/2025: Adam S. Pollitzer 2024: components 17,957,868 ≠ total 8,978,934; difference shown as Other.
-- NMIH: proxy 3/27/2025: Adam S. Pollitzer 2023: components 15,862,974 ≠ total 7,931,487; difference shown as Other.
-- NMIH: proxy 3/27/2025: Adam S. Pollitzer 2022: components 10,949,688 ≠ total 5,474,844; difference shown as Other.
-- NMIH: proxy 3/28/2024: Adam S. Pollitzer 2023: components 15,862,974 ≠ total 7,931,487; difference shown as Other.
-- NMIH: proxy 3/28/2024: Adam S. Pollitzer 2022: components 10,949,688 ≠ total 5,474,844; difference shown as Other.
-- NMIH: proxy 3/28/2024: Adam S. Pollitzer 2021: components 5,645,208 ≠ total 2,822,604; difference shown as Other.
 - NMIH: Claudia J. Merkle 2021: table read total 4,970,949; the filing tags the CEO's total as 3,877,097 — corrected
 - NNBR: proxy 8/28/2026: no compensation table recognised
 - NNBR: proxy 4/6/2026: no compensation table recognised
@@ -10242,23 +9381,11 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - NCRA: proxy 11/24/2025: Andy Ching-An Jin 2023: components 117,979 ≠ total 121,800; difference shown as Other.
 - NMAD: proxy 7/27/2026: no compensation table recognised
 - NMAD: proxy 4/11/2023: no compensation table recognised
-- NDLS: proxy 4/1/2026: Brad West 2025: components 523,490 ≠ total 328,071; difference shown as Other.
 - NDLS: proxy 12/22/2025: no compensation table recognised
 - NDSN: proxy 1/27/2023: Joseph P. Kelley 2022: components 2,867,126 ≠ total 2,935,688; difference shown as Other.
 - NDSN: Sundaram Nagarajan 2023: table read total 7,058,392; the filing tags the CEO's total as 6,981,645 — corrected
-- NRIM: proxy 4/14/2026: Michael G. Huston 2025: components 2,411,539 ≠ total 1,491,789; difference shown as Other.
-- NRIM: proxy 4/14/2026: Michael G. Huston 2023: components 1,009,526 ≠ total 682,997; difference shown as Other.
-- NRIM: proxy 4/14/2026: Jed W. Ballard 2025: components 1,401,045 ≠ total 904,344; difference shown as Other.
-- NRIM: proxy 4/8/2025: Michael G. Huston 2024: components 1,629,178 ≠ total 1,055,960; difference shown as Other.
-- NRIM: proxy 4/8/2025: Michael G. Huston 2022: components 695,574 ≠ total 509,156; difference shown as Other.
-- NRIM: proxy 4/8/2025: Jed W. Ballard 2024: components 1,022,951 ≠ total 696,129; difference shown as Other.
-- NRIM: proxy 4/9/2024: Jed W. Ballard 2023: components 907,837 ≠ total 624,415; difference shown as Other.
-- NRIM: proxy 4/9/2024: Jed W. Ballard 2022: components 637,263 ≠ total 470,504; difference shown as Other.
-- NRIM: proxy 4/9/2024: Jed W. Ballard 2021: components 766,086 ≠ total 529,342; difference shown as Other.
 - NWBI: proxy 4/9/2026: Louis J. Torchio 2024: components 2,662,273 ≠ total 1,662,425; difference shown as Other.
 - NWFL: proxy 3/18/2025: John F. Carmody 2024: components 366,162 ≠ total 291,658; difference shown as Other.
-- NOV: proxy 4/9/2025: Clay C. Williams 2024: components 2,548,991 ≠ total 2,584,906; difference shown as Other.
-- NOV: proxy 4/9/2025: Craig L. Weinstock 2024: components 565,000 ≠ total 2,864,187; difference shown as Other.
 - NOV: proxy 4/4/2024: no compensation table recognised
 - NOV: proxy 4/6/2023: no compensation table recognised
 - NOV: proxy 4/8/2022: no compensation table recognised
@@ -10272,25 +9399,14 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - BURU: proxy 8/30/2024: no compensation table recognised
 - BURU: proxy 1/26/2024: no compensation table recognised
 - SMR: proxy 4/12/2024: Thomas Mundy 2022: components 1,911,310 ≠ total 2,321,264; difference shown as Other.
-- NUTX: proxy 3/13/2026: Thomas T. Vo 2025: components 2,174,830 ≠ total 2,197,420; difference shown as Other.
-- NUTX: proxy 3/13/2026: Thomas T. Vo 2024: components 638,692 ≠ total 662,214; difference shown as Other.
-- NUTX: proxy 3/13/2026: Thomas T. Vo 2023: components 0 ≠ total 20,395; difference shown as Other.
-- NUTX: proxy 3/13/2026: left out 1 row(s) that can't be right (Joshua DeTillio 2023: salary 0, total 9,183)
 - NUTX: proxy 5/19/2023: Warren Hosseinion MD 2021: components 1,832,670 ≠ total 1,307,407; difference shown as Other.
 - NUTX: proxy 5/19/2023: Michael Bowen 2022: components 686,084 ≠ total 642,600; difference shown as Other.
-- NUTX: Thomas T. Vo 2025: table read total 2,197,420; the filing tags the CEO's total as 1,938,970 — corrected
+- NUTX: Thomas T. Vo 2025: table read total 2,197,420, but the filing tags the CEO's total as 1,938,970; row left out
 - NUTX: Thomas T. Vo 2024: table read total 662,214; the filing tags the CEO's total as 1,162,214 — corrected
-- NUTX: Thomas T. Vo 2023: the filing tags the CEO's total as 1,020,395, far from the table's 20,395; kept the table figure
 - NTRB: proxy 12/19/2025: Gareth Sheridan 2024: components 295,110 ≠ total 285,110; difference shown as Other.
 - NTRB: proxy 12/15/2023: Serguei Melnik 2023: components 346,672 ≠ total 340,672; difference shown as Other.
 - NTRB: proxy 12/15/2023: Alan Smith 2022: components 180,654 ≠ total 264,654; difference shown as Other.
 - NTRB: proxy 10/31/2022: Alan Smith 2022: components 180,654 ≠ total 264,654; difference shown as Other.
-- NUVR: proxy 4/13/2023: Glenn H. Zerbe 2022: components 331,494 ≠ total 534,619; difference shown as Other.
-- NUVR: proxy 4/13/2023: Glenn H. Zerbe 2021: components 312,711 ≠ total 358,690; difference shown as Other.
-- NUVR: proxy 4/13/2023: Barbara A.J. Bornhoft 2022: components 247,242 ≠ total 337,733; difference shown as Other.
-- NUVR: proxy 4/6/2022: Glenn H. Zerbe 2021: components 275,000 ≠ total 358,690; difference shown as Other.
-- NUVR: proxy 4/6/2022: Glenn H. Zerbe 2020: components 255,000 ≠ total 339,930; difference shown as Other.
-- NUVR: proxy 4/6/2022: Barbara A.J. Bornhoft 2021: components 222,128 ≠ total 297,292; difference shown as Other.
 - NUWE: proxy 7/7/2026: no compensation table recognised
 - NUWE: proxy 7/14/2025: no compensation table recognised
 - NVEC: proxy 6/20/2023: Peter G. Eames 2023: components 289,743 ≠ total 269,743; difference shown as Other.
@@ -10307,20 +9423,16 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - ODYS: proxy 11/3/2026: table read as thousands of dollars (every total was under $25,000)
 - ODYS: proxy 10/9/2025: table read as thousands of dollars (every total was under $25,000)
 - OFAL: proxy 5/11/2026: Keith Chong( 2026: components 182,045 ≠ total 214,752; difference shown as Other.
-- OFG: proxy 3/19/2025: Customer Intelligence and Operations 2024: components 708,912 ≠ total 6; difference shown as Other.
-- OFG: proxy 3/19/2025: Ganesh Kumar 2024: components 2,464,845 ≠ total 9; difference shown as Other.
-- OFG: proxy 3/19/2025: left out 2 row(s) that can't be right (Customer Intelligence and Operations 2024: salary 6, total 6; Ganesh Kumar 2024: salary 9, total 9)
+- OFG: proxy 3/19/2025: Customer Intelligence and Operations 2024: components 708,912 ≠ total 729,312; difference shown as Other.
+- OFG: proxy 3/19/2025: Ganesh Kumar 2024: components 2,464,845 ≠ total 2,424,652; difference shown as Other.
 - OVBC: proxy 4/2/2026: no compensation table recognised
 - OVBC: proxy 4/4/2025: no compensation table recognised
 - OVBC: proxy 4/5/2024: no compensation table recognised
 - OVBC: proxy 4/6/2023: no compensation table recognised
 - OVBC: proxy 4/8/2022: no compensation table recognised
-- OIS: proxy 3/27/2026: Cindy B. Taylor 2025: components 10,058,633 ≠ total 5,079,386; difference shown as Other.
-- OIS: proxy 3/27/2026: Cindy B. Taylor 2024: components 6,947,721 ≠ total 4,881,248; difference shown as Other.
-- OIS: proxy 3/27/2026: Cindy B. Taylor 2023: components 7,385,381 ≠ total 5,126,521; difference shown as Other.
-- ODC: proxy 10/27/2026: Christopher Lamson 2026: components 796,971 ≠ total 1,269,531; difference shown as Other.
-- ODC: proxy 10/27/2026: Laura G. Scheland 2026: components 668,728 ≠ total 1,023,148; difference shown as Other.
-- ODC: proxy 10/28/2025: Christopher Lamson 2023: components 1,773,608 ≠ total 953,339; difference shown as Other.
+- OIS: proxy 3/27/2026: Brian E. Taylor 2025: components 902,111 ≠ total 1,052,111; difference shown as Other.
+- OIS: proxy 3/27/2026: Brian E. Taylor 2024: components 760,769 ≠ total 930,769; difference shown as Other.
+- OIS: proxy 3/27/2026: Brian E. Taylor 2023: components 809,797 ≠ total 929,797; difference shown as Other.
 - OKLO: proxy 9/14/2023: no compensation table recognised
 - OLB: proxy 11/24/2025: Ronny Yakov 2024: components 1,486,500 ≠ total 1,456,500; difference shown as Other.
 - OLB: proxy 11/24/2025: Patrick Smith 2024: components 500,000 ≠ total 450,000; difference shown as Other.
@@ -10378,9 +9490,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - ONCO: proxy 4/30/2025: no compensation table recognised
 - OKE: proxy 4/3/2024: STEPHEN B. ALLEN 2023: components 2,633,124 ≠ total 2,733,124; difference shown as Other.
 - OSPN: proxy 4/23/2026: no compensation table recognised
-- OSPN: proxy 4/23/2025: Jorge Martell 2022: components 1,813,971 ≠ total 1,723,692; difference shown as Other.
-- OSPN: proxy 4/23/2024: Matthew Moynahan 2021: components 14,176,832 ≠ total 7,111,207; difference shown as Other.
-- OSPN: proxy 4/23/2024: Jorge Martell 2022: components 1,813,971 ≠ total 1,723,692; difference shown as Other.
 - OSPN: Scott M. Clements 2021: table read total 4,491,559; the filing tags the CEO's total as 4,230,105 — corrected
 - OSPN: Scott M. Clements 2020: table read total 3,766,207, but the filing tags the CEO's total as 2,928,691; row left out
 - ONFO: proxy 10/19/2026: no compensation table recognised
@@ -10391,7 +9500,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - ONIT: proxy 4/23/2024: Dennis Zeleny 2023: components 2,126,889 ≠ total 2,103,239; difference shown as Other.
 - ONT: proxy 3/24/2025: Joshua W. LeMaire 2022: components 1,077,355 ≠ total 1,042,355; difference shown as Other.
 - OOMA: proxy 4/14/2022: James Gustke 2022: components 818,960 ≠ total 733,594; difference shown as Other.
-- OPAL: proxy 4/23/2026: Adam Comora 2025: components 6,020,522 ≠ total 3,010,261; difference shown as Other.
 - OPEN: proxy 6/16/2025: no compensation table recognised
 - OPLN: proxy 4/26/2024: James Coyle 2021: components 1,949,332 ≠ total 1,913,332; difference shown as Other.
 - OPNW: proxy 4/25/2022: Keith Goldstein 2021: components 178,201 ≠ total 328,933; difference shown as Other.
@@ -10419,17 +9527,11 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - OCC: proxy 2/28/2023: no compensation table recognised
 - OCC: proxy 2/28/2022: no compensation table recognised
 - OPRX: proxy 4/29/2024: Stephen L. Silvestro 2022: components 1,538,637 ≠ total 15,586,371; difference shown as Other.
-- OPTU: proxy 4/30/2026: Marc Sirota 2025: components 9,678,076 ≠ total 5,595,709; difference shown as Other.
-- OPTU: proxy 4/30/2026: Michael Olsen 2025: components 3,531,701 ≠ total 4,684,840; difference shown as Other.
 - OGEN: proxy 10/31/2024: Janet Huffman 2023: components 317,896 ≠ total 267,396; difference shown as Other.
 - OGEN: Kimberly Murphy 2024: the filing tags the CEO's total as 745,065, far from the table's 280,924; kept the table figure
 - OBIO: proxy 7/1/2022: no compensation table recognised
 - OGN: Kevin Ali 2022: table read total 13,532,980; the filing tags the CEO's total as 14,947,950 — corrected
 - OESX: Michael H. Jenkins 2025: table read total 814,638; the filing tags the CEO's total as 1,004,244 — corrected
-- ORN: proxy 4/3/2024: Travis J. Boone 2022: components 1,606,368 ≠ total 5,708; difference shown as Other.
-- ORN: proxy 4/3/2024: G. Scott Thanisch 2022: components 578,618 ≠ total 7,916; difference shown as Other.
-- ORN: proxy 4/3/2024: Peter R. Buchler 2022: components 541,741 ≠ total 37,948; difference shown as Other.
-- ORN: proxy 4/3/2024: left out 2 row(s) that can't be right (Travis J. Boone 2022: salary 2,022, total 5,708; G. Scott Thanisch 2022: salary 2,022, total 7,916)
 - ORA: proxy 4/21/2026: Ofer Ben Yosef 2025: components 1,372,452 ≠ total 1,390,452; difference shown as Other.
 - OFIX: proxy 4/30/2025: left out 1 row(s) that can't be right (Active Officers as of December 2024: salary 793,269, total 10,629,953)
 - OFIX: proxy 4/29/2024: left out 1 row(s) that can't be right (Active Officers as of December 2023: salary 234,807, total 2,615,890)
@@ -10448,17 +9550,10 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - OM: proxy 2/4/2025: no compensation table recognised
 - OVID: proxy 11/7/2025: no compensation table recognised
 - OVID: Jeremy M. Levin 2023: table read total 2,107,495; the filing tags the CEO's total as 2,136,546 — corrected
-- OC: proxy 3/7/2024: Gina A. Beredo 2022: components 3,658,498 ≠ total 2,197,466; difference shown as Other.
 - OWLT: proxy 7/3/2024: Jonathan Harris 2023: components 778,015 ≠ total 823,015; difference shown as Other.
 - PIII: proxy 3/3/2025: no compensation table recognised
 - PIII: Aric Coffman 2024: table read total 9,406,674; the filing tags the CEO's total as 10,754,366 — corrected
 - PCAR: R. P. Feight 2024: table read total 17,364,223; the filing tags the CEO's total as 12,184,223 — corrected
-- PCG-PA: proxy 4/9/2026: Carolyn J. Burke 2024: components 6,671,064 ≠ total 3,335,532; difference shown as Other.
-- PCG-PA: proxy 4/9/2026: Carolyn J. Burke 2023: components 8,791,000 ≠ total 4,395,500; difference shown as Other.
-- PCG-PA: proxy 4/9/2026: Stephanie N. Williams VP and Controller 2024: components 2,193,293 ≠ total 1,096,646; difference shown as Other.
-- PCG-PA: proxy 4/10/2025: Carolyn J. Burke 2024: components 6,671,064 ≠ total 3,335,532; difference shown as Other.
-- PCG-PA: proxy 4/10/2025: Carolyn J. Burke 2023: components 8,791,000 ≠ total 4,395,500; difference shown as Other.
-- PCG-PA: proxy 4/4/2024: Carolyn J. Burke 2023: components 8,791,000 ≠ total 4,395,500; difference shown as Other.
 - PCG-PA: proxy 4/7/2022: James M. Welsch 2021: components 1,532,039 ≠ total 1,930,374; difference shown as Other.
 - PCRX: proxy 4/21/2023: Kristen Williams 2022: components 1,770,280 ≠ total 2,008,835; difference shown as Other.
 - PKG: proxy 3/27/2026: no compensation table recognised
@@ -10480,7 +9575,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - PZZA: Robert M. Lynch 2024: the filing tags the CEO's total as 369,231, far from the table's 5,369,237; kept the table figure
 - PARR: proxy 3/21/2025: William Pate 2023: components 4,433,805 ≠ total 4,333,805; difference shown as Other.
 - PARR: proxy 3/18/2024: William Pate 2023: components 4,433,805 ≠ total 4,333,805; difference shown as Other.
-- PAR: proxy 4/17/2025: Cathy A. King 2024: components 1,959,029 ≠ total 1,543,029; difference shown as Other.
 - PARA: proxy 10/16/2026: no compensation table recognised
 - PARA: proxy 9/29/2026: no compensation table recognised
 - PARA: proxy 4/17/2026: no compensation table recognised
@@ -10489,15 +9583,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - PZG: proxy 10/30/2024: no compensation table recognised
 - PKE: proxy 6/17/2022: P. Matthew Farabaugh 2022: components 261,399 ≠ total 272,713; difference shown as Other.
 - PKE: proxy 6/17/2022: Mark A. Esquivel 2022: components 347,309 ≠ total 326,639; difference shown as Other.
-- PK: proxy 3/12/2026: Thomas J. Baltimore, Jr. 2025: components 7,069,332 ≠ total 9,729,412; difference shown as Other.
-- PK: proxy 3/12/2026: Thomas J. Baltimore, Jr. 2024: components 7,564,635 ≠ total 10,399,192; difference shown as Other.
-- PK: proxy 3/12/2026: Thomas J. Baltimore, Jr. 2023: components 8,391,543 ≠ total 10,831,214; difference shown as Other.
-- PK: proxy 3/12/2025: Thomas J. Baltimore, Jr. 2024: components 7,564,635 ≠ total 10,399,192; difference shown as Other.
-- PK: proxy 3/12/2025: Thomas J. Baltimore, Jr. 2023: components 8,391,543 ≠ total 10,831,214; difference shown as Other.
-- PK: proxy 3/12/2025: Thomas J. Baltimore, Jr. 2022: components 6,880,343 ≠ total 9,390,019; difference shown as Other.
-- PK: proxy 3/8/2024: Thomas J. Baltimore, Jr. 2023: components 1,002,023 ≠ total 10,831,214; difference shown as Other.
-- PK: proxy 3/8/2024: Thomas J. Baltimore, Jr. 2022: components 1,002,022 ≠ total 9,390,019; difference shown as Other.
-- PK: proxy 3/8/2024: Thomas J. Baltimore, Jr. 2021: components 1,002,021 ≠ total 9,412,399; difference shown as Other.
 - PK: proxy 3/17/2023: Nancy M. Vu 2022: components 1,474,894 ≠ total 1,507,880; difference shown as Other.
 - PRK: proxy 3/9/2026: David L. Trautman 2025: components 2,219,449 ≠ total 2,977,449; difference shown as Other.
 - PRK: proxy 3/9/2026: David L. Trautman 2024: components 1,936,069 ≠ total 2,661,069; difference shown as Other.
@@ -10507,9 +9592,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - PRK: proxy 3/10/2025: David L. Trautman 2022: components 1,555,048 ≠ total 2,181,048; difference shown as Other.
 - PRK: proxy 3/6/2023: Brady T. Burt 2022: components 1,110,831 ≠ total 1,033,831; difference shown as Other.
 - PKOH: proxy 4/20/2022: no compensation table recognised
-- PKBK: proxy 3/21/2025: Vito S. Pantilione 2024: components 1,102,500 ≠ total 1,707,784; difference shown as Other.
-- PKBK: proxy 3/21/2025: Vito S. Pantilione 2023: components 1,102,500 ≠ total 1,580,346; difference shown as Other.
-- PKBK: proxy 3/21/2025: Ralph Gallo 2024: components 292,000 ≠ total 373,150; difference shown as Other.
 - PKBK: proxy 3/22/2024: Vito S. Pantilione 2023: components 442,842 ≠ total 1,545,341; difference shown as Other.
 - PTRN: David Wright 2025: the filing tags the CEO's total as 835,488, far from the table's 44,352,948; kept the table figure
 - PAVM: proxy 2/24/2026: no compensation table recognised
@@ -10519,7 +9601,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - PAYC: proxy 3/28/2024: no compensation table recognised
 - PAYC: proxy 3/28/2023: no compensation table recognised
 - PAYC: proxy 3/31/2022: no compensation table recognised
-- PCTY: proxy 10/23/2025: Joshua Scutt 2023: components 880,833 ≠ total 5,786,057; difference shown as Other.
 - PAY: proxy 4/24/2024: Dushyant Sharma 2022: components 620,898 ≠ total 607,690; difference shown as Other.
 - PBF: proxy 3/17/2026: Thomas O'Connor 2023: components 5,786,868 ≠ total 5,384,550; difference shown as Other.
 - CNXN: proxy 3/27/2026: Timothy McGrath 2025: components 6,312,950 ≠ total 7,502,050; difference shown as Other.
@@ -10537,9 +9618,9 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - CNXN: proxy 4/22/2022: Timothy McGrath 2021: components 2,045,750 ≠ total 3,209,550; difference shown as Other.
 - CNXN: proxy 4/22/2022: Timothy McGrath 2020: components 1,158,550 ≠ total 1,388,550; difference shown as Other.
 - CNXN: proxy 4/22/2022: Timothy McGrath 2019: components 2,505,779 ≠ total 4,035,279; difference shown as Other.
-- PCB: proxy 4/10/2025: Henry Kim 2023: components 1,662,389 ≠ total 1,098,156; difference shown as Other.
-- PCB: proxy 4/10/2025: Timothy Chang 2024: components 604,450 ≠ total 523,290; difference shown as Other.
-- PCB: proxy 4/10/2025: Timothy Chang 2023: components 755,529 ≠ total 457,837; difference shown as Other.
+- PCB: proxy 4/10/2025: Henry Kim 2024: components 571,725 ≠ total 921,725; difference shown as Other.
+- PCB: proxy 4/10/2025: Henry Kim 2023: components 648,156 ≠ total 1,098,156; difference shown as Other.
+- PCB: proxy 4/10/2025: Timothy Chang 2024: components 427,290 ≠ total 523,290; difference shown as Other.
 - PCB: proxy 4/8/2024: Henry Kim 2023: components 648,156 ≠ total 1,098,156; difference shown as Other.
 - PCB: proxy 4/8/2024: Henry Kim 2022: components 1,083,320 ≠ total 1,483,320; difference shown as Other.
 - PCB: proxy 4/8/2024: Timothy Chang 2023: components 337,837 ≠ total 457,837; difference shown as Other.
@@ -10552,34 +9633,19 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - PCSV: proxy 8/13/2025: no compensation table recognised
 - PDFS: proxy 4/27/2022: Adnan Raza 2020: components 2,267,860 ≠ total 2,195,626; difference shown as Other.
 - PDFS: proxy 4/27/2022: Andrzej Strojwas 2021: components 467,369 ≠ total 437,368; difference shown as Other.
-- PEB: proxy 4/17/2026: Jon E. Bortz 2025: components 14,018,508 ≠ total 6,589,254; difference shown as Other.
-- PEB: proxy 4/17/2026: Jon E. Bortz 2024: components 8,194,014 ≠ total 7,377,014; difference shown as Other.
-- PEB: proxy 4/17/2026: Jon E. Bortz 2023: components 7,844,574 ≠ total 6,989,824; difference shown as Other.
-- PEB: proxy 4/7/2025: Jon E. Bortz 2024: components 15,571,028 ≠ total 7,377,014; difference shown as Other.
-- PEB: proxy 4/7/2025: Jon E. Bortz 2023: components 7,844,574 ≠ total 6,989,824; difference shown as Other.
-- PEB: proxy 4/7/2025: Jon E. Bortz 2022: components 6,474,130 ≠ total 5,724,130; difference shown as Other.
-- PEB: proxy 3/29/2024: Jon E. Bortz 2023: components 14,834,398 ≠ total 6,989,824; difference shown as Other.
-- PEB: proxy 3/29/2024: Jon E. Bortz 2022: components 12,198,260 ≠ total 5,724,130; difference shown as Other.
-- PEB: proxy 3/29/2024: Jon E. Bortz 2021: components 23,296,188 ≠ total 11,273,094; difference shown as Other.
-- PEB: proxy 3/31/2023: Jon E. Bortz 2022: components 2,364,623 ≠ total 5,724,130; difference shown as Other.
-- PEB: proxy 3/31/2023: Jon E. Bortz 2021: components 2,600,993 ≠ total 11,273,094; difference shown as Other.
-- PEB: proxy 3/31/2023: Jon E. Bortz 2020: components 1,141,825 ≠ total 4,364,168; difference shown as Other.
-- PEB: proxy 3/31/2022: Jon E. Bortz 2021: components 2,600,993 ≠ total 11,273,094; difference shown as Other.
-- PEB: proxy 3/31/2022: Jon E. Bortz 2020: components 1,141,825 ≠ total 4,364,168; difference shown as Other.
-- PEB: proxy 3/31/2022: Jon E. Bortz 2019: components 2,391,189 ≠ total 5,414,665; difference shown as Other.
+- PEB: proxy 4/17/2026: Jon E. Bortz 2025: components 2,997,061 ≠ total 6,589,254; difference shown as Other.
+- PEB: proxy 4/17/2026: Jon E. Bortz 2024: components 2,912,820 ≠ total 7,377,014; difference shown as Other.
+- PEB: proxy 4/17/2026: Jon E. Bortz 2023: components 2,973,488 ≠ total 6,989,824; difference shown as Other.
+- PEB: proxy 4/7/2025: Jon E. Bortz 2024: components 2,912,820 ≠ total 7,377,014; difference shown as Other.
+- PEB: proxy 4/7/2025: Jon E. Bortz 2023: components 2,973,488 ≠ total 6,989,824; difference shown as Other.
+- PEB: proxy 4/7/2025: Jon E. Bortz 2022: components 2,364,623 ≠ total 5,724,130; difference shown as Other.
 - PEGA: proxy 4/24/2026: no compensation table recognised
 - PEGA: proxy 4/25/2025: no compensation table recognised
 - PEGA: proxy 4/26/2024: no compensation table recognised
 - PEGA: proxy 4/28/2023: no compensation table recognised
 - PEGA: proxy 4/29/2022: no compensation table recognised
 - PENG: proxy 5/2/2025: no compensation table recognised
-- PENG: proxy 12/20/2024: Mark Adams 2024: components 773,212 ≠ total 5,998,416; difference shown as Other.
-- PENG: proxy 12/20/2024: Mark Adams 2023: components 779,411 ≠ total 3,214,342; difference shown as Other.
-- PENG: proxy 12/20/2024: Mark Adams 2022: components 771,674 ≠ total 6,664,870; difference shown as Other.
 - PENG: proxy 7/17/2024: no compensation table recognised
-- PENG: proxy 12/19/2023: Mark Adams 2023: components 929,411 ≠ total 3,214,342; difference shown as Other.
-- PENG: proxy 12/19/2023: Mark Adams 2022: components 1,669,123 ≠ total 6,664,870; difference shown as Other.
-- PENG: proxy 12/19/2023: Mark Adams 2021: components 5,383,766 ≠ total 14,810,329; difference shown as Other.
 - PAG: proxy 3/20/2026: Robert Kurnick, Jr. 2024: components 2,779,753 ≠ total 2,729,753; difference shown as Other.
 - PAG: proxy 3/20/2025: Robert Kurnick, Jr. 2024: components 2,779,753 ≠ total 2,729,753; difference shown as Other.
 - PEBK: proxy 3/25/2022: Jeffrey Hooper 2020: components 908,953 ≠ total 242,952; difference shown as Other.
@@ -10598,55 +9664,47 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - PFIS: proxy 4/5/2022: Craig W. Best 2020: components 958,988 ≠ total 979,298; difference shown as Other.
 - PFIS: proxy 4/5/2022: Craig W. Best 2019: components 805,478 ≠ total 820,173; difference shown as Other.
 - PFIS: proxy 4/5/2022: Thomas P. Tulaney 2021: components 580,149 ≠ total 944,635; difference shown as Other.
-- PEP: proxy 3/27/2026: Ramon L. Laguarta 2025: components 23,903,545 ≠ total 5,771,000; difference shown as Other.
-- PEP: proxy 3/27/2026: Ramon L. Laguarta 2024: components 28,814,759 ≠ total 6,766,500; difference shown as Other.
-- PEP: proxy 3/27/2026: Ramon L. Laguarta 2023: components 33,906,212 ≠ total 13,417,400; difference shown as Other.
-- PEP: proxy 3/28/2025: Ramon L. Laguarta 2024: components 28,814,759 ≠ total 6,766,500; difference shown as Other.
-- PEP: proxy 3/28/2025: Ramon L. Laguarta 2023: components 33,906,212 ≠ total 13,417,400; difference shown as Other.
-- PEP: proxy 3/28/2025: Ramon L. Laguarta 2022: components 28,388,228 ≠ total 12,484,200; difference shown as Other.
-- PEP: proxy 3/22/2024: Ramon L. Laguarta 2023: components 33,906,212 ≠ total 13,417,400; difference shown as Other.
-- PEP: proxy 3/22/2024: Ramon L. Laguarta 2022: components 28,388,228 ≠ total 12,484,200; difference shown as Other.
-- PEP: proxy 3/22/2024: Ramon L. Laguarta 2021: components 25,506,607 ≠ total 10,222,640; difference shown as Other.
-- PEP: proxy 3/21/2023: Ramon L. Laguarta 2022: components 28,388,228 ≠ total 12,484,200; difference shown as Other.
-- PEP: proxy 3/21/2023: Ramon L. Laguarta 2021: components 25,506,607 ≠ total 10,222,640; difference shown as Other.
-- PEP: proxy 3/21/2023: Ramon L. Laguarta 2020: components 21,486,982 ≠ total 5,303,125; difference shown as Other.
-- PEP: proxy 3/24/2022: Ramon L. Laguarta 2021: components 25,506,607 ≠ total 10,222,640; difference shown as Other.
-- PEP: proxy 3/24/2022: Ramon L. Laguarta 2020: components 21,486,982 ≠ total 5,303,125; difference shown as Other.
-- PEP: proxy 3/24/2022: Ramon L. Laguarta 2019: components 16,870,817 ≠ total 4,454,688; difference shown as Other.
+- PEP: proxy 3/27/2026: Ramon L. Laguarta 2025: components 19,125,623 ≠ total 5,771,000; difference shown as Other.
+- PEP: proxy 3/27/2026: Ramon L. Laguarta 2024: components 19,535,533 ≠ total 6,766,500; difference shown as Other.
+- PEP: proxy 3/27/2026: Ramon L. Laguarta 2023: components 25,335,937 ≠ total 13,417,400; difference shown as Other.
+- PEP: proxy 3/28/2025: Ramon L. Laguarta 2024: components 19,535,533 ≠ total 6,766,500; difference shown as Other.
+- PEP: proxy 3/28/2025: Ramon L. Laguarta 2023: components 25,335,937 ≠ total 13,417,400; difference shown as Other.
+- PEP: proxy 3/28/2025: Ramon L. Laguarta 2022: components 23,533,849 ≠ total 12,484,200; difference shown as Other.
+- PEP: proxy 3/22/2024: Ramon L. Laguarta 2023: components 25,335,937 ≠ total 13,417,400; difference shown as Other.
+- PEP: proxy 3/22/2024: Ramon L. Laguarta 2022: components 23,533,849 ≠ total 12,484,200; difference shown as Other.
+- PEP: proxy 3/22/2024: Ramon L. Laguarta 2021: components 20,510,004 ≠ total 10,222,640; difference shown as Other.
+- PEP: proxy 3/21/2023: Ramon L. Laguarta 2022: components 23,533,849 ≠ total 12,484,200; difference shown as Other.
+- PEP: proxy 3/21/2023: Ramon L. Laguarta 2021: components 20,510,004 ≠ total 10,222,640; difference shown as Other.
+- PEP: proxy 3/21/2023: Ramon L. Laguarta 2020: components 16,466,481 ≠ total 5,303,125; difference shown as Other.
+- PEP: proxy 3/24/2022: Ramon L. Laguarta 2021: components 20,510,004 ≠ total 10,222,640; difference shown as Other.
+- PEP: proxy 3/24/2022: Ramon L. Laguarta 2020: components 16,466,481 ≠ total 5,303,125; difference shown as Other.
+- PEP: proxy 3/24/2022: Ramon L. Laguarta 2019: components 13,777,016 ≠ total 4,454,688; difference shown as Other.
 - PEP: Ramon L. Laguarta 2025: the filing tags the CEO's total as 23,903,545, far from the table's 5,771,000; kept the table figure
 - PEP: Ramon L. Laguarta 2024: the filing tags the CEO's total as 28,814,759, far from the table's 6,766,500; kept the table figure
 - PEP: Ramon L. Laguarta 2023: the filing tags the CEO's total as 33,906,212, far from the table's 13,417,400; kept the table figure
 - PEP: Ramon L. Laguarta 2022: the filing tags the CEO's total as 28,388,228, far from the table's 12,484,200; kept the table figure
 - PRDO: proxy 4/11/2023: no compensation table recognised
 - PRDO: proxy 4/12/2022: no compensation table recognised
-- PWP: proxy 4/10/2026: Peter A. Weinberg 2024: components 500,000 ≠ total 2,000,000; difference shown as Other.
-- PWP: proxy 4/10/2026: Andrew Bednar 2025: components 5,750,000 ≠ total 6,750,000; difference shown as Other.
-- PWP: proxy 4/10/2026: Andrew Bednar 2024: components 4,104,500 ≠ total 27,000,000; difference shown as Other.
-- PWP: proxy 4/8/2025: Peter A. Weinberg 2024: components 500,000 ≠ total 2,000,000; difference shown as Other.
-- PWP: proxy 4/8/2025: Peter A. Weinberg 2022: components 7,065,250 ≠ total 4,375,000; difference shown as Other.
-- PWP: proxy 4/8/2025: Andrew Bednar 2024: components 4,104,500 ≠ total 27,000,000; difference shown as Other.
+- PWP: proxy 4/10/2026: Peter A. Weinberg 2024: components 2,010,500 ≠ total 3,637,323; difference shown as Other.
+- PWP: proxy 4/10/2026: Peter A. Weinberg 2023: components 1,625,812 ≠ total 11,872,650; difference shown as Other.
+- PWP: proxy 4/10/2026: Andrew Bednar 2024: components 26,405,629 ≠ total 27,381,184; difference shown as Other.
+- PWP: proxy 4/8/2025: Peter A. Weinberg 2024: components 2,010,500 ≠ total 3,637,323; difference shown as Other.
+- PWP: proxy 4/8/2025: Peter A. Weinberg 2023: components 1,625,812 ≠ total 11,872,650; difference shown as Other.
+- PWP: proxy 4/8/2025: Andrew Bednar 2024: components 26,405,629 ≠ total 27,381,184; difference shown as Other.
 - PWP: proxy 4/12/2024: Peter A. Weinberg 2023: components 1,625,812 ≠ total 11,872,650; difference shown as Other.
 - PWP: proxy 4/12/2024: Andrew Bednar 2023: components 6,389,435 ≠ total 12,404,570; difference shown as Other.
-- PWP: proxy 4/14/2023: Peter A. Weinberg 2022: components 6,756,430 ≠ total 3,555,680; difference shown as Other.
-- PWP: proxy 4/14/2023: Peter A. Weinberg 2021: components 16,208,500 ≠ total 57,820,204; difference shown as Other.
-- PWP: proxy 4/14/2023: Dietrich Becker 2022: components 5,835,906 ≠ total 2,800,055; difference shown as Other.
-- PWP: proxy 4/12/2022: Peter A. Weinberg 2021: components 16,208,500 ≠ total 55,550,975; difference shown as Other.
-- PWP: proxy 4/12/2022: Peter A. Weinberg 2020: components 5,008,550 ≠ total 513,728; difference shown as Other.
-- PWP: proxy 4/12/2022: Dietrich Becker 2021: components 13,016,762 ≠ total 41,228,122; difference shown as Other.
-- PWP: Andrew Bednar 2025: table read total 6,750,000, but the filing tags the CEO's total as 5,147,053; row left out
-- PWP: Andrew Bednar 2024: table read total 27,000,000; the filing tags the CEO's total as 27,381,184 — corrected
-- PWP: Andrew Bednar 2023: table read total 8,250,000; the filing tags the CEO's total as 12,404,570 — corrected
-- PWP: Peter A. Weinberg 2022: table read total 4,375,000; the filing tags the CEO's total as 6,756,430 — corrected
+- PWP: proxy 4/14/2023: Peter A. Weinberg 2022: components 6,745,930 ≠ total 3,555,680; difference shown as Other.
+- PWP: proxy 4/14/2023: Peter A. Weinberg 2021: components 16,198,000 ≠ total 57,820,204; difference shown as Other.
+- PWP: proxy 4/14/2023: Dietrich Becker 2022: components 5,816,929 ≠ total 2,800,055; difference shown as Other.
+- PWP: proxy 4/12/2022: Peter A. Weinberg 2021: components 16,198,000 ≠ total 55,550,975; difference shown as Other.
+- PWP: proxy 4/12/2022: Peter A. Weinberg 2020: components 5,000,000 ≠ total 513,728; difference shown as Other.
+- PWP: proxy 4/12/2022: Dietrich Becker 2021: components 12,995,583 ≠ total 41,228,122; difference shown as Other.
 - PMNT: proxy 11/26/2025: Jane Gottschalk 2025: components 257,921 ≠ total 1,493,964; difference shown as Other.
-- PR: proxy 4/6/2026: James H. Walter Co‑ 2023: components 8,594 ≠ total 4,297; difference shown as Other.
 - PR: proxy 4/6/2026: left out 1 row(s) that can't be right (James H. Walter Co‑ 2023: salary 0, total 4,297)
 - PR: proxy 4/10/2025: Brent P. Jensen 2024: components 4,160,859 ≠ total 3,928,990; difference shown as Other.
 - PR: proxy 4/10/2025: left out 1 row(s) that can't be right (James H. Walter 2023: salary 0, total 4,297)
 - PR: proxy 4/9/2024: left out 1 row(s) that can't be right (James H. Walter 2023: salary 0, total 4,297)
 - PR: proxy 4/11/2023: BRENT P. JENSEN 2022: components 5,234,368 ≠ total 6,439,427; difference shown as Other.
-- PCG: proxy 4/10/2025: Carolyn J. Burke 2024: components 6,671,064 ≠ total 3,335,532; difference shown as Other.
-- PCG: proxy 4/10/2025: Carolyn J. Burke 2023: components 8,791,000 ≠ total 4,395,500; difference shown as Other.
-- PCG: proxy 4/4/2024: Carolyn J. Burke 2023: components 8,791,000 ≠ total 4,395,500; difference shown as Other.
 - PCG: proxy 4/7/2022: James M. Welsch 2021: components 1,532,039 ≠ total 1,930,374; difference shown as Other.
 - PMCB: proxy 10/6/2025: no compensation table recognised
 - PMCB: proxy 7/31/2023: no compensation table recognised
@@ -10663,13 +9721,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - PAHC: proxy 9/15/2023: Jack C. Bendheim 2023: components 2,895,188 ≠ total 2,938,899; difference shown as Other.
 - PAHC: proxy 9/15/2023: Jack C. Bendheim 2022: components 3,564,829 ≠ total 3,609,499; difference shown as Other.
 - PAHC: proxy 9/15/2023: Jack C. Bendheim 2021: components 3,688,472 ≠ total 4,001,319; difference shown as Other.
-- PECO: proxy 3/23/2026: Jeffrey S. Edison 2025: components 991,864 ≠ total 8,062,820; difference shown as Other.
-- PECO: proxy 3/23/2026: Jeffrey S. Edison 2024: components 927,375 ≠ total 6,989,058; difference shown as Other.
-- PECO: proxy 3/23/2026: Jeffrey S. Edison 2023: components 907,460 ≠ total 7,146,228; difference shown as Other.
-- PECO: proxy 3/19/2025: Jeffrey S. Edison 2024: components 927,375 ≠ total 6,989,058; difference shown as Other.
-- PECO: proxy 3/19/2025: Jeffrey S. Edison 2023: components 907,460 ≠ total 7,146,228; difference shown as Other.
-- PECO: proxy 3/19/2025: Jeffrey S. Edison 2022: components 880,077 ≠ total 6,847,851; difference shown as Other.
-- PECO: proxy 3/21/2024: no compensation table recognised
 - PHIO: proxy 11/30/2022: no compensation table recognised
 - PLAB: proxy 2/23/2026: David Wang 2025: components 1,519,419 ≠ total 1,498,436; difference shown as Other.
 - PLAB: proxy 2/14/2025: Richelle Burr 2022: components 1,444,538 ≠ total 1,998,618; difference shown as Other.
@@ -10684,27 +9735,19 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - PTIV: proxy 9/30/2025: no compensation table recognised
 - PTIV: proxy 5/27/2025: no compensation table recognised
 - PNFP: M. Terry Turner 2025: table read total 6,611,454; the filing tags the CEO's total as 6,604,554 — corrected
-- PINS: proxy 4/10/2024: Bill Ready 2023: components 516,667 ≠ total 522,667; difference shown as Other.
-- PINS: proxy 4/10/2024: Julia Brau Donnelly 2023: components 31,843,514 ≠ total 16,527,467; difference shown as Other.
-- PINS: proxy 4/10/2024: Todd Morgenfeld 2023: components 8,449,399 ≠ total 4,460,576; difference shown as Other.
 - PBFS: proxy 4/7/2026: no compensation table recognised
 - PBFS: proxy 4/11/2025: no compensation table recognised
 - PPSI: proxy 9/22/2026: no compensation table recognised
 - PIPR: Chad R. Abraham 2022: table read total 11,109,428; the filing tags the CEO's total as 11,182,201 — corrected
 - PBI: proxy 3/18/2022: no compensation table recognised
 - PBI: proxy 3/19/2021: no compensation table recognised
-- PJT: Paul J. Taubman 2021: table read total 1,799,500, but the filing tags the CEO's total as 1,015,000; row left out
-- PJT: Paul J. Taubman 2023: table read total 1,000,000; the filing tags the CEO's total as 1,029,620 — corrected
 - PLNH: proxy 6/17/2022: Larry Scheffler 2020: components 325,847 ≠ total 333,785; difference shown as Other.
-- PLNT: proxy 3/26/2025: Craig Benson 2023: components 178,462 ≠ total 232,774; difference shown as Other.
 - PLNT: proxy 3/22/2022: Bill Bode 2020: components 431,300 ≠ total 499,532; difference shown as Other.
 - PLAG: proxy 8/11/2025: left out 1 row(s) that can't be right (Luojie Pu 2023: salary 8,000, total 8,000)
 - PLAG: proxy 9/3/2024: left out 1 row(s) that can't be right (Luojie Pu 2022: salary 8,000, total 8,000)
 - PLAG: Lili Hu 2025: the filing tags the CEO's total as 2,209,000, far from the table's 84,000; kept the table figure
 - PL: proxy 5/30/2023: William Marshall 2021: components 12,094,269 ≠ total 11,969,865; difference shown as Other.
-- PLBY: proxy 4/30/2025: Chris Riley 2023: components 195,631 ≠ total 833,713; difference shown as Other.
 - PLBY: proxy 2/4/2025: no compensation table recognised
-- PLBY: proxy 4/29/2024: Chris Riley 2023: components 598,157 ≠ total 833,713; difference shown as Other.
 - MYPS: proxy 5/29/2026: no compensation table recognised
 - MYPS: proxy 5/30/2025: no compensation table recognised
 - PLRX: proxy 4/29/2022: Éric Lefebvre 2020: components 934,671 ≠ total 874,671; difference shown as Other.
@@ -10720,9 +9763,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - POLA: proxy 10/31/2023: no compensation table recognised
 - POLA: proxy 10/31/2022: no compensation table recognised
 - PDLB: Carlos P. Naudon 2023: table read total 3,645,215; the filing tags the CEO's total as 3,664,707 — corrected
-- PRCH: proxy 4/24/2024: Matt Ehrlichman 2023: components 1,800,000 ≠ total 4,266,774; difference shown as Other.
-- PRCH: proxy 4/24/2024: Matt Ehrlichman 2022: components 690,156 ≠ total 13,583,222; difference shown as Other.
-- PRCH: proxy 4/24/2024: Shawn Tabak 2023: components 780,000 ≠ total 1,339,769; difference shown as Other.
 - PRCH: proxy 4/27/2022: left out 1 row(s) that can't be right (Matt Ehrlichman 2019: salary 1, total 2,666)
 - PSTL: Andrew Spodek 2023: the filing tags the CEO's total as 2,586,144, far from the table's 439,712; kept the table figure
 - POWI: proxy 3/29/2024: Yang Chiah Yee 2021: components 1,884,346 ≠ total 1,923,336; difference shown as Other.
@@ -10751,8 +9791,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - PRAX: proxy 10/16/2023: no compensation table recognised
 - DTIL: proxy 12/4/2023: no compensation table recognised
 - POCI: proxy 4/9/2025: Mahesh Lawande 2023: components 370,219 ≠ total 385,219; difference shown as Other.
-- PLPC: proxy 3/20/2026: no compensation table recognised
-- PLPC: proxy 3/21/2025: no compensation table recognised
 - PBH: proxy 6/29/2026: no compensation table recognised
 - PBH: proxy 6/27/2025: no compensation table recognised
 - PRME: proxy 7/14/2025: no compensation table recognised
@@ -10814,10 +9852,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - PTCT: proxy 4/28/2022: Stuart W. Peltz 2019: components 7,035,491 ≠ total 7,759,441; difference shown as Other.
 - PULM: proxy 12/30/2021: no compensation table recognised
 - PLSE: proxy 11/27/2023: no compensation table recognised
-- PHM: proxy 3/22/2024: RYAN R. MARSHALL 2022: components 20,362,949 ≠ total 14,484,024; difference shown as Other.
-- PHM: proxy 3/22/2024: RYAN R. MARSHALL 2021: components 25,299,109 ≠ total 16,149,555; difference shown as Other.
-- PHM: proxy 3/22/2024: MATTHEW KOART 2023: components 6,795,925 ≠ total 4,196,257; difference shown as Other.
-- PCT: proxy 3/28/2024: Dustin Olson 2023: components 758,135 ≠ total 3,946,566; difference shown as Other.
 - PRPL: proxy 6/8/2026: no compensation table recognised
 - PRPL: proxy 4/22/2026: Jeffrey L. Hutchings 2025: components 998,030 ≠ total 988,030; difference shown as Other.
 - PRPL: proxy 4/18/2025: Eric S. Haynor 2023: components 769,993 ≠ total 770; difference shown as Other.
@@ -10829,7 +9863,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - PYXS: proxy 10/21/2026: no compensation table recognised
 - PYXS: proxy 9/25/2024: Jay Feingold 2023: components 1,150,525 ≠ total 1,053,444; difference shown as Other.
 - PYXS: proxy 4/26/2024: Jay Feingold 2023: components 1,150,525 ≠ total 1,053,444; difference shown as Other.
-- PYYX: proxy 7/9/2025: Scott A. Burmeister 2024: components 932,251 ≠ total 1,078,652; difference shown as Other.
 - PYYX: proxy 7/14/2022: Flavia Landsberg 2022: components 712,016 ≠ total 725,767; difference shown as Other.
 - QCRH: proxy 4/8/2024: no compensation table recognised
 - QTI: proxy 12/11/2023: no compensation table recognised
@@ -10870,8 +9903,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - RDN: proxy 4/7/2022: no compensation table recognised
 - INIS: proxy 5/21/2024: no compensation table recognised
 - RLYB: proxy 1/2/2026: no compensation table recognised
-- RNGR: proxy 3/28/2025: Melissa Cougle 2022: components 1,096,368 ≠ total 879,476; difference shown as Other.
-- RNGR: proxy 3/27/2024: Melissa Cougle 2022: components 1,300,983 ≠ total 879,476; difference shown as Other.
 - RNGR: William Austin 2021: table read total 305,614; the filing tags the CEO's total as 306,362 — corrected
 - RBC: proxy 8/1/2022: Robert M. Sullivan 2022: components 998,502 ≠ total 988,502; difference shown as Other.
 - RICK: proxy 7/11/2022: Eric S. Langan 2021: components 1,436,539 ≠ total 1,545,218; difference shown as Other.
@@ -10889,29 +9920,11 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - RCAT: proxy 4/30/2026: no compensation table recognised
 - RCAT: proxy 4/28/2025: no compensation table recognised
 - RCAT: proxy 2/6/2023: no compensation table recognised
-- RDDT: proxy 4/23/2026: Andrew Vollero 2025: components 2,011,887 ≠ total 1,341,487; difference shown as Other.
 - RDW: proxy 4/25/2023: left out 1 row(s) that can't be right (Andrew Rush 2022: salary 381,000, total 54,265)
-- RWT: proxy 4/1/2025: Brooke E. Carillo 2024: components 2,246,987 ≠ total 5,746,975; difference shown as Other.
-- RWT: proxy 4/1/2025: Brooke E. Carillo 2023: components 1,849,287 ≠ total 9,099,270; difference shown as Other.
-- RWT: proxy 4/1/2025: Brooke E. Carillo 2022: components 1,247,000 ≠ total 4,246,987; difference shown as Other.
-- RWT: proxy 4/2/2024: Brooke E. Carillo 2023: components 1,849,287 ≠ total 9,099,270; difference shown as Other.
-- RWT: proxy 4/2/2024: Brooke E. Carillo 2022: components 1,247,000 ≠ total 4,246,987; difference shown as Other.
 - REED: proxy 4/29/2026: Norman E. Snyder, Jr. 2025: components 628,682 ≠ total 436,976; difference shown as Other.
 - REED: proxy 11/2/2023: Norman E. Snyder, Jr. 2022: components 260,497 ≠ total 250,497; difference shown as Other.
 - REED: proxy 12/28/2022: no compensation table recognised
-- RRX: proxy 3/18/2026: Louis V. Pinkham 2025: components 9,240,367 ≠ total 11,468,817; difference shown as Other.
-- RRX: proxy 3/18/2026: Robert J. Rehard 2025: components 3,234,940 ≠ total 4,054,136; difference shown as Other.
-- RRX: proxy 3/18/2026: Kevin J. Zaba 2025: components 2,058,819 ≠ total 2,572,863; difference shown as Other.
-- REGN: proxy 4/24/2026: Leonard S. Schleifer 2025: components 14,561,102 ≠ total 7,280,549; difference shown as Other.
-- REGN: proxy 4/24/2026: George D. Yancopoulos 2025: components 13,898,943 ≠ total 6,949,469; difference shown as Other.
 - RHEP: proxy 12/10/2025: Brent S. Morrison 2023: components 441,802 ≠ total 291,802; difference shown as Other.
-- RF: proxy 3/23/2026: Russell K. Zusi 2024: components 18,565,022 ≠ total 9,601,261; difference shown as Other.
-- RF: proxy 3/3/2025: John M. Turner, Jr. 2024: components 5,537,282 ≠ total 10,526,012; difference shown as Other.
-- RF: proxy 3/3/2025: John M. Turner, Jr. 2023: components 5,050,337 ≠ total 9,192,557; difference shown as Other.
-- RF: proxy 3/3/2025: John M. Turner, Jr. 2022: components 4,656,614 ≠ total 10,667,006; difference shown as Other.
-- RF: proxy 3/4/2024: John M. Turner, Jr. 2023: components 14,460,479 ≠ total 9,192,557; difference shown as Other.
-- RF: proxy 3/4/2024: John M. Turner, Jr. 2022: components 21,619,033 ≠ total 10,667,006; difference shown as Other.
-- RF: proxy 3/4/2024: John M. Turner, Jr. 2021: components 19,682,610 ≠ total 9,383,441; difference shown as Other.
 - REKR: proxy 4/1/2026: David Desharnais 2024: components 730,890 ≠ total 1,327,229; difference shown as Other.
 - REKR: proxy 4/1/2026: Robert Berman 2024: components 279,286 ≠ total 672,286; difference shown as Other.
 - REKR: proxy 4/1/2026: Eyal Hen 2024: components 433,603 ≠ total 634,083; difference shown as Other.
@@ -10966,8 +9979,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - REZI: proxy 4/23/2025: Jay Geldmacher 2023: components 15,207,610 ≠ total 15,208; difference shown as Other.
 - REZI: proxy 4/23/2024: Jay Geldmacher 2023: components 15,207,610 ≠ total 15,208; difference shown as Other.
 - RHLD: proxy 4/18/2025: no compensation table recognised
-- QSR: proxy 4/25/2024: David Shear 2023: components 7,601,186 ≠ total 9,706,125; difference shown as Other.
-- QSP: proxy 4/25/2024: David Shear 2023: components 7,601,186 ≠ total 9,706,125; difference shown as Other.
 - RGCO: proxy 12/5/2024: C. James Shockley, Jr. 2024: components 1,070,034 ≠ total 746,034; difference shown as Other.
 - RGCO: proxy 12/2/2022: Paul W. Nester 2022: components 741,816 ≠ total 434,884; difference shown as Other.
 - RH: Gary Friedman 2022: table read total 2,824,500; the filing tags the CEO's total as 2,840,898 — corrected
@@ -10984,9 +9995,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - RPC: proxy 4/24/2023: William Souder 2022: components 4,335,042 ≠ total 4,493,242; difference shown as Other.
 - RPC: proxy 4/24/2023: Jeff P. Gehl 2022: components 4,324,678 ≠ total 4,482,878; difference shown as Other.
 - RPC: proxy 11/15/2022: no compensation table recognised
-- RIGL: proxy 4/3/2026: Raul R. Rodriguez 2025: components 1,422,054 ≠ total 4,658,805; difference shown as Other.
-- RIGL: proxy 4/3/2026: Raul R. Rodriguez 2024: components 1,279,330 ≠ total 2,998,688; difference shown as Other.
-- RIGL: proxy 4/3/2026: Raul R. Rodriguez 2023: components 1,142,960 ≠ total 3,440,790; difference shown as Other.
 - REI: proxy 4/16/2024: no compensation table recognised
 - REI: proxy 9/26/2022: no compensation table recognised
 - RIOT: proxy 4/17/2025: William Jackman 2022: components 5,748,460 ≠ total 13,200,218; difference shown as Other.
@@ -11005,27 +10013,8 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - RVSB: proxy 7/18/2025: Daniel D. Cox 2025: components 411,103 ≠ total 458,684; difference shown as Other.
 - RVSB: proxy 7/18/2025: Daniel D. Cox 2024: components 364,500 ≠ total 403,949; difference shown as Other.
 - RIVN: Robert J. Scaringe 2022: table read total 1,018,970; the filing tags the CEO's total as 1,014,785 — corrected
-- RLJ: proxy 3/23/2026: Robert L. Johnson 2025: components 1,151,883 ≠ total 2,794,016; difference shown as Other.
-- RLJ: proxy 3/23/2026: Robert L. Johnson 2024: components 1,160,800 ≠ total 2,800,408; difference shown as Other.
-- RLJ: proxy 3/23/2026: Robert L. Johnson 2023: components 1,260,800 ≠ total 2,880,327; difference shown as Other.
-- RLJ: proxy 3/24/2025: Robert L. Johnson 2024: components 1,160,800 ≠ total 2,800,408; difference shown as Other.
-- RLJ: proxy 3/24/2025: Robert L. Johnson 2023: components 1,260,800 ≠ total 2,880,327; difference shown as Other.
-- RLJ: proxy 3/24/2025: Robert L. Johnson 2022: components 1,246,000 ≠ total 2,833,809; difference shown as Other.
-- RLJ: proxy 3/28/2024: Robert L. Johnson 2023: components 1,260,800 ≠ total 2,880,327; difference shown as Other.
-- RLJ: proxy 3/28/2024: Robert L. Johnson 2022: components 1,246,000 ≠ total 2,833,809; difference shown as Other.
-- RLJ: proxy 3/28/2024: Robert L. Johnson 2021: components 1,128,936 ≠ total 2,873,472; difference shown as Other.
-- RLJ: proxy 3/30/2023: Robert L. Johnson 2022: components 1,246,000 ≠ total 2,833,809; difference shown as Other.
-- RLJ: proxy 3/30/2023: Robert L. Johnson 2021: components 1,128,936 ≠ total 2,873,472; difference shown as Other.
-- RLJ: proxy 3/30/2023: Robert L. Johnson 2020: components 1,090,000 ≠ total 2,404,152; difference shown as Other.
-- RLJ: proxy 3/30/2022: Robert L. Johnson 2021: components 1,128,936 ≠ total 2,873,472; difference shown as Other.
-- RLJ: proxy 3/30/2022: Robert L. Johnson 2020: components 1,090,000 ≠ total 2,404,152; difference shown as Other.
-- RLJ: proxy 3/30/2022: Robert L. Johnson 2019: components 1,237,500 ≠ total 2,544,010; difference shown as Other.
-- RDZN: proxy 3/10/2026: Rohan Malhotra 2024: components 107,947 ≠ total 60,935,184; difference shown as Other.
-- RDZN: proxy 3/10/2026: Jean-Noël Gallardo 2025: components 250,000 ≠ total 680,100; difference shown as Other.
-- RDZN: proxy 3/10/2026: Ankur Kamboj 2024: components 61,941 ≠ total 13,599,520; difference shown as Other.
-- RDZN: proxy 3/17/2025: Rohan Malhotra 2024: components 108,774 ≠ total 60,936,011; difference shown as Other.
-- RDZN: proxy 3/17/2025: Ankur Kamboj 2024: components 61,941 ≠ total 13,599,517; difference shown as Other.
 - RDZN: proxy 3/17/2025: Ankur Kamboj 2023: components 63,887 ≠ total 65,721; difference shown as Other.
+- RDZN: proxy 3/17/2025: Mohit Pasricha 2023: components 51,870 ≠ total 49,942; difference shown as Other.
 - RDZN: proxy 8/2/2023: no compensation table recognised
 - RHI: proxy 4/13/2023: no compensation table recognised
 - RHI: proxy 4/14/2022: no compensation table recognised
@@ -11039,20 +10028,16 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - ROG: proxy 3/22/2024: no compensation table recognised
 - ROG: proxy 3/24/2023: no compensation table recognised
 - ROG: proxy 3/26/2021: no compensation table recognised
-- ROL: proxy 3/17/2026: RSA PSU 2024: components 4,218,069 ≠ total 6,946,207; difference shown as Other.
-- ROL: proxy 3/17/2026: RSA PSU 2023: components 2,173,589 ≠ total 6,573,646; difference shown as Other.
-- ROL: proxy 3/17/2026: JOHN F. WILSON 2025: components 1,250,884 ≠ total 1,949,374; difference shown as Other.
-- ROL: proxy 3/13/2025: RSA PSU 2024: components 5,289,322 ≠ total 6,946,207; difference shown as Other.
-- ROL: proxy 3/13/2025: RSA PSU 2023: components 5,225,242 ≠ total 6,573,646; difference shown as Other.
-- ROL: proxy 3/13/2025: RSA PSU 2022: components 5,737,500 ≠ total 7,760,204; difference shown as Other.
-- ROL: proxy 3/14/2024: RSA PSU 2023: components 5,225,242 ≠ total 6,573,646; difference shown as Other.
-- ROL: proxy 3/14/2024: RSA PSU 2022: components 7,186,500 ≠ total 7,760,204; difference shown as Other.
-- ROL: proxy 3/14/2024: RSA PSU 2021: components 6,558,000 ≠ total 8,393,601; difference shown as Other.
+- ROL: proxy 3/17/2026: RSA PSU 2024: components 5,888,041 ≠ total 6,946,207; difference shown as Other.
+- ROL: proxy 3/17/2026: RSA PSU 2023: components 5,770,731 ≠ total 6,573,646; difference shown as Other.
+- ROL: proxy 3/17/2026: JOHN F. WILSON 2025: components 1,708,384 ≠ total 1,949,374; difference shown as Other.
+- ROL: proxy 3/13/2025: RSA PSU 2024: components 5,888,041 ≠ total 6,946,207; difference shown as Other.
+- ROL: proxy 3/13/2025: RSA PSU 2023: components 5,770,731 ≠ total 6,573,646; difference shown as Other.
+- ROL: proxy 3/13/2025: John F. Wilson 2024: components 1,606,960 ≠ total 1,755,998; difference shown as Other.
+- ROL: proxy 3/14/2024: RSA PSU 2023: components 5,770,731 ≠ total 6,573,646; difference shown as Other.
+- ROL: proxy 3/14/2024: Jerry E. Gahlhoff, Jr. 2023: components 5,449,819 ≠ total 6,743,889; difference shown as Other.
+- ROL: proxy 3/14/2024: Kenneth D. Krause 2023: components 2,818,688 ≠ total 3,337,894; difference shown as Other.
 - ROL: proxy 3/15/2023: Jerry E. Gahlhoff, Jr. 2020: components 1,087,495 ≠ total 1,104,034; difference shown as Other.
-- ROOT: proxy 4/25/2025: Megan Binkley 2024: components 8,663,926 ≠ total 4,331,963; difference shown as Other.
-- RCL: proxy 4/18/2025: Jason T. Liberty 2024: components 38,995,641 ≠ total 19,497,820; difference shown as Other.
-- RCL: proxy 4/18/2025: Naftali Holtz 2024: components 11,755,806 ≠ total 5,877,903; difference shown as Other.
-- RCL: proxy 4/18/2025: Michael W. Bayley 2024: components 18,020,108 ≠ total 9,010,054; difference shown as Other.
 - RCL: proxy 4/19/2022: Harri U. Kulovaara 2020: components 3,306,773 ≠ total 3,606,773; difference shown as Other.
 - RCL: proxy 4/19/2022: Harri U. Kulovaara 2019: components 2,972,329 ≠ total 3,422,329; difference shown as Other.
 - RMCO: proxy 9/8/2023: no compensation table recognised
@@ -11094,9 +10079,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - SBRA: proxy 4/25/2025: no compensation table recognised
 - SBRA: proxy 4/26/2024: no compensation table recognised
 - SBRA: proxy 4/24/2023: no compensation table recognised
-- SABR: proxy 3/13/2025: Roshan Mendis 2022: components 4,709,562 ≠ total 2,588,661; difference shown as Other.
-- SABR: proxy 3/15/2024: Roshan Mendis 2022: components 4,709,562 ≠ total 2,588,661; difference shown as Other.
-- SABR: proxy 3/15/2024: Roshan Mendis 2021: components 8,423,089 ≠ total 4,406,397; difference shown as Other.
 - SACH: John L. Villano 2024: table read total 1,722,327; the filing tags the CEO's total as 1,983,044 — corrected
 - SDOT: proxy 8/14/2026: no compensation table recognised
 - SDOT: proxy 2/23/2026: no compensation table recognised
@@ -11148,24 +10130,18 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - JBSS: proxy 9/16/2022: Michael J. Valentine 2021: components 2,493,253 ≠ total 3,799,190; difference shown as Other.
 - SNWV: proxy 11/18/2022: no compensation table recognised
 - SNWV: proxy 12/14/2020: no compensation table recognised
-- BFS: proxy 4/2/2024: Carlos L. Heard 2021: components 771,745 ≠ total 431,360; difference shown as Other.
 - SBC: proxy 1/23/2024: no compensation table recognised
 - SBC: proxy 4/24/2023: no compensation table recognised
-- SCSC: proxy 10/23/2025: Stephen T. Jones 2025: components 561,025 ≠ total 117,372; difference shown as Other.
-- SCSC: proxy 10/23/2025: Shana C. Smith 2025: components 497,025 ≠ total 19,800; difference shown as Other.
-- SCSC: proxy 10/23/2025: Rachel A. Hayden 2025: components 408,025 ≠ total 53,062; difference shown as Other.
 - SNDR: proxy 3/17/2026: no compensation table recognised
 - SNDR: proxy 3/17/2025: no compensation table recognised
 - SNDR: proxy 3/15/2024: no compensation table recognised
 - SNDR: proxy 3/9/2023: no compensation table recognised
 - SNDR: proxy 3/10/2022: no compensation table recognised
 - SRRK: proxy 4/29/2024: Tracey Sacco 2023: components 2,281,558 ≠ total 2,306,558; difference shown as Other.
-- SDGR: proxy 4/28/2026: Richie Jain 2025: components 3,579,553 ≠ total 1,795,930; difference shown as Other.
 - SCHW: proxy 4/6/2026: no compensation table recognised
 - SCHW: proxy 4/5/2024: no compensation table recognised
 - SCHW: proxy 3/31/2023: no compensation table recognised
 - SCHW: Walter W. Bettinger II 2024: the filing tags the CEO's total as 26,388,559, far from the table's 6,560,656; kept the table figure
-- SAIC: proxy 4/23/2025: Toni Townes-Whitley 2025: components 20,483,486 ≠ total 10,241,743; difference shown as Other.
 - SCND: proxy 12/29/2025: no compensation table recognised
 - SCND: proxy 4/15/2024: no compensation table recognised
 - SCND: proxy 12/20/2022: no compensation table recognised
@@ -11237,9 +10213,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - SHEN: proxy 3/14/2024: no compensation table recognised
 - SHEN: proxy 3/10/2023: no compensation table recognised
 - SHEN: proxy 3/4/2022: no compensation table recognised
-- SHW: proxy 3/6/2024: John G. Morikis 2023: components 0 ≠ total 19,281,779; difference shown as Other.
-- SHW: proxy 3/6/2024: John G. Morikis 2022: components 0 ≠ total 12,749,910; difference shown as Other.
-- SHW: proxy 3/6/2024: John G. Morikis 2021: components 0 ≠ total 15,843,760; difference shown as Other.
 - SHFS: proxy 10/24/2025: no compensation table recognised
 - SHFS: proxy 3/3/2025: no compensation table recognised
 - FOUR: proxy 4/28/2022: Brad Herring 2021: components 1,553,461 ≠ total 225,000; difference shown as Other.
@@ -11279,13 +10252,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - SAMG: Richard R. Hough 2024: table read total 3,988,958; the filing tags the CEO's total as 4,088,958 — corrected
 - SMPL: proxy 12/7/2023: Linda M. Zink 2022: components 1,157,994 ≠ total 1,574,994; difference shown as Other.
 - SMPL: proxy 12/8/2022: Linda M. Zink 2022: components 1,157,994 ≠ total 1,574,994; difference shown as Other.
-- SSD: proxy 3/24/2026: Michael Olosky 2024: components 7,374,157 ≠ total 3,704,453; difference shown as Other.
-- SSD: proxy 3/24/2026: Michael Olosky 2023: components 10,246,098 ≠ total 5,139,549; difference shown as Other.
-- SSD: proxy 3/24/2026: Matt Dunn 2025: components 4,296,650 ≠ total 2,148,325; difference shown as Other.
-- SSD: proxy 3/24/2025: Michael Olosky 2024: components 7,374,157 ≠ total 3,704,453; difference shown as Other.
-- SSD: proxy 3/24/2025: Michael Olosky 2023: components 10,246,098 ≠ total 5,139,549; difference shown as Other.
-- SSD: proxy 3/24/2025: Michael Olosky 2022: components 5,612,236 ≠ total 2,806,118; difference shown as Other.
-- SBGI: proxy 4/26/2024: Christopher S. Ripley 2021: components 1,339,561 ≠ total 15,532,018; difference shown as Other.
 - SGLY: proxy 8/27/2026: no compensation table recognised
 - SGLY: proxy 6/9/2026: left out 1 row(s) that can't be right (Ziyuan Liu 2024: salary 7,391, total 7,391)
 - SGLY: proxy 10/22/2025: no compensation table recognised
@@ -11295,8 +10261,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - SINT: proxy 10/25/2023: left out 1 row(s) that can't be right (Bryan McEntire 2022: salary 9,283, total 9,283)
 - SIRI: Jennifer C. Witz 2021: table read total 32,104,884; the filing tags the CEO's total as 32,641,874 — corrected
 - SITM: proxy 4/19/2023: no compensation table recognised
-- FUN: proxy 4/9/2026: Robert White 2024: components 1,687,535 ≠ total 1,970,351; difference shown as Other.
-- FUN: proxy 4/9/2026: Monica Sauls 2025: components 963,460 ≠ total 2,957,460; difference shown as Other.
 - SKIN: proxy 8/12/2026: no compensation table recognised
 - SKYH: proxy 4/30/2026: no compensation table recognised
 - SKYH: proxy 4/28/2025: no compensation table recognised
@@ -11310,8 +10274,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - SLBK: proxy 4/5/2023: no compensation table recognised
 - SLBK: proxy 4/7/2022: no compensation table recognised
 - SLB: proxy 9/8/2025: no compensation table recognised
-- SND: proxy 4/22/2026: Charles E. Young 2025: components 648,767 ≠ total 2,812,901; difference shown as Other.
-- SND: proxy 4/23/2025: Charles E. Young 2024: components 648,767 ≠ total 2,276,267; difference shown as Other.
 - SND: proxy 4/27/2022: Charles E. Young 2020: components 738,766 ≠ total 783,766; difference shown as Other.
 - BIRD: proxy 6/28/2024: no compensation table recognised
 - BIRD: proxy 4/25/2024: Timothy Brown 2023: components 556,108 ≠ total 441,485; difference shown as Other.
@@ -11379,19 +10341,9 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - SONO: proxy 1/29/2024: no compensation table recognised
 - SONO: proxy 1/19/2023: no compensation table recognised
 - SONO: proxy 1/20/2022: no compensation table recognised
-- SSTI: proxy 4/24/2025: Nasim Golzadeh 2024: components 1,621,140 ≠ total 1,748,340; difference shown as Other.
 - SSTI: proxy 4/29/2024: no compensation table recognised
 - SSTI: proxy 5/1/2023: no compensation table recognised
 - SDSYA: Tom Kersting 2022: table read total 974,553; the filing tags the CEO's total as 977,553 — corrected
-- SO: proxy 4/3/2026: Christopher C. Womack 2025: components 33,449,164 ≠ total 19,262,046; difference shown as Other.
-- SO: proxy 4/3/2026: Christopher C. Womack 2024: components 28,710,250 ≠ total 16,742,438; difference shown as Other.
-- SO: proxy 4/3/2026: Christopher C. Womack 2023: components 27,568,471 ≠ total 14,167,824; difference shown as Other.
-- SO: proxy 4/11/2025: Christopher C. Womack 2024: components 28,710,250 ≠ total 16,742,438; difference shown as Other.
-- SO: proxy 4/11/2025: Christopher C. Womack 2023: components 27,568,471 ≠ total 14,167,824; difference shown as Other.
-- SO: proxy 4/11/2025: Christopher C. Womack 2022: components 7,882,698 ≠ total 4,927,800; difference shown as Other.
-- SO: proxy 4/12/2024: Christopher C. Womack 2021: components 0 ≠ total 4,603,031; difference shown as Other.
-- SO: Christopher C. Womack 2025: table read total 19,262,046; the filing tags the CEO's total as 28,223,562 — corrected
-- SO: Christopher C. Womack 2024: table read total 16,742,438; the filing tags the CEO's total as 23,885,173 — corrected
 - SCCO: proxy 4/17/2026: Oscar González Rocha (b) 2025: components 561,260 ≠ total 1,298,630; difference shown as Other.
 - SCCO: proxy 4/17/2026: Oscar González Rocha (b) 2024: components 484,131 ≠ total 1,208,377; difference shown as Other.
 - SCCO: proxy 4/17/2026: Oscar González Rocha (b) 2023: components 535,730 ≠ total 1,171,116; difference shown as Other.
@@ -11409,46 +10361,37 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - SOWG: proxy 4/18/2024: Claudia Goldfarb 2023: components 6,442,836 ≠ total 6,741,086; difference shown as Other.
 - SGRP: proxy 6/26/2026: no compensation table recognised
 - MDAI: proxy 11/28/2022: no compensation table recognised
-- SPHR: proxy 4/28/2026: Gregory Brunner 2023: components 352,016 ≠ total 176,054; difference shown as Other.
-- SPHR: proxy 4/22/2025: Current NEOs 2023: components 352,016 ≠ total 176,054; difference shown as Other.
-- SPHR: proxy 10/24/2024: Gregory Brunner 2023: components 352,016 ≠ total 176,054; difference shown as Other.
 - SPOK: proxy 4/30/2026: no compensation table recognised
 - SPOK: proxy 4/29/2025: no compensation table recognised
 - SPOK: proxy 4/29/2024: no compensation table recognised
 - SPOK: proxy 4/28/2023: no compensation table recognised
 - SPOK: proxy 4/28/2022: no compensation table recognised
 - SEGG: proxy 11/7/2023: no compensation table recognised
-- SPT: proxy 4/8/2025: Joe Del Preto 2024: components 7,942,613 ≠ total 3,971,306; difference shown as Other.
 - SFM: proxy 4/8/2022: J. Scott Neal 2020: components 1,882,202 ≠ total 1,982,202; difference shown as Other.
-- SPRU: proxy 6/23/2026: Christopher Hayes 2024: components 2,889,157 ≠ total 2,169,766; difference shown as Other.
 - SPRU: proxy 8/23/2023: no compensation table recognised
 - SRBK: proxy 10/19/2026: no compensation table recognised
 - SRBK: proxy 10/20/2025: no compensation table recognised
-- SSRM: proxy 3/25/2026: Rod Antal 2025: components 4,837,500 ≠ total 70,937; difference shown as Other.
-- SSRM: proxy 3/25/2026: Rod Antal 2024: components 4,013,109 ≠ total 5,147,216; difference shown as Other.
-- SSRM: proxy 3/25/2026: Rod Antal 2023: components 1,004,953 ≠ total 5,304,953; difference shown as Other.
-- SSRM: proxy 3/26/2025: Rod Antal 2024: components 1,863,109 ≠ total 5,115,709; difference shown as Other.
-- SSRM: proxy 3/26/2025: Rod Antal 2023: components 2,034,206 ≠ total 5,285,606; difference shown as Other.
-- SSRM: proxy 3/26/2025: Rod Antal 2022: components 586,500 ≠ total 4,610,900; difference shown as Other.
-- SSRM: proxy 4/12/2024: Rod Antal 2023: components 2,034,206 ≠ total 5,285,606; difference shown as Other.
-- SSRM: proxy 4/12/2024: Rod Antal 2022: components 1,586,500 ≠ total 4,610,900; difference shown as Other.
-- SSRM: proxy 4/12/2024: Rod Antal 2021: components 1,821,202 ≠ total 5,572,402; difference shown as Other.
+- SSRM: proxy 3/25/2026: Rod Antal 2025: components 4,338,241 ≠ total 7,563,241; difference shown as Other.
+- SSRM: proxy 3/25/2026: Michael Sparks 2025: components 2,141,836 ≠ total 3,191,836; difference shown as Other.
+- SSRM: proxy 3/25/2026: Bill MacNevin 2025: components 2,112,006 ≠ total 3,162,006; difference shown as Other.
+- SSRM: proxy 3/26/2025: Rod Antal 2024: components 1,890,709 ≠ total 5,115,709; difference shown as Other.
+- SSRM: proxy 3/26/2025: Rod Antal 2023: components 2,060,606 ≠ total 5,285,606; difference shown as Other.
+- SSRM: proxy 3/26/2025: Rod Antal 2022: components 1,610,900 ≠ total 4,610,900; difference shown as Other.
+- SSRM: proxy 4/12/2024: Rod Antal 2023: components 2,060,606 ≠ total 5,285,606; difference shown as Other.
+- SSRM: proxy 4/12/2024: Rod Antal 2022: components 1,610,900 ≠ total 4,610,900; difference shown as Other.
+- SSRM: proxy 4/12/2024: Rod Antal 2021: components 2,776,402 ≠ total 5,572,402; difference shown as Other.
 - SSRM: proxy 4/14/2023: Rodney P. Antal 2022: components 1,610,900 ≠ total 4,610,900; difference shown as Other.
 - SSRM: proxy 4/14/2023: Rodney P. Antal 2021: components 2,776,402 ≠ total 5,572,402; difference shown as Other.
 - SSRM: proxy 4/14/2023: Rodney P. Antal 2020: components 1,911,873 ≠ total 4,011,873; difference shown as Other.
 - SSRM: proxy 4/14/2022: Rod P. Antal 2021: components 2,776,402 ≠ total 5,572,402; difference shown as Other.
 - SSRM: proxy 4/14/2022: Rod P. Antal 2020: components 1,911,873 ≠ total 4,011,873; difference shown as Other.
 - SSRM: proxy 4/14/2022: Rod P. Antal 2019: components 1,876,787 ≠ total 7,743,637; difference shown as Other.
-- SSRM: Rod Antal 2025: the filing tags the CEO's total as 7,563,241, far from the table's 70,937; kept the table figure
 - SSRM: Rod Antal 2024: table read total 5,147,216; the filing tags the CEO's total as 5,115,709 — corrected
 - SSRM: Rod Antal 2023: table read total 5,304,953; the filing tags the CEO's total as 5,285,606 — corrected
 - SLNG: J. Casey Crenshaw 2025: the filing tags the CEO's total as 1,993,662, far from the table's 459,969; kept the table figure
 - SDEV: proxy 2/10/2026: no compensation table recognised
 - SDEV: proxy 3/19/2025: no compensation table recognised
 - SPFX: proxy 6/1/2022: William Koppelmann 2020: components 166,739 ≠ total 168,839; difference shown as Other.
-- SARO: proxy 4/30/2026: Kimberly Ernzen 2024: components 422,596 ≠ total 8,339,906; difference shown as Other.
-- SARO: proxy 4/30/2026: Lewis Prebble 2024: components 422,019 ≠ total 1,257,064; difference shown as Other.
-- SARO: proxy 4/30/2026: Lewis Prebble 2023: components 419,231 ≠ total 909,731; difference shown as Other.
 - SXI: proxy 9/5/2025: Max Arets 2024: components 249,230 ≠ total 349,230; difference shown as Other.
 - SXI: proxy 9/6/2024: Max Arets 2024: components 249,230 ≠ total 349,230; difference shown as Other.
 - SWK: proxy 3/9/2022: Donald Allan, Jr. 2021: components 5,222,007 ≠ total 5,522,007; difference shown as Other.
@@ -11468,12 +10411,7 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - SCL: Scott R. Behrens 2024: table read total 4,655,076; the filing tags the CEO's total as 4,665,076 — corrected
 - STEP: proxy 3/27/2024: no compensation table recognised
 - STXS: proxy 4/8/2022: left out 1 row(s) that can't be right (David L. Fischel 2020: salary 5,000, total 5,033)
-- STRL: proxy 3/25/2026: Joseph A. Cutillo 2025: components 3,739,685 ≠ total 8,414,685; difference shown as Other.
-- STRL: proxy 3/25/2026: Joseph A. Cutillo 2024: components 33,742,242 ≠ total 16,871,121; difference shown as Other.
-- STRL: proxy 3/25/2026: Joseph A. Cutillo 2023: components 11,103,160 ≠ total 6,051,580; difference shown as Other.
-- STRL: proxy 3/25/2025: Joseph A. Cutillo 2024: components 3,321,258 ≠ total 16,871,121; difference shown as Other.
-- STRL: proxy 3/25/2025: Joseph A. Cutillo 2023: components 12,103,160 ≠ total 6,051,580; difference shown as Other.
-- STRL: proxy 3/25/2025: Joseph A. Cutillo 2022: components 9,525,572 ≠ total 5,177,786; difference shown as Other.
+- STRL: proxy 3/25/2025: Sharon Villaverde 2024: components 1,782,222 ≠ total 1,684,722; difference shown as Other.
 - STRL: proxy 3/26/2024: no compensation table recognised
 - STRL: proxy 3/24/2023: no compensation table recognised
 - STRL: proxy 3/23/2022: no compensation table recognised
@@ -11531,38 +10469,25 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - SMC: James D. Johnston 2023: the filing tags the CEO's total as 5,080,645, far from the table's 1,851,387; kept the table figure
 - SMMT: proxy 10/19/2026: no compensation table recognised
 - SMMT: proxy 9/19/2023: no compensation table recognised
-- SUI: proxy 3/30/2026: Charles D. Young 2025: components 10,084,141 ≠ total 9,865,401; difference shown as Other.
-- SUI: proxy 4/1/2024: Aaron Weiss 2021: components 2,351,680 ≠ total 2,751,680; difference shown as Other.
 - SUI: Gary A. Shiffman 2024: table read total 2,663,867; the filing tags the CEO's total as 1,968,121 — corrected
 - SUI: Gary A. Shiffman 2023: table read total 11,870,887; the filing tags the CEO's total as 10,946,746 — corrected
 - SUNE: proxy 3/10/2025: no compensation table recognised
 - SUNE: proxy 10/10/2024: no compensation table recognised
 - SUNE: proxy 3/6/2024: no compensation table recognised
-- SXC: proxy 4/1/2026: Katherine T. Gates 2025: components 6,755,719 ≠ total 4,401,365; difference shown as Other.
-- SXC: proxy 4/1/2026: Katherine T. Gates 2024: components 7,604,111 ≠ total 4,587,812; difference shown as Other.
-- SXC: proxy 4/1/2026: Katherine T. Gates 2023: components 4,236,174 ≠ total 2,497,829; difference shown as Other.
-- SXC: proxy 4/3/2025: Katherine T. Gates 2024: components 7,246,056 ≠ total 4,587,812; difference shown as Other.
-- SXC: proxy 4/3/2025: Katherine T. Gates 2023: components 4,236,174 ≠ total 2,497,829; difference shown as Other.
-- SXC: proxy 4/3/2025: Katherine T. Gates 2022: components 3,410,698 ≠ total 1,884,375; difference shown as Other.
-- SXC: proxy 3/27/2024: Michael G. Rippey 2023: components 4,114,567 ≠ total 7,036,958; difference shown as Other.
-- SXC: proxy 3/27/2024: Michael G. Rippey 2022: components 12,253,973 ≠ total 7,479,976; difference shown as Other.
-- SXC: proxy 3/27/2024: Michael G. Rippey 2021: components 9,249,913 ≠ total 5,410,975; difference shown as Other.
+- SXC: proxy 4/1/2026: John F. Quanci VP 2025: components 1,145,296 ≠ total 1,348,766; difference shown as Other.
 - SPWR: proxy 2/20/2026: no compensation table recognised
 - SPWR: proxy 2/13/2023: no compensation table recognised
 - RUN: Mary Powell 2022: table read total 8,340,158; the filing tags the CEO's total as 8,840,158 — corrected
 - SBFM: proxy 9/5/2023: no compensation table recognised
 - SLE: proxy 4/2/2026: no compensation table recognised
-- SMCI: proxy 3/3/2026: Charles Liang 2024: components 56,190,204 ≠ total 28,095,227; difference shown as Other.
-- SMCI: proxy 3/3/2026: left out 1 row(s) that can't be right (Charles Liang 2025: salary 1, total 442)
-- SMCI: proxy 4/24/2025: Charles Liang 2024: components 56,190,204 ≠ total 28,095,227; difference shown as Other.
+- SMCI: proxy 3/3/2026: left out 2 row(s) that can't be right (Charles Liang 2025: salary 1, total 442; Charles Liang 2023: salary 1, total 1)
+- SMCI: proxy 4/24/2025: left out 2 row(s) that can't be right (Charles Liang 2023: salary 1, total 1; Charles Liang 2022: salary 1, total 1)
 - SMCI: proxy 12/8/2023: left out 2 row(s) that can't be right (Charles Liang 2023: salary 1, total 1; Charles Liang 2022: salary 1, total 1)
 - SMCI: proxy 4/14/2023: left out 1 row(s) that can't be right (Charles Liang 2022: salary 1, total 1)
 - SRZN: proxy 10/24/2023: no compensation table recognised
 - SLVM: proxy 4/6/2022: no compensation table recognised
 - SLVM: Jean-Michel Ribiéras 2024: table read total 8,392,842; the filing tags the CEO's total as 8,426,858 — corrected
 - SLVM: Jean-Michel Ribiéras 2023: table read total 6,811,434; the filing tags the CEO's total as 6,825,588 — corrected
-- SYNA: proxy 9/12/2024: Intelligent Sensing Division and 2024: components 435,000 ≠ total 6,547,613; difference shown as Other.
-- OPTX: proxy 12/8/2025: Al Kapoor 2024: components 96,206 ≠ total 48,103; difference shown as Other.
 - OPTX: proxy 1/10/2023: no compensation table recognised
 - OPTX: proxy 11/22/2022: no compensation table recognised
 - IDAI: proxy 10/29/2026: no compensation table recognised
@@ -11574,9 +10499,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - DFNS: proxy 11/10/2026: no compensation table recognised
 - DFNS: proxy 5/27/2026: no compensation table recognised
 - DFNS: proxy 11/24/2025: no compensation table recognised
-- DFNS: proxy 10/16/2025: Menachem Shalom 2024: components 0 ≠ total 23,333; difference shown as Other.
-- DFNS: proxy 10/16/2025: Emil Assentato 2024: components 0 ≠ total 16,667; difference shown as Other.
-- DFNS: proxy 10/16/2025: Emil Assentato 2023: components 0 ≠ total 20,000; difference shown as Other.
 - TBTC: proxy 4/9/2026: no compensation table recognised
 - TBTC: proxy 4/9/2025: no compensation table recognised
 - TBTC: proxy 4/9/2024: no compensation table recognised
@@ -11591,25 +10513,7 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - TTWO: proxy 7/27/2022: left out 2 row(s) that can't be right (Karl Slatoff 2022: salary 1, total 8,869; Karl Slatoff 2021: salary 1, total 9,368)
 - TLPH: proxy 8/12/2022: no compensation table recognised
 - TBN: proxy 11/24/2025: no compensation table recognised
-- TBN: proxy 10/28/2025: Joel Riddle 2024: components 435,605 ≠ total 1,157,958; difference shown as Other.
-- TBN: proxy 10/28/2025: Eric Dyer 2024: components 357,473 ≠ total 812,521; difference shown as Other.
-- TBN: proxy 10/28/2025: Faron Thibodeaux 2024: components 409,313 ≠ total 727,929; difference shown as Other.
 - TBN: proxy 6/25/2025: no compensation table recognised
-- SKT: proxy 3/26/2026: Stephen Yalof 2025: components 5,050,036 ≠ total 7,113,515; difference shown as Other.
-- SKT: proxy 3/26/2026: Stephen Yalof 2024: components 4,650,008 ≠ total 6,871,995; difference shown as Other.
-- SKT: proxy 3/26/2026: Stephen Yalof 2023: components 4,350,027 ≠ total 6,100,202; difference shown as Other.
-- SKT: proxy 3/28/2025: Stephen Yalof 2024: components 4,650,008 ≠ total 6,871,995; difference shown as Other.
-- SKT: proxy 3/28/2025: Stephen Yalof 2023: components 4,350,027 ≠ total 6,100,202; difference shown as Other.
-- SKT: proxy 3/28/2025: Stephen Yalof 2022: components 3,850,019 ≠ total 5,484,246; difference shown as Other.
-- SKT: proxy 4/4/2024: Steven B. Tanger 2023: components 1,425,019 ≠ total 2,285,624; difference shown as Other.
-- SKT: proxy 4/4/2024: Steven B. Tanger 2022: components 2,137,518 ≠ total 3,312,770; difference shown as Other.
-- SKT: proxy 4/4/2024: Steven B. Tanger 2021: components 3,307,518 ≠ total 4,798,822; difference shown as Other.
-- SKT: proxy 4/6/2023: Steven B. Tanger 2022: components 1,812,752 ≠ total 3,312,770; difference shown as Other.
-- SKT: proxy 4/6/2023: Steven B. Tanger 2021: components 2,298,804 ≠ total 4,798,822; difference shown as Other.
-- SKT: proxy 4/6/2023: Steven B. Tanger 2020: components 1,622,057 ≠ total 5,276,976; difference shown as Other.
-- SKT: proxy 4/1/2022: Steven B. Tanger 2021: components 2,298,804 ≠ total 4,798,822; difference shown as Other.
-- SKT: proxy 4/1/2022: Steven B. Tanger 2020: components 1,622,057 ≠ total 5,276,976; difference shown as Other.
-- SKT: proxy 4/1/2022: Steven B. Tanger 2019: components 2,914,790 ≠ total 6,569,699; difference shown as Other.
 - TAOX: proxy 7/7/2025: no compensation table recognised
 - TAOX: proxy 11/13/2023: Daniel L. Alkon MD 2021: components 1,521,028 ≠ total 1,496,028; difference shown as Other.
 - TAOX: proxy 3/27/2023: no compensation table recognised
@@ -11621,7 +10525,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - TH: proxy 4/5/2023: left out 1 row(s) that can't be right (Troy C. Schrenk 2022: salary 2,798, total 2,798)
 - TH: proxy 4/7/2022: James B Archer 2020: components 2,197,190 ≠ total 2,264,781; difference shown as Other.
 - TH: proxy 4/7/2022: Eric T. Kalamaras 2020: components 1,295,826 ≠ total 1,315,403; difference shown as Other.
-- TARS: proxy 4/28/2026: Aziz Mottiwala 2025: components 4,334,440 ≠ total 2,789,529; difference shown as Other.
 - TAYD: proxy 9/4/2026: no compensation table recognised
 - TAYD: proxy 9/5/2025: no compensation table recognised
 - TAYD: proxy 9/12/2024: no compensation table recognised
@@ -11630,9 +10533,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - TEAD: proxy 8/1/2024: no compensation table recognised
 - TISI: proxy 9/19/2022: no compensation table recognised
 - TPCS: proxy 10/6/2025: Richard Roomberg 2025: components 122,295 ≠ total 147,265; difference shown as Other.
-- TRC: proxy 4/3/2026: Matthew Walker 2025: components 1,959,366 ≠ total 2,355,829; difference shown as Other.
-- TRC: proxy 4/3/2026: Robert D. Velasquez 2025: components 538,933 ≠ total 710,845; difference shown as Other.
-- TRC: proxy 4/3/2026: Robert D. Velasquez 2024: components 1,132,526 ≠ total 689,597; difference shown as Other.
 - TRC: proxy 3/28/2022: Hugh F. McMahon 2021: components 736,789 ≠ total 713,590; difference shown as Other.
 - TELA: proxy 9/14/2026: no compensation table recognised
 - TELA: proxy 4/30/2026: no compensation table recognised
@@ -11646,9 +10546,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - TEM: proxy 4/7/2025: left out 1 row(s) that can't be right (Eric Lefkofsky 2023: salary 0, total 2,100)
 - TENX: proxy 10/27/2023: no compensation table recognised
 - TNYA: proxy 10/23/2026: no compensation table recognised
-- THC: proxy 4/16/2026: Saum Sutaria 2025: components 54,540,572 ≠ total 43,108,969; difference shown as Other.
-- THC: proxy 4/16/2026: Saum Sutaria 2023: components 26,905,826 ≠ total 18,518,109; difference shown as Other.
-- THC: proxy 4/16/2026: Tom Arnst 2023: components 5,729,698 ≠ total 3,672,298; difference shown as Other.
 - TNC: proxy 3/17/2022: left out 1 row(s) that can't be right (Andrew Cebulla 2021: salary 5,630, total 5,961)
 - TNON: proxy 6/23/2026: no compensation table recognised
 - TNON: proxy 6/17/2025: no compensation table recognised
@@ -11685,10 +10582,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - TXT: proxy 3/5/2026: Scott C. Donnelly 2025: components 18,973,798 ≠ total 21,165,556; difference shown as Other.
 - TXT: proxy 3/5/2026: Scott C. Donnelly 2024: components 18,749,553 ≠ total 19,643,978; difference shown as Other.
 - TXT: proxy 3/5/2026: Scott C. Donnelly 2023: components 17,709,313 ≠ total 20,391,762; difference shown as Other.
-- TFSL: proxy 1/14/2026: Marc A. Stefanski 2025: components 3,050,532 ≠ total 5,208,728; difference shown as Other.
-- TFSL: proxy 1/14/2026: Marc A. Stefanski 2024: components 2,583,211 ≠ total 4,650,050; difference shown as Other.
-- TFSL: proxy 1/10/2025: Marc A. Stefanski 2024: components 2,583,211 ≠ total 4,650,050; difference shown as Other.
-- TFSL: proxy 1/10/2025: Andrew J. Rubino 2022: components 75,071 ≠ total 903,476; difference shown as Other.
 - TFSL: proxy 1/10/2024: Andrew J. Rubino 2022: components 871,855 ≠ total 903,476; difference shown as Other.
 - TXMD: proxy 11/20/2026: Marlan D. Walker 2024: components 709,174 ≠ total 759,174; difference shown as Other.
 - TXMD: proxy 10/25/2024: Michael Donegan 2023: components 1,322,495 ≠ total 1,286,663; difference shown as Other.
@@ -11705,19 +10598,7 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - TOVX: proxy 4/30/2026: no compensation table recognised
 - TOVX: proxy 3/16/2026: no compensation table recognised
 - TOVX: proxy 1/5/2026: no compensation table recognised
-- THO: proxy 11/3/2026: Robert W. Martin 2026: components 5,963,768 ≠ total 12,486,248; difference shown as Other.
-- THO: proxy 11/3/2026: Robert W. Martin 2025: components 7,464,713 ≠ total 14,613,718; difference shown as Other.
-- THO: proxy 11/3/2026: Robert W. Martin 2024: components 4,916,902 ≠ total 10,574,521; difference shown as Other.
 - THO: proxy 11/3/2025: no compensation table recognised
-- THO: proxy 11/6/2024: Robert W. Martin 2024: components 4,916,902 ≠ total 10,574,521; difference shown as Other.
-- THO: proxy 11/6/2024: Robert W. Martin 2023: components 4,946,310 ≠ total 10,567,489; difference shown as Other.
-- THO: proxy 11/6/2024: Robert W. Martin 2022: components 8,475,472 ≠ total 15,866,718; difference shown as Other.
-- THO: proxy 11/1/2023: Robert W. Martin 2023: components 4,946,310 ≠ total 10,567,489; difference shown as Other.
-- THO: proxy 11/1/2023: Robert W. Martin 2022: components 8,475,472 ≠ total 15,866,718; difference shown as Other.
-- THO: proxy 11/1/2023: Robert W. Martin 2021: components 10,437,843 ≠ total 19,085,967; difference shown as Other.
-- THO: proxy 11/2/2022: Robert W. Martin 2022: components 8,475,472 ≠ total 15,866,718; difference shown as Other.
-- THO: proxy 11/2/2022: Robert W. Martin 2021: components 10,437,843 ≠ total 19,085,967; difference shown as Other.
-- THO: proxy 11/2/2022: Robert W. Martin 2020: components 3,537,412 ≠ total 7,458,440; difference shown as Other.
 - TDW: Quintin V. Kneen 2023: table read total 4,959,672, but the filing tags the CEO's total as 4,245,778; row left out
 - TDW: Quintin V. Kneen 2022: table read total 5,544,038, but the filing tags the CEO's total as 4,655,099; row left out
 - TYGO: proxy 1/27/2023: no compensation table recognised
@@ -11728,7 +10609,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - TLRY: proxy 4/28/2025: no compensation table recognised
 - TSBK: proxy 12/17/2025: no compensation table recognised
 - TSBK: proxy 12/18/2024: no compensation table recognised
-- TIPT: proxy 3/18/2024: Sandra Bell 2022: components 2,940,000 ≠ total 1,470,000; difference shown as Other.
 - TIPT: Michael G. Barnes 2025: table read total 6,897,466; the filing tags the CEO's total as 8,215,284 — corrected
 - TIPT: Jonathan Ilany 2025: table read total 6,989,431; the filing tags the CEO's total as 10,278,460 — corrected
 - TIPT: Michael G. Barnes 2024: table read total 6,328,139; the filing tags the CEO's total as 6,934,324 — corrected
@@ -11758,10 +10638,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - TCI: proxy 11/8/2022: no compensation table recognised
 - TRU: Christopher A. Cartwright 2023: table read total 18,556,855; the filing tags the CEO's total as 18,521,855 — corrected
 - TRU: Christopher A. Cartwright 2022: table read total 10,472,396; the filing tags the CEO's total as 10,502,867 — corrected
-- TRV: Alan D. Schnitzer 2025: table read total 28,500,000, but the filing tags the CEO's total as 26,968,756; row left out
-- TRV: Alan D. Schnitzer 2024: table read total 23,700,000, but the filing tags the CEO's total as 23,059,498; row left out
-- TRV: Alan D. Schnitzer 2023: table read total 21,450,000; the filing tags the CEO's total as 22,730,072 — corrected
-- TRV: Alan D. Schnitzer 2022: table read total 22,350,000, but the filing tags the CEO's total as 21,072,397; row left out
 - TZOO: proxy 12/6/2022: no compensation table recognised
 - TRAW: proxy 10/20/2026: no compensation table recognised
 - TRAW: proxy 2/6/2025: no compensation table recognised
@@ -11776,20 +10652,13 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - TREX: proxy 3/22/2022: Bryan H. Fairbanks 2021: components 3,849,988 ≠ total 4,079,676; difference shown as Other.
 - TREX: proxy 3/22/2022: Bryan H. Fairbanks 2020: components 1,827,245 ≠ total 1,918,792; difference shown as Other.
 - TREX: proxy 3/22/2022: Bryan H. Fairbanks 2019: components 1,194,605 ≠ total 1,281,793; difference shown as Other.
-- TCBK: proxy 4/17/2025: Richard Smith 2024: components 1,756,789 ≠ total 2,896,621; difference shown as Other.
-- TCBK: proxy 4/17/2025: Peter Wiese 2024: components 856,669 ≠ total 1,322,034; difference shown as Other.
 - TCBK: proxy 4/13/2022: no compensation table recognised
 - ILLR: proxy 8/14/2024: left out 3 row(s) that can't be right (Brian Chan 2022: salary 5,897, total 5,897; Thomas Ng 2022: salary 5,897, total 5,897; Felix Yun Pun Wong 2022: salary 5,897, total 5,897)
 - ILLR: proxy 12/1/2023: left out 3 row(s) that can't be right (Brian Chan 2022: salary 5,897, total 5,897; Thomas Ng 2022: salary 5,897, total 5,897; Felix Yun Pun Wong 2022: salary 5,897, total 5,897)
 - ILLR: proxy 4/11/2022: no compensation table recognised
 - ILLR: proxy 10/14/2021: no compensation table recognised
-- TRMB: proxy 4/9/2026: no compensation table recognised
-- TRMB: proxy 4/30/2025: no compensation table recognised
-- TRMB: proxy 4/16/2024: no compensation table recognised
-- TRMB: proxy 4/18/2023: no compensation table recognised
-- TNET: proxy 4/15/2026: Jeffery Hayward 2025: components 4,688,496 ≠ total 3,344,286; difference shown as Other.
-- TNET: proxy 4/15/2026: Anthony Shea Treadway 2025: components 4,694,680 ≠ total 3,347,378; difference shown as Other.
 - TNET: proxy 4/15/2026: Kelly Tuminelli 2024: components 3,962,741 ≠ total 3,437,694; difference shown as Other.
+- TNET: proxy 4/15/2026: Kelly Tuminelli 2023: components 3,819,736 ≠ total 3,960,736; difference shown as Other.
 - TSEOQ: proxy 8/7/2026: Angelo N. Chaclas 2025: components 1,897,471 ≠ total 1,931,486; difference shown as Other.
 - TSEOQ: proxy 8/7/2026: Angelo N. Chaclas 2024: components 1,464,912 ≠ total 1,500,903; difference shown as Other.
 - TSEOQ: proxy 8/7/2026: Angelo N. Chaclas 2023: components 2,367,574 ≠ total 2,400,539; difference shown as Other.
@@ -11819,18 +10688,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - DJT: proxy 11/17/2023: no compensation table recognised
 - DJT: proxy 7/17/2023: no compensation table recognised
 - DJT: proxy 8/25/2022: no compensation table recognised
-- TRUP: proxy 4/26/2024: Darryl Rawlings 2022: components 300,000 ≠ total 1,656,281; difference shown as Other.
-- TRUP: proxy 4/26/2024: Darryl Rawlings 2021: components 5,301,777 ≠ total 4,962,422; difference shown as Other.
-- TRUP: proxy 4/26/2024: Drew Wolff 2023: components 306,281 ≠ total 180,145; difference shown as Other.
-- TRMK: proxy 3/16/2026: Duane A. Dewey 2025: components 7,031,067 ≠ total 3,635,690; difference shown as Other.
-- TRMK: proxy 3/16/2026: Duane A. Dewey 2024: components 6,331,209 ≠ total 3,241,681; difference shown as Other.
-- TRMK: proxy 3/16/2026: Duane A. Dewey 2023: components 5,391,953 ≠ total 2,840,046; difference shown as Other.
-- TRMK: proxy 3/12/2025: Duane A. Dewey 2024: components 6,331,209 ≠ total 3,241,681; difference shown as Other.
-- TRMK: proxy 3/12/2025: Duane A. Dewey 2023: components 5,391,953 ≠ total 2,840,046; difference shown as Other.
-- TRMK: proxy 3/12/2025: Duane A. Dewey 2022: components 5,346,353 ≠ total 2,739,279; difference shown as Other.
-- TRMK: proxy 3/13/2024: Duane A. Dewey 2023: components 2,551,907 ≠ total 2,840,046; difference shown as Other.
-- TRMK: proxy 3/13/2024: Duane A. Dewey 2022: components 2,607,074 ≠ total 2,739,279; difference shown as Other.
-- TRMK: proxy 3/13/2024: Duane A. Dewey 2021: components 2,378,848 ≠ total 2,472,426; difference shown as Other.
 - TCRX: proxy 10/26/2026: no compensation table recognised
 - TSSI: proxy 4/30/2024: John K. Penver 2022: components 317,969 ≠ total 289,583; difference shown as Other.
 - TTEC: proxy 4/10/2024: Dustin J. Semach ( 2022: components 605,420 ≠ total 216,697; difference shown as Other.
@@ -11847,8 +10704,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - TVRD: proxy 4/23/2026: John Kauh 2024: components 535,600 ≠ total 565,830; difference shown as Other.
 - VEEE: proxy 8/17/2026: no compensation table recognised
 - VEEE: proxy 8/28/2023: Preston Yarborough 2022: components 223,197 ≠ total 211,197; difference shown as Other.
-- TXNM: proxy 4/28/2026: Joseph D. Tarry 2024: components 2,178,034 ≠ total 2,904,377; difference shown as Other.
-- TXNM: proxy 4/1/2025: Joseph D. Tarry 2024: components 2,178,034 ≠ total 2,904,377; difference shown as Other.
 - UI: proxy 10/26/2022: left out 1 row(s) that can't be right (Robert J. Pera 2020: salary 0, total 3,698)
 - UDR: proxy 4/13/2023: Thomas W. Toomey 2021: components 0 ≠ total 14,228,383; difference shown as Other.
 - UDR: proxy 4/13/2023: Thomas W. Toomey 2020: components 0 ≠ total 6,394,379; difference shown as Other.
@@ -11903,7 +10758,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - UCB: proxy 4/5/2023: left out 1 row(s) that can't be right (Melinda Davis Lux 2020: salary 272,083, total 750,056)
 - UCB: proxy 4/6/2022: left out 1 row(s) that can't be right (Melinda Davis Lux 2020: salary 272,083, total 750,056)
 - UFCS: proxy 4/4/2023: Eric J. Martin 2022: components 1,154,930 ≠ total 1,221,729; difference shown as Other.
-- UNFI: proxy 11/6/2024: Danielle Benedict 2024: components 3,259,198 ≠ total 1,855,086; difference shown as Other.
 - PRKS: proxy 8/19/2025: no compensation table recognised
 - UAMY: proxy 6/4/2024: left out 1 row(s) that can't be right (Kelly J. Stopher 2021: salary 6,000, total 6,000)
 - UAMY: proxy 11/17/2023: left out 1 row(s) that can't be right (Kelly J. Stopher 2021: salary 6,000, total 6,000)
@@ -11911,21 +10765,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - UAMY: Russell C. Lawrence 2021: table read total 132,500, but the filing tags the CEO's total as 100,000; row left out
 - USLM: proxy 3/25/2022: Timothy W. Byrne 2021: components 3,827,569 ≠ total 3,568,689; difference shown as Other.
 - UTHR: proxy 8/19/2021: no compensation table recognised
-- UNTY: proxy 3/6/2026: James A. Hughes 2025: components 2,703,888 ≠ total 2,106,018; difference shown as Other.
-- UNTY: proxy 3/6/2026: James A. Hughes 2024: components 3,300,108 ≠ total 1,917,213; difference shown as Other.
-- UNTY: proxy 3/6/2026: James A. Hughes 2023: components 2,360,462 ≠ total 1,694,050; difference shown as Other.
-- UNTY: proxy 3/10/2025: James A. Hughes 2024: components 3,300,108 ≠ total 1,917,213; difference shown as Other.
-- UNTY: proxy 3/10/2025: James A. Hughes 2023: components 2,360,462 ≠ total 1,694,050; difference shown as Other.
-- UNTY: proxy 3/10/2025: James A. Hughes 2022: components 2,207,257 ≠ total 1,765,840; difference shown as Other.
-- UNTY: proxy 3/11/2024: James A. Hughes 2023: components 2,360,462 ≠ total 1,694,050; difference shown as Other.
-- UNTY: proxy 3/11/2024: James A. Hughes 2022: components 2,207,257 ≠ total 1,765,840; difference shown as Other.
-- UNTY: proxy 3/11/2024: James A. Hughes 2021: components 2,373,879 ≠ total 1,611,298; difference shown as Other.
-- UNTY: proxy 3/14/2023: James A. Hughes 2022: components 2,207,257 ≠ total 1,765,840; difference shown as Other.
-- UNTY: proxy 3/14/2023: James A. Hughes 2021: components 2,373,879 ≠ total 1,611,298; difference shown as Other.
-- UNTY: proxy 3/14/2023: James A. Hughes 2020: components 1,460,367 ≠ total 1,094,965; difference shown as Other.
-- UNTY: proxy 3/15/2022: James A. Hughes 2021: components 2,373,879 ≠ total 1,611,298; difference shown as Other.
-- UNTY: proxy 3/15/2022: James A. Hughes 2020: components 1,460,367 ≠ total 1,094,965; difference shown as Other.
-- UNTY: proxy 3/15/2022: James A. Hughes 2019: components 2,319,998 ≠ total 1,421,722; difference shown as Other.
 - UNTY: James A. Hughes 2025: table read total 2,106,018; the filing tags the CEO's total as 2,703,888 — corrected
 - UNTY: James A. Hughes 2024: table read total 1,917,213; the filing tags the CEO's total as 3,300,108 — corrected
 - UNTY: James A. Hughes 2023: table read total 1,694,050; the filing tags the CEO's total as 2,360,462 — corrected
@@ -11941,11 +10780,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - UPXI: proxy 10/13/2026: no compensation table recognised
 - UPXI: proxy 8/8/2025: no compensation table recognised
 - UPXI: proxy 1/21/2025: no compensation table recognised
-- UPLD: proxy 4/21/2025: Daniel Doman 2022: components 3,397,517 ≠ total 1,844,592; difference shown as Other.
-- USFD: proxy 4/2/2026: David E. Flitman 2025: components 3,977,099 ≠ total 18,063,586; difference shown as Other.
-- USFD: proxy 4/2/2026: Steven M. Guberman 2025: components 661,450 ≠ total 3,476,278; difference shown as Other.
-- USFD: proxy 4/2/2026: John A. Tonnison 2025: components 6,613,912 ≠ total 3,320,021; difference shown as Other.
-- USFD: proxy 4/8/2025: John A. Tonnison 2024: components 4,654,545 ≠ total 2,340,392; difference shown as Other.
 - USFD: proxy 4/2/2021: Steven M. Guberman 2020: components 1,732,596 ≠ total 1,779,380; difference shown as Other.
 - USFD: proxy 4/2/2021: Steven M. Guberman 2019: components 2,123,668 ≠ total 2,172,336; difference shown as Other.
 - USFD: proxy 4/2/2021: Jay A. Kvasnicka 2020: components 1,688,331 ≠ total 1,710,704; difference shown as Other.
@@ -11964,11 +10798,8 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - USIO: proxy 6/2/2023: Houston Frost 2021: components 181,927 ≠ total 379,819; difference shown as Other.
 - UTZ: proxy 3/13/2025: Ajay Kataria 2022: components 2,685,935 ≠ total 2,781,397; difference shown as Other.
 - UTZ: proxy 3/14/2024: Ajay Kataria 2022: components 2,685,935 ≠ total 2,781,397; difference shown as Other.
-- UWMC: proxy 4/25/2024: Melinda Wilner 2023: components 399,000 ≠ total 2,859,932; difference shown as Other.
 - VFC: proxy 6/15/2026: no compensation table recognised
 - VFC: proxy 6/9/2025: no compensation table recognised
-- VFC: proxy 6/11/2024: Bracken Darrell 2024: components 7,079,119 ≠ total 13,535,399; difference shown as Other.
-- VFC: proxy 6/11/2024: Matthew Puckett 2024: components 979,412 ≠ total 7,435,435; difference shown as Other.
 - VVX: proxy 3/19/2026: Jeremy C. Wensinger 2025: components 6,438,254 ≠ total 7,980,782; difference shown as Other.
 - VVX: proxy 3/19/2026: Jeremy C. Wensinger 2024: components 5,380,688 ≠ total 5,862,563; difference shown as Other.
 - VVX: proxy 3/19/2026: Shawn M. Mural 2025: components 2,338,655 ≠ total 3,053,471; difference shown as Other.
@@ -12032,7 +10863,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - VRRM: proxy 4/10/2023: Craig Conti 2022: components 3,723,104 ≠ total 3,398,104; difference shown as Other.
 - VRCA: proxy 4/21/2023: no compensation table recognised
 - VSNT: proxy 4/23/2026: no compensation table recognised
-- VRT: proxy 4/25/2025: Anand Sanghi 2024: components 510,972 ≠ total 2,225,393; difference shown as Other.
 - VRT: proxy 4/26/2024: no compensation table recognised
 - VRT: proxy 4/28/2023: no compensation table recognised
 - VERU: proxy 6/10/2025: no compensation table recognised
@@ -12041,12 +10871,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - VICI: proxy 3/14/2022: no compensation table recognised
 - VSXY: proxy 4/14/2023: Martin Waters 2020: components 4,716,303 ≠ total 4,787,429; difference shown as Other.
 - VSXY: proxy 4/14/2023: Amy Hauk 2020: components 2,892,905 ≠ total 2,944,659; difference shown as Other.
-- VCTR: proxy 3/28/2025: David C. Brown 2024: components 23,188,894 ≠ total 11,594,447; difference shown as Other.
-- VCTR: proxy 3/28/2025: David C. Brown 2023: components 11,801,680 ≠ total 5,900,840; difference shown as Other.
-- VCTR: proxy 3/28/2025: David C. Brown 2022: components 19,366,820 ≠ total 9,683,410; difference shown as Other.
-- VCTR: proxy 3/28/2024: David C. Brown 2023: components 11,801,680 ≠ total 5,900,840; difference shown as Other.
-- VCTR: proxy 3/28/2024: David C. Brown 2022: components 19,366,820 ≠ total 9,683,410; difference shown as Other.
-- VCTR: proxy 3/28/2024: David C. Brown 2021: components 14,170,358 ≠ total 7,085,179; difference shown as Other.
 - VCTR: proxy 4/6/2022: David C. Brown 2020: components 9,263,133 ≠ total 9,950,394; difference shown as Other.
 - VGTK: proxy 3/10/2023: no compensation table recognised
 - VGTK: proxy 11/29/2021: no compensation table recognised
@@ -12054,7 +10878,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - VFF: proxy 5/12/2025: no compensation table recognised
 - VFF: proxy 5/22/2024: no compensation table recognised
 - VREOF: proxy 4/28/2021: Christian Gonzalez 2020: components 5,084,985 ≠ total 703,933; difference shown as Other.
-- VRDN: proxy 4/25/2025: Thomas Beetham 2024: components 500,000 ≠ total 809,500; difference shown as Other.
 - VHC: proxy 9/11/2023: no compensation table recognised
 - VTSI: proxy 4/29/2026: no compensation table recognised
 - VTSI: proxy 8/26/2025: no compensation table recognised
@@ -12067,33 +10890,18 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - VIRT: proxy 4/27/2023: Brett Fairclough 2021: components 7,869,000 ≠ total 3,934,500; difference shown as Other.
 - VIRT: proxy 4/27/2023: Sean P. Galvin 2021: components 1,345,345 ≠ total 1,200,000; difference shown as Other.
 - VIRT: proxy 4/22/2022: Sean P. Galvin 2021: components 1,345,345 ≠ total 1,200,000; difference shown as Other.
-- VRTS: proxy 4/2/2025: George R. Aylward 2024: components 641,667 ≠ total 6,858,917; difference shown as Other.
-- VRTS: proxy 4/2/2025: George R. Aylward 2023: components 600,000 ≠ total 6,616,500; difference shown as Other.
-- VRTS: proxy 4/2/2025: George R. Aylward 2022: components 600,000 ≠ total 6,515,250; difference shown as Other.
-- VRTS: proxy 4/3/2024: George R. Aylward 2023: components 600,000 ≠ total 6,616,500; difference shown as Other.
-- VRTS: proxy 4/3/2024: George R. Aylward 2022: components 600,000 ≠ total 6,515,250; difference shown as Other.
-- VRTS: proxy 4/3/2024: George R. Aylward 2021: components 600,000 ≠ total 8,614,966; difference shown as Other.
-- VRTS: proxy 4/5/2023: George R. Aylward 2022: components 600,000 ≠ total 6,515,250; difference shown as Other.
-- VRTS: proxy 4/5/2023: George R. Aylward 2021: components 600,000 ≠ total 8,614,966; difference shown as Other.
-- VRTS: proxy 4/5/2023: George R. Aylward 2020: components 591,667 ≠ total 8,005,917; difference shown as Other.
 - VRTS: George R. Aylward 2024: table read total 6,616,500; the filing tags the CEO's total as 6,858,917 — corrected
 - VRTS: George R. Aylward 2023: table read total 6,515,250; the filing tags the CEO's total as 6,616,500 — corrected
 - VSH: proxy 4/8/2026: no compensation table recognised
-- VSH: proxy 3/31/2025: Marc Zandman 2024: components 0 ≠ total 3,508,533; difference shown as Other.
-- VSH: proxy 3/31/2025: Marc Zandman 2023: components 0 ≠ total 6,904,363; difference shown as Other.
-- VSH: proxy 3/31/2025: Marc Zandman 2022: components 0 ≠ total 6,899,352; difference shown as Other.
-- VSH: proxy 4/1/2024: Marc Zandman 2023: components 0 ≠ total 6,904,363; difference shown as Other.
-- VSH: proxy 4/1/2024: Marc Zandman 2022: components 0 ≠ total 6,899,352; difference shown as Other.
-- VSH: proxy 4/1/2024: Marc Zandman 2021: components 0 ≠ total 7,905,304; difference shown as Other.
 - VPG: proxy 4/9/2026: Rafi Ouzan 2025: components 567,095 ≠ total 510,871; difference shown as Other.
 - VPG: proxy 4/9/2026: Rafi Ouzan 2024: components 584,136 ≠ total 550,516; difference shown as Other.
 - VPG: proxy 4/9/2026: Rafi Ouzan 2023: components 644,139 ≠ total 525,524; difference shown as Other.
 - VPG: proxy 4/11/2025: Ziv Shoshani 2024: components 1,898,931 ≠ total 2,130,225; difference shown as Other.
 - VPG: proxy 4/11/2025: Ziv Shoshani 2023: components 2,090,802 ≠ total 2,353,920; difference shown as Other.
 - VPG: proxy 4/11/2025: Ziv Shoshani 2022: components 1,833,944 ≠ total 2,721,053; difference shown as Other.
-- VPG: proxy 4/9/2024: Ziv Shoshani 2023: components 681,781 ≠ total 2,353,920; difference shown as Other.
-- VPG: proxy 4/9/2024: Ziv Shoshani 2022: components 720,053 ≠ total 2,721,053; difference shown as Other.
-- VPG: proxy 4/9/2024: Ziv Shoshani 2021: components 705,270 ≠ total 3,624,818; difference shown as Other.
+- VPG: proxy 4/9/2024: Ziv Shoshani 2023: components 2,090,802 ≠ total 2,353,920; difference shown as Other.
+- VPG: proxy 4/9/2024: Ziv Shoshani 2022: components 1,833,944 ≠ total 2,721,053; difference shown as Other.
+- VPG: proxy 4/9/2024: Ziv Shoshani 2021: components 2,030,176 ≠ total 3,624,818; difference shown as Other.
 - VPG: proxy 4/14/2022: Ziv Shoshani 2021: components 2,030,176 ≠ total 3,624,818; difference shown as Other.
 - VPG: proxy 4/14/2022: Ziv Shoshani 2020: components 1,550,893 ≠ total 2,240,175; difference shown as Other.
 - VPG: proxy 4/14/2022: Ziv Shoshani 2019: components 1,893,568 ≠ total 2,621,444; difference shown as Other.
@@ -12102,15 +10910,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - VPG: proxy 4/15/2021: Ziv Shoshani 2018: components 1,522,312 ≠ total 2,865,996; difference shown as Other.
 - VWAV: proxy 10/27/2026: no compensation table recognised
 - VWAV: proxy 1/15/2026: no compensation table recognised
-- VTGN: proxy 7/31/2026: no compensation table recognised
-- VC: proxy 4/28/2026: Sachin S. Lawande 2024: components 28,831,766 ≠ total 14,415,883; difference shown as Other.
-- VC: proxy 4/28/2026: Jerome J. Rouquet 2024: components 6,383,774 ≠ total 3,191,887; difference shown as Other.
-- VC: proxy 4/28/2026: Brett D. Pynnonen 2024: components 3,840,190 ≠ total 1,920,095; difference shown as Other.
-- COCO: proxy 4/23/2025: Corey Baker 2024: components 2,410,838 ≠ total 1,205,419; difference shown as Other.
-- COCO: proxy 4/23/2025: Jonathan Burth 2024: components 2,436,036 ≠ total 1,218,018; difference shown as Other.
-- COCO: proxy 4/23/2025: Charles van Es 2024: components 2,416,088 ≠ total 1,208,044; difference shown as Other.
-- VITL: proxy 4/27/2026: Russell Diez-Canseco 2025: components 7,213,795 ≠ total 3,616,512; difference shown as Other.
-- VITL: proxy 4/27/2026: Thilo Wrede 2025: components 3,281,072 ≠ total 1,647,391; difference shown as Other.
 - VITL: proxy 4/27/2026: Thilo Wrede 2023: components 1,846,507 ≠ total 1,671,507; difference shown as Other.
 - VIVK: proxy 6/8/2026: Kimberly Hawley 2025: components 176,277 ≠ total 3,200; difference shown as Other.
 - VIVK: proxy 6/8/2026: left out 1 row(s) that can't be right (Kimberly Hawley 2025: salary 3,200, total 3,200)
@@ -12148,7 +10947,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - VRM: proxy 4/29/2024: Robert R. Krakowiak 2022: components 1,980,750 ≠ total 2,111,546; difference shown as Other.
 - VRM: proxy 1/2/2024: no compensation table recognised
 - VRM: proxy 4/28/2023: Robert R. Krakowiak 2021: components 2,261,546 ≠ total 2,111,546; difference shown as Other.
-- VSEC: proxy 4/2/2024: Farinaz S. Tehrani 2023: components 2,289,040 ≠ total 1,144,520; difference shown as Other.
 - VSEE: proxy 2/5/2026: no compensation table recognised
 - VSEE: proxy 10/17/2023: no compensation table recognised
 - VSEE: proxy 8/28/2023: no compensation table recognised
@@ -12156,9 +10954,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - VIP: proxy 8/14/2023: Terence A. Burke 2022: components 602,765 ≠ total 70,793; difference shown as Other.
 - VMC: proxy 3/28/2022: J. Thomas Hill 2021: components 11,129,476 ≠ total 10,420,114; difference shown as Other.
 - VMC: proxy 3/28/2022: Stanley G. Bass 2021: components 3,392,887 ≠ total 3,175,609; difference shown as Other.
-- VUZI: proxy 4/28/2025: Paul Travers 2024: components 0 ≠ total 1,036,428; difference shown as Other.
-- VUZI: proxy 4/28/2025: Paul Travers 2023: components 0 ≠ total 703,118; difference shown as Other.
-- VUZI: proxy 4/28/2025: Grant Russell 2024: components 0 ≠ total 732,732; difference shown as Other.
 - HIND: proxy 3/14/2025: no compensation table recognised
 - HIND: proxy 1/24/2024: Bart Bandy 2021: components 5,951,486 ≠ total 6,268,686; difference shown as Other.
 - HIND: proxy 1/24/2024: Thomas Stankovich 2021: components 2,200,164 ≠ total 2,294,743; difference shown as Other.
@@ -12177,9 +10972,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - WD: proxy 3/15/2024: William M. Walker 2023: components 3,851,738 ≠ total 4,821,113; difference shown as Other.
 - WD: proxy 3/15/2024: William M. Walker 2022: components 4,087,616 ≠ total 4,775,116; difference shown as Other.
 - WD: proxy 3/15/2024: William M. Walker 2021: components 4,087,719 ≠ total 7,558,968; difference shown as Other.
-- HCC: proxy 3/13/2025: Walter J. Scheller, III 2024: components 7,560,278 ≠ total 7,908,650; difference shown as Other.
-- HCC: proxy 3/13/2025: Jack K. Richardson 2024: components 3,223,483 ≠ total 3,363,825; difference shown as Other.
-- HCC: proxy 3/13/2025: Dale W. Boyles 2024: components 2,762,034 ≠ total 2,910,669; difference shown as Other.
 - WCN: proxy 4/2/2026: Ronald J. Mittelstaedt 2025: components 4,456,505 ≠ total 9,757,565; difference shown as Other.
 - WCN: proxy 4/2/2026: Ronald J. Mittelstaedt 2024: components 3,096,409 ≠ total 7,276,372; difference shown as Other.
 - WCN: proxy 4/2/2026: Ronald J. Mittelstaedt 2023: components 3,020,365 ≠ total 5,755,052; difference shown as Other.
@@ -12208,19 +11000,7 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - WSBF: proxy 4/10/2025: Mark R. Gerke 2023: components 487,100 ≠ total 457,100; difference shown as Other.
 - WSBF: proxy 4/11/2024: no compensation table recognised
 - WSBF: Ryan J. Gordon 2023: the filing tags the CEO's total as 1,556,285, far from the table's 409,686; kept the table figure
-- WSO: proxy 4/25/2025: Albert H. Nahmad 2022: components 12,187,981 ≠ total 11,093,941; difference shown as Other.
-- WVE: proxy 6/26/2023: Paul B. Bolno 2021: components 2,320,610 ≠ total 3,892,610; difference shown as Other.
-- WVE: proxy 6/26/2023: Chandra Vargeese 2021: components 987,564 ≠ total 1,511,564; difference shown as Other.
-- WVE: proxy 6/29/2022: Paul B. Bolno 2021: components 2,320,610 ≠ total 3,892,610; difference shown as Other.
-- WVE: proxy 6/29/2022: Michael Panzara 2021: components 1,024,442 ≠ total 1,548,442; difference shown as Other.
-- WVE: proxy 6/29/2022: Chandra Vargeese 2021: components 987,564 ≠ total 1,511,564; difference shown as Other.
 - WFRD: proxy 7/13/2026: no compensation table recognised
-- WEC: proxy 3/26/2026: Scott J. Lauber 2025: components 22,335,829 ≠ total 11,811,163; difference shown as Other.
-- WEC: proxy 3/26/2026: Scott J. Lauber 2024: components 20,013,250 ≠ total 10,615,694; difference shown as Other.
-- WEC: proxy 3/26/2026: Scott J. Lauber 2023: components 17,243,874 ≠ total 9,230,552; difference shown as Other.
-- WEC: proxy 3/27/2025: Scott J. Lauber 2024: components 20,013,250 ≠ total 10,615,694; difference shown as Other.
-- WEC: proxy 3/27/2025: Scott J. Lauber 2023: components 17,243,874 ≠ total 9,230,552; difference shown as Other.
-- WEC: proxy 3/27/2025: Scott J. Lauber 2022: components 14,832,099 ≠ total 8,047,466; difference shown as Other.
 - WMK: proxy 3/12/2026: Jonathan H. Weis 2025: components 1,385,567 ≠ total 6,756,936; difference shown as Other.
 - WMK: proxy 3/12/2026: Jonathan H. Weis 2024: components 1,309,125 ≠ total 9,278,502; difference shown as Other.
 - WMK: proxy 3/12/2026: Jonathan H. Weis 2023: components 1,256,865 ≠ total 9,870,137; difference shown as Other.
@@ -12236,9 +11016,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - WMK: proxy 3/10/2022: Jonathan H. Weis 2021: components 1,130,973 ≠ total 9,601,709; difference shown as Other.
 - WMK: proxy 3/10/2022: Jonathan H. Weis 2020: components 1,088,323 ≠ total 9,028,654; difference shown as Other.
 - WMK: proxy 3/10/2022: Jonathan H. Weis 2019: components 1,055,801 ≠ total 6,597,452; difference shown as Other.
-- WFC: proxy 3/18/2026: Charles W. Scharf 2024: components 53,185,669 ≠ total 30,313,559; difference shown as Other.
-- WFC: proxy 3/18/2026: Charles W. Scharf 2023: components 45,100,366 ≠ total 25,966,198; difference shown as Other.
-- WFC: proxy 3/18/2026: Michael P. Santomassimo 2025: components 26,209,868 ≠ total 15,552,934; difference shown as Other.
 - WELL: Shankh Mitra 2021: table read total 12,753,710; the filing tags the CEO's total as 12,787,358 — corrected
 - WELL: Shankh Mitra 2023: table read total 17,250,363; the filing tags the CEO's total as 17,199,891 — corrected
 - WEN: proxy 4/2/2026: no compensation table recognised
@@ -12257,9 +11034,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - WABC: proxy 3/18/2022: John "Robert" A. Thorson 2020: components 695,514 ≠ total 709,306; difference shown as Other.
 - WABC: proxy 3/18/2022: John "Robert" A. Thorson 2019: components 709,306 ≠ total 695,329; difference shown as Other.
 - WABC: proxy 3/18/2022: Russell W. Rizzardi 2020: components 438,983 ≠ total 473,607; difference shown as Other.
-- WAL: proxy 4/24/2024: Kenneth Vecchione 2023: components 1,400,000 ≠ total 8,752,029; difference shown as Other.
-- WAL: proxy 4/24/2024: Kenneth Vecchione 2022: components 1,300,000 ≠ total 8,195,178; difference shown as Other.
-- WAL: proxy 4/24/2024: Kenneth Vecchione 2021: components 7,239,844 ≠ total 7,323,619; difference shown as Other.
 - WDC: proxy 3/29/2024: no compensation table recognised
 - WNEB: proxy 3/31/2023: no compensation table recognised
 - WNEB: proxy 3/30/2022: no compensation table recognised
@@ -12268,12 +11042,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - WU: proxy 4/2/2024: table read as thousands of dollars (every total was under $25,000)
 - WU: proxy 3/28/2023: table read as thousands of dollars (every total was under $25,000)
 - WU: proxy 4/4/2022: table read as thousands of dollars (every total was under $25,000)
-- WAB: proxy 3/31/2026: Rafael Santana 2025: components 52,362,922 ≠ total 26,181,461; difference shown as Other.
-- WAB: proxy 3/31/2026: Rafael Santana 2024: components 41,948,638 ≠ total 20,974,319; difference shown as Other.
-- WAB: proxy 3/31/2026: Rafael Santana 2023: components 30,986,480 ≠ total 15,493,240; difference shown as Other.
-- WAB: proxy 4/3/2025: Rafael Santana 2024: components 41,948,638 ≠ total 20,974,319; difference shown as Other.
-- WAB: proxy 4/3/2025: Rafael Santana 2023: components 30,986,480 ≠ total 15,493,240; difference shown as Other.
-- WAB: proxy 4/3/2025: Rafael Santana 2022: components 23,370,944 ≠ total 11,685,472; difference shown as Other.
 - WLKP: proxy 3/18/2024: Albert Y. Chao 2023: components 1,256,000 ≠ total 125,600; difference shown as Other.
 - WLKP: proxy 3/18/2024: Albert Y. Chao 2022: components 1,201,000 ≠ total 120,100; difference shown as Other.
 - WLKP: proxy 3/18/2024: Albert Y. Chao 2021: components 1,163,167 ≠ total 116,317; difference shown as Other.
@@ -12300,7 +11068,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - WTM: proxy 4/2/2025: Liam P. Caffrey 2023: components 4,151,074 ≠ total 5,681,074; difference shown as Other.
 - WTM: proxy 4/2/2025: Liam P. Caffrey 2022: components 2,915,875 ≠ total 4,415,875; difference shown as Other.
 - WYFI: proxy 10/21/2026: no compensation table recognised
-- WHWK: proxy 4/26/2024: Brendan Delaney 2022: components 1,264,358 ≠ total 1,534,358; difference shown as Other.
 - WHWK: David Lennon 2025: table read total 3,359,075; the filing tags the CEO's total as 3,402,090 — corrected
 - WYY: proxy 4/30/2026: no compensation table recognised
 - WYY: proxy 4/30/2026: no compensation table recognised
@@ -12353,10 +11120,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - SAFX: proxy 10/26/2026: no compensation table recognised
 - SAFX: proxy 2/10/2026: no compensation table recognised
 - XRX: proxy 4/7/2026: no compensation table recognised
-- XRX: proxy 4/9/2025: John Bruno 2024: components 1,674,167 ≠ total 9,187,555; difference shown as Other.
-- XRX: proxy 4/9/2025: Xavier Heiss 2024: components 7,290,913 ≠ total 6,203,175; difference shown as Other.
-- XRX: proxy 4/9/2025: Louis J. Pastor 2024: components 1,060,235 ≠ total 6,641,123; difference shown as Other.
-- XRX: proxy 4/11/2024: Louis J. Pastor 2022: components 2,437,544 ≠ total 2,793,464; difference shown as Other.
 - XRX: proxy 4/10/2023: Giovanni (John) Visentin 2020: components 17,244,360 ≠ total 18,144,360; difference shown as Other.
 - XLO: proxy 1/26/2026: no compensation table recognised
 - XLO: proxy 10/20/2025: no compensation table recognised
@@ -12366,8 +11129,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - XMAX: proxy 4/25/2025: no compensation table recognised
 - XOS: proxy 4/20/2023: no compensation table recognised
 - XOS: proxy 5/27/2022: no compensation table recognised
-- XPEL: proxy 4/25/2025: Barry R. Wood 2024: components 1,697,370 ≠ total 848,685; difference shown as Other.
-- XPEL: proxy 4/26/2024: Barry R. Wood 2023: components 1,805,534 ≠ total 902,767; difference shown as Other.
 - XPEL: proxy 4/8/2022: Barry R. Wood 2019: components 425,100 ≠ total 435,100; difference shown as Other.
 - XIFR: proxy 3/5/2025: no compensation table recognised
 - XIFR: proxy 3/5/2024: no compensation table recognised
@@ -12380,7 +11141,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - YARW: proxy 11/13/2023: David Domzalski 2021: components 4,610,015 ≠ total 4,852,925; difference shown as Other.
 - YARW: proxy 11/13/2023: Mutya Harsch 2022: components 510,872 ≠ total 654,410; difference shown as Other.
 - YARW: proxy 11/25/2022: no compensation table recognised
-- YETI: proxy 3/26/2024: Bryan C. Barksdale 2023: components 3,963,434 ≠ total 1,981,717; difference shown as Other.
 - YETI: proxy 3/21/2022: no compensation table recognised
 - YORW: proxy 3/20/2026: Joseph T. Hand 2025: components 512,249 ≠ total 572,275; difference shown as Other.
 - YORW: proxy 3/20/2026: Joseph T. Hand 2024: components 444,328 ≠ total 498,278; difference shown as Other.
@@ -12395,11 +11155,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - YORW: proxy 3/17/2023: Joseph T. Hand 2022: components 392,961 ≠ total 437,771; difference shown as Other.
 - YORW: proxy 3/17/2023: Joseph T. Hand 2021: components 405,428 ≠ total 429,985; difference shown as Other.
 - YORW: proxy 3/17/2023: Mark A. Wheeler 2022: components 251,085 ≠ total 306,030; difference shown as Other.
-- YUMC: proxy 4/16/2026: Joey Wat 2025: components 28,528,904 ≠ total 18,587,632; difference shown as Other.
-- YUMC: proxy 4/16/2026: Joey Wat 2024: components 18,444,073 ≠ total 14,222,077; difference shown as Other.
-- YUMC: proxy 4/16/2026: Joey Wat 2023: components 30,671,452 ≠ total 16,706,971; difference shown as Other.
-- YUMC: Joey Wat 2025: table read total 18,587,632; the filing tags the CEO's total as 19,591,868 — corrected
-- YUMC: Joey Wat 2023: table read total 16,706,971; the filing tags the CEO's total as 20,335,792 — corrected
 - YHGJ: proxy 7/28/2025: Frank Cesario 2024: components 250,000 ≠ total 335,500; difference shown as Other.
 - YHGJ: proxy 7/28/2025: Frank Cesario 2023: components 250,000 ≠ total 289,400; difference shown as Other.
 - YHGJ: proxy 7/28/2025: Jana M. Schwan 2024: components 249,000 ≠ total 297,659; difference shown as Other.
@@ -12443,21 +11198,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - ZVRA: proxy 10/8/2020: no compensation table recognised
 - ZD: proxy 3/29/2022: Jeremy D. Rossen 2020: components 1,728,585 ≠ total 1,710,585; difference shown as Other.
 - ZBH: proxy 3/30/2023: Bryan Hanson 2022: components 16,629,104 ≠ total 16,449,105; difference shown as Other.
-- ZION: proxy 3/19/2026: R. Ryan Richards 2025: components 3,578,510 ≠ total 1,789,255; difference shown as Other.
-- ZION: proxy 3/19/2026: R. Ryan Richards 2024: components 2,891,954 ≠ total 1,445,977; difference shown as Other.
-- ZION: proxy 3/19/2026: Scott J. McLean 2025: components 3,462,303 ≠ total 2,660,020; difference shown as Other.
-- ZION: proxy 3/20/2025: R. Ryan Richards 2024: components 2,891,954 ≠ total 1,445,977; difference shown as Other.
-- ZION: proxy 3/20/2025: Scott J. McLean 2024: components 3,837,150 ≠ total 3,056,193; difference shown as Other.
-- ZION: proxy 3/20/2025: Scott J. McLean 2023: components 4,815,672 ≠ total 2,407,836; difference shown as Other.
-- ZION: proxy 3/14/2024: Paul E. Burdiss 2023: components 4,072,731 ≠ total 2,036,365; difference shown as Other.
-- ZION: proxy 3/14/2024: Scott J. McLean 2023: components 4,815,672 ≠ total 2,407,836; difference shown as Other.
-- ZION: proxy 3/14/2024: Eric Ellingsen 2023: components 3,223,232 ≠ total 1,611,616; difference shown as Other.
-- ZTS: proxy 4/8/2026: Kristin C. Peck 2025: components 23,802,738 ≠ total 19,046,509; difference shown as Other.
-- ZTS: proxy 4/8/2026: Kristin C. Peck 2024: components 21,694,260 ≠ total 17,206,760; difference shown as Other.
-- ZTS: proxy 4/8/2026: Kristin C. Peck 2023: components 18,162,820 ≠ total 15,237,853; difference shown as Other.
-- ZTS: proxy 4/9/2025: Kristin C. Peck 2024: components 21,694,260 ≠ total 17,206,760; difference shown as Other.
-- ZTS: proxy 4/9/2025: Kristin C. Peck 2023: components 19,362,820 ≠ total 15,237,853; difference shown as Other.
-- ZTS: proxy 4/9/2025: Kristin C. Peck 2022: components 18,003,506 ≠ total 14,003,540; difference shown as Other.
 - ZOMDF: proxy 4/27/2026: no compensation table recognised
 - ZOMDF: proxy 4/30/2025: no compensation table recognised
 - ZOMDF: proxy 4/26/2024: no compensation table recognised

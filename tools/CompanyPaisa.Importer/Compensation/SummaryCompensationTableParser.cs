@@ -29,19 +29,26 @@ public sealed partial class SummaryCompensationTableParser : ICompensationParser
     [GeneratedRegex(@"((?:[A-Z]\.\s?)+[A-Z][A-Za-z'\-]+(?:,? (?:Jr|Sr)\.| I{2,3})?|[A-Z][a-z]+(?: [A-Z]\.)? [A-Z][A-Za-z'\-]+(?:,? (?:Jr|Sr)\.| I{2,3})?)$")]
     private static partial Regex TextName();
 
-    private enum Col { Name, Year, Salary, Bonus, Stock, StockSubtotal, Option, NonEquity, Pension, Other, Total, Ignore }
+    private enum Col { Name, Year, Salary, Bonus, Stock, StockSubtotal, Option, NonEquity, Pension, Other, Total, Ignore, Extra }
 
     private sealed record Span(int Start, int End, Col Kind);
 
     public CompParseResult Parse(string html)
     {
         CompParseResult? best = null;
+        var bestScore = 0m;
         foreach (Match t in TablePattern().Matches(html))
         {
             // Cheap pre-check before building the grid.
             if (!t.Value.Contains("alary", StringComparison.OrdinalIgnoreCase) || !t.Value.Contains("otal", StringComparison.OrdinalIgnoreCase)) continue;
-            var result = ParseTable(HtmlTableGrid.Build(t.Value));
-            if (result is not null && (best is null || result.Rows.Count > best.Rows.Count)) best = result;
+            var (result, standard) = ParseTable(HtmlTableGrid.Build(t.Value));
+            if (result is null) continue;
+            // The larger table wins, with a head start for one that has the Summary Compensation Table's own "All Other
+            // Compensation" column: JPMorgan's proxy first prints its own "performance year" table (salary, cash, RSUs,
+            // PSUs) with 16 rows to the real table's 14. Only a head start: a real table whose long header hides that
+            // column (Republic Bancorp's, 9 header rows) still beats a 2-row pay-ratio table that has it.
+            var score = result.Rows.Count * (standard ? 1.5m : 1m);
+            if (best is null || score > bestScore) (best, bestScore) = (result, score);
         }
         return best ?? FromText(html) ?? new CompParseResult([], ["No Summary Compensation Table found."]);
     }
@@ -139,23 +146,26 @@ public sealed partial class SummaryCompensationTableParser : ICompensationParser
         }
     }
 
-    private static CompParseResult? ParseTable(List<List<GridCell>> grid)
+    private static (CompParseResult? Result, bool Standard) ParseTable(List<List<GridCell>> grid)
     {
         var firstData = grid.FindIndex(IsDataRow);
-        if (firstData <= 0) return null;
+        if (firstData <= 0) return (null, false);
         // Header rows are the ones with header words; anything after them (e.g. a name on its own line) is data.
         var lastHeader = grid.Take(firstData).ToList().FindLastIndex(r => r.Any(c => HeaderWord().IsMatch(c.Text)));
-        if (lastHeader < 0) return null;
+        if (lastHeader < 0) return (null, false);
         var dataStart = lastHeader + 1;
 
         // Merge header text per grid column (headers are often split over 2-3 rows).
         var header = grid.Take(dataStart).TakeLast(4).Where(r => r.Any(c => HeaderWord().IsMatch(c.Text))).ToList();
         var width = grid.Max(r => r.Count == 0 ? 0 : r.Max(c => c.End)) + 1;
+        // A caption across most of the table ("Summary Compensation Table for 2025 ($)" over NCR Voyix's columns) names no
+        // column; read into each, it hid the "Year" heading.
+        bool Caption(GridCell c) => c.End - c.Start + 1 > width / 2;
         var colText = Enumerable.Range(0, width)
-            .Select(i => string.Join(" ", header.SelectMany(r => r.Where(c => c.Overlaps(i, i) && c.Text.Length > 0).Select(c => c.Text)).Distinct()))
+            .Select(i => string.Join(" ", header.SelectMany(r => r.Where(c => c.Overlaps(i, i) && c.Text.Length > 0 && !Caption(c)).Select(c => c.Text)).Distinct()))
             .ToList();
         var all = string.Join(" ", colText);
-        if (!SalaryWord().IsMatch(all) || !TotalWord().IsMatch(all) || !NameWord().IsMatch(all)) return null;
+        if (!SalaryWord().IsMatch(all) || !TotalWord().IsMatch(all) || !NameWord().IsMatch(all)) return (null, false);
 
         var spans = new List<Span>();
         for (var i = 0; i < width;)
@@ -166,17 +176,21 @@ public sealed partial class SummaryCompensationTableParser : ICompensationParser
             i = j + 1;
         }
         var year = spans.FirstOrDefault(s => s.Kind == Col.Year);
-        if (year is null || !spans.Any(s => s.Kind == Col.Total)) return null;
+        if (year is null || !spans.Any(s => s.Kind == Col.Total)) return (null, false);
         var amounts = spans.Where(s => s.Start > year.End && s.Kind is not (Col.Ignore or Col.Name or Col.Year)).ToList();
+        if (!amounts.Any(s => s.Kind == Col.Total)) return (null, false);
+        // Columns after the first total are the filer's own extra totals (with / without cancelled awards, Cisco's "Total as
+        // Adjusted for Alternative Stock Award Values", Figma's "2024 Total Excluding Amounts Relating to May 2024 RSU
+        // Release"): never part of the reported total. Kept, marked, so a row can still be read in column order.
+        var firstTotal = amounts.IndexOf(amounts.First(s => s.Kind == Col.Total));
+        amounts = amounts.Select((s, i) => i > firstTotal ? s with { Kind = Col.Extra } : s).ToList();
         // Stock awards split into sub-columns with their own subtotal: use the subtotal only.
         if (amounts.Any(s => s.Kind == Col.StockSubtotal))
             amounts = amounts.Where(s => s.Kind != Col.Stock).Select(s => s.Kind == Col.StockSubtotal ? s with { Kind = Col.Stock } : s).ToList();
-        if (!amounts.Any(s => s.Kind == Col.Total)) return null;
-        // Some filers show two totals (e.g. with / without cancelled awards): the first is the reported one.
-        var firstTotal = amounts.First(s => s.Kind == Col.Total);
-        amounts = amounts.Where(s => s.Kind != Col.Total || s == firstTotal).ToList();
 
-        return ParseRows(grid.Skip(dataStart).ToList(), year, amounts);
+        // "All Other Compensation": a column only Item 402's table has (JPMorgan's own table and pay-ratio tables don't).
+        var standard = amounts.Any(a => a.Kind == Col.Other);
+        return (ParseRows(grid.Skip(dataStart).ToList(), year, amounts), standard);
     }
 
     private static CompParseResult ParseRows(List<List<GridCell>> rows, Span year, List<Span> amounts)
@@ -257,7 +271,7 @@ public sealed partial class SummaryCompensationTableParser : ICompensationParser
     private static Dictionary<Col, decimal> ReadAmounts(List<GridCell> row, GridCell yearCell, List<Span> amounts)
     {
         var byPosition = new Dictionary<Col, decimal>();
-        foreach (var span in amounts)
+        foreach (var span in amounts.Where(a => a.Kind != Col.Extra))
         {
             var v = row.Where(c => c.Overlaps(span.Start, span.End)).Select(c => ParseAmount(c.Text)).FirstOrDefault(a => a is not null) ?? 0;
             byPosition[span.Kind] = byPosition.GetValueOrDefault(span.Kind) + v;
@@ -269,14 +283,17 @@ public sealed partial class SummaryCompensationTableParser : ICompensationParser
             // A bare "6" in its own cell is a footnote marker, not six dollars (PROG's 2026 proxy shifted every column that way).
             .Where(s => s.Length > 0 && s != "$" && !Footnote().IsMatch(s) && !BareFootnote().IsMatch(s))
             .Select(ParseAmount).Where(a => a is not null).Select(a => a!.Value).ToList();
-        if (sequence.Count == amounts.Count)
+        // The extra columns at the end can be blank or "N/A" in a row, so the row may stop at the reported total.
+        var reported = amounts.Count(a => a.Kind != Col.Extra);
+        if (sequence.Count == amounts.Count || sequence.Count == reported)
         {
             var inOrder = new Dictionary<Col, decimal>();
-            for (var i = 0; i < amounts.Count; i++) inOrder[amounts[i].Kind] = inOrder.GetValueOrDefault(amounts[i].Kind) + sequence[i];
+            for (var i = 0; i < reported; i++) inOrder[amounts[i].Kind] = inOrder.GetValueOrDefault(amounts[i].Kind) + sequence[i];
             if (AddsUp(inOrder) || byPosition.GetValueOrDefault(Col.Total) <= 0) return inOrder;
         }
         if (byPosition.GetValueOrDefault(Col.Total) <= 0 && sequence.Count > 0)
-            byPosition[Col.Total] = sequence[^1];   // at least keep the total (always the last column)
+            // At least keep the total: the last reported column (the extra totals come after it).
+            byPosition[Col.Total] = sequence.Count >= reported ? sequence[reported - 1] : sequence[^1];
         return byPosition;
     }
 
@@ -365,7 +382,7 @@ public sealed partial class SummaryCompensationTableParser : ICompensationParser
         if (YearHeader().IsMatch(h.Trim()) || h.EndsWith(" year", StringComparison.Ordinal) && !h.Contains("salary")) return Col.Year;
         if (h.Contains("name") || h.Contains("principal position")) return Col.Name;
         if (h.StartsWith("total", StringComparison.Ordinal)) return Col.Total;   // "Total ($)", "Total With All Cancelled Stock Awards"
-        var isStock = h.Contains("stock") || h.Contains("equity award") || h.Contains("rsu") || h.Contains("restricted") || h.Contains("psu");
+        var isStock = h.Contains("stock") || h.Contains("share award") || h.Contains("equity award") || h.Contains("rsu") || h.Contains("restricted") || h.Contains("psu");
         var isTotal = h.Contains(" total");
         if (isStock && !h.Contains("non-equity") && !h.Contains("nonequity")) return isTotal ? Col.StockSubtotal : Col.Stock;
         if (isTotal) return h.Contains("salary") ? Col.Salary : Col.Total;
