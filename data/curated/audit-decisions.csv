@@ -794,3 +794,10 @@ Revenue jumps 10× in a year,VOIM.OL,"FY 2022 13.6M → FY 2023 767,000",real,A 
 Revenue jumps 10× in a year,VOIM.OL,FY 2024 1.5M → FY 2025 19.7M,real,A survey company whose sales come and go; each year as its reports give it.,2026-11-29
 Revenue jumps 10× in a year,HYPRO.OL,FY 2022 56.4M → FY 2023 568.2M,real,Electrolyser deliveries began in 2023; each year as its reports give it.,2026-11-29
 Revenue jumps 10× in a year,BANI.BR,FY 2020 3.3M → FY 2021 81.1M,real,Property sales in 2021; each year as its reports give it.,2026-11-29
+Negative revenue,MBIO,Q4 2018,real,"The fourth quarter is the year less its first three: the year's revenue is $0, so the first quarter's $50,000 was reversed by year end.",2026-11-29
+Negative revenue,NBP,FY 2022,source,As tagged in its 10-K (collaboration revenue reversed that year); not yet checked further.,2026-11-29
+Negative revenue,PZG,Q2 2017,source,"A $2,928 negative quarter as tagged; not yet checked why.",2026-11-29
+Quarters don't add up to the year,CLBK,FY 2016,source,Columbia Financial's first 10-Ks restated these years; the quarters are as first reported. Not yet checked which change.,2026-11-29
+Quarters don't add up to the year,CLBK,FY 2017,source,Columbia Financial's first 10-Ks restated these years; the quarters are as first reported. Not yet checked which change.,2026-11-29
+Record award checked by hand,TSLA,Elon Musk 2025,real,"Tesla's 2026 proxy reports Elon Musk's 2025 stock awards at $158,359,009,867 (checked in CP-45 against the proxy's own table).",2026-11-29
+Name doesn't look like a person,JDMT.KA,,real,"A real director's name with a military rank and ""(Retd.)"": Lt. Gen. (Retd.) Ali Kuli Khan Khattak.",2026-11-29
