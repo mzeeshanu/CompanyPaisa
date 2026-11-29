@@ -75,6 +75,9 @@ public static class EnrichmentTables
             .Select(p => new[] { p.Key, p.Value.Scheme, p.Value.Code ?? "", p.Value.Industry ?? "", p.Value.Name, p.Value.Source,
                 p.Value.CheckedOn?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? "" }));
 
+    /// <summary>The source of a category set by review.</summary>
+    public const string ReviewedSource = "CompanyPaisa review";
+
     /// <summary>
     /// data/curated/category-overrides.csv: categories set by hand after review, with the reason (company_id, scheme, code,
     /// industry, name, reason, reviewed_on). They win over the exchange's and the SEC's.
@@ -87,7 +90,7 @@ public static class EnrichmentTables
             if (f.Count < 7 || f[1] == "" || f[4] == "") continue;
             overrides[f[0]] = new IndustryClassification
             {
-                Scheme = f[1], Code = Blank(f[2]), Industry = Blank(f[3]), Name = f[4], Source = "CompanyPaisa review",
+                Scheme = f[1], Code = Blank(f[2]), Industry = Blank(f[3]), Name = f[4], Source = ReviewedSource,
                 CheckedOn = DateOnly.TryParse(f[6], CultureInfo.InvariantCulture, out var d) ? d : null
             };
         }

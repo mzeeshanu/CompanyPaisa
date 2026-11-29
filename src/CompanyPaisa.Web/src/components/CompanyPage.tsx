@@ -260,8 +260,10 @@ const SCHEME_NAMES: Record<string, string> = {
 function ClassificationLine({ k }: { k: IndustryClassification }) {
   const scheme = [k.scheme, k.code].filter(Boolean).join(' ');
   const checked = k.checkedOn ? ` · checked ${new Date(k.checkedOn).toLocaleDateString(undefined, { month: 'short', year: 'numeric' })}` : '';
+  // Set by our review where the exchange publishes no category (data/curated/category-overrides.csv).
+  const by = k.source === 'CompanyPaisa review' ? 'set by CompanyPaisa from the company’s business' : `as published by ${k.source}`;
   return (
-    <p className="p-class" title={`${SCHEME_NAMES[k.scheme] ?? k.scheme}, as published by ${k.source}${checked}`}>
+    <p className="p-class" title={`${SCHEME_NAMES[k.scheme] ?? k.scheme}, ${by}${checked}`}>
       Industry: <b>{k.name}</b>
       {k.industry && k.industry !== k.name && <> · {k.industry}</>}
       <span className="p-class-src"> · {scheme}, {k.source}</span>

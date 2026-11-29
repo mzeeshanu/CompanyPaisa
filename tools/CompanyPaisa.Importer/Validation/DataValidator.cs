@@ -29,6 +29,8 @@ public sealed record ValidationResult(IReadOnlyList<CheckResult> Checks, IReadOn
 public static class DataValidator
 {
     private const int MaxExamples = 12;
+    /// <summary>The source of a category set by hand (data/curated/category-overrides.csv).</summary>
+    public const string ReviewedCategory = Enrichment.EnrichmentTables.ReviewedSource;
 
     /// <param name="usdPer">Approximate US dollars per unit of each currency (the API's Currency:UsdPer).</param>
     /// <param name="today">Injected so tests are stable.</param>
@@ -75,7 +77,8 @@ public static class DataValidator
 
         Check("Companies", "Classification not checked recently", Severity.Warning,
             "The category was last read from the exchange more than 120 days ago: the exchange no longer lists it, or the source stopped answering.",
-            data.Companies.Where(c => c.Classification?.CheckedOn is { } on && on < today.AddDays(-120))
+            // A category set by review (data/curated/category-overrides.csv) is not read from an exchange: it doesn't go stale.
+            data.Companies.Where(c => c.Classification?.CheckedOn is { } on && on < today.AddDays(-120) && c.Classification.Source != ReviewedCategory)
                 .Select(c => $"{Name(c.CompanyId)}: {c.Classification!.Name}, {c.Classification.Source}, checked {c.Classification.CheckedOn:yyyy-MM-dd}"));
 
         Check("Locations", "Outside its country", Severity.Error,

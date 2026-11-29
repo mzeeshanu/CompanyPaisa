@@ -1,4 +1,4 @@
-# Data validation report — 2026-11-29 00:41 UTC
+# Data validation report — 2026-11-29 01:39 UTC
 
 Checks everything in `companypaisa.db` together, as the website sees it — markets: pk (pk-2026.09.19), anz (anz-2026.11.22), uk (uk-2026.11.24), eu (eu-2026.11.24), sec (sec-2026.11.29).
 
@@ -7,7 +7,7 @@ Checks everything in `companypaisa.db` together, as the website sees it — mark
 Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are not counted again; they are listed with their decision at the end. Every open finding is in `data/audit-worklist.csv`.
 
 - Errors: **0**
-- Warnings (open): **405**
+- Warnings (open): **304**
 - Reviewed: **920**
 
 ## Checks
@@ -18,7 +18,7 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 | Companies | No location at all | Error | ✓ 0 |  |
 | Companies | Only a local office, no headquarters | Warning | ✓ 0 | 1 |
 | Companies | Same name under two ids | Warning | ✓ 0 | 5 |
-| Companies | No industry classification | Warning | 101 |  |
+| Companies | No industry classification | Warning | ✓ 0 |  |
 | Companies | Classification not checked recently | Warning | ✓ 0 |  |
 | Locations | Outside its country | Error | ✓ 0 |  |
 | Locations | Missing city | Warning | ✓ 0 |  |
@@ -128,21 +128,21 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 
 | | Count |
 |---|---|
-| Consumer & retail | 911 |
-| Finance | 889 |
-| Healthcare | 864 |
-| Industrials | 822 |
-| Software & IT | 461 |
-| Energy & utilities | 391 |
-| Real estate | 368 |
-| Materials | 328 |
+| Consumer & retail | 925 |
+| Finance | 906 |
+| Healthcare | 871 |
+| Industrials | 842 |
+| Software & IT | 467 |
+| Energy & utilities | 399 |
+| Real estate | 376 |
+| Materials | 334 |
 | Business services | 285 |
-| Media & telecom | 171 |
-| Technology hardware | 157 |
-| Transportation | 117 |
-| Other | 105 |
-| Semiconductors | 83 |
+| Media & telecom | 174 |
+| Technology hardware | 158 |
+| Transportation | 122 |
+| Semiconductors | 84 |
 | Education | 19 |
+| Other | 9 |
 
 ### Companies with executive pay, by country
 
@@ -186,24 +186,6 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 | People | 23,485 |
 
 ## Details
-
-### Companies · No industry classification (101)
-
-Neither its exchange nor the SEC gave a category (--enrich categories), so it is filed under a guessed or blank sector.
-
-- GUD.AX (G.U.D. HOLDINGS LIMITED): ASX
-- NSX.AX (National Stock Exchange Of Australia Limited): ASX
-- PNW.AX (Pacific Star Network): ASX
-- QUB.AX (Qube Holdings): ASX
-- SVW.AX (Seven Group Holdings): ASX
-- AIR.NZ (Air New Zealand): NZX
-- BLT.NZ (Blis Technologies): NZX
-- FPH.NZ (Fisher & Paykel Healthcare): NZX
-- KPG.NZ (Kiwi Property): NZX
-- MFT.NZ (Mainfreight): NZX
-- NZK.NZ (NZ King Salmon Investments): NZX
-- PEB.NZ (Pacific Edge Limited): NZX
-- … and 89 more (all in the worklist)
 
 ### Financials · Negative revenue (3)
 
