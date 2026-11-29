@@ -101,7 +101,7 @@ then change `Analytics__ConnectionString`. Nothing in the code changes; `Analyti
 At a few visits a day, a whole Postgres service for analytics costs more than it earns. The SQLite adapter keeps the same
 tables in one file on a Railway volume, and `Analytics:ImportFrom` copies the history across on the first start.
 
-1. **Back up Postgres first** (on your PC): `pg_dump "<DATABASE_PUBLIC_URL>" --format=custom --file=companypaisa-analytics.dump`
+1. **Back up Postgres first.** Done 2026-11-29 the simple way: the Postgres service was kept running for a week as the backup, because it has no public address for `pg_dump`. Otherwise, on your PC: `pg_dump "<DATABASE_PUBLIC_URL>" --format=custom --file=companypaisa-analytics.dump`
    (Postgres service → Variables → `DATABASE_PUBLIC_URL`).
 2. **Add a volume:** website service → **Volumes → New Volume**, mount path `/data-volume` (1 GB is plenty; about $0.25 a month).
 3. **Variables** on the website service:
@@ -187,7 +187,8 @@ Cloudflare doesn't cache HTML until told to. Two things to set up, once:
 
 1. **Cache rule.** Cloudflare dashboard → companypaisa.com → **Caching → Cache Rules → Create rule**, name *Pages*:
    *Custom filter*: `URI Path` *does not start with* `/api/` **and** `URI Path` *does not start with* `/admin`
-   **and** `URI Path` *does not start with* `/health` → **Eligible for cache**; *Edge TTL*: **Use cache-control header
+   **and** `URI Path` *does not start with* `/health` **and** `URI Path` *does not start with* `/ops` **and** `Hostname`
+   *does not equal* `poweruser.companypaisa.com` → **Eligible for cache** (set up 2026-11-29); *Edge TTL*: **Use cache-control header
    if present, bypass cache if not**; *Browser TTL*: **Respect origin**. Deploy.
 2. **Purge token.** **My Profile → API Tokens → Create Token → Custom token**: permission *Zone → Cache Purge → Purge*,
    zone resources *Include → Specific zone → companypaisa.com*. Copy the token. The zone ID is on the domain's
