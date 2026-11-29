@@ -2,6 +2,7 @@ company_id,scheme,code,industry,name,reason,reviewed_on
 1AST.VI,ICB,5020,Industrials,Industrial Goods and Services,Its exchange publishes no category the import reads; ICB from the company's business (electrical components (winding wire)).,2026-11-28
 ACAG.VI,ICB,1010,Technology,Technology,Its exchange publishes no category the import reads; ICB from the company's business (payment cards and digital technology); Wiener Börse's own sector: Technology.,2026-11-28
 ADKO.VI,ICB,3010,Financials,Banks,Its exchange publishes no category the import reads; ICB from the company's business (bank).,2026-11-28
+AFCG,SIC,6798,,Real Estate Investment Trusts,No SIC code on its EDGAR record; the code its peers use (mortgage REIT (commercial real-estate lending)).,2026-11-28
 AGR.VI,ICB,4510,Consumer Staples,"Food, Beverage and Tobacco","Its exchange publishes no category the import reads; ICB from the company's business (sugar, starch and fruit processing); Wiener Börse's own sector: Consumer Products.",2026-11-28
 AIR.NZ,ICB,40501010,Consumer Discretionary,Airlines,Its exchange publishes no category the import reads; ICB from the company's business (airline).,2026-11-28
 ALB.MC,ICB,3020,Financials,Financial Services,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (investment holding).,2026-11-28
@@ -11,6 +12,7 @@ ATS.VI,ICB,101020,Technology,Technology Hardware and Equipment,Its exchange publ
 AWE.L,ICB,10102010,Technology,Semiconductors,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (semiconductor connectivity IP).,2026-11-28
 AYC.MC,ICB,3510,Real Estate,Real Estate,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (property company).,2026-11-28
 BAIN.MC,ICB,4510,Consumer Staples,"Food, Beverage and Tobacco",Not on its exchange's category list this run (not yet checked why); ICB from the company's business (nuts and dried fruit).,2026-11-28
+BBVA.MC,ICB,3010,Financials,Banks,"Added this run, before the category step ran for it; ICB from the company's business (bank).",2026-11-29
 BG.VI,ICB,3010,Financials,Banks,Its exchange publishes no category the import reads; ICB from the company's business (bank); Wiener Börse's own sector: Financials.,2026-11-28
 BISI.L,ICB,6010,Energy,Energy,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (coal mining).,2026-11-28
 BKUS.VI,ICB,3010,Financials,Banks,Its exchange publishes no category the import reads; ICB from the company's business (bank).,2026-11-28
@@ -18,7 +20,9 @@ BLT.NZ,ICB,2010,Health Care,Health Care,Its exchange publishes no category the i
 BMAG.VI,ICB,4010,Consumer Discretionary,Automobiles and Parts,Its exchange publishes no category the import reads; ICB from the company's business (motorcycles); Wiener Börse's own sector: Consumer Products.,2026-11-28
 CAI.VI,ICB,3510,Real Estate,Real Estate,Its exchange publishes no category the import reads; ICB from the company's business (property company); Wiener Börse's own sector: Real Estate.,2026-11-28
 CLEN.VI,ICB,6010,Energy,Energy,Its exchange publishes no category the import reads; ICB from the company's business (solar and renewable energy projects).,2026-11-28
+COXG.MC,ICB,6510,Utilities,Utilities,"Added this run, before the category step ran for it; ICB from the company's business (water and energy infrastructure and generation).",2026-11-29
 CPI.VI,ICB,3510,Real Estate,Real Estate,Its exchange publishes no category the import reads; ICB from the company's business (property company); Wiener Börse's own sector: Real Estate.,2026-11-28
+DIOS.ST,ICB,3510,Real Estate,Real Estate,"Added this run, before the category step ran for it; ICB from the company's business (property company).",2026-11-29
 DOC.VI,ICB,4050,Consumer Discretionary,Travel and Leisure,"Its exchange publishes no category the import reads; ICB from the company's business (airline and event catering, restaurants); Wiener Börse's own sector: Consumer Products.",2026-11-28
 EBS.VI,ICB,3010,Financials,Banks,Its exchange publishes no category the import reads; ICB from the company's business (bank); Wiener Börse's own sector: Financials.,2026-11-28
 ECR.MC,ICB,5520,Basic Materials,Chemicals,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (chemicals).,2026-11-28
@@ -30,6 +34,7 @@ FKA.VI,ICB,5020,Industrials,Industrial Goods and Services,"Its exchange publishe
 FLU.VI,ICB,502060,Industrials,Industrial Transportation,Its exchange publishes no category the import reads; ICB from the company's business (Vienna airport operator); Wiener Börse's own sector: Industrial Goods & Services.,2026-11-28
 FPH.NZ,ICB,2010,Health Care,Health Care,Its exchange publishes no category the import reads; ICB from the company's business (medical devices).,2026-11-28
 FQT.VI,ICB,1010,Technology,Technology,Its exchange publishes no category the import reads; ICB from the company's business (air-traffic and safety software); Wiener Börse's own sector: Industrial Goods & Services.,2026-11-28
+GARO.ST,ICB,5020,Industrials,Industrial Goods and Services,"Added this run, before the category step ran for it; ICB from the company's business (electrical installation products and EV chargers).",2026-11-29
 GCO.MC,ICB,3030,Financials,Insurance,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (insurer).,2026-11-28
 GUD.AX,ICB,4010,Consumer Discretionary,Automobiles and Parts,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (automotive aftermarket parts).,2026-11-28
 HEAD.L,ICB,4020,Consumer Discretionary,Consumer Products and Services,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (floor coverings distribution).,2026-11-28
@@ -42,6 +47,7 @@ LIW.MC,ICB,4040,Consumer Discretionary,Retail,Not on its exchange's category lis
 LKPG.LJ,ICB,502060,Industrials,Industrial Transportation,Its exchange publishes no category the import reads; ICB from the company's business (Port of Koper operator).,2026-11-28
 LNZ.VI,ICB,5520,Basic Materials,Chemicals,Its exchange publishes no category the import reads; ICB from the company's business (wood-based fibres); Wiener Börse's own sector: Basic Industries.,2026-11-28
 LTH.VI,ICB,4020,Consumer Discretionary,Consumer Products and Services,Its exchange publishes no category the import reads; ICB from the company's business (textiles).,2026-11-28
+MB.MI,ICB,3010,Financials,Banks,"Added this run, before the category step ran for it; ICB from the company's business (bank).",2026-11-29
 MFT.NZ,ICB,502060,Industrials,Industrial Transportation,Its exchange publishes no category the import reads; ICB from the company's business (freight and logistics).,2026-11-28
 MMK.VI,ICB,5020,Industrials,Industrial Goods and Services,Its exchange publishes no category the import reads; ICB from the company's business (cartonboard and packaging); Wiener Börse's own sector: Industrial Goods & Services.,2026-11-28
 MPD.MC,ICB,5510,Basic Materials,Basic Resources,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (fluorspar mining).,2026-11-28
@@ -80,7 +86,9 @@ SVW.AX,ICB,5020,Industrials,Industrial Goods and Services,"Not on its exchange's
 SWUT.VI,ICB,5010,Industrials,Construction and Materials,Its exchange publishes no category the import reads; ICB from the company's business (concrete products and environmental engineering).,2026-11-28
 TCRG.LJ,ICB,4050,Consumer Discretionary,Travel and Leisure,Its exchange publishes no category the import reads; ICB from the company's business (spa resorts).,2026-11-28
 TKA.VI,ICB,1510,Telecommunications,Telecommunications,Its exchange publishes no category the import reads; ICB from the company's business (telecoms operator); Wiener Börse's own sector: Telecommunications.,2026-11-28
+TPVG,SIC,6726,,Closed-End Management Investment Offices,No SIC code on its EDGAR record; the code its peers use (business development company lending to venture-backed companies).,2026-11-28
 TRG.MC,ICB,5510,Basic Materials,Basic Resources,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (steel tubes).,2026-11-28
+TUB.MC,ICB,5510,Basic Materials,Basic Resources,"Added this run, before the category step ran for it; ICB from the company's business (seamless stainless-steel tubes).",2026-11-29
 UBS.VI,ICB,3510,Real Estate,Real Estate,Its exchange publishes no category the import reads; ICB from the company's business (property developer); Wiener Börse's own sector: Real Estate.,2026-11-28
 UKIG.LJ,ICB,5020,Industrials,Industrial Goods and Services,Its exchange publishes no category the import reads; ICB from the company's business (forgings and hand tools).,2026-11-28
 UQA.VI,ICB,3030,Financials,Insurance,Its exchange publishes no category the import reads; ICB from the company's business (insurer); Wiener Börse's own sector: Financials.,2026-11-28
@@ -98,5 +106,3 @@ WPB.VI,ICB,3010,Financials,Banks,Its exchange publishes no category the import r
 WXF.VI,ICB,3510,Real Estate,Real Estate,Its exchange publishes no category the import reads; ICB from the company's business (property company).,2026-11-28
 ZAG.VI,ICB,5020,Industrials,Industrial Goods and Services,Its exchange publishes no category the import reads; ICB from the company's business (lighting); Wiener Börse's own sector: Industrial Goods & Services.,2026-11-28
 ZVTG.LJ,ICB,3030,Financials,Insurance,Its exchange publishes no category the import reads; ICB from the company's business (insurer).,2026-11-28
-AFCG,SIC,6798,,Real Estate Investment Trusts,No SIC code on its EDGAR record; the code its peers use (mortgage REIT (commercial real-estate lending)).,2026-11-28
-TPVG,SIC,6726,,Closed-End Management Investment Offices,No SIC code on its EDGAR record; the code its peers use (business development company lending to venture-backed companies).,2026-11-28

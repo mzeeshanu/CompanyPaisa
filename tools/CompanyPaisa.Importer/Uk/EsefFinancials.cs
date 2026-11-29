@@ -43,7 +43,8 @@ public static partial class EsefFinancials
     /// <summary>The concept recorded for a revenue added up from <see cref="Parts"/>.</summary>
     internal const string PartsConcept = "sum:RevenueByKind";
 
-    private static readonly string[] NetIncomeConcepts = ["ifrs-full:ProfitLossAttributableToOwnersOfParent", "ifrs-full:ProfitLoss"];
+    // Profit from continuing operations only where neither is tagged (Truecaller's reports since 2024).
+    private static readonly string[] NetIncomeConcepts = ["ifrs-full:ProfitLossAttributableToOwnersOfParent", "ifrs-full:ProfitLoss", "ifrs-full:ProfitLossFromContinuingOperations"];
     private const string OperatingConcept = "ifrs-full:ProfitLossFromOperatingActivities";
     private const string EpsConcept = "ifrs-full:BasicEarningsLossPerShare";
     private const string GrossProfitConcept = "ifrs-full:GrossProfit", CostOfSalesConcept = "ifrs-full:CostOfSales";
@@ -94,6 +95,11 @@ public static partial class EsefFinancials
         // 31 December 2023 to 31 December 2023" beside a year-long profit): the year the report states for that end.
         var yearStarts = facts.Concat(grossLines).Where(f => (f.End.DayNumber - f.Start.DayNumber) is >= 340 and <= 380)
             .GroupBy(f => f.End).ToDictionary(g => g.Key, g => g.Min(f => f.Start));
+        // A report with every figure tagged that way and no year-long period at all (Recordati's reports since 2022): the
+        // report's year and the one before it, a year each.
+        foreach (var day in facts.Where(f => f.Start == f.End).Select(f => f.End).Distinct())
+            if (!yearStarts.ContainsKey(day) && new[] { reportPeriodEnd, reportPeriodEnd.AddYears(-1) }.Any(e => Math.Abs(e.DayNumber - day.DayNumber) <= 10))
+                yearStarts[day] = day.AddYears(-1).AddDays(1);
         static List<Fact> Widen(List<Fact> list, Dictionary<DateOnly, DateOnly> starts) =>
             list.Select(f => f.Start == f.End && starts.TryGetValue(f.End, out var s) ? f with { Start = s } : f).ToList();
         facts = Widen(facts, yearStarts);

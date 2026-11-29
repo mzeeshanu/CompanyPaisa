@@ -1,11 +1,11 @@
-# Import report — 2026-11-29 00:40 UTC
+# Import report — 2026-11-29 06:53 UTC
 
 Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, insider owner lists). ZIP centroids: US Census Gazetteer; ZIP names: GeoNames.
 
-- Companies included: **4040**
-- Financial periods: 171411
-- Executive pay rows: 90019 for 23575 people, from 17125 proxy statements
-- People linked by SEC insider id: 22719; matched by name within one company only: 1611
+- Companies included: **4039**
+- Financial periods: 171377
+- Executive pay rows: 89999 for 23572 people, from 17120 proxy statements
+- People linked by SEC insider id: 22716; matched by name within one company only: 1611
 - CEO pay checked against the pay-versus-performance totals companies tag in their proxies: 19046 match, 278 misread totals corrected to the tagged figure, 41 rows left out, 1917 tagged CEO-years with no table row
 - ZIP table rows written: 41637
 - Network requests this run: 28 (the rest came from the local cache)
@@ -16,7 +16,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | New York | 467 |
 | Los Angeles | 209 |
 | Chicago | 120 |
-| Dallas–Fort Worth | 162 |
+| Dallas–Fort Worth | 161 |
 | Houston | 162 |
 | Washington–Baltimore | 137 |
 | Philadelphia | 102 |
@@ -289,7 +289,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | BWFG | Bankwell Financial Group, Inc. | New Canaan, CT | Nasdaq | Finance | $108.3M | 8 | 2020–2025 |
 | BX | Blackstone Inc. | New York, NY | NYSE | Finance | $14.45B | 0 | — |
 | BXDC | Blackstone Digital Infrastructure Trust Inc. | New York, NY | NYSE | Real estate | — | 0 | — |
-| BXMT | Blackstone Mortgage Trust, Inc. | New York, NY | NYSE | Real estate | $1.35B | 6 | 2018–2025 |
+| BXMT | Blackstone Mortgage Trust, Inc. | New York, NY | NYSE | Real estate | $920.3M | 6 | 2018–2025 |
 | BYSI | BeyondSpring Inc. | Florham Park, NJ | Nasdaq | Healthcare | $0K | 0 | — |
 | BZFD | BuzzFeed, Inc. | New York, NY | Nasdaq | Media & telecom | $185.3M | 7 | 2020–2025 |
 | C | Citigroup Inc | New York, NY | NYSE | Finance | $85.23B | 10 | 2019–2025 |
@@ -873,7 +873,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | SPCE | Virgin Galactic Holdings, Inc | Tustin, CA | NYSE | Transportation | $1.5M | 10 | 2019–2025 |
 | SST | System1, Inc. | Marina Del Rey, CA | NYSE | Software & IT | $266.1M | 5 | 2021–2025 |
 | STAA | Staar Surgical Co | Monrovia, CA | Nasdaq | Healthcare | $239.4M | 13 | 2019–2025 |
-| STCB | Starco Brands, Inc. | Santa Monica, CA | OTC | Business services | $65.2M | 0 | — |
+| STCB | Starco Brands, Inc. | Santa Monica, CA | OTC | Business services | $40.5M | 0 | — |
 | STLN | Starling Oncology, Inc. | Cerritos, CA | Nasdaq | Healthcare | $502.7M | 7 | 2020–2025 |
 | STRZ | Starz Entertainment Corp /Cn/ | Santa Monica, CA | Nasdaq | Business services | $1.37B | 6 | 2018–2023 |
 | STSR | Strategic Student & Senior Housing Trust, Inc. | Ladera Ranch, CA | OTC | Real estate | $37.7M | 0 | — |
@@ -1026,7 +1026,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | YHGJ | Yunhong Green Cti Ltd. | Barrington, IL | Nasdaq | Industrials | $19.7M | 3 | 2020–2025 |
 | ZBRA | Zebra Technologies Corp | Lincolnshire, IL | Nasdaq | Industrials | $5.40B | 8 | 2019–2025 |
 
-## Included — Dallas–Fort Worth (162)
+## Included — Dallas–Fort Worth (161)
 
 | Ticker | Company | City | Exchange | Sector | Latest annual revenue | Executives | Pay years |
 |---|---|---|---|---|---|---|---|
@@ -1190,7 +1190,6 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | XTIA | XTI Aerospace, Inc. | Las Colinas, TX | Nasdaq | Software & IT | $22.5M | 6 | 2020–2025 |
 | YUMC | Yum China Holdings, Inc. | Plano, TX | NYSE | Consumer & retail | $11.80B | 10 | 2019–2025 |
 | ZEO | Zeo Energy Corp. | Dallas, TX | Nasdaq | Industrials | $69.3M | 3 | 2023–2025 |
-| ZNOG | Zion Oil & Gas Inc | Dallas, TX | OTC | Energy & utilities | $11.3M | 3 | 2019–2025 |
 | ZSTK | ZeroStack Corp. | Dallas, TX | Nasdaq | Finance | $35.7M | 8 | 2021–2024 |
 
 ## Included — Houston (162)
@@ -1424,7 +1423,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | FRBT | Forbright, Inc. | Chevy Chase, MD | Nasdaq | Finance | — | 0 | — |
 | FRST | Primis Financial Corp. | Mclean, VA | Nasdaq | Finance | $223.8M | 8 | 2019–2025 |
 | FRT | Federal Realty Investment Trust | North Bethesda, MD | NYSE | Real estate | $1.28B | 6 | 2019–2025 |
-| FVCB | FVCBankcorp, Inc. | Fairfax, VA | Nasdaq | Finance | $1.8M | 4 | 2020–2025 |
+| FVCB | FVCBankcorp, Inc. | Fairfax, VA | Nasdaq | Finance | $67.4M | 4 | 2020–2025 |
 | GANX | Gain Therapeutics, Inc. | Bethesda, MD | Nasdaq | Healthcare | $0K | 6 | 2020–2025 |
 | GD | General Dynamics Corp | Reston, VA | NYSE | Industrials | $52.55B | 7 | 2019–2025 |
 | GHC | Graham Holdings Co | Arlington, VA | NYSE | Education | $4.91B | 6 | 2019–2025 |
@@ -2231,7 +2230,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | GAP | Gap Inc | San Francisco, CA | NYSE | Consumer & retail | $15.37B | 11 | 2019–2025 |
 | GCTS | GCT Semiconductor Holding, Inc. | San Jose, CA | NYSE | Semiconductors | $2.9M | 3 | 2023–2025 |
 | GDYN | Grid Dynamics Holdings, Inc. | San Ramon, CA | Nasdaq | Software & IT | $411.8M | 5 | 2020–2025 |
-| GERN | Geron Corp | Foster City, CA | Nasdaq | Healthcare | $237K | 13 | 2019–2025 |
+| GERN | Geron Corp | Foster City, CA | Nasdaq | Healthcare | $183.9M | 13 | 2019–2025 |
 | GH | Guardant Health, Inc. | Palo Alto, CA | Nasdaq | Healthcare | $982.0M | 8 | 2019–2023 |
 | GILD | Gilead Sciences, Inc. | Foster City, CA | Nasdaq | Healthcare | $29.44B | 7 | 2019–2025 |
 | GIW | GigCapital8 Corp. | Palo Alto, CA | Nasdaq | Finance | — | 0 | — |
@@ -2892,7 +2891,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | AMBQ | Ambiq Micro, Inc. | Austin, TX | NYSE | Semiconductors | $72.5M | 3 | 2024–2025 |
 | APPS | Digital Turbine, Inc. | Austin, TX | Nasdaq | Finance | $565.3M | 5 | 2024–2026 |
 | ASTC | ASTROTECH Corp | Austin, TX | Nasdaq | Industrials | $913K | 7 | 2021–2026 |
-| ASUR | Asure Software Inc | Austin, TX | Nasdaq | Software & IT | $119.1M | 4 | 2020–2025 |
+| ASUR | Asure Software Inc | Austin, TX | Nasdaq | Software & IT | $140.5M | 4 | 2020–2025 |
 | AVNW | Aviat Networks, Inc. | Austin, TX | Nasdaq | Technology hardware | $439.7M | 8 | 2021–2026 |
 | AWHL | Aspira Women's Health Inc. | Austin, TX | OTC | Healthcare | $9.2M | 10 | 2021–2025 |
 | BMBL | Bumble Inc. | Austin, TX | Nasdaq | Software & IT | $965.7M | 9 | 2020–2025 |
@@ -3418,7 +3417,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | JOB | GEE Group Inc. | Jacksonville, FL | NYSE | Business services | $96.5M | 4 | 2020–2025 |
 | LIFD | Lftd Partners Inc. | Jacksonville, FL | OTC | Healthcare | $36.9M | 8 | 2022–2023 |
 | LSTR | Landstar System Inc | Jacksonville, FL | Nasdaq | Transportation | $4.74B | 8 | 2020–2025 |
-| PAL | Proficient Auto Logistics, Inc | Jacksonville, FL | Nasdaq | Transportation | — | 0 | — |
+| PAL | Proficient Auto Logistics, Inc | Jacksonville, FL | Nasdaq | Transportation | $430.4M | 0 | — |
 | RDW | Redwire Corp | Jacksonville, FL | NYSE | Industrials | $335.4M | 7 | 2020–2025 |
 | REG | Regency Centers Corp | Jacksonville, FL | Nasdaq | Real estate | $1.55B | 6 | 2019–2025 |
 | RYAM | Rayonier Advanced Materials Inc. | Jacksonville, FL | NYSE | Materials | $1.47B | 10 | 2019–2025 |
@@ -4455,7 +4454,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | SMG | Scotts Miracle-Gro Co | Marysville, OH | NYSE | Materials | $3.41B | 12 | 2019–2025 |
 | SOAR | SOAR AI, Inc. | North Canton, OH | NYSE | Transportation | $78.6M | 5 | 2022–2025 |
 | TKR | Timken Co | North Canton, OH | NYSE | Industrials | $4.58B | 10 | 2019–2025 |
-| UBCP | United Bancorp Inc /Oh/ | Martins Ferry, OH | Nasdaq | Finance | $24.8M | 3 | 2019–2025 |
+| UBCP | United Bancorp Inc /Oh/ | Martins Ferry, OH | Nasdaq | Finance | $32.5M | 3 | 2019–2025 |
 
 ## Included — Rest of Oklahoma (1)
 
@@ -4829,7 +4828,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 | GIL | Gildan Activewear Inc. | Montreal, QC | NYSE | Consumer & retail | $3.62B | 0 | — |
 | LOOP | Loop Industries, Inc. | Lanaudière, QC | Nasdaq | Materials | $514K | 8 | 2020–2026 |
 | LSPD | Lightspeed Commerce Inc. | Montreal, QC | NYSE | Software & IT | $1.08B | 0 | — |
-| MIST | Milestone Pharmaceuticals Inc. | Saint-Laurent, QC | Nasdaq | Healthcare | — | 4 | 2020–2025 |
+| MIST | Milestone Pharmaceuticals Inc. | Saint-Laurent, QC | Nasdaq | Healthcare | $1.5M | 4 | 2020–2025 |
 | TFII | TFI International Inc. | Saint-Laurent, QC | NYSE | Transportation | $7.88B | 0 | — |
 | VMAR | Vision Marine Technologies Inc. | Sainte-Thérèse-de-Blainville, QC | Nasdaq | Industrials | $58.8M | 0 | — |
 
@@ -6108,6 +6107,7 @@ Metros: **147**. Source: SEC EDGAR (submissions, XBRL company facts, DEF 14A, in
 - ZIVO Zivo Bioscience, Inc.: OTC, annual revenue $157K below $5.0M
 - ZKP Lafayette Digital Acquisition Corp. I: no revenue data in XBRL filings
 - ZLME Zhanling International Ltd: no revenue data in XBRL filings
+- ZNOG Zion Oil & Gas Inc: OTC, annual revenue $0K below $5.0M
 - ZPTA Zapata Quantum, Inc.: OTC, annual revenue $0K below $5.0M
 - ZTEKF Zentek Ltd.: OTC, annual revenue $872K below $5.0M
 - ZURA Zura Bio Ltd: no revenue data in XBRL filings
@@ -6202,12 +6202,11 @@ Read by EdgarTools, and used because net income, label and the SEC's own copy of
 - WMB: Revenue taken from the annual report's income statement: 2023-12-31 11,996,000,000 -> 10,907,000,000.
 - XFOR: Revenue taken from the annual report's income statement: 2024-12-31 2,600,000 -> 2,557,000.
 
-## Published years kept (27 companies)
+## Published years kept (26 companies)
 
 Years the SEC's company facts no longer give, kept because the company's newest annual report states the same figures.
 
 - ADUR: Published year kept, confirmed by the annual report: 2026.
-- NYC: Published year kept, confirmed by the annual report: 2025.
 - AUC: Published year kept, confirmed by the annual report: 2025.
 - ATS: Published year kept, confirmed by the annual report: 2026.
 - BHP: Published year kept, confirmed by the annual report: 2026.
@@ -12444,9 +12443,6 @@ Rows where the pay components didn't add up to the total, or a table couldn't be
 - ZVRA: proxy 10/8/2020: no compensation table recognised
 - ZD: proxy 3/29/2022: Jeremy D. Rossen 2020: components 1,728,585 ≠ total 1,710,585; difference shown as Other.
 - ZBH: proxy 3/30/2023: Bryan Hanson 2022: components 16,629,104 ≠ total 16,449,105; difference shown as Other.
-- ZNOG: proxy 4/9/2026: John M. Brown 2023: components 403,186 ≠ total 403; difference shown as Other.
-- ZNOG: proxy 4/9/2026: left out 1 row(s) that can't be right (John M. Brown 2023: salary 403, total 403)
-- ZNOG: proxy 4/13/2023: Robert W.A. Dunn 2020: components 334,671 ≠ total 267,422; difference shown as Other.
 - ZION: proxy 3/19/2026: R. Ryan Richards 2025: components 3,578,510 ≠ total 1,789,255; difference shown as Other.
 - ZION: proxy 3/19/2026: R. Ryan Richards 2024: components 2,891,954 ≠ total 1,445,977; difference shown as Other.
 - ZION: proxy 3/19/2026: Scott J. McLean 2025: components 3,462,303 ≠ total 2,660,020; difference shown as Other.
