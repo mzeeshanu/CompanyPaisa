@@ -51,6 +51,8 @@ public class ExecutivePayCleanupTests
     [InlineData("Marketing &")]
     [InlineData("Incentive Award")]
     [InlineData("Alaska Airlines")]
+    [InlineData("Martin (")]
+    [InlineData("Tucker r")]
     public void Rejects_labels_that_are_not_people(string name) => Assert.False(ExecutivePayCleanup.IsPerson(ExecutivePayCleanup.CleanName(name)));
 
     [Theory]

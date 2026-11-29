@@ -209,6 +209,9 @@ public static partial class ExecutivePayCleanup
         var n = name.Trim();
         if (Letters(n).Length < 3) return false;
         if (NotAPerson().IsMatch(n)) return false;
+        // A surname alone is a row the table names "Mr. Harris", read against another person's name ("Martin (",
+        // "Tucker r" at Jack in the Box): never a full name, so never shown.
+        if (Words(n).Count < 2) return false;
         // "Strategy and Transformation", "Marketing &": headings, not names.
         if (Regex.IsMatch(n, @"\b(and|of|the|for)$| (and|&) |&$", RegexOptions.IgnoreCase)) return false;
         return true;

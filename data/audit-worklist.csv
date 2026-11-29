@@ -1,10 +1,1 @@
 area,check,level,company_id,finding
-Financials,Negative revenue,warning,MBIO,"MBIO (Mustang Bio, Inc.) Q4 2018: -50,000"
-Financials,Negative revenue,warning,NBP,"NBP (NovaBridge Biosciences) FY 2022: -1,551,000"
-Financials,Negative revenue,warning,PZG,"PZG (Paramount Gold Nevada Corp.) Q2 2017: -2,928"
-Financials,Quarters don't add up to the year,warning,CLBK,"CLBK (Columbia Financial, Inc./MD/) FY 2016: quarters 147.3M vs year 143.9M"
-Financials,Quarters don't add up to the year,warning,CLBK,"CLBK (Columbia Financial, Inc./MD/) FY 2017: quarters 160.1M vs year 157.0M"
-Pay,Record award checked by hand,warning,TSLA,"TSLA (Tesla, Inc.) Elon Musk 2025: 158.36bn"
-Pay,Name doesn't look like a person,warning,JDMT.KA,"JDMT.KA (Janana De Malucho Textile Mills Limited): ""Lt. Gen. (Retd.) Ali Kuli Khan Khattak"""
-Pay,Name doesn't look like a person,warning,JACK,"JACK (Jack In The Box Inc): ""Martin"""
-Pay,Name doesn't look like a person,warning,JACK,"JACK (Jack In The Box Inc): ""Tuckerr"""

@@ -1,4 +1,4 @@
-# Data validation report — 2026-11-29 07:39 UTC
+# Data validation report — 2026-11-29 07:43 UTC
 
 Checks everything in `companypaisa.db` together, as the website sees it — markets: pk (pk-2026.09.19), anz (anz-2026.11.22), sec (sec-2026.11.29), eu (eu-2026.11.29), uk (uk-2026.11.29).
 
@@ -7,8 +7,8 @@ Checks everything in `companypaisa.db` together, as the website sees it — mark
 Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are not counted again; they are listed with their decision at the end. Every open finding is in `data/audit-worklist.csv`.
 
 - Errors: **0**
-- Warnings (open): **9**
-- Reviewed: **1,204**
+- Warnings (open): **0**
+- Reviewed: **1,211**
 
 ## Checks
 
@@ -23,7 +23,7 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 | Locations | Outside its country | Error | ✓ 0 |  |
 | Locations | Missing city | Warning | ✓ 0 |  |
 | Financials | No figures at all | Error | ✓ 0 |  |
-| Financials | Negative revenue | Warning | 3 | 152 |
+| Financials | Negative revenue | Warning | ✓ 0 | 155 |
 | Financials | Period in the future | Error | ✓ 0 |  |
 | Financials | Duplicate period | Error | ✓ 0 |  |
 | Financials | Implausibly large revenue | Warning | ✓ 0 |  |
@@ -31,7 +31,7 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 | Financials | Another company's figures | Error | ✓ 0 |  |
 | Financials | Profit far bigger than revenue | Warning | ✓ 0 | 52 |
 | Financials | Revenue jumps 10× in a year | Warning | ✓ 0 | 259 |
-| Financials | Quarters don't add up to the year | Warning | 2 | 63 |
+| Financials | Quarters don't add up to the year | Warning | ✓ 0 | 65 |
 | Financials | Out of date | Warning | ✓ 0 | 19 |
 | Financials | Annual figures missing, quarters only | Warning | ✓ 0 | 97 |
 | Pay | Negative amount | Error | ✓ 0 |  |
@@ -40,10 +40,10 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 | Pay | Same person, company and year twice | Error | ✓ 0 |  |
 | Pay | Salary bigger than total | Warning | ✓ 0 |  |
 | Pay | Impossibly large total | Error | ✓ 0 |  |
-| Pay | Record award checked by hand | Warning | 1 |  |
+| Pay | Record award checked by hand | Warning | ✓ 0 | 1 |
 | Pay | Very large total | Warning | ✓ 0 | 65 |
 | Pay | Tiny total | Warning | ✓ 0 |  |
-| Pay | Name doesn't look like a person | Warning | 3 |  |
+| Pay | Name doesn't look like a person | Warning | ✓ 0 | 1 |
 | Pay | Pieces don't add up to the total | Warning | ✓ 0 |  |
 | EdgarTools | Revenue differs from the annual report | Warning | ✓ 0 | 385 |
 | EdgarTools | Net income differs from the annual report | Warning | ✓ 0 | 106 |
@@ -148,9 +148,9 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 
 | | Count |
 |---|---|
-| US | 3,461 |
+| US | 3,460 |
 | PK | 123 |
-| GB | 97 |
+| GB | 96 |
 | CA | 28 |
 | AU | 3 |
 
@@ -182,39 +182,10 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 | Locations | 5,986 |
 | Annual periods | 43,135 |
 | Quarterly periods | 137,710 |
-| Pay rows | 89,672 |
-| People | 23,486 |
+| Pay rows | 89,650 |
+| People | 23,479 |
 
 ## Details
-
-### Financials · Negative revenue (3)
-
-Reported revenue below zero. Real for mortgage REITs and energy producers, whose revenue includes investment or hedging losses; otherwise a sign error.
-
-- MBIO (Mustang Bio, Inc.) Q4 2018: -50,000
-- NBP (NovaBridge Biosciences) FY 2022: -1,551,000
-- PZG (Paramount Gold Nevada Corp.) Q2 2017: -2,928
-
-### Financials · Quarters don't add up to the year (2)
-
-For December year-ends, the four quarters differ from the annual figure by more than 2% (revenue ≥ $10M). Usually a restatement: the year was restated later (a business sold, an accounting change) while the quarters are as first reported.
-
-- CLBK (Columbia Financial, Inc./MD/) FY 2016: quarters 147.3M vs year 143.9M
-- CLBK (Columbia Financial, Inc./MD/) FY 2017: quarters 160.1M vs year 157.0M
-
-### Pay · Record award checked by hand (1)
-
-Above $3bn but checked against the proxy statement: Tesla's 2026 proxy reports Elon Musk's 2025 stock awards (the interim award and the 2025 CEO performance award) at $158,359,009,867.
-
-- TSLA (Tesla, Inc.) Elon Musk 2025: 158.36bn
-
-### Pay · Name doesn't look like a person (3)
-
-Digits, company words or table labels where a person's name should be.
-
-- JDMT.KA (Janana De Malucho Textile Mills Limited): "Lt. Gen. (Retd.) Ali Kuli Khan Khattak"
-- JACK (Jack In The Box Inc): "Martin"
-- JACK (Jack In The Box Inc): "Tuckerr"
 
 ## Reviewed
 
@@ -232,7 +203,7 @@ What a person decided about each finding, and why.
 - IPAR, ITP.PA — Interparfums Inc — **real**: Interparfums SA is the Paris-listed subsidiary of Interparfums Inc (Nasdaq IPAR); both are listed and report their own accounts. (2026-11-24)
 - IREN, IRE.MI — IREN Ltd — **real**: Two companies: IREN Ltd (Australian data centres, Nasdaq IREN) and Iren SpA (Italian utility, Borsa Italiana IRE). (2026-11-24)
 
-### Financials · Negative revenue (152)
+### Financials · Negative revenue (155)
 
 - AERA (AI Era Corp.) Q2 2021: -51,200 — **real**: Small reversal of previously recognised revenue (collaboration, licence or returns) in that period; as filed or derived from the filed year-to-date and annual totals. (2026-11-24)
 - ALT (Altimmune, Inc.) FY 2022: -68,000 — **real**: Small reversal of previously recognised revenue (collaboration, licence or returns) in that period; as filed or derived from the filed year-to-date and annual totals. (2026-11-24)
@@ -326,13 +297,16 @@ What a person decided about each finding, and why.
 - MSB (Mesabi Trust) Q2 2022: -4,366,811 — **real**: Energy producer / royalty trust: revenue includes derivative (hedging) losses or negative royalty adjustments; as filed. (2026-11-24)
 - MSB (Mesabi Trust) Q4 2022: -2,172,144 — **real**: Energy producer / royalty trust: revenue includes derivative (hedging) losses or negative royalty adjustments; as filed. (2026-11-24)
 - MSGK (MSG Knickerbockers Corp.) Q2 2020: -6,960,000 — **real**: Q2 2020: games cancelled (COVID-19), ticket and sponsorship refunds exceeded revenue; as filed. (2026-11-24)
+- MBIO (Mustang Bio, Inc.) Q4 2018: -50,000 — **real**: The fourth quarter is the year less its first three: the year's revenue is $0, so the first quarter's $50,000 was reversed by year end. (2026-11-29)
 - NGTF (NightFood Holdings, Inc.) Q1 2016: -1,781 — **real**: Small reversal of previously recognised revenue (collaboration, licence or returns) in that period; as filed or derived from the filed year-to-date and annual totals. (2026-11-24)
 - NOG (Northern Oil & Gas, Inc.) Q1 2019: -6,934,000 — **real**: Energy producer / royalty trust: revenue includes derivative (hedging) losses or negative royalty adjustments; as filed. (2026-11-24)
+- NBP (NovaBridge Biosciences) FY 2022: -1,551,000 — **source**: As tagged in its 10-K (collaboration revenue reversed that year); not yet checked further. (2026-11-29)
 - OSG (Octave Specialty Group Inc) Q1 2020: -70,000,000 — **real**: Insurer / guarantor: revenue includes investment and hedging losses (e.g. Q1 2020); as filed, or the quarter derived from filed year-to-date totals. (2026-11-24)
 - ORMP (Oramed Pharmaceuticals Inc.) Q2 2016: -163,000 — **real**: Small reversal of previously recognised revenue (collaboration, licence or returns) in that period; as filed or derived from the filed year-to-date and annual totals. (2026-11-24)
 - PTN (Palatin Technologies Inc) FY 2021: -188,597 — **real**: Small reversal of previously recognised revenue (collaboration, licence or returns) in that period; as filed or derived from the filed year-to-date and annual totals. (2026-11-24)
 - PTN (Palatin Technologies Inc) Q3 2020: -288,560 — **real**: Small reversal of previously recognised revenue (collaboration, licence or returns) in that period; as filed or derived from the filed year-to-date and annual totals. (2026-11-24)
 - PTN (Palatin Technologies Inc) Q4 2020: -163,971 — **real**: Small reversal of previously recognised revenue (collaboration, licence or returns) in that period; as filed or derived from the filed year-to-date and annual totals. (2026-11-24)
+- PZG (Paramount Gold Nevada Corp.) Q2 2017: -2,928 — **source**: A $2,928 negative quarter as tagged; not yet checked why. (2026-11-29)
 - PAYS (Paysign, Inc.) Q3 2020: -152,541 — **real**: Q3 2020: the 10-Q's nine-month revenue ($16.87M) is below the half-year's ($17.02M) after a revenue reversal; as filed. (2026-11-24)
 - PMT (PennyMac Mortgage Investment Trust) Q1 2020: -506,517,000 — **real**: Mortgage REIT / lender: revenue includes fair-value losses on loans and securities; as filed, or net interest income plus other income for the quarter. (2026-11-24)
 - PLUG (Plug Power Inc) FY 2020: -93,237,000 — **real**: 2020: $399.7M of warrant charges to Amazon and Walmart were recorded against revenue (restated 10-K/A); as filed. (2026-11-24)
@@ -704,7 +678,7 @@ What a person decided about each finding, and why.
 - ENOG.L (Energean): FY 2020 28.0M → FY 2021 497.0M — **real**: 2021: first full year after buying Edison's oil and gas business (completed December 2020); as filed. (2026-11-24)
 - LGEN.L (Legal & General): FY 2021 45.45bn → FY 2022 1.70bn — **real**: The revenue measure changed between the years (restatement, discontinued operations or a new accounting standard); each year is as its latest report states it. (IFRS 17 from 2022) (2026-11-24)
 
-### Financials · Quarters don't add up to the year (63)
+### Financials · Quarters don't add up to the year (65)
 
 - RIME (Algorhythm Holdings, Inc.) FY 2016: quarters 53.0M vs year 48.9M — **real**: Its stored year end is 31 December (from its latest annual report), but earlier years ended in another month (a change of year end, or a predecessor's years), so their calendar-labelled quarters can't add up to them. Figures as filed; the year of the change not yet checked. (2026-11-24)
 - RIME (Algorhythm Holdings, Inc.) FY 2017: quarters 61.8M vs year 52.9M — **real**: Its stored year end is 31 December (from its latest annual report), but earlier years ended in another month (a change of year end, or a predecessor's years), so their calendar-labelled quarters can't add up to them. Figures as filed; the year of the change not yet checked. (2026-11-24)
@@ -721,6 +695,8 @@ What a person decided about each finding, and why.
 - CZWI (Citizens Community Bancorp Inc.) FY 2016: quarters 25.3M vs year 24.0M — **real**: Its stored year end is 31 December (from its latest annual report), but earlier years ended in another month (a change of year end, or a predecessor's years), so their calendar-labelled quarters can't add up to them. Figures as filed; the year of the change not yet checked. (2026-11-24)
 - CZWI (Citizens Community Bancorp Inc.) FY 2017: quarters 29.7M vs year 27.0M — **real**: Its stored year end is 31 December (from its latest annual report), but earlier years ended in another month (a change of year end, or a predecessor's years), so their calendar-labelled quarters can't add up to them. Figures as filed; the year of the change not yet checked. (2026-11-24)
 - CZWI (Citizens Community Bancorp Inc.) FY 2018: quarters 40.8M vs year 37.7M — **real**: Its stored year end is 31 December (from its latest annual report), but earlier years ended in another month (a change of year end, or a predecessor's years), so their calendar-labelled quarters can't add up to them. Figures as filed; the year of the change not yet checked. (2026-11-24)
+- CLBK (Columbia Financial, Inc./MD/) FY 2016: quarters 147.3M vs year 143.9M — **source**: Columbia Financial's first 10-Ks restated these years; the quarters are as first reported. Not yet checked which change. (2026-11-29)
+- CLBK (Columbia Financial, Inc./MD/) FY 2017: quarters 160.1M vs year 157.0M — **source**: Columbia Financial's first 10-Ks restated these years; the quarters are as first reported. Not yet checked which change. (2026-11-29)
 - FABC (Fabric.AI, Inc.) FY 2015: quarters 18.6M vs year 24.4M — **real**: Its stored year end is 31 December (from its latest annual report), but earlier years ended in another month (a change of year end, or a predecessor's years), so their calendar-labelled quarters can't add up to them. Figures as filed; the year of the change not yet checked. (2026-11-24)
 - FABC (Fabric.AI, Inc.) FY 2016: quarters 15.5M vs year 14.6M — **real**: Its stored year end is 31 December (from its latest annual report), but earlier years ended in another month (a change of year end, or a predecessor's years), so their calendar-labelled quarters can't add up to them. Figures as filed; the year of the change not yet checked. (2026-11-24)
 - FNWB (First Northwest Bancorp) FY 2016: quarters 35.2M vs year 33.6M — **real**: Its stored year end is 31 December (from its latest annual report), but earlier years ended in another month (a change of year end, or a predecessor's years), so their calendar-labelled quarters can't add up to them. Figures as filed; the year of the change not yet checked. (2026-11-24)
@@ -892,6 +868,10 @@ What a person decided about each finding, and why.
 - XTND (Xtend AI Robotics, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
 - YSS (York Space Systems Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
 
+### Pay · Record award checked by hand (1)
+
+- TSLA (Tesla, Inc.) Elon Musk 2025: 158.36bn — **real**: Tesla's 2026 proxy reports Elon Musk's 2025 stock awards at $158,359,009,867 (checked in CP-45 against the proxy's own table). (2026-11-29)
+
 ### Pay · Very large total (65)
 
 - TSLA (Tesla, Inc.) Elon Musk 2025: 158.36bn — **real**: Total $158,359,009,867 is the figure in the proxy statement's own pay table (accession 0001104659-26-116700), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
@@ -959,6 +939,10 @@ What a person decided about each finding, and why.
 - DELL (Dell Technologies Inc.) Jeffrey W. Clarke 2026: 154.3M — **real**: Total $154,331,619 is the figure in the proxy statement's own pay table (accession 0001193125-26-226734), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
 - OWL (Blue Owl Capital Inc.) Michael Rees 2020: 152.5M — **real**: Total $152,520,200 is the figure in the proxy statement's own pay table (accession 0001823945-22-000030), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
 - PANW (Palo Alto Networks Inc) Nikesh Arora 2023: 151.4M — **real**: Total $151,425,203 is the figure in the proxy statement's own pay table (accession 0001308179-25-000624), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards. (2026-11-29)
+
+### Pay · Name doesn't look like a person (1)
+
+- JDMT.KA (Janana De Malucho Textile Mills Limited): "Lt. Gen. (Retd.) Ali Kuli Khan Khattak" — **real**: A real director's name with a military rank and "(Retd.)": Lt. Gen. (Retd.) Ali Kuli Khan Khattak. (2026-11-29)
 
 ### EdgarTools · Revenue differs from the annual report (385)
 
