@@ -1,14 +1,14 @@
-# Data validation report — 2026-11-29 06:17 UTC
+# Data validation report — 2026-11-29 07:34 UTC
 
-Checks everything in `companypaisa.db` together, as the website sees it — markets: pk (pk-2026.09.19), anz (anz-2026.11.22), uk (uk-2026.11.24), eu (eu-2026.11.24), sec (sec-2026.11.29).
+Checks everything in `companypaisa.db` together, as the website sees it — markets: pk (pk-2026.09.19), anz (anz-2026.11.22), sec (sec-2026.11.29), eu (eu-2026.11.29), uk (uk-2026.11.29).
 
 **Errors** are values that can't be right. **Warnings** are unusual values worth a look — many are real (big acquisitions, holding-company gains, mega stock grants). Nothing here changes the data.
 
 Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are not counted again; they are listed with their decision at the end. Every open finding is in `data/audit-worklist.csv`.
 
 - Errors: **0**
-- Warnings (open): **239**
-- Reviewed: **985**
+- Warnings (open): **211**
+- Reviewed: **1,002**
 
 ## Checks
 
@@ -30,10 +30,10 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 | Financials | Impossible size | Error | ✓ 0 |  |
 | Financials | Another company's figures | Error | ✓ 0 |  |
 | Financials | Profit far bigger than revenue | Warning | ✓ 0 | 52 |
-| Financials | Revenue jumps 10× in a year | Warning | 203 | 57 |
+| Financials | Revenue jumps 10× in a year | Warning | 202 | 57 |
 | Financials | Quarters don't add up to the year | Warning | 2 | 63 |
-| Financials | Out of date | Warning | 27 |  |
-| Financials | Annual figures missing, quarters only | Warning | ✓ 0 | 99 |
+| Financials | Out of date | Warning | ✓ 0 | 19 |
+| Financials | Annual figures missing, quarters only | Warning | ✓ 0 | 97 |
 | Pay | Negative amount | Error | ✓ 0 |  |
 | Pay | Year in the future | Error | ✓ 0 |  |
 | Pay | Person record missing | Error | ✓ 0 |  |
@@ -54,15 +54,15 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 
 | | Count |
 |---|---|
-| US | 3,880 |
+| US | 3,879 |
 | GB | 336 |
-| SE | 298 |
+| SE | 300 |
 | PK | 228 |
 | FR | 194 |
 | NO | 151 |
-| IT | 145 |
+| IT | 146 |
 | CA | 140 |
-| ES | 106 |
+| ES | 109 |
 | AU | 93 |
 | DK | 84 |
 | FI | 83 |
@@ -82,14 +82,14 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 | Nasdaq | 2,212 |
 | NYSE | 1,437 |
 | LSE | 336 |
-| Nasdaq Stockholm | 298 |
+| Nasdaq Stockholm | 300 |
 | Pakistan Stock Exchange | 228 |
-| OTC | 207 |
+| OTC | 206 |
 | Euronext Paris | 194 |
 | NYSE American | 170 |
 | Oslo Børs | 151 |
-| Borsa Italiana | 145 |
-| Bolsa de Madrid | 106 |
+| Borsa Italiana | 146 |
+| Bolsa de Madrid | 109 |
 | Nasdaq Copenhagen | 84 |
 | Nasdaq Helsinki | 83 |
 | ASX | 76 |
@@ -109,9 +109,9 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 
 | | Count |
 |---|---|
-| USD | 4,085 |
-| EUR | 776 |
-| SEK | 283 |
+| USD | 4,084 |
+| EUR | 780 |
+| SEK | 285 |
 | GBP | 273 |
 | PKR | 228 |
 | NOK | 107 |
@@ -129,13 +129,13 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 | | Count |
 |---|---|
 | Consumer & retail | 925 |
-| Finance | 906 |
+| Finance | 908 |
 | Healthcare | 871 |
-| Industrials | 842 |
+| Industrials | 843 |
 | Software & IT | 467 |
 | Energy & utilities | 399 |
-| Real estate | 376 |
-| Materials | 334 |
+| Real estate | 377 |
+| Materials | 335 |
 | Business services | 285 |
 | Media & telecom | 174 |
 | Technology hardware | 158 |
@@ -148,9 +148,9 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 
 | | Count |
 |---|---|
-| US | 3,462 |
+| US | 3,461 |
 | PK | 123 |
-| GB | 96 |
+| GB | 97 |
 | CA | 28 |
 | AU | 3 |
 
@@ -158,32 +158,32 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 
 | | Count |
 |---|---|
-| 10+ | 2,555 |
-| 6–9 | 1,787 |
-| 3–5 | 1,231 |
-| 1–2 | 299 |
-| 0 (quarters only) | 99 |
+| 10+ | 2,557 |
+| 6–9 | 1,792 |
+| 3–5 | 1,235 |
+| 1–2 | 295 |
+| 0 (quarters only) | 97 |
 
 ### Newest annual figures
 
 | | Count |
 |---|---|
-| FY 2025 | 4,887 |
-| FY 2026 | 710 |
-| FY 2024 | 248 |
-| none | 99 |
-| 2023 or older | 27 |
+| FY 2025 | 4,900 |
+| FY 2026 | 713 |
+| FY 2024 | 247 |
+| none | 97 |
+| 2023 or older | 19 |
 
 ### Rows
 
 | | Count |
 |---|---|
-| Companies | 5,971 |
-| Locations | 5,981 |
-| Annual periods | 43,083 |
-| Quarterly periods | 137,753 |
-| Pay rows | 89,686 |
-| People | 23,485 |
+| Companies | 5,976 |
+| Locations | 5,986 |
+| Annual periods | 43,135 |
+| Quarterly periods | 137,710 |
+| Pay rows | 89,672 |
+| People | 23,486 |
 
 ## Details
 
@@ -195,7 +195,7 @@ Reported revenue below zero. Real for mortgage REITs and energy producers, whose
 - NBP (NovaBridge Biosciences) FY 2022: -1,551,000
 - PZG (Paramount Gold Nevada Corp.) Q2 2017: -2,928
 
-### Financials · Revenue jumps 10× in a year (203)
+### Financials · Revenue jumps 10× in a year (202)
 
 Year-on-year revenue up or down more than tenfold (the larger year ≥ $10M; a year with no sales is not judged) — a real acquisition or sale, or a switch of revenue definition or units.
 
@@ -203,15 +203,15 @@ Year-on-year revenue up or down more than tenfold (the larger year ≥ $10M; a y
 - ENGROH.KA (Engro Holdings Limited): FY 2024 14.47bn → FY 2025 549.0M
 - PKGP.KA (Pakgen Power Limited): FY 2024 11.32bn → FY 2025 925.4M
 - SBM.AX (St Barbara): FY 2024 197.7M → FY 2025 15.0M
-- OSE.PA (Ose Immunotherapeutics): FY 2023 2.2M → FY 2024 69.9M
-- OSE.PA (Ose Immunotherapeutics): FY 2024 69.9M → FY 2025 2.6M
-- POXEL.PA (Poxel): FY 2021 13.4M → FY 2022 674,000
-- GNFT.PA (SA Genfit): FY 2020 7.8M → FY 2021 85.6M
-- BEVER.AS (N.V. Bever Holding): FY 2020 3.3M → FY 2021 55.2M
-- BINV.ST (BioInvent International Aktiebolag): FY 2021 19.4M → FY 2022 326.1M
-- SAFETYB.ST (mySafety Group AB): FY 2022 889,000 → FY 2023 311.9M
-- ONCO.ST (Oncopeptides AB): FY 2021 118.3M → FY 2022 8.4M
-- … and 191 more (all in the worklist)
+- FDMT (4D Molecular Therapeutics, Inc.): FY 2023 20.7M → FY 2024 37,000
+- FDMT (4D Molecular Therapeutics, Inc.): FY 2024 37,000 → FY 2025 85.2M
+- YYAI (Airwa Inc.): FY 2020 686,179 → FY 2021 10.8M
+- AKBA (Akebia Therapeutics, Inc.): FY 2016 1.5M → FY 2017 181.2M
+- TCRT (Alaunos Therapeutics, Inc.): FY 2017 15.9M → FY 2018 146,000
+- ANNA (AleAnna, Inc.): FY 2024 1.4M → FY 2025 25.0M
+- RIME (Algorhythm Holdings, Inc.): FY 2023 39.3M → FY 2024 297,000
+- ALLO (Allogene Therapeutics, Inc.): FY 2021 114.1M → FY 2022 156,000
+- … and 190 more (all in the worklist)
 
 ### Financials · Quarters don't add up to the year (2)
 
@@ -219,24 +219,6 @@ For December year-ends, the four quarters differ from the annual figure by more 
 
 - CLBK (Columbia Financial, Inc./MD/) FY 2016: quarters 147.3M vs year 143.9M
 - CLBK (Columbia Financial, Inc./MD/) FY 2017: quarters 160.1M vs year 157.0M
-
-### Financials · Out of date (27)
-
-Newest annual figures are more than two years old — the company may have stopped reporting, been taken over, or changed filer.
-
-- IPO.L (IP Group): latest FY 2021
-- GROW.L (Molten Ventures): latest FY 2022
-- POLN.L (Pollen Street Group): latest FY 2023
-- ERC.AS (ER Capital N.V.): latest FY 2022
-- EXO.AS (Exor N.V.): latest FY 2023
-- BEVER.AS (N.V. Bever Holding): latest FY 2023
-- FCT.MI (Fincantieri S.p.A.): latest FY 2023
-- GAB.MI (Gabetti Property Solutions S.p.A.): latest FY 2023
-- REC.MI (Recordati Industria Chimica E Farmaceutica S.P.A. In Breve Recordati S.p.A.): latest FY 2021
-- VISC.ST (Gruvaktiebolaget Viscaria): latest FY 2023
-- TRUEB.ST (Truecaller AB): latest FY 2023
-- BINT.OL (Kmc Properties Asa): latest FY 2023
-- … and 15 more (all in the worklist)
 
 ### Pay · Record award checked by hand (1)
 
@@ -262,11 +244,11 @@ What a person decided about each finding, and why.
 
 ### Companies · Same name under two ids (5)
 
-- DOM.L, DPZ — Domino's Pizza — **real**: Two companies: Domino's Pizza Inc (US, Nasdaq DPZ) and Domino's Pizza Group plc (UK and Ireland master franchisee, LSE DOM). (2026-11-24)
-- ARG.PA, AGX — Argan — **real**: Two companies: Argan Inc (US electrical contractor, NYSE AGX) and Argan SA (French logistics property, Euronext ARG). (2026-11-24)
-- ITP.PA, IPAR — Interparfums — **real**: Interparfums SA is the Paris-listed subsidiary of Interparfums Inc (Nasdaq IPAR); both are listed and report their own accounts. (2026-11-24)
-- IRE.MI, IREN — Iren S.p.A. — **real**: Two companies: IREN Ltd (Australian data centres, Nasdaq IREN) and Iren SpA (Italian utility, Borsa Italiana IRE). (2026-11-24)
+- AGX, ARG.PA — Argan Inc — **real**: Two companies: Argan Inc (US electrical contractor, NYSE AGX) and Argan SA (French logistics property, Euronext ARG). (2026-11-24)
+- DPZ, DOM.L — Dominos Pizza Inc — **real**: Two companies: Domino's Pizza Inc (US, Nasdaq DPZ) and Domino's Pizza Group plc (UK and Ireland master franchisee, LSE DOM). (2026-11-24)
 - FMCB, FMAO — Farmers & Merchants Bancorp — **real**: Two banks: Farmers & Merchants Bank of Long Beach (OTC FMCB) and Farmers & Merchants Bancorp Inc of Archbold, Ohio (Nasdaq FMAO). (2026-11-24)
+- IPAR, ITP.PA — Interparfums Inc — **real**: Interparfums SA is the Paris-listed subsidiary of Interparfums Inc (Nasdaq IPAR); both are listed and report their own accounts. (2026-11-24)
+- IREN, IRE.MI — IREN Ltd — **real**: Two companies: IREN Ltd (Australian data centres, Nasdaq IREN) and Iren SpA (Italian utility, Borsa Italiana IRE). (2026-11-24)
 
 ### Financials · Negative revenue (152)
 
@@ -425,12 +407,26 @@ What a person decided about each finding, and why.
 
 ### Financials · Profit far bigger than revenue (52)
 
-- CNE.L (Capricorn Energy plc) FY 2021: revenue 57.1M, net income 894.5M — **real**: 2021: refund of Indian tax (about $1.06bn) under the retrospective-tax settlement. Revenue is the reported top line. (2026-11-24)
-- CREI.L (Custodian Property Income REIT plc) FY 2022: revenue 39.9M, net income 122.3M — **real**: 2022: property revaluation gains (financial year to March 2022). Revenue is the reported top line. (2026-11-24)
-- LMP.L (LondonMetric Property) FY 2022: revenue 133.2M, net income 734.5M — **real**: 2022: property revaluation gains. Revenue is the reported top line. (2026-11-24)
-- NOG.L (Nostrum Oil & Gas plc) FY 2023: revenue 119.6M, net income 831.7M — **real**: 2023: gain on restructuring its bonds. Revenue is the reported top line. (2026-11-24)
-- SGRO.L (Segro) FY 2020: revenue 432.0M, net income 1.43bn — **real**: 2020–21: property revaluation gains. Revenue is the reported top line. (2026-11-24)
-- SGRO.L (Segro) FY 2021: revenue 546.0M, net income 4.06bn — **real**: 2020–21: property revaluation gains. Revenue is the reported top line. (2026-11-24)
+- ACTG (Acacia Research Corp) FY 2020: revenue 29.8M, net income 109.2M — **real**: 2020: gains on its equity stakes (Arix Bioscience, Veritone) and investment income. Revenue is the reported top line. (2026-11-24)
+- AGIO (Agios Pharmaceuticals, Inc.) FY 2024: revenue 36.5M, net income 673.7M — **real**: 2024: $905M from selling its vorasidenib royalty to Royalty Pharma, booked as a gain. Revenue is the reported top line. (2026-11-24)
+- ABTC (American Bitcoin Corp.) FY 2024: revenue 71.5M, net income 428.9M — **real**: 2024: profit includes fair-value gains on digital assets; as filed. Revenue is the reported top line. (2026-11-24)
+- ARL (American Realty Investors Inc) FY 2022: revenue 37.5M, net income 373.3M — **real**: 2022: gain on selling its share of the VAA apartment joint venture. Revenue is the reported top line. (2026-11-24)
+- AIV (Apartment Investment & Management Co) FY 2025: revenue 138.5M, net income 547.2M — **real**: 2025: gains on property sales. Revenue is the reported top line. (2026-11-24)
+- APYX (Apyx Medical Corp) FY 2018: revenue 16.7M, net income 62.7M — **real**: 2018: sale of its core surgical business to Symmetry Surgical (discontinued operations). Revenue is the reported top line. (2026-11-24)
+- AZTA (Azenta, Inc.) FY 2022: revenue 555.5M, net income 2.13bn — **real**: 2022: $3bn sale of its semiconductor automation business (discontinued operations). Revenue is the reported top line. (2026-11-24)
+- CHRS (Coherus Oncology, Inc.) FY 2025: revenue 42.2M, net income 168.0M — **real**: 2025: gains on selling Udenyca and other products (discontinued operations). Revenue is the reported top line. (2026-11-24)
+- CRON (Cronos Group Inc.) FY 2019: revenue 23.8M, net income 1.17bn — **real**: 2019: fair-value gain on the Altria derivative liabilities. Revenue is the reported top line. (2026-11-24)
+- ELUT (Elutia Inc.) FY 2025: revenue 12.3M, net income 53.4M — **real**: 2025: gain on selling its BioEnvelope business. Revenue is the reported top line. (2026-11-24)
+- FRPH (Frp Holdings, Inc.) FY 2018: revenue 22.0M, net income 124.5M — **real**: 2018: gain on selling its warehouse portfolio to Blackstone. Revenue is the reported top line. (2026-11-24)
+- GAIA (Gaia, Inc) FY 2016: revenue 17.2M, net income 87.1M — **real**: 2016: gain on selling its Gaiam brand business (discontinued operations). Revenue is the reported top line. (2026-11-24)
+- LGND (Ligand Pharmaceuticals Inc) FY 2019: revenue 120.3M, net income 629.3M — **real**: 2019: gain on selling its Promacta royalty to Novartis. Revenue is the reported top line. (2026-11-24)
+- NCMI (National CineMedia, Inc.) FY 2023: revenue 165.2M, net income 705.2M — **real**: 2023: gain on deconsolidating National CineMedia LLC in its bankruptcy. Revenue is the reported top line. (2026-11-24)
+- OSG (Octave Specialty Group Inc) FY 2022: revenue 53.6M, net income 522.1M — **real**: 2022 (as Ambac): profit includes its Bank of America litigation settlement; as filed. Revenue is the reported top line. (2026-11-24)
+- SENS (Senseonics Holdings, Inc.) FY 2022: revenue 16.4M, net income 142.1M — **real**: 2022: fair-value gains on convertible notes and derivative liabilities. Revenue is the reported top line. (2026-11-24)
+- SHEN (Shenandoah Telecommunications Co/Va/) FY 2021: revenue 245.2M, net income 998.8M — **real**: 2021: gain on selling its wireless business to T-Mobile. Revenue is the reported top line. (2026-11-24)
+- TCI (Transcontinental Realty Investors Inc) FY 2022: revenue 36.7M, net income 468.3M — **real**: 2022: gain on selling its share of the VAA apartment joint venture. Revenue is the reported top line. (2026-11-24)
+- ILLR (Triller Group Inc.) FY 2021: revenue 11.5M, net income 96.5M — **real**: 2021: profit includes large non-operating fair-value gains; as filed (not yet checked against the 10-K text). Revenue is the reported top line. (2026-11-24)
+- SAFX (XCF Global, Inc.) FY 2025: revenue 20.8M, net income 74.0M — **real**: 2025: profit includes non-operating gains around its business combination; as filed (not yet checked against the 10-K text). Revenue is the reported top line. (2026-11-24)
 - BLEE.PA (Bleecker) FY 2021: revenue 21.8M, net income 77.4M — **real**: 2021: property revaluation gains; revenue is rents. Revenue is the reported top line. (2026-11-24)
 - RF.PA (Eurazeo) FY 2023: revenue 343.7M, net income 1.82bn — **real**: 2023: investment company, profit includes portfolio gains; as filed. Revenue is the reported top line. (2026-11-24)
 - ALB.MC (Corporacion Financiera Alba, S.A.) FY 2023: revenue 50.7M, net income 234.0M — **real**: Investment company: profit is mainly gains and income from its holdings. Revenue is the reported top line. (2026-11-24)
@@ -457,35 +453,15 @@ What a person decided about each finding, and why.
 - ORCL.LU (Cpi Fim SA) FY 2021: revenue 67.6M, net income 294.1M — **real**: 2021–22: property company, profit includes revaluation and disposal gains; as filed. Revenue is the reported top line. (2026-11-24)
 - ORCL.LU (Cpi Fim SA) FY 2022: revenue 46.4M, net income 147.2M — **real**: 2021–22: property company, profit includes revaluation and disposal gains; as filed. Revenue is the reported top line. (2026-11-24)
 - IVL1L.VS (Akcinė bendrovė "Invalda INVL") FY 2024: revenue 14.1M, net income 44.4M — **real**: 2024: investment company: gains on its holdings. Revenue is the reported top line. (2026-11-24)
-- ACTG (Acacia Research Corp) FY 2020: revenue 29.8M, net income 109.2M — **real**: 2020: gains on its equity stakes (Arix Bioscience, Veritone) and investment income. Revenue is the reported top line. (2026-11-24)
-- AGIO (Agios Pharmaceuticals, Inc.) FY 2024: revenue 36.5M, net income 673.7M — **real**: 2024: $905M from selling its vorasidenib royalty to Royalty Pharma, booked as a gain. Revenue is the reported top line. (2026-11-24)
-- ABTC (American Bitcoin Corp.) FY 2024: revenue 71.5M, net income 428.9M — **real**: 2024: profit includes fair-value gains on digital assets; as filed. Revenue is the reported top line. (2026-11-24)
-- ARL (American Realty Investors Inc) FY 2022: revenue 37.5M, net income 373.3M — **real**: 2022: gain on selling its share of the VAA apartment joint venture. Revenue is the reported top line. (2026-11-24)
-- AIV (Apartment Investment & Management Co) FY 2025: revenue 138.5M, net income 547.2M — **real**: 2025: gains on property sales. Revenue is the reported top line. (2026-11-24)
-- APYX (Apyx Medical Corp) FY 2018: revenue 16.7M, net income 62.7M — **real**: 2018: sale of its core surgical business to Symmetry Surgical (discontinued operations). Revenue is the reported top line. (2026-11-24)
-- AZTA (Azenta, Inc.) FY 2022: revenue 555.5M, net income 2.13bn — **real**: 2022: $3bn sale of its semiconductor automation business (discontinued operations). Revenue is the reported top line. (2026-11-24)
-- CHRS (Coherus Oncology, Inc.) FY 2025: revenue 42.2M, net income 168.0M — **real**: 2025: gains on selling Udenyca and other products (discontinued operations). Revenue is the reported top line. (2026-11-24)
-- CRON (Cronos Group Inc.) FY 2019: revenue 23.8M, net income 1.17bn — **real**: 2019: fair-value gain on the Altria derivative liabilities. Revenue is the reported top line. (2026-11-24)
-- ELUT (Elutia Inc.) FY 2025: revenue 12.3M, net income 53.4M — **real**: 2025: gain on selling its BioEnvelope business. Revenue is the reported top line. (2026-11-24)
-- FRPH (Frp Holdings, Inc.) FY 2018: revenue 22.0M, net income 124.5M — **real**: 2018: gain on selling its warehouse portfolio to Blackstone. Revenue is the reported top line. (2026-11-24)
-- GAIA (Gaia, Inc) FY 2016: revenue 17.2M, net income 87.1M — **real**: 2016: gain on selling its Gaiam brand business (discontinued operations). Revenue is the reported top line. (2026-11-24)
-- LGND (Ligand Pharmaceuticals Inc) FY 2019: revenue 120.3M, net income 629.3M — **real**: 2019: gain on selling its Promacta royalty to Novartis. Revenue is the reported top line. (2026-11-24)
-- NCMI (National CineMedia, Inc.) FY 2023: revenue 165.2M, net income 705.2M — **real**: 2023: gain on deconsolidating National CineMedia LLC in its bankruptcy. Revenue is the reported top line. (2026-11-24)
-- OSG (Octave Specialty Group Inc) FY 2022: revenue 53.6M, net income 522.1M — **real**: 2022 (as Ambac): profit includes its Bank of America litigation settlement; as filed. Revenue is the reported top line. (2026-11-24)
-- SENS (Senseonics Holdings, Inc.) FY 2022: revenue 16.4M, net income 142.1M — **real**: 2022: fair-value gains on convertible notes and derivative liabilities. Revenue is the reported top line. (2026-11-24)
-- SHEN (Shenandoah Telecommunications Co/Va/) FY 2021: revenue 245.2M, net income 998.8M — **real**: 2021: gain on selling its wireless business to T-Mobile. Revenue is the reported top line. (2026-11-24)
-- TCI (Transcontinental Realty Investors Inc) FY 2022: revenue 36.7M, net income 468.3M — **real**: 2022: gain on selling its share of the VAA apartment joint venture. Revenue is the reported top line. (2026-11-24)
-- ILLR (Triller Group Inc.) FY 2021: revenue 11.5M, net income 96.5M — **real**: 2021: profit includes large non-operating fair-value gains; as filed (not yet checked against the 10-K text). Revenue is the reported top line. (2026-11-24)
-- SAFX (XCF Global, Inc.) FY 2025: revenue 20.8M, net income 74.0M — **real**: 2025: profit includes non-operating gains around its business combination; as filed (not yet checked against the 10-K text). Revenue is the reported top line. (2026-11-24)
+- CNE.L (Capricorn Energy plc) FY 2021: revenue 57.1M, net income 894.5M — **real**: 2021: refund of Indian tax (about $1.06bn) under the retrospective-tax settlement. Revenue is the reported top line. (2026-11-24)
+- CREI.L (Custodian Property Income REIT plc) FY 2022: revenue 39.9M, net income 122.3M — **real**: 2022: property revaluation gains (financial year to March 2022). Revenue is the reported top line. (2026-11-24)
+- LMP.L (LondonMetric Property) FY 2022: revenue 133.2M, net income 734.5M — **real**: 2022: property revaluation gains. Revenue is the reported top line. (2026-11-24)
+- NOG.L (Nostrum Oil & Gas plc) FY 2023: revenue 119.6M, net income 831.7M — **real**: 2023: gain on restructuring its bonds. Revenue is the reported top line. (2026-11-24)
+- SGRO.L (Segro) FY 2020: revenue 432.0M, net income 1.43bn — **real**: 2020–21: property revaluation gains. Revenue is the reported top line. (2026-11-24)
+- SGRO.L (Segro) FY 2021: revenue 546.0M, net income 4.06bn — **real**: 2020–21: property revaluation gains. Revenue is the reported top line. (2026-11-24)
 
 ### Financials · Revenue jumps 10× in a year (57)
 
-- CSN.L (Chesnara): FY 2021 1.51bn → FY 2022 33.9M — **real**: The revenue measure changed between the years (restatement, discontinued operations or a new accounting standard); each year is as its latest report states it. (IFRS 17 from 2022) (2026-11-24)
-- ENOG.L (Energean): FY 2020 28.0M → FY 2021 497.0M — **real**: 2021: first full year after buying Edison's oil and gas business (completed December 2020); as filed. (2026-11-24)
-- LGEN.L (Legal & General): FY 2021 45.45bn → FY 2022 1.70bn — **real**: The revenue measure changed between the years (restatement, discontinued operations or a new accounting standard); each year is as its latest report states it. (IFRS 17 from 2022) (2026-11-24)
-- RF.PA (Eurazeo): FY 2022 4.64bn → FY 2023 343.7M — **real**: The revenue measure changed between the years (restatement, discontinued operations or a new accounting standard); each year is as its latest report states it. (investment entity from 2023: holdings no longer consolidated) (2026-11-24)
-- EZE.MC (Grupo Ezentis SA): FY 2021 216.3M → FY 2022 21.6M — **real**: 2022: businesses sold in its restructuring; as filed. (2026-11-24)
-- STB.OL (Storebrand Asa): FY 2021 119.78bn → FY 2022 8.68bn — **real**: The revenue measure changed between the years (restatement, discontinued operations or a new accounting standard); each year is as its latest report states it. (IFRS 17 from 2022) (2026-11-24)
 - ABCL (AbCellera Biologics Inc.): FY 2019 11.6M → FY 2020 233.2M — **real**: Covid-19 product or testing revenue rose and fell; as filed. (2026-11-24)
 - ABCL (AbCellera Biologics Inc.): FY 2022 485.4M → FY 2023 38.0M — **real**: Covid-19 product or testing revenue rose and fell; as filed. (2026-11-24)
 - ACTG (Acacia Research Corp): FY 2018 131.5M → FY 2019 11.2M — **real**: Patent licensing revenue is lumpy (large 2018 settlements); as filed. (2026-11-24)
@@ -537,6 +513,12 @@ What a person decided about each finding, and why.
 - SEAT (Vivid Seats Inc.): FY 2019 403.6M → FY 2020 23.3M — **real**: 2020: live events cancelled (Covid-19); as filed. (2026-11-24)
 - SEAT (Vivid Seats Inc.): FY 2020 23.3M → FY 2021 389.7M — **real**: 2020: live events cancelled (Covid-19); as filed. (2026-11-24)
 - ZYME (Zymeworks Inc.): FY 2021 26.7M → FY 2022 412.5M — **real**: Collaboration, licence or milestone revenue is lumpy: a large one-off payment in one year; as filed. (2026-11-24)
+- RF.PA (Eurazeo): FY 2022 4.64bn → FY 2023 343.7M — **real**: The revenue measure changed between the years (restatement, discontinued operations or a new accounting standard); each year is as its latest report states it. (investment entity from 2023: holdings no longer consolidated) (2026-11-24)
+- EZE.MC (Grupo Ezentis SA): FY 2021 216.3M → FY 2022 21.6M — **real**: 2022: businesses sold in its restructuring; as filed. (2026-11-24)
+- STB.OL (Storebrand Asa): FY 2021 119.78bn → FY 2022 8.68bn — **real**: The revenue measure changed between the years (restatement, discontinued operations or a new accounting standard); each year is as its latest report states it. (IFRS 17 from 2022) (2026-11-24)
+- CSN.L (Chesnara): FY 2021 1.51bn → FY 2022 33.9M — **real**: The revenue measure changed between the years (restatement, discontinued operations or a new accounting standard); each year is as its latest report states it. (IFRS 17 from 2022) (2026-11-24)
+- ENOG.L (Energean): FY 2020 28.0M → FY 2021 497.0M — **real**: 2021: first full year after buying Edison's oil and gas business (completed December 2020); as filed. (2026-11-24)
+- LGEN.L (Legal & General): FY 2021 45.45bn → FY 2022 1.70bn — **real**: The revenue measure changed between the years (restatement, discontinued operations or a new accounting standard); each year is as its latest report states it. (IFRS 17 from 2022) (2026-11-24)
 
 ### Financials · Quarters don't add up to the year (63)
 
@@ -604,7 +586,29 @@ What a person decided about each finding, and why.
 - SEAT (Vivid Seats Inc.) FY 2025: quarters 450.5M vs year 570.8M — **source**: The SEC's quarterly figures carry only contract revenue; the years are total revenues set by hand from the 2025 10-K. (2026-11-25)
 - ZWS (Zurn Elkay Water Solutions Corp) FY 2017: quarters 1.99bn vs year 1.92bn — **real**: Its stored year end is 31 December (from its latest annual report), but earlier years ended in another month (a change of year end, or a predecessor's years), so their calendar-labelled quarters can't add up to them. Figures as filed; the year of the change not yet checked. (2026-11-24)
 
-### Financials · Annual figures missing, quarters only (99)
+### Financials · Out of date (19)
+
+- CTGO (Contango Silver & Gold Inc.): latest FY 2022 — **gap**: No annual revenue line since 2022; its income comes through its share of a joint venture. Not yet checked whether a revenue figure exists. (2026-11-29)
+- ESOA (Energy Services of America CORP): latest FY 2022 — **source**: The SEC's company facts carry no annual figures after FY2022, though its 10-Ks continue; the annual report's figures can't be checked against them, so they aren't used. (2026-11-29)
+- VRMK (Erp Operating Ltd Partnership): latest FY 2009 — **source**: ERP Operating LP is Equity Residential's operating partnership; it files a combined 10-K with its parent, and the SEC's company facts for its own CIK carry no recent annual figures. (2026-11-29)
+- GGROU (Golden Growers Cooperative): latest FY 2023 — **source**: The SEC's company facts carry no annual figures after 2023, though its 10-Ks continue; the annual report's figures can't be checked against them, so they aren't used. (2026-11-29)
+- MGYR (Magyar Bancorp, Inc.): latest FY 2023 — **source**: A bank that stopped tagging its non-interest income total (and its non-interest expense total) after 2023, so neither revenue measure can be formed; its 10-Ks continue. (2026-11-29)
+- MBOT (Microbot Medical Inc.): latest FY 2015 — **gap**: No revenue line and no operating-expenses total tagged for 2024–25 (first sales came in 2026), so those years can't be shown as years without sales. (2026-11-29)
+- NSARO (Nstar Electric Co): latest FY 2011 — **source**: NSTAR Electric is an Eversource subsidiary filing a combined 10-K; the SEC's company facts for its own CIK carry no recent annual figures. (2026-11-29)
+- RWT (Redwood Trust Inc): latest FY 2023 — **source**: Stopped tagging its non-interest income total after 2023, so the lender revenue measure can't be formed; its 10-Ks continue. (2026-11-29)
+- ERC.AS (ER Capital N.V.): latest FY 2022 — **real**: Sold its business in 2023 (revenue €0 that year); its 2025 report tags no revenue. (2026-11-29)
+- EXO.AS (Exor N.V.): latest FY 2023 — **real**: Exor has reported as an investment entity since 2024, with no revenue line; the import leaves out its €0 years. (2026-11-29)
+- BEVER.AS (N.V. Bever Holding): latest FY 2023 — **real**: A shell with no revenue: its reports since 2024 tag only negative fair-value lines as revenue. (2026-11-29)
+- FCT.MI (Fincantieri S.p.A.): latest FY 2023 — **source**: Its 2024 annual report is listed on filings.xbrl.org under the same date as a misdated copy of its 2023 report, and the import reads only one filing per date; its 2025 report has no data conversion. (2026-11-29)
+- GAB.MI (Gabetti Property Solutions S.p.A.): latest FY 2023 — **source**: Its 2024 and 2025 reports on filings.xbrl.org have no data conversion (no JSON), so their figures can't be read. (2026-11-29)
+- VISC.ST (Gruvaktiebolaget Viscaria): latest FY 2023 — **source**: Its 2024 and 2025 reports tag a profit but no revenue line. (2026-11-29)
+- BINT.OL (Kmc Properties Asa): latest FY 2023 — **source**: Its 2024 report on filings.xbrl.org has no figures in its data conversion. (2026-11-29)
+- FLUX.BR (Fluxys Belgium): latest FY 2023 — **gap**: Since 2024 its revenue is tagged under its own concept (flux:OperatingRevenue), which the import doesn't read yet (CP-49). (2026-11-29)
+- IPO.L (IP Group): latest FY 2021 — **real**: An investment company: since 2022 its top line is portfolio return, tagged under its own concept and often negative, so there is no revenue to show. (2026-11-29)
+- GROW.L (Molten Ventures): latest FY 2022 — **real**: An investment company whose reports since 2023 tag no revenue or portfolio return line. (2026-11-29)
+- POLN.L (Pollen Street Group): latest FY 2023 — **source**: filings.xbrl.org has no report after 2023 for Pollen Street Group (not yet checked why). (2026-11-29)
+
+### Financials · Annual figures missing, quarters only (97)
 
 - ADRX (ADARx Pharmaceuticals, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
 - ADIG (Adi Global Distribution Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
@@ -658,7 +662,6 @@ What a person decided about each finding, and why.
 - MAIR (Madison Air Solutions Corp) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
 - MRLN (Merlin, Inc.) — **gap**: The 10-K facts on file are the listing shell's (no revenue, the year's result from trust interest); the merged company has filed quarterly reports only. Not yet checked filing by filing. (2026-11-28)
 - MFP (Midera Food Processing, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
-- MIST (Milestone Pharmaceuticals Inc.) — **gap**: Collaboration revenue in its 10-Ks, on a line the import does not read as revenue, so its years stay out rather than showing zero. Not yet checked. (2026-11-28)
 - INKT (MiNK Therapeutics, Inc.) — **gap**: No revenue line in its 10-K, but it tags no total operating expenses either, so the import can't tell a year without sales from revenue left untagged; the year stays out rather than showing zero. Not yet checked. (2026-11-28)
 - MOBI (Mobia Medical, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
 - MSGR (MSG Rangers Corp.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
@@ -674,7 +677,6 @@ What a person decided about each finding, and why.
 - PARK (Park Dental Partners, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
 - PS (Pershing Square Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
 - PBAM (Private Bancorp of America, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
-- PAL (Proficient Auto Logistics, Inc) — **gap**: Its 10-Ks give net income but no revenue line in the SEC figures, while its 10-Qs do. Not yet checked. (2026-11-28)
 - QNT (Quantinuum Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
 - QMLS (QumulusAI, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
 - RAIN (Rain Enhancement Technologies Holdco, Inc.) — **gap**: No revenue line in its 10-K, but it tags no total operating expenses either, so the import can't tell a year without sales from revenue left untagged; the year stays out rather than showing zero. Not yet checked. (2026-11-28)

@@ -459,7 +459,7 @@ Net income differs from the annual report,INFQ,,gap,"The 10-K for 2025 is the SP
 "Annual figures missing, quarters only",LYNX,,real,"No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K.",2026-11-28
 "Annual figures missing, quarters only",MAIR,,real,"No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K.",2026-11-28
 "Annual figures missing, quarters only",MFP,,real,"No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K.",2026-11-28
-"Annual figures missing, quarters only",MIST,,gap,"Collaboration revenue in its 10-Ks, on a line the import does not read as revenue, so its years stay out rather than showing zero. Not yet checked.",2026-11-28
+"Annual figures missing, quarters only",MIST,,fixed,"Now read from the annual report's income statement, whose net income matches the SEC's figures (CP-47).",2026-11-29
 "Annual figures missing, quarters only",MOBI,,real,"No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K.",2026-11-28
 "Annual figures missing, quarters only",MRLN,,gap,"The 10-K facts on file are the listing shell's (no revenue, the year's result from trust interest); the merged company has filed quarterly reports only. Not yet checked filing by filing.",2026-11-28
 "Annual figures missing, quarters only",MSGR,,real,"No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K.",2026-11-28
@@ -470,7 +470,7 @@ Net income differs from the annual report,INFQ,,gap,"The 10-K for 2025 is the SP
 "Annual figures missing, quarters only",ODTX,,real,"No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K.",2026-11-28
 "Annual figures missing, quarters only",OFRM,,real,"No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K.",2026-11-28
 "Annual figures missing, quarters only",OIG,,real,"No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K.",2026-11-28
-"Annual figures missing, quarters only",PAL,,gap,"Its 10-Ks give net income but no revenue line in the SEC figures, while its 10-Qs do. Not yet checked.",2026-11-28
+"Annual figures missing, quarters only",PAL,,fixed,"Now read from the annual report's income statement, whose net income matches the SEC's figures (CP-47).",2026-11-29
 "Annual figures missing, quarters only",PARK,,real,"No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K.",2026-11-28
 "Annual figures missing, quarters only",PBAM,,real,"No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K.",2026-11-28
 "Annual figures missing, quarters only",PBLS,,real,"No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K.",2026-11-28
@@ -573,3 +573,22 @@ Very large total,CORZ,Michael Levitt 2021,real,"Total $160,695,727 is the figure
 Very large total,DELL,Jeffrey W. Clarke 2026,real,"Total $154,331,619 is the figure in the proxy statement's own pay table (accession 0001193125-26-226734), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards.",2026-11-29
 Very large total,OWL,Michael Rees 2020,real,"Total $152,520,200 is the figure in the proxy statement's own pay table (accession 0001823945-22-000030), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards.",2026-11-29
 Very large total,PANW,Nikesh Arora 2023,real,"Total $151,425,203 is the figure in the proxy statement's own pay table (accession 0001308179-25-000624), read in dollars, so not a unit error; almost all of it is the grant-date value of equity awards.",2026-11-29
+Out of date,VRMK,,source,"ERP Operating LP is Equity Residential's operating partnership; it files a combined 10-K with its parent, and the SEC's company facts for its own CIK carry no recent annual figures.",2026-11-29
+Out of date,NSARO,,source,NSTAR Electric is an Eversource subsidiary filing a combined 10-K; the SEC's company facts for its own CIK carry no recent annual figures.,2026-11-29
+Out of date,MGYR,,source,"A bank that stopped tagging its non-interest income total (and its non-interest expense total) after 2023, so neither revenue measure can be formed; its 10-Ks continue.",2026-11-29
+Out of date,RWT,,source,"Stopped tagging its non-interest income total after 2023, so the lender revenue measure can't be formed; its 10-Ks continue.",2026-11-29
+Out of date,GGROU,,source,"The SEC's company facts carry no annual figures after 2023, though its 10-Ks continue; the annual report's figures can't be checked against them, so they aren't used.",2026-11-29
+Out of date,ESOA,,source,"The SEC's company facts carry no annual figures after FY2022, though its 10-Ks continue; the annual report's figures can't be checked against them, so they aren't used.",2026-11-29
+Out of date,MBOT,,gap,"No revenue line and no operating-expenses total tagged for 2024–25 (first sales came in 2026), so those years can't be shown as years without sales.",2026-11-29
+Out of date,CTGO,,gap,No annual revenue line since 2022; its income comes through its share of a joint venture. Not yet checked whether a revenue figure exists.,2026-11-29
+Out of date,EXO.AS,,real,"Exor has reported as an investment entity since 2024, with no revenue line; the import leaves out its €0 years.",2026-11-29
+Out of date,IPO.L,,real,"An investment company: since 2022 its top line is portfolio return, tagged under its own concept and often negative, so there is no revenue to show.",2026-11-29
+Out of date,GROW.L,,real,An investment company whose reports since 2023 tag no revenue or portfolio return line.,2026-11-29
+Out of date,ERC.AS,,real,Sold its business in 2023 (revenue €0 that year); its 2025 report tags no revenue.,2026-11-29
+Out of date,BEVER.AS,,real,A shell with no revenue: its reports since 2024 tag only negative fair-value lines as revenue.,2026-11-29
+Out of date,POLN.L,,source,filings.xbrl.org has no report after 2023 for Pollen Street Group (not yet checked why).,2026-11-29
+Out of date,GAB.MI,,source,"Its 2024 and 2025 reports on filings.xbrl.org have no data conversion (no JSON), so their figures can't be read.",2026-11-29
+Out of date,VISC.ST,,source,Its 2024 and 2025 reports tag a profit but no revenue line.,2026-11-29
+Out of date,BINT.OL,,source,Its 2024 report on filings.xbrl.org has no figures in its data conversion.,2026-11-29
+Out of date,FCT.MI,,source,"Its 2024 annual report is listed on filings.xbrl.org under the same date as a misdated copy of its 2023 report, and the import reads only one filing per date; its 2025 report has no data conversion.",2026-11-29
+Out of date,FLUX.BR,,gap,"Since 2024 its revenue is tagged under its own concept (flux:OperatingRevenue), which the import doesn't read yet (CP-49).",2026-11-29

@@ -1,16 +1,16 @@
-# UK import report — 2026-11-24 07:26 UTC
+# UK import report — 2026-11-29 07:32 UTC
 
 Scope: UK companies on the London Stock Exchange Main Market that file ESEF annual reports (FTSE 350 plus the rest; tickers via GLEIF ISINs and OpenFIGI), minus investment trusts and funds. Sources: ESEF annual reports (filings.xbrl.org), GLEIF headquarters addresses, GeoNames postcode districts.
 
 - Companies included: **336**
-- Years of figures: 1748
-- Directors' pay rows: 554 for 257 directors (102 add up exactly), from 972 annual reports
+- Years of figures: 1751
+- Directors' pay rows: 560 for 261 directors (104 add up exactly), from 973 annual reports
 - Postcode districts written: 3002
 - Network requests this run: 0
 
 | Area | Companies |
 |---|---|
-| London | 190 |
+| London | 189 |
 | Rest of UK | 86 |
 | Manchester | 15 |
 | Birmingham | 13 |
@@ -18,11 +18,11 @@ Scope: UK companies on the London Stock Exchange Main Market that file ESEF annu
 | Glasgow | 5 |
 | Leeds | 5 |
 | Edinburgh | 4 |
+| Cambridge | 4 |
 | Bristol | 4 |
-| Cambridge | 3 |
 | Oxford | 3 |
 
-## Included — London (190)
+## Included — London (189)
 
 | Ticker | Company | City | Sector | Latest revenue | Years | Directors | Pay years |
 |---|---|---|---|---|---|---|---|
@@ -35,7 +35,7 @@ Scope: UK companies on the London Stock Exchange Main Market that file ESEF annu
 | AMIF.L | Amicorp FS (UK) plc | London | Other | $16.9M | 2024–2025 | 0 | — |
 | ANTO.L | Antofagasta plc | London | Other | $8.62B | 2020–2025 | 0 | — |
 | APTD.L | Aptitude Software Group plc | London | Other | £65.0M | 2020–2025 | 0 | — |
-| ASC.L | ASOS | London | Consumer & retail | £2.48B | 2021–2025 | 0 | — |
+| ASC.L | ASOS | London | Consumer & retail | £2.25B | 2021–2026 | 0 | — |
 | ASHM.L | Ashmore Group | London | Finance | £144.3M | 2021–2026 | 0 | — |
 | ASLI.L | Abrdn European Logistics Income plc | London | Other | €28.0M | 2020–2025 | 0 | — |
 | ATG.L | Auction Technology Group | London | Software & IT | $190.2M | 2023–2025 | 0 | — |
@@ -126,7 +126,6 @@ Scope: UK companies on the London Stock Exchange Main Market that file ESEF annu
 | IPO.L | IP Group | London | Finance | £508.9M | 2020–2021 | 0 | — |
 | ITRK.L | Intertek | London | Other | £3.43B | 2020–2025 | 3 | 2023–2024 |
 | JDW.L | Wetherspoons | Watford | Consumer & retail | £2.13B | 2021–2025 | 0 | — |
-| JMAT.L | Johnson Matthey | London | Materials | £12.57B | 2021–2026 | 0 | — |
 | JUP.L | Jupiter Fund Management | London | Finance | £465.7M | 2020–2025 | 2 | 2023–2024 |
 | KAV.L | Kavango Resources plc | London | Other | $1.7M | 2023–2025 | 0 | — |
 | KGF.L | Kingfisher plc | London | Other | £12.95B | 2021–2026 | 3 | 2024–2026 |
@@ -208,7 +207,7 @@ Scope: UK companies on the London Stock Exchange Main Market that file ESEF annu
 | TRN.L | Trainline | London | Transportation | £452.7M | 2021–2026 | 0 | — |
 | TRST.L | Trustpilot | London | Other | $261.1M | 2020–2025 | 5 | 2022–2025 |
 | TSCO.L | Tesco | Welwyn Garden City | Other | £73.71B | 2021–2026 | 2 | 2024–2026 |
-| TTG.L | Tt Electronics plc | Woking | Other | £481.4M | 2021–2025 | 4 | 2024–2025 |
+| TTG.L | Tt Electronics plc | London | Other | £481.4M | 2021–2025 | 4 | 2024–2025 |
 | UKW.L | Greencoat UK Wind | London | Energy & utilities | £61.7M | 2021–2024 | 0 | — |
 | VSVS.L | Vesuvius | London | Industrials | £1.81B | 2020–2025 | 0 | — |
 | WCW.L | Walker Crips Group plc | London | Other | £31.3M | 2021–2025 | 2 | 2021–2025 |
@@ -224,7 +223,7 @@ Scope: UK companies on the London Stock Exchange Main Market that file ESEF annu
 | ADM.L | Admiral Group | Cardiff | Other | £4.98B | 2022–2025 | 2 | 2022–2023 |
 | AML.L | Aston Martin Lagonda Global Holdings plc | Warwick | Other | £1.26B | 2021–2025 | 0 | — |
 | AO.L | AO World | Bolton | Consumer & retail | £1.27B | 2021–2026 | 3 | 2023–2025 |
-| APN.L | Applied Nutrition | Knowsley | Consumer & retail | £107.1M | 2024–2025 | 0 | — |
+| APN.L | Applied Nutrition | Knowsley | Consumer & retail | £161.6M | 2024–2026 | 0 | — |
 | ASAI.L | Asa International Group plc | Worthing | Other | $299.9M | 2020–2025 | 0 | — |
 | AT.L | Ashtead Technology Holdings plc | Westhill | Other | £203.2M | 2024–2025 | 0 | — |
 | AVON.L | Avon Technologies | Melksham | Industrials | $313.9M | 2022–2025 | 5 | 2022–2024 |
@@ -262,7 +261,7 @@ Scope: UK companies on the London Stock Exchange Main Market that file ESEF annu
 | GDWN.L | Goodwin | Stoke-On-Trent | Industrials | £68.9M | 2021–2026 | 0 | — |
 | GLE.L | Mj Gleeson plc | Sheffield | Other | £365.8M | 2021–2025 | 0 | — |
 | GRG.L | Greggs | Newcastle Upon Tyne | Consumer & retail | £2.15B | 2020–2025 | 0 | — |
-| GRI.L | Grainger | Newcastle Upon Tyne | Real estate | £262.7M | 2021–2025 | 0 | — |
+| GRI.L | Grainger | Newcastle Upon Tyne | Real estate | £261.0M | 2021–2026 | 4 | 2025–2026 |
 | HFG.L | Hilton Food Group | Huntingdon | Consumer & retail | £4.21B | 2021–2025 | 3 | 2024–2025 |
 | HWG.L | Harworth Group plc | Rotherham | Other | £129.7M | 2020–2025 | 2 | 2022–2024 |
 | IBST.L | Ibstock plc | Ibstock | Other | £372.1M | 2021–2025 | 3 | 2022–2025 |
@@ -388,6 +387,15 @@ Scope: UK companies on the London Stock Exchange Main Market that file ESEF annu
 | NWG.L | NatWest Group | Edinburgh | Other | £25.70B | 2024–2025 | 0 | — |
 | SMJ.L | J Smart & Co (Contractors) P L C | Edinburgh | Other | £23.2M | 2021–2025 | 0 | — |
 
+## Included — Cambridge (4)
+
+| Ticker | Company | City | Sector | Latest revenue | Years | Directors | Pay years |
+|---|---|---|---|---|---|---|---|
+| AZN.L | AstraZeneca | Cambridge | Other | $58.74B | 2020–2025 | 2 | 2024–2025 |
+| JMAT.L | Johnson Matthey | Royston | Materials | £12.57B | 2021–2026 | 0 | — |
+| RPI.L | Raspberry Pi Holdings | Cambridge | Other | $323.2M | 2023–2025 | 2 | 2024–2024 |
+| XAR.L | Xaar plc | Cambridge | Other | £60.1M | 2021–2025 | 0 | — |
+
 ## Included — Bristol (4)
 
 | Ticker | Company | City | Sector | Latest revenue | Years | Directors | Pay years |
@@ -397,14 +405,6 @@ Scope: UK companies on the London Stock Exchange Main Market that file ESEF annu
 | RESI.L | Residential Secure Income plc | Bristol | Other | £29.8M | 2022–2025 | 0 | — |
 | ROR.L | Rotork | Bath | Industrials | £777.3M | 2021–2025 | 0 | — |
 
-## Included — Cambridge (3)
-
-| Ticker | Company | City | Sector | Latest revenue | Years | Directors | Pay years |
-|---|---|---|---|---|---|---|---|
-| AZN.L | AstraZeneca | Cambridge | Other | $58.74B | 2020–2025 | 2 | 2024–2025 |
-| RPI.L | Raspberry Pi Holdings | Cambridge | Other | $323.2M | 2023–2025 | 2 | 2024–2024 |
-| XAR.L | Xaar plc | Cambridge | Other | £60.1M | 2021–2025 | 0 | — |
-
 ## Included — Oxford (3)
 
 | Ticker | Company | City | Sector | Latest revenue | Years | Directors | Pay years |
@@ -413,7 +413,7 @@ Scope: UK companies on the London Stock Exchange Main Market that file ESEF annu
 | OXB.L | Oxford Biomedica | Oxford | Healthcare | £168.7M | 2021–2025 | 3 | 2022–2024 |
 | RM.L | Rm plc | Abingdon | Other | £162.1M | 2021–2025 | 0 | — |
 
-## Excluded (208)
+## Excluded (209)
 
 - 0QKU Royal Bank of Canada: headquartered outside the UK (Toronto, CA)
 - 1SNA First Tin plc: no revenue in its tagged reports
@@ -457,6 +457,7 @@ Scope: UK companies on the London Stock Exchange Main Market that file ESEF annu
 - CDL Cloudbreak Discovery plc: no revenue in its tagged reports
 - CGO Contango Holdings plc: no revenue in its tagged reports
 - CGT Capital Gearing Trust: Investment Trusts (investment trust / fund)
+- CHF Chesterfield Resources plc: no revenue in its tagged reports
 - CINH Cindrigo Holdings Limited: headquartered outside the UK (ST PETER PORT, GG)
 - CLDN Caledonia Investments: Investment Trusts (investment trust / fund)
 - CLIG City Of London Investment Group plc: no revenue in its tagged reports
@@ -711,6 +712,9 @@ Scope: UK companies on the London Stock Exchange Main Market that file ESEF annu
 - AO: Mark Higgins 2024: components don't add up to the stated total 1,169,924; difference shown as Other
 - AO: John Roberts 2023: components don't add up to the stated total 1,175,867; difference shown as Other
 - AO: Mark Higgins 2023: components don't add up to the stated total 893,321; difference shown as Other
+- APN: report 7/31/2026: skipped 3 row(s) with implausible totals
+- APN: report 7/31/2026: Steven Granite 2026 read as total 350,000, salary 1 — not reliable enough to publish; left out
+- APN: report 7/31/2026: ignored 1 row(s) that weren't an executive director's pay
 - APN: report 7/31/2025: skipped 1 row(s) with implausible totals
 - APN: report 7/31/2025: ignored 1 row(s) that weren't an executive director's pay
 - APTD: report 12/31/2025: Alex Curran 2025 read as total 417,685, salary 0 — not reliable enough to publish; left out
@@ -733,9 +737,9 @@ Scope: UK companies on the London Stock Exchange Main Market that file ESEF annu
 - AT: report 12/31/2025: Allan Pirie 2025 read as total 406,389,000, salary 25,000 — not reliable enough to publish; left out
 - AT: report 12/31/2025: Ingrid Stewart 2025 read as total 246,914,000, salary 25,000 — not reliable enough to publish; left out
 - AT: report 12/31/2025: ignored 2 row(s) that weren't an executive director's pay
+- ASC: report 8/30/2026: no single total figure table recognised
 - ASC: report 8/31/2025: ignored 4 row(s) that weren't an executive director's pay
 - ASC: report 9/1/2024: no single total figure table recognised
-- ASC: report 9/3/2023: no single total figure table recognised
 - ABF: report 9/12/2026: ignored 1 row(s) that weren't an executive director's pay
 - ABF: report 9/13/2025: skipped 1 row(s) with implausible totals
 - ABF: report 9/13/2025: ignored 1 row(s) that weren't an executive director's pay
@@ -1275,9 +1279,14 @@ Scope: UK companies on the London Stock Exchange Main Market that file ESEF annu
 - GDWN: report 4/30/2026: no single total figure table recognised
 - GDWN: report 4/30/2025: no single total figure table recognised
 - GDWN: report 4/30/2024: no single total figure table recognised
+- GRI: report 9/30/2026: skipped 3 row(s) with implausible totals
+- GRI: report 9/30/2026: ignored 10 row(s) that weren't an executive director's pay
 - GRI: report 9/30/2025: ignored 1 row(s) that weren't an executive director's pay
 - GRI: report 9/30/2024: ignored 1 row(s) that weren't an executive director's pay
-- GRI: report 9/30/2023: no single total figure table recognised
+- GRI: Helen Gordon 2026: components don't add up to the stated total 1,726,000; difference shown as Other
+- GRI: Helen Gordon 2025: components don't add up to the stated total 1,922,000; difference shown as Other
+- GRI: Rob Hudson 2026: components don't add up to the stated total 1,313,000; difference shown as Other
+- GRI: Rob Hudson 2025: components don't add up to the stated total 1,465,000; difference shown as Other
 - UKW: report 12/31/2025: no single total figure table recognised
 - UKW: report 12/31/2024: no single total figure table recognised
 - UKW: report 12/31/2023: no single total figure table recognised

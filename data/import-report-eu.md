@@ -1,9 +1,9 @@
-# European import report — 2026-11-24 07:28 UTC
+# European import report — 2026-11-29 07:32 UTC
 
 Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belgium, Austria, Luxembourg, Lithuania, Slovenia — companies with shares on the home exchange that file ESEF annual reports. Financials only (no executives). Sources: filings.xbrl.org, GLEIF, OpenFIGI, GeoNames.
 
-- Companies included: **1280**
-- Years of figures: 6774
+- Companies included: **1286**
+- Years of figures: 6814
 - Postcodes written: 79695
 - Network requests this run: 0
 
@@ -23,7 +23,7 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | France | Rest of France | 50 |
 | France | Lyon | 8 |
 | Italy | Rest of Italy | 67 |
-| Italy | Milan | 55 |
+| Italy | Milan | 56 |
 | Italy | Rome | 18 |
 | Italy | Turin | 5 |
 | Lithuania | Vilnius | 11 |
@@ -39,10 +39,10 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | Norway | Stavanger | 7 |
 | Slovenia | Slovenia | 9 |
 | Spain | Madrid | 56 |
-| Spain | Rest of Spain | 35 |
+| Spain | Rest of Spain | 38 |
 | Spain | Barcelona | 15 |
 | Sweden | Stockholm | 178 |
-| Sweden | Rest of Sweden | 63 |
+| Sweden | Rest of Sweden | 65 |
 | Sweden | Malmö | 32 |
 | Sweden | Gothenburg | 25 |
 
@@ -323,7 +323,7 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | WHA.AS | Wereldhave N.V. | Amsterdam | €215.9M | 2020–2025 |
 | WKL.AS | Wolters Kluwer N.V. | Alphen aan den Rijn | €6.13B | 2020–2025 |
 
-## Included — Italy (145)
+## Included — Italy (146)
 
 | Ticker | Company | City | Latest revenue | Years |
 |---|---|---|---|---|
@@ -350,7 +350,7 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | BPE.MI | Bper Banca S.p.A. | Modena | €4.73B | 2020–2024 |
 | BRE.MI | Brembo N.V. | Bergamo | €3.70B | 2020–2025 |
 | BRI.MI | Brioschi Sviluppo Immobiliare S.p.A. | Milano | €16.2M | 2020–2025 |
-| BSS.MI | Biesse S.p.A. | Pesaro | €754.7M | 2023–2024 |
+| BSS.MI | Biesse S.p.A. | Pesaro | €662.5M | 2023–2025 |
 | BWZ.MI | Beewize S.p.A. | Milano | €5.0M | 2020–2024 |
 | BZU.MI | Buzzi S.p.A. | Casale Monferrato | €4.31B | 2020–2024 |
 | CAI.MI | Cairo Communication S.p.A. | Milano | €1.04B | 2020–2024 |
@@ -415,6 +415,7 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | LDO.MI | Leonardo - Societa' Per Azioni | Roma | €17.76B | 2020–2024 |
 | LUVE.MI | "Lu-Ve - S.P.A." | Varese | €603.8M | 2022–2025 |
 | MAIRE.MI | Maire S.p.A. | Roma | €7.10B | 2020–2025 |
+| MB.MI | Mediobanca - Banca Di Credito Finanziario S.p.A. | Milan | €3.28B | 2021–2025 |
 | MET.MI | Met.Extra Group S.p.A. | Milano | €39.2M | 2023–2024 |
 | MN.MI | Arnoldo Mondadori Editore S.p.A. | Milano | €931.6M | 2023–2025 |
 | MOL.MI | "Moltiply Group S.P.A.", Ovvero, In Breve, "Mol Group S.P.A." O Anche "Gruppo Mol S.P.A." | Milano | €674.1M | 2020–2025 |
@@ -439,7 +440,7 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | PRY.MI | Prysmian S.p.A. | Milano | €17.17B | 2021–2024 |
 | PST.MI | Poste Italiane - Societa' Per Azioni | Roma | €2.82B | 2022–2024 |
 | RCS.MI | Rizzoli Corriere Della Sera Mediagroup Spa O In Forma Abbreviata Rcs Mediagroup Spa O Rcs S.p.A. | Milano | €819.2M | 2020–2024 |
-| REC.MI | Recordati Industria Chimica E Farmaceutica S.P.A. In Breve Recordati S.p.A. | Milano | €1.58B | 2020–2021 |
+| REC.MI | Recordati Industria Chimica E Farmaceutica S.P.A. In Breve Recordati S.p.A. | Milano | €2.62B | 2020–2025 |
 | REVO.MI | Revo Insurance S.P.A., In Breve Revo S.p.A. | Verona | €287.5M | 2023–2025 |
 | REY.MI | Reply S.p.A. | Torino | €2.45B | 2020–2025 |
 | RN.MI | Risanamento S.p.A. | Milano | €134K | 2020–2024 |
@@ -473,7 +474,7 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | ZEST.MI | Zest Societa' Per Azioni | Roma | €11.23B | 2023–2025 |
 | ZV.MI | Zignago Vetro S.P.A. Con La Sigla "Z.V. S.P.A." | Fossalta Di Portogruaro | €444.8M | 2020–2025 |
 
-## Included — Spain (106)
+## Included — Spain (109)
 
 | Ticker | Company | City | Latest revenue | Years |
 |---|---|---|---|---|
@@ -497,6 +498,7 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | AYC.MC | Ayco Grupo Inmobiliario, S.A. | Madrid | €0K | 2020–2025 |
 | AZK.MC | Azkoyen SA | Peralta/Azkoien | €211.1M | 2020–2025 |
 | BAIN.MC | Borges Agricultural & Industrial Nuts SA | Reus | €114.4M | 2021–2025 |
+| BBVA.MC | Banco Bilbao Vizcaya Argentaria Sociedad Anonima | Bilbao | €58.35B | 2019–2025 |
 | CABK.MC | Caixabank SA | Valencia | €18.02B | 2019–2025 |
 | CAF.MC | Construcciones Y Auxiliar De Ferrocarriles, S.A. | Madrid | €4.49B | 2020–2025 |
 | CASH.MC | Prosegur Cash, S.A. | Madrid | €1.99B | 2020–2025 |
@@ -508,7 +510,8 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | CLNX.MC | Cellnex Telecom SA | Madrid | €4.42B | 2019–2025 |
 | CMO.MC | Cementos Molins S.A. | Sant Vicenç dels Horts | €1.03B | 2019–2025 |
 | COL.MC | Colonial Sfl Socimi SA | Barcelona | €106.8M | 2024–2024 |
-| DESA.MC | Desarrollos Especiales De Sistemas De Anclaje S.A. | Barcelona | €49.0M | 2024–2025 |
+| COXG.MC | Cox Abg Group SA | Sevilla | €1.14B | 2023–2025 |
+| DESA.MC | Desarrollos Especiales De Sistemas De Anclaje S.A. | Barcelona | €49.0M | 2020–2025 |
 | DIA.MC | Distribuidora Internacional De Alimentacion SA | Rozas de Madrid, Las | €5.74B | 2020–2025 |
 | DOM.MC | Global Dominion Access SA | Bilbao | €1.05B | 2019–2025 |
 | EAT.MC | AmRest Holdings SE | Madrid | €2.56B | 2019–2025 |
@@ -519,7 +522,7 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | ENER.MC | Ecoener, S.A. | Coruña, A | €84.7M | 2020–2025 |
 | ENG.MC | Enagas, S.A. | Madrid | €960.4M | 2019–2025 |
 | ENO.MC | Elecnor SA | Madrid | €4.39B | 2020–2025 |
-| EZE.MC | Grupo Ezentis SA | Sevilla | €34.3M | 2021–2025 |
+| EZE.MC | Grupo Ezentis SA | Sevilla | €34.3M | 2020–2025 |
 | FAE.MC | Faes Farma SA | Leioa | €610.5M | 2019–2025 |
 | FCC.MC | Fomento De Construcciones Y Contratas S.A. | Madrid | €9.70B | 2019–2025 |
 | FDR.MC | Fluidra S.A. | Sant Cugat del Vallès | €2.25B | 2020–2025 |
@@ -578,13 +581,14 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | TLGO.MC | Talgo SA | Rozas de Madrid, Las | €618.2M | 2019–2025 |
 | TRE.MC | Tecnicas Reunidas SA | Madrid | €6.47B | 2020–2025 |
 | TRG.MC | Tubos Reunidos S.A. | Amurrio | €378.1M | 2020–2025 |
+| TUB.MC | Tubacex, S.A. | Laudio/Llodio | €719.3M | 2019–2025 |
 | UNI.MC | Unicaja Banco SA | Málaga | €2.33B | 2019–2025 |
 | URB.P.MC | Urbar Ingenieros, S.A. | Alcobendas | €4.5M | 2021–2025 |
 | VID.MC | Vidrala SA | Laudio/Llodio | €1.47B | 2021–2025 |
 | VIS.MC | Viscofan SA | Aranguren | €1.25B | 2019–2025 |
 | VOC.MC | Vocento SA | Bilbao | €337.4M | 2019–2025 |
 
-## Included — Sweden (298)
+## Included — Sweden (300)
 
 | Ticker | Company | City | Latest revenue | Years |
 |---|---|---|---|---|
@@ -664,6 +668,7 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | CTEK.ST | CTEK AB (publ) | Falun | SEK 835.4M | 2020–2025 |
 | CYNCA.ST | Vestum AB (publ) | Stockholm | SEK 3.78B | 2021–2025 |
 | DEDI.ST | Dedicare AB (publ) | Stockholm | SEK 1.45B | 2020–2025 |
+| DIOS.ST | Diös Fastigheter AB | Östersund | SEK 2.66B | 2022–2025 |
 | DOM.ST | Dometic Group AB (publ) | Solna | SEK 21.04B | 2021–2025 |
 | DUNI.ST | Duni AB | Malmö | SEK 7.69B | 2020–2025 |
 | DURCB.ST | Duroc Aktiebolag | Stockholm | SEK 2.77B | 2021–2026 |
@@ -703,6 +708,7 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | FNOVAB.ST | Fortinova Fastigheter AB (publ) | Varberg | SEK 393.4M | 2024–2025 |
 | FPARA.ST | Fastpartner AB | Stockholm | SEK 2.27B | 2020–2025 |
 | G5EN.ST | G5 Entertainment AB (publ) | Stockholm | SEK 941.6M | 2020–2025 |
+| GARO.ST | GARO Aktiebolag | Gnosjö | SEK 1.05B | 2022–2025 |
 | GETIB.ST | Getinge AB (publ) | Göteborg | SEK 34.97B | 2020–2025 |
 | GPG.ST | Genova Property Group AB | Stockholm | SEK 514.0M | 2020–2025 |
 | GREEN.ST | Green Landscaping Group AB (publ) | Stockholm | SEK 6.32B | 2021–2025 |
@@ -864,7 +870,7 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | TRELB.ST | Trelleborg AB | Trelleborg | SEK 34.33B | 2024–2025 |
 | TRIANB.ST | Fastighets Aktiebolaget Trianon | Malmö | SEK 787.3M | 2020–2025 |
 | TROAX.ST | Troax Group AB (publ) | Hillerstorp | €262.4M | 2020–2025 |
-| TRUEB.ST | Truecaller AB | Stockholm | SEK 1.73B | 2022–2023 |
+| TRUEB.ST | Truecaller AB | Stockholm | SEK 1.91B | 2022–2025 |
 | VBGB.ST | VBG GROUP AB (publ) | Trollhättan | SEK 5.39B | 2020–2025 |
 | VEFAB.ST | VEF AB (publ) | Stockholm | $493K | 2022–2024 |
 | VICO.ST | Vicore Pharma Holding AB | Göteborg | SEK 3.8M | 2024–2025 |
@@ -909,7 +915,7 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | CEMAT.CO | Cemat A/S | København Ø | DKK 164.7M | 2020–2025 |
 | CHEMM.CO | Chemometec A/S | Allerød | DKK 511.1M | 2021–2026 |
 | COLOB.CO | Coloplast A/S | Dageløkke | DKK 27.87B | 2020–2025 |
-| COLUM.CO | Columbus A/S | Ballerup | DKK 1.58B | 2019–2025 |
+| COLUM.CO | Columbus A/S | Nordhavn | DKK 1.58B | 2019–2025 |
 | CPHCAPST.CO | Copenhagen Capital A/S | Hellerup | DKK 58.4M | 2021–2025 |
 | DANSKE.CO | Danske Bank A/S | København V | DKK 63.02B | 2023–2024 |
 | DANTB.CO | Dantax A/S | Pandrup | DKK 19.7M | 2021–2026 |
@@ -1391,7 +1397,7 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | UKIG.LJ | UNIOR Kovaška industrija d.d. | Zreče | €249.7M | 2019–2024 |
 | ZVTG.LJ | ZAVAROVALNICA TRIGLAV, d.d. | Ljubljana | €1.61B | 2022–2025 |
 
-## Excluded (76)
+## Excluded (74)
 
 - 5PG.OL 5Th Planet Games A/S: headquartered outside Norway (KØBENHAVN K, DK)
 - AAB.CO Aalborg Boldspilklub A/S: no revenue in its tagged reports
@@ -1415,7 +1421,6 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 - CADLR.OL Cadeler A/S: headquartered outside Norway (KØBENHAVN V, DK)
 - CINPHA.ST Cinclus Pharma Holding AB: no revenue in its tagged reports
 - CONTX.OL ContextVision AB: headquartered outside Norway (Stockholm, SE)
-- COXG.MC Cox Abg Group SA: no revenue in its tagged reports
 - CVC.AS Cvc Capital Partners plc: headquartered outside Netherlands (ST. HELIER, JE)
 - DSFIR.AS DSM-Firmenich AG: headquartered outside Netherlands (Kaiseraugst, CH)
 - FERGR.AS Ferrari Group plc: headquartered outside Netherlands (London, GB)
@@ -1424,7 +1429,6 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 - FOIB.ST Fenix Outdoor International AG: headquartered outside Sweden (Zug, CH)
 - FRO.OL Frontline plc: headquartered outside Norway (LIMASSOL, CY)
 - G2M.ST Gentoo Media Inc.: headquartered outside Sweden (WILMINGTON, US)
-- GARO.ST GARO Aktiebolag: no revenue in its tagged reports
 - HAL.AS HAL Trust: headquartered outside Netherlands (Hamilton, BM)
 - HAVAS.AS Havas N.V.: headquartered outside Netherlands (Puteaux, FR)
 - HBX.MC Hbx Group International plc: headquartered outside Spain (London, GB)
@@ -1530,6 +1534,7 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 - PARKEN.CO: report data for 12/31/2021 is not valid JSON
 - RBLNB.CO: report 7/31/2022: unit slip proved by another report of the same year; revenue ×1000, profit ×1000
 - RBLNB.CO: report 4/30/2022: unit slip proved by another report of the same year; revenue ×1000, profit ×1000
+- SPG.CO: report 9/30/2026: unit slip proved by another report of the same year; revenue ×1000, profit ×1000
 - SPG.CO: report 6/30/2026: unit slip proved by another report of the same year; revenue ×1000, profit ×1000
 - SPG.CO: report 3/31/2026: unit slip proved by another report of the same year; revenue ×1000, profit ×1000
 - STRINV.CO: report data for 12/31/2021 is not valid JSON

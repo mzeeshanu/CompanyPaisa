@@ -127,7 +127,7 @@ public sealed partial class XbrlFinancialsExtractor : IFinancialsExtractor
         const string BankRevenue = "InterestAndDividendIncomeOperating + NoninterestIncome";
         var netOfInterestFrames = Facts(gaap, "RevenuesNetOfInterestExpense", currency).Select(f => f.Frame).OfType<string>().ToHashSet();
         var candidates = revenueConcepts.Select(c => (c, (IEnumerable<Fact>)Facts(gaap, c, currency)))
-            .Append((BankRevenue, SumByFrame(InterestIncome(gaap, currency), Facts(gaap, "NoninterestIncome", currency))
+            .Append((BankRevenue, SumByFrame(InterestIncome(gaap, currency), NoninterestIncome(gaap, currency))
                 .Values.Where(f => !netOfInterestFrames.Contains(f.Frame!))));
         var chosen = LargestByFrame(WithoutThresholds(candidates));
         UseLeaseIncome(gaap, currency, chosen);
@@ -232,6 +232,11 @@ public sealed partial class XbrlFinancialsExtractor : IFinancialsExtractor
         if (consistent > 0) notes.Add($"{consistent} restated year(s) shown with a consistent set of quarters that adds up to the year.");
         if (restated > 0) notes.Add($"{restated} year(s) restated after their quarters were reported; those quarters left out.");
 
+        if (statement is not null && lenderFrames.Count == 0)
+        {
+            var fromReport = StatementOnlyYears(companyId, cik, statement, revenue, netIncome, annual);
+            if (fromReport > 0) notes.Add($"{fromReport} year(s) whose revenue the SEC's figures lack, taken from the annual report.");
+        }
         var preRevenue = PreRevenueYears(companyId, cik, gaap, currency, revenue, netIncome, quarters, statement, annual);
         if (preRevenue > 0) notes.Add($"{preRevenue} year(s) with a net result and no revenue line, shown with no revenue.");
 
@@ -258,6 +263,45 @@ public sealed partial class XbrlFinancialsExtractor : IFinancialsExtractor
     }
 
     /// <summary>
+    /// Years the SEC's company facts give a net result for but no revenue, while the annual report's income statement
+    /// prints both (Geron 2024–25, Asure 2024–25: their revenue lines are tagged in a way the company facts leave out).
+    /// Added only where the statement's net income for the same year end agrees with the company facts' within 0.5%,
+    /// which shows the column is the same period, currency and units; the line is labelled as the whole of revenue (or,
+    /// unlabelled, the same statement's labelled column agrees with a year we have); and no larger revenue total is printed.
+    /// </summary>
+    private static int StatementOnlyYears(string companyId, long cik, StatementReading statement, Dictionary<string, Fact> revenue,
+        Dictionary<string, Fact> netIncome, List<FinancialPeriod> annual)
+    {
+        // An unlabelled line is trusted only when a labelled column of the same statement matches a year we read ourselves.
+        var anchored = statement.Years.Any(y => y.Label is { } l && IsHeadline(l) && y.Revenue is > 0
+            && annual.Any(p => p.FiscalYear == FiscalYearLabel(y.End) && Math.Abs(p.Revenue - y.Revenue.Value) <= 0.01m * y.Revenue.Value));
+        var added = 0;
+        foreach (var (frame, ni) in netIncome.Where(kv => AnnualFrame().IsMatch(kv.Key) && !revenue.ContainsKey(kv.Key)))
+        {
+            if (ni.Start is not { } start || ni.End.DayNumber - start.DayNumber is < 350 or > 380 || ni.Value == 0) continue;
+            var year = FiscalYearLabel(ni.End);
+            if (annual.Any(p => p.FiscalYear == year)) continue;
+            var column = statement.Years.SingleOrDefault(y => Math.Abs(y.End.DayNumber - ni.End.DayNumber) <= 7);
+            if (column is not { Revenue: > 0 and var rev, NetIncome: { } profit }) continue;
+            if (Math.Abs(profit - ni.Value) > 0.005m * Math.Abs(ni.Value)) continue;
+            if (column.Label is { } label ? !IsHeadline(label) : !anchored) continue;
+            if (column.LargestTotal is { } total && total > rev * 1.01m) continue;
+            annual.Add(new FinancialPeriod
+            {
+                CompanyId = companyId,
+                PeriodType = PeriodType.Annual,
+                FiscalYear = year,
+                Revenue = rev,
+                NetIncome = ni.Value,
+                SourceFiling = FilingUrl(cik, statement.Accession)
+            });
+            added++;
+        }
+        if (added > 0) annual.Sort((a, b) => a.FiscalYear.CompareTo(b.FiscalYear));
+        return added;
+    }
+
+    /// <summary>
     /// Years an annual report gives a net result for but no revenue line: a company before its first sale (Oklo, Vera
     /// Therapeutics, Nautilus), whose income statement starts at operating expenses. Shown with no revenue, as their quarters
     /// already are, rather than left out. Only where nothing revenue-like is tagged anywhere in the year (Milestone's
@@ -280,10 +324,13 @@ public sealed partial class XbrlFinancialsExtractor : IFinancialsExtractor
             // No revenue tagged is not enough: American Homes 4 Rent's recent income statements are missing from the SEC's
             // figures altogether. The year's own lines must show there was none: an operating loss the size of the
             // operating expenses (Oklo, Vera), or a net loss of most of them (Nautilus, which tags no operating loss).
+            // Or every quarter of the year tagged with revenue of zero (Zion Oil & Gas, which tags no expenses total).
             var expenses = YearValue(gaap, "OperatingExpenses", currency, start, ni.End) ?? YearValue(gaap, "CostsAndExpenses", currency, start, ni.End);
-            if (expenses is not > 0) continue;
+            var zeroQuarters = QuartersOfYear(ni.End).All(q => revenue.TryGetValue($"CY{q.Y}Q{q.Q}", out var r) && r.Value == 0);
+            if (expenses is not > 0 && !zeroQuarters) continue;
             var operating = YearValue(gaap, "OperatingIncomeLoss", currency, start, ni.End);
-            var noSales = operating is { } op ? Math.Abs(op + expenses.Value) <= 0.005m * expenses.Value : ni.Value <= -0.8m * expenses.Value;
+            var noSales = expenses is not > 0 ? ni.Value < 0
+                : operating is { } op ? Math.Abs(op + expenses.Value) <= 0.005m * expenses.Value : ni.Value <= -0.8m * expenses.Value;
             if (!noSales) continue;
             revenueLike ??= RevenueLikePeriods(gaap, currency);
             if (revenueLike.Any(p => p.End.DayNumber > start.DayNumber && p.End.DayNumber <= ni.End.DayNumber + 7
@@ -558,7 +605,7 @@ public sealed partial class XbrlFinancialsExtractor : IFinancialsExtractor
             Facts(gaap, concept, currency).Where(f => f.Frame is not null).GroupBy(f => f.Frame!).ToDictionary(g => g.Key, g => g.First());
 
         var interest = InterestIncome(gaap, currency).Where(f => f.Frame is not null).GroupBy(f => f.Frame!).ToDictionary(g => g.Key, g => g.First());
-        var other = ByFrame("NoninterestIncome");
+        var other = NoninterestIncome(gaap, currency).Where(f => f.Frame is not null).GroupBy(f => f.Frame!).ToDictionary(g => g.Key, g => g.First());
         var net = ByFrame("InterestIncomeExpenseNet");
         var expense = ByFrame("InterestExpenseOperating");
         foreach (var (frame, f) in ByFrame("InterestExpense")) expense.TryAdd(frame, f);
@@ -597,7 +644,44 @@ public sealed partial class XbrlFinancialsExtractor : IFinancialsExtractor
     {
         var main = Facts(gaap, "InterestAndDividendIncomeOperating", currency).ToList();
         var covered = main.Select(f => f.Frame).OfType<string>().ToHashSet();
-        return main.Concat(Facts(gaap, "InterestIncomeOperating", currency).Where(f => f.Frame is null || !covered.Contains(f.Frame)));
+        var all = main.Concat(Facts(gaap, "InterestIncomeOperating", currency).Where(f => f.Frame is null || !covered.Contains(f.Frame))).ToList();
+        return all.Concat(UntaggedFromTwin(all, Facts(gaap, "InterestAndFeeIncomeLoansAndLeases", currency).ToList()));
+    }
+
+    /// <summary>
+    /// A bank's non-interest income: "NoninterestIncome", or, for periods it doesn't tag that total (United Bancorp since
+    /// 2020), what its income statement implies: pre-tax income − net interest income after provisions + non-interest
+    /// expenses. Derived only when the same sum gives the tagged total, within 1%, in every period that has both.
+    /// </summary>
+    private static IEnumerable<Fact> NoninterestIncome(JsonElement gaap, string currency)
+    {
+        var tagged = Facts(gaap, "NoninterestIncome", currency).ToList();
+        Dictionary<string, Fact> ByFrame(params string[] concepts)
+        {
+            var d = new Dictionary<string, Fact>();
+            foreach (var c in concepts) foreach (var f in Facts(gaap, c, currency)) if (f.Frame is not null) d.TryAdd(f.Frame, f);
+            return d;
+        }
+        var pretax = ByFrame("IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+            "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments");
+        var afterProvision = ByFrame("InterestIncomeExpenseAfterProvisionForLoanLoss");
+        var expenses = ByFrame("NoninterestExpense");
+        var derived = pretax.Where(kv => afterProvision.ContainsKey(kv.Key) && expenses.ContainsKey(kv.Key))
+            .Select(kv => kv.Value with { Value = kv.Value.Value - afterProvision[kv.Key].Value + expenses[kv.Key].Value }).ToList();
+        return tagged.Concat(UntaggedFromTwin(tagged, derived));
+    }
+
+    /// <summary>
+    /// The <paramref name="twin"/>'s facts for periods <paramref name="facts"/> has none, when the two agree within 1% in
+    /// every period both have (at least one): Blackstone Mortgage Trust, all of whose interest income is from loans, tags
+    /// only the loans line from 2024.
+    /// </summary>
+    private static IEnumerable<Fact> UntaggedFromTwin(IReadOnlyList<Fact> facts, IReadOnlyList<Fact> twin)
+    {
+        var have = facts.Where(f => f.Frame is not null).GroupBy(f => f.Frame!).ToDictionary(g => g.Key, g => g.First().Value);
+        var pairs = twin.Where(f => f.Frame is not null && have.ContainsKey(f.Frame)).ToList();
+        if (pairs.Count == 0 || pairs.Any(f => Math.Abs(f.Value - have[f.Frame!]) > 0.01m * Math.Abs(have[f.Frame!]))) return [];
+        return twin.Where(f => f.Frame is not null && !have.ContainsKey(f.Frame));
     }
     internal const string CorrectedNote = "Revenue taken from the annual report's income statement";
 

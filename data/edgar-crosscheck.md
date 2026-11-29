@@ -1,14 +1,14 @@
-# EdgarTools cross-check — 2026-11-29 06:17 UTC
+# EdgarTools cross-check — 2026-11-29 07:34 UTC
 
 What the SEC import published (docs/edgartools-plan.md): revenue and net income against the headline lines of each company's latest annual report (10-K, 20-F or 40-F), read by [EdgarTools](https://github.com/dgunning/edgartools) (`tools/edgar/extract.py`). The import uses a report's top line only where it passes the checks; the rest are listed here. A report covers its latest three years.
 
 - Companies read: **3,986** (ok 3,881, no report 82, no figures 23)
-- Years in a report but not in our data: **109**
+- Years in a report but not in our data: **94**
 
 | Measure | Compared | Within 1% | 1–10% | Over 10% |
 |---|---|---|---|---|
-| Revenue | 9,442 | 9,027 | 25 | 390 |
-| Net income | 10,065 | 9,797 | 134 | 134 |
+| Revenue | 9,451 | 9,036 | 25 | 390 |
+| Net income | 10,078 | 9,810 | 134 | 134 |
 
 ## Revenue: more than 10% apart (390)
 
@@ -544,7 +544,7 @@ What the SEC import published (docs/edgartools-plan.md): revenue and net income 
 | KIQSF (Kelso Technologies Inc) | 2025 | 447,397 | 547,157 (20-F) | 18% | USD |
 | TRT (Trio-Tech International) | 2025 | -41,000 | 0 (10-K) | 100% | USD |
 
-## Years only the report has (74 companies)
+## Years only the report has (68 companies)
 
 A year missing from our data: a report newer than our last import, or a year our consistency rules dropped.
 
@@ -553,11 +553,9 @@ A year missing from our data: a report newer than our last import, or a year our
 - AIB (AIB Data Centers Inc.): FY 2025
 - APLM (Apollomics Inc.): FY 2025
 - AQB (Aquabounty Technologies Inc): FY 2024
-- ASUR (Asure Software Inc): FY 2024, 2025
 - ATHE (Alterity Therapeutics Ltd): FY 2026
 - BESS (Bimergen Energy Corp): FY 2024
 - BXBL (BOXABL Inc.): FY 2025
-- BXMT (Blackstone Mortgage Trust, Inc.): FY 2024, 2025
 - CHGA (Change Agents Corporation.): FY 2025
 - CMS-PB (Consumers Energy Co): FY 2023, 2024, 2025
 - COOT (Australian Oilseeds Holdings Ltd): FY 2026
@@ -569,7 +567,6 @@ A year missing from our data: a report newer than our last import, or a year our
 - FABC (Fabric.AI, Inc.): FY 2025
 - FAC (Factorial Energy Inc.): FY 2025
 - FRNM (Freenome, Inc.): FY 2025
-- GERN (Geron Corp): FY 2024, 2025
 - GGROU (Golden Growers Cooperative): FY 2024, 2025
 - GP (GREENPOWER MOTOR Co INC.): FY 2025, 2026
 - IMMP (IMMUTEP Ltd): FY 2026
@@ -580,7 +577,7 @@ A year missing from our data: a report newer than our last import, or a year our
 - MAYS (Mays J W Inc): FY 2026
 - MBOT (Microbot Medical Inc.): FY 2024, 2025
 - MGYR (Magyar Bancorp, Inc.): FY 2024, 2025
-- MIST (Milestone Pharmaceuticals Inc.): FY 2024, 2025
+- MIST (Milestone Pharmaceuticals Inc.): FY 2024
 - MRLN (Merlin, Inc.): FY 2025
 - MTRI (Mentari Therapeutics, Inc.): FY 2026
 - NFGC (New Found Gold Corp.): FY 2024
@@ -593,7 +590,7 @@ A year missing from our data: a report newer than our last import, or a year our
 - OMER (Omeros Corp): FY 2023
 - ORMP (Oramed Pharmaceuticals Inc.): FY 2024
 - OTLK (Outlook Therapeutics, Inc.): FY 2024
-- PAL (Proficient Auto Logistics, Inc): FY 2023, 2024, 2025
+- PAL (Proficient Auto Logistics, Inc): FY 2023
 - PCG-PA (PACIFIC GAS & ELECTRIC Co): FY 2023, 2024, 2025
 - PEW (GrabAGun Digital Holdings Inc.): FY 2023
 - PFSA (Profusa, Inc.): FY 2025
@@ -608,20 +605,17 @@ A year missing from our data: a report newer than our last import, or a year our
 - SKYQ (Sky Quarry Inc.): FY 2024, 2025
 - SONM (DNA X, Inc.): FY 2025
 - SR (Spire Inc): FY 2026
-- STCB (Starco Brands, Inc.): FY 2024, 2025
 - STEX (Streamex Corp.): FY 2025
 - TIC (TIC Solutions, Inc.): FY 2023
 - TMC (TMC the metals Co Inc.): FY 2024, 2025
 - TMS (Teamshares Inc): FY 2025
 - TVRD (Tvardi Therapeutics, Inc.): FY 2025
-- UBCP (United Bancorp Inc /Oh/): FY 2024, 2025
 - VBIO (Valion Bio, Inc.): FY 2025
 - VERU (Veru Inc.): FY 2025
 - VRMK (Erp Operating Ltd Partnership): FY 2023, 2024, 2025
 - VWAV (VisionWave Holdings, Inc.): FY 2025
 - WETO (Wetour Robotics Ltd): FY 2024
 - XTLB (Xtl Biopharmaceuticals Ltd): FY 2023, 2025
-- ZNOG (Zion Oil & Gas Inc): FY 2024, 2025
 
 ## Not read (105)
 
