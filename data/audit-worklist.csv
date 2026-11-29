@@ -100,6 +100,9 @@ Companies,No industry classification,warning,UKIG.LJ,UKIG.LJ (UNIOR Kovaška ind
 Companies,No industry classification,warning,ZVTG.LJ,"ZVTG.LJ (ZAVAROVALNICA TRIGLAV, d.d.): Ljubljana Stock Exchange"
 Companies,No industry classification,warning,AFCG,AFCG (Advanced Flower Capital Inc.): Nasdaq
 Companies,No industry classification,warning,TPVG,TPVG (TriplePoint Venture Growth BDC Corp.): NYSE
+Financials,Negative revenue,warning,MBIO,"MBIO (Mustang Bio, Inc.) Q4 2018: -50,000"
+Financials,Negative revenue,warning,NBP,"NBP (NovaBridge Biosciences) FY 2022: -1,551,000"
+Financials,Negative revenue,warning,PZG,"PZG (Paramount Gold Nevada Corp.) Q2 2017: -2,928"
 Financials,Revenue jumps 10× in a year,warning,AICL.KA,AICL.KA (Adamjee Insurance Company Limited): FY 2022 16.98bn → FY 2023 1.63bn
 Financials,Revenue jumps 10× in a year,warning,ENGROH.KA,ENGROH.KA (Engro Holdings Limited): FY 2024 14.47bn → FY 2025 549.0M
 Financials,Revenue jumps 10× in a year,warning,PKGP.KA,PKGP.KA (Pakgen Power Limited): FY 2024 11.32bn → FY 2025 925.4M
@@ -176,6 +179,7 @@ Financials,Revenue jumps 10× in a year,warning,DVLT,DVLT (Datavault AI Inc.): F
 Financials,Revenue jumps 10× in a year,warning,DCTH,"DCTH (Delcath Systems, Inc.): FY 2023 2.1M → FY 2024 37.2M"
 Financials,Revenue jumps 10× in a year,warning,DOMH,DOMH (Dominari Holdings Inc.): FY 2023 2.0M → FY 2024 21.0M
 Financials,Revenue jumps 10× in a year,warning,ETST,"ETST (Earth Science Tech, Inc.): FY 2023 48,537 → FY 2024 12.0M"
+Financials,Revenue jumps 10× in a year,warning,ELTX,"ELTX (Elicio Therapeutics, Inc.): FY 2021 28.3M → FY 2022 2.3M"
 Financials,Revenue jumps 10× in a year,warning,EMMA,"EMMA (Emmaus Life Sciences, Inc.): FY 2017 128,500 → FY 2018 16.5M"
 Financials,Revenue jumps 10× in a year,warning,EDVA,"EDVA (Endovia Health Sciences, Inc.): FY 2023 18.9M → FY 2024 801,273"
 Financials,Revenue jumps 10× in a year,warning,ETON,"ETON (Eton Pharmaceuticals, Inc.): FY 2020 39,000 → FY 2021 21.8M"
@@ -194,6 +198,11 @@ Financials,Revenue jumps 10× in a year,warning,FTFT,"FTFT (Future FinTech Group
 Financials,Revenue jumps 10× in a year,warning,FTFT,"FTFT (Future FinTech Group Inc.): FY 2020 368,726 → FY 2021 25.1M"
 Financials,Revenue jumps 10× in a year,warning,FTFT,FTFT (Future FinTech Group Inc.): FY 2023 21.7M → FY 2024 2.1M
 Financials,Revenue jumps 10× in a year,warning,FVCB,"FVCB (FVCBankcorp, Inc.): FY 2022 68.1M → FY 2023 1.5M"
+Financials,Revenue jumps 10× in a year,warning,GDC,GDC (GD Culture Group Ltd): FY 2017 38.8M → FY 2018 1.5M
+Financials,Revenue jumps 10× in a year,warning,GDC,GDC (GD Culture Group Ltd): FY 2018 1.5M → FY 2019 19.6M
+Financials,Revenue jumps 10× in a year,warning,GDC,"GDC (GD Culture Group Ltd): FY 2019 19.6M → FY 2020 591,455"
+Financials,Revenue jumps 10× in a year,warning,GDC,"GDC (GD Culture Group Ltd): FY 2020 591,455 → FY 2021 25.0M"
+Financials,Revenue jumps 10× in a year,warning,GDC,"GDC (GD Culture Group Ltd): FY 2021 25.0M → FY 2022 153,304"
 Financials,Revenue jumps 10× in a year,warning,GNLX,"GNLX (GENELUX Corp): FY 2022 11.1M → FY 2023 170,000"
 Financials,Revenue jumps 10× in a year,warning,GERN,GERN (Geron Corp): FY 2014 1.2M → FY 2015 36.4M
 Financials,Revenue jumps 10× in a year,warning,GEVO,"GEVO (Gevo, Inc.): FY 2022 1.2M → FY 2023 17.2M"
@@ -229,8 +238,9 @@ Financials,Revenue jumps 10× in a year,warning,NEUP,NEUP (Neuphoria Therapeutic
 Financials,Revenue jumps 10× in a year,warning,NEGG,"NEGG (Newegg Commerce, Inc.): FY 2016 13.1M → FY 2017 882,011"
 Financials,Revenue jumps 10× in a year,warning,NEGG,"NEGG (Newegg Commerce, Inc.): FY 2018 559,386 → FY 2019 1.53bn"
 Financials,Revenue jumps 10× in a year,warning,NIXX,"NIXX (Nixxy, Inc.): FY 2024 6,000 → FY 2025 97.9M"
+Financials,Revenue jumps 10× in a year,warning,NBP,NBP (NovaBridge Biosciences): FY 2019 4.3M → FY 2020 236.4M
+Financials,Revenue jumps 10× in a year,warning,NBP,NBP (NovaBridge Biosciences): FY 2020 236.4M → FY 2021 13.8M
 Financials,Revenue jumps 10× in a year,warning,NUTX,NUTX (Nutex Health Inc.): FY 2019 1.4M → FY 2020 274.0M
-Financials,Revenue jumps 10× in a year,warning,OMER,"OMER (Omeros Corp): FY 2014 539,000 → FY 2015 13.5M"
 Financials,Revenue jumps 10× in a year,warning,OPNW,"OPNW (OpenWorld, Inc.): FY 2021 867,000 → FY 2022 19.6M"
 Financials,Revenue jumps 10× in a year,warning,IRD,"IRD (Opus Genetics, Inc.): FY 2021 589,000 → FY 2022 39.9M"
 Financials,Revenue jumps 10× in a year,warning,OBIO,"OBIO (Orchestra BioMed Holdings, Inc.): FY 2024 2.6M → FY 2025 33.5M"
@@ -296,6 +306,8 @@ Financials,Revenue jumps 10× in a year,warning,YARW,"YARW (Yarrow Bioscience, I
 Financials,Revenue jumps 10× in a year,warning,YARW,"YARW (Yarrow Bioscience, Inc.): FY 2019 443,000 → FY 2020 21.0M"
 Financials,Revenue jumps 10× in a year,warning,YARW,"YARW (Yarrow Bioscience, Inc.): FY 2020 21.0M → FY 2021 931,000"
 Financials,Revenue jumps 10× in a year,warning,YDKG,"YDKG (Yueda Digital Holding): FY 2024 386,000 → FY 2025 28.2M"
+Financials,Quarters don't add up to the year,warning,CLBK,"CLBK (Columbia Financial, Inc./MD/) FY 2016: quarters 147.3M vs year 143.9M"
+Financials,Quarters don't add up to the year,warning,CLBK,"CLBK (Columbia Financial, Inc./MD/) FY 2017: quarters 160.1M vs year 157.0M"
 Financials,Out of date,warning,IPO.L,IPO.L (IP Group): latest FY 2021
 Financials,Out of date,warning,GROW.L,GROW.L (Molten Ventures): latest FY 2022
 Financials,Out of date,warning,POLN.L,POLN.L (Pollen Street Group): latest FY 2023
@@ -309,153 +321,20 @@ Financials,Out of date,warning,VISC.ST,VISC.ST (Gruvaktiebolaget Viscaria): late
 Financials,Out of date,warning,TRUEB.ST,TRUEB.ST (Truecaller AB): latest FY 2023
 Financials,Out of date,warning,BINT.OL,BINT.OL (Kmc Properties Asa): latest FY 2023
 Financials,Out of date,warning,FLUX.BR,FLUX.BR (Fluxys Belgium): latest FY 2023
-Financials,Out of date,warning,AKTX,AKTX (Akari Therapeutics Plc): latest FY 2023
-Financials,Out of date,warning,AQB,AQB (Aquabounty Technologies Inc): latest FY 2023
 Financials,Out of date,warning,ASUR,ASUR (Asure Software Inc): latest FY 2023
-Financials,Out of date,warning,BESS,BESS (Bimergen Energy Corp): latest FY 2023
 Financials,Out of date,warning,BXMT,"BXMT (Blackstone Mortgage Trust, Inc.): latest FY 2023"
-Financials,Out of date,warning,CTXR,"CTXR (Citius Pharmaceuticals, Inc.): latest FY 2022"
-Financials,Out of date,warning,COCP,"COCP (Cocrystal Pharma, Inc.): latest FY 2020"
-Financials,Out of date,warning,CYPH,CYPH (Cypherpunk Technologies Inc.): latest FY 2021
-Financials,Out of date,warning,DCOY,DCOY (Decoy Therapeutics Inc.): latest FY 2022
+Financials,Out of date,warning,CTGO,CTGO (Contango Silver & Gold Inc.): latest FY 2022
 Financials,Out of date,warning,ESOA,ESOA (Energy Services of America CORP): latest FY 2022
 Financials,Out of date,warning,VRMK,VRMK (Erp Operating Ltd Partnership): latest FY 2009
-Financials,Out of date,warning,FFR,FFR (FF EAI Robotics Ecosystem Inc.): latest FY 2022
 Financials,Out of date,warning,GERN,GERN (Geron Corp): latest FY 2023
 Financials,Out of date,warning,GGROU,GGROU (Golden Growers Cooperative): latest FY 2023
 Financials,Out of date,warning,MGYR,"MGYR (Magyar Bancorp, Inc.): latest FY 2023"
 Financials,Out of date,warning,MBOT,MBOT (Microbot Medical Inc.): latest FY 2015
-Financials,Out of date,warning,NMAD,"NMAD (Nomad Power Solutions, Inc.): latest FY 2015"
 Financials,Out of date,warning,NSARO,NSARO (Nstar Electric Co): latest FY 2011
-Financials,Out of date,warning,OMER,OMER (Omeros Corp): latest FY 2020
-Financials,Out of date,warning,ORKA,"ORKA (Oruka Therapeutics, Inc.): latest FY 2023"
-Financials,Out of date,warning,PVLA,"PVLA (Palvella Therapeutics, Inc.): latest FY 2023"
 Financials,Out of date,warning,RWT,RWT (Redwood Trust Inc): latest FY 2023
 Financials,Out of date,warning,STCB,"STCB (Starco Brands, Inc.): latest FY 2023"
-Financials,Out of date,warning,TOVX,"TOVX (Theriva Biologics, Inc.): latest FY 2011"
 Financials,Out of date,warning,UBCP,UBCP (United Bancorp Inc /Oh/): latest FY 2019
 Financials,Out of date,warning,ZNOG,ZNOG (Zion Oil & Gas Inc): latest FY 2021
-Financials,"Annual figures missing, quarters only",warning,ADRX,"ADRX (ADARx Pharmaceuticals, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,ADIG,ADIG (Adi Global Distribution Inc.)
-Financials,"Annual figures missing, quarters only",warning,AVEX,AVEX (AEVEX Corp.)
-Financials,"Annual figures missing, quarters only",warning,AIAI,AIAI (AIAI Holdings Corp)
-Financials,"Annual figures missing, quarters only",warning,AIB,AIB (AIB Data Centers Inc.)
-Financials,"Annual figures missing, quarters only",warning,AKTS,"AKTS (Aktis Oncology, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,ALMR,"ALMR (Alamar Biosciences, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,AMRO,AMRO (Amaero Inc.)
-Financials,"Annual figures missing, quarters only",warning,AMSS,AMSS (Amass Brands)
-Financials,"Annual figures missing, quarters only",warning,APUS,"APUS (Apimeds Pharmaceuticals US, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,APMD,"APMD (Apnimed, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,AADX,"AADX (Applied Aerospace & Defense, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,APC,APC (ARKO Petroleum Corp.)
-Financials,"Annual figures missing, quarters only",warning,AVBP,"AVBP (ArriVent BioPharma, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,RNA,"RNA (Atrium Therapeutics, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,ATTO,"ATTO (Attovia Therapeutics, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,AVAT,AVAT (Avalanche Treasury Corp)
-Financials,"Annual figures missing, quarters only",warning,BTGO,"BTGO (Bitgo Holdings, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,BXDC,BXDC (Blackstone Digital Infrastructure Trust Inc.)
-Financials,"Annual figures missing, quarters only",warning,BOBS,"BOBS (Bob's Discount Furniture, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,BRUN,BRUN (Boost Run Inc.)
-Financials,"Annual figures missing, quarters only",warning,BXBL,BXBL (BOXABL Inc.)
-Financials,"Annual figures missing, quarters only",warning,CNTN,"CNTN (Canton Strategic Holdings, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,CBRS,CBRS (Cerebras Systems Inc.)
-Financials,"Annual figures missing, quarters only",warning,CTOR,"CTOR (Citius Oncology, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,CTY,"CTY (City Therapeutics, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,CLBK,"CLBK (Columbia Financial, Inc./MD/)"
-Financials,"Annual figures missing, quarters only",warning,CMS-PB,CMS-PB (Consumers Energy Co)
-Financials,"Annual figures missing, quarters only",warning,CTGO,CTGO (Contango Silver & Gold Inc.)
-Financials,"Annual figures missing, quarters only",warning,CSQR,"CSQR (Csquare, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,DRMA,"DRMA (Dermata Therapeutics, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,DMRC,DMRC (Digimarc Corp)
-Financials,"Annual figures missing, quarters only",warning,DWTX,"DWTX (Dogwood Therapeutics, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,DPRO,DPRO (Draganfly Inc.)
-Financials,"Annual figures missing, quarters only",warning,EROK,"EROK (EagleRock Land, LLC)"
-Financials,"Annual figures missing, quarters only",warning,ELMT,ELMT (Elmet Group Co.)
-Financials,"Annual figures missing, quarters only",warning,ENHA,ENHA (Enhanced Group Inc.)
-Financials,"Annual figures missing, quarters only",warning,EAI,"EAI (Entergy Arkansas, LLC)"
-Financials,"Annual figures missing, quarters only",warning,NVRI,NVRI (Enviri Corp)
-Financials,"Annual figures missing, quarters only",warning,EROC,"EROC (ERock, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,EMAT,EMAT (Evolution Metals & Technologies Corp.)
-Financials,"Annual figures missing, quarters only",warning,FAC,FAC (Factorial Energy Inc.)
-Financials,"Annual figures missing, quarters only",warning,FRVO,FRVO (Fervo Energy Co)
-Financials,"Annual figures missing, quarters only",warning,FCBM,"FCBM (First Carolina Financial Services, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,FRBT,"FRBT (Forbright, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,FRNM,"FRNM (Freenome, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,GENB,"GENB (Generate Biomedicines, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,GIW,GIW (GigCapital8 Corp.)
-Financials,"Annual figures missing, quarters only",warning,GIX,GIX (GigCapital9 Corp.)
-Financials,"Annual figures missing, quarters only",warning,GMRS,GMRS (GMR Solutions Inc.)
-Financials,"Annual figures missing, quarters only",warning,HAWK,"HAWK (HawkEye 360, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,HMH,HMH (HMH Holding Inc)
-Financials,"Annual figures missing, quarters only",warning,HONA,HONA (Honeywell Aerospace Inc.)
-Financials,"Annual figures missing, quarters only",warning,IAM,"IAM (Iambic Therapeutics, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,IOND,IOND (Ionic Digital Inc.)
-Financials,"Annual figures missing, quarters only",warning,ITG,"ITG (ITG, Inc./DE/)"
-Financials,"Annual figures missing, quarters only",warning,JSPR,"JSPR (Jasper Therapeutics, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,JMKE,JMKE (Jersey Mike's Subs Inc.)
-Financials,"Annual figures missing, quarters only",warning,LFTO,"LFTO (Liftoff Mobile, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,LCLN,"LCLN (Lincoln International, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,LMRI,"LMRI (Lumexa Imaging Holdings, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,LYNX,LYNX (Lyntris Inc.)
-Financials,"Annual figures missing, quarters only",warning,MAIR,MAIR (Madison Air Solutions Corp)
-Financials,"Annual figures missing, quarters only",warning,MRLN,"MRLN (Merlin, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,MFP,"MFP (Midera Food Processing, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,MIST,MIST (Milestone Pharmaceuticals Inc.)
-Financials,"Annual figures missing, quarters only",warning,INKT,"INKT (MiNK Therapeutics, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,MOBI,"MOBI (Mobia Medical, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,MSGR,MSGR (MSG Rangers Corp.)
-Financials,"Annual figures missing, quarters only",warning,NNE,NNE (Nano Nuclear Energy Inc.)
-Financials,"Annual figures missing, quarters only",warning,NARA,"NARA (Narragansett Bancorp, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,NAUT,"NAUT (Nautilus Biotechnology, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,NAVI,"NAVI (Navient Holdings, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,LIME,"LIME (Neutron Holdings, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,NRT,NRT (North European Oil Royalty Trust)
-Financials,"Annual figures missing, quarters only",warning,OCTV,OCTV (Octave Intelligence plc)
-Financials,"Annual figures missing, quarters only",warning,ODTX,"ODTX (Odyssey Therapeutics, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,OKLO,OKLO (Oklo Inc.)
-Financials,"Annual figures missing, quarters only",warning,OFRM,"OFRM (Once Upon a Farm, PBC)"
-Financials,"Annual figures missing, quarters only",warning,OIG,OIG (Orion180 Insurance Group Inc.)
-Financials,"Annual figures missing, quarters only",warning,PCG-PA,PCG-PA (PACIFIC GAS & ELECTRIC Co)
-Financials,"Annual figures missing, quarters only",warning,PBLS,"PBLS (Parabilis Medicines, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,PARK,"PARK (Park Dental Partners, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,PS,PS (Pershing Square Inc.)
-Financials,"Annual figures missing, quarters only",warning,PBAM,"PBAM (Private Bancorp of America, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,PAL,"PAL (Proficient Auto Logistics, Inc)"
-Financials,"Annual figures missing, quarters only",warning,QNT,QNT (Quantinuum Inc.)
-Financials,"Annual figures missing, quarters only",warning,QMLS,"QMLS (QumulusAI, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,RAIN,"RAIN (Rain Enhancement Technologies Holdco, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,RAPP,"RAPP (Rapport Therapeutics, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,REAX,REAX (Real REMAX Group Inc.)
-Financials,"Annual figures missing, quarters only",warning,REF,REF (Reformation Inc.)
-Financials,"Annual figures missing, quarters only",warning,RKTO,RKTO (Rocket One Inc.)
-Financials,"Annual figures missing, quarters only",warning,SCTX,"SCTX (Scribe Therapeutics, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,SECZ,SECZ (Securitize Corp.)
-Financials,"Annual figures missing, quarters only",warning,SVIA,"SVIA (Silvia, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,SKYQ,SKYQ (Sky Quarry Inc.)
-Financials,"Annual figures missing, quarters only",warning,MWH,"MWH (SOLV Energy, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,SCE-PG,SCE-PG (SOUTHERN CALIFORNIA EDISON Co)
-Financials,"Annual figures missing, quarters only",warning,SPCX,SPCX (Space Exploration Technologies Corp)
-Financials,"Annual figures missing, quarters only",warning,USDE,USDE (StableCoinX Inc.)
-Financials,"Annual figures missing, quarters only",warning,STDN,"STDN (Standard Nuclear, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,SWRD,"SWRD (Stewards, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,SUJA,"SUJA (Suja Life, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,RMIX,"RMIX (Suncrete, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,SSMR,SSMR (Sunshine Silver Mining & Refining Co)
-Financials,"Annual figures missing, quarters only",warning,SKT,SKT (Tanger Inc.)
-Financials,"Annual figures missing, quarters only",warning,TMS,TMS (Teamshares Inc)
-Financials,"Annual figures missing, quarters only",warning,TNYA,"TNYA (Tenaya Therapeutics, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,TMC,TMC (TMC the metals Co Inc.)
-Financials,"Annual figures missing, quarters only",warning,TPVG,TPVG (TriplePoint Venture Growth BDC Corp.)
-Financials,"Annual figures missing, quarters only",warning,VERA,"VERA (Vera Therapeutics, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,VIDA,VIDA (VIDA Global Inc.)
-Financials,"Annual figures missing, quarters only",warning,VWAV,"VWAV (VisionWave Holdings, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,VYLR,VYLR (Vylor Inc.)
-Financials,"Annual figures missing, quarters only",warning,WCCB,WCCB (West Coast Community Bancorp)
-Financials,"Annual figures missing, quarters only",warning,XE,"XE (X-Energy, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,XNDU,XNDU (Xanadu Quantum Technologies Ltd)
-Financials,"Annual figures missing, quarters only",warning,XTND,"XTND (Xtend AI Robotics, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,YSWY,"YSWY (Yesway, Inc.)"
-Financials,"Annual figures missing, quarters only",warning,YSS,YSS (York Space Systems Inc.)
 Pay,Record award checked by hand,warning,TSLA,"TSLA (Tesla, Inc.) Elon Musk 2025: 158.36bn"
 Pay,Very large total,warning,TSLA,"TSLA (Tesla, Inc.) Elon Musk 2025: 158.36bn"
 Pay,Very large total,warning,PLTR,PLTR (Palantir Technologies Inc.) Alexander Karp 2020: 1.10bn

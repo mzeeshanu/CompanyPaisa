@@ -215,6 +215,22 @@ public class PredecessorFilerTests
     }
 
     [Fact]
+    public void Quarters_from_both_filers_that_dont_add_up_to_the_year_are_left_out()   // Enviri 2025
+    {
+        var successor = new FinancialsResult([P(PeriodType.Quarterly, 2025, 1, 548m), P(PeriodType.Quarterly, 2025, 2, 316m),
+            P(PeriodType.Quarterly, 2025, 3, 325m), P(PeriodType.Quarterly, 2026, 1, 550m)], null, []);
+        var predecessor = new FinancialsResult([P(PeriodType.Annual, 2025, null, 2240m), P(PeriodType.Quarterly, 2025, 4, 555m),
+            P(PeriodType.Annual, 2024, null, 2343m), P(PeriodType.Quarterly, 2024, 1, 580m), P(PeriodType.Quarterly, 2024, 2, 590m),
+            P(PeriodType.Quarterly, 2024, 3, 585m), P(PeriodType.Quarterly, 2024, 4, 588m)], null, []);
+
+        var merged = PredecessorFiler.Merge(successor, predecessor, 45876, 10)!;
+        Assert.DoesNotContain(merged.Periods, p => p is { PeriodType: PeriodType.Quarterly, FiscalYear: 2025 });
+        Assert.Contains(merged.Periods, p => p is { PeriodType: PeriodType.Annual, FiscalYear: 2025 });
+        Assert.Equal(4, merged.Periods.Count(p => p is { PeriodType: PeriodType.Quarterly, FiscalYear: 2024 }));   // one filer's own
+        Assert.Contains(merged.Periods, p => p is { FiscalYear: 2026, FiscalQuarter: 1 });
+    }
+
+    [Fact]
     public void A_different_currency_is_not_merged()
     {
         var successor = new FinancialsResult([P(PeriodType.Quarterly, 2026, 3, 1m)], null, []) { Currency = "CAD" };

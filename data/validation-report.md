@@ -1,14 +1,14 @@
-# Data validation report — 2026-11-28 08:43 UTC
+# Data validation report — 2026-11-29 00:41 UTC
 
-Checks everything in `companypaisa.db` together, as the website sees it — markets: pk (pk-2026.09.19), anz (anz-2026.11.22), uk (uk-2026.11.24), eu (eu-2026.11.24), sec (sec-2026.11.28).
+Checks everything in `companypaisa.db` together, as the website sees it — markets: pk (pk-2026.09.19), anz (anz-2026.11.22), uk (uk-2026.11.24), eu (eu-2026.11.24), sec (sec-2026.11.29).
 
 **Errors** are values that can't be right. **Warnings** are unusual values worth a look — many are real (big acquisitions, holding-company gains, mega stock grants). Nothing here changes the data.
 
 Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are not counted again; they are listed with their decision at the end. Every open finding is in `data/audit-worklist.csv`.
 
 - Errors: **0**
-- Warnings (open): **526**
-- Reviewed: **819**
+- Warnings (open): **405**
+- Reviewed: **920**
 
 ## Checks
 
@@ -23,17 +23,17 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 | Locations | Outside its country | Error | ✓ 0 |  |
 | Locations | Missing city | Warning | ✓ 0 |  |
 | Financials | No figures at all | Error | ✓ 0 |  |
-| Financials | Negative revenue | Warning | ✓ 0 | 152 |
+| Financials | Negative revenue | Warning | 3 | 152 |
 | Financials | Period in the future | Error | ✓ 0 |  |
 | Financials | Duplicate period | Error | ✓ 0 |  |
 | Financials | Implausibly large revenue | Warning | ✓ 0 |  |
 | Financials | Impossible size | Error | ✓ 0 |  |
 | Financials | Another company's figures | Error | ✓ 0 |  |
 | Financials | Profit far bigger than revenue | Warning | ✓ 0 | 52 |
-| Financials | Revenue jumps 10× in a year | Warning | 196 | 57 |
-| Financials | Quarters don't add up to the year | Warning | ✓ 0 | 63 |
-| Financials | Out of date | Warning | 39 |  |
-| Financials | Annual figures missing, quarters only | Warning | 121 |  |
+| Financials | Revenue jumps 10× in a year | Warning | 203 | 57 |
+| Financials | Quarters don't add up to the year | Warning | 2 | 63 |
+| Financials | Out of date | Warning | 27 |  |
+| Financials | Annual figures missing, quarters only | Warning | ✓ 0 | 99 |
 | Pay | Negative amount | Error | ✓ 0 |  |
 | Pay | Year in the future | Error | ✓ 0 |  |
 | Pay | Person record missing | Error | ✓ 0 |  |
@@ -46,7 +46,7 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 | Pay | Name doesn't look like a person | Warning | 3 |  |
 | Pay | Pieces don't add up to the total | Warning | ✓ 0 |  |
 | EdgarTools | Revenue differs from the annual report | Warning | ✓ 0 | 385 |
-| EdgarTools | Net income differs from the annual report | Warning | ✓ 0 | 104 |
+| EdgarTools | Net income differs from the annual report | Warning | ✓ 0 | 106 |
 
 ## Overview
 
@@ -54,16 +54,16 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 
 | | Count |
 |---|---|
-| US | 3,832 |
+| US | 3,880 |
 | GB | 336 |
 | SE | 298 |
 | PK | 228 |
 | FR | 194 |
 | NO | 151 |
 | IT | 145 |
-| CA | 139 |
+| CA | 140 |
 | ES | 106 |
-| AU | 92 |
+| AU | 93 |
 | DK | 84 |
 | FI | 83 |
 | NL | 73 |
@@ -79,14 +79,14 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 
 | | Count |
 |---|---|
-| Nasdaq | 2,172 |
+| Nasdaq | 2,212 |
 | NYSE | 1,437 |
 | LSE | 336 |
 | Nasdaq Stockholm | 298 |
 | Pakistan Stock Exchange | 228 |
-| OTC | 208 |
+| OTC | 207 |
 | Euronext Paris | 194 |
-| NYSE American | 159 |
+| NYSE American | 170 |
 | Oslo Børs | 151 |
 | Borsa Italiana | 145 |
 | Bolsa de Madrid | 106 |
@@ -109,15 +109,15 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 
 | | Count |
 |---|---|
-| USD | 4,038 |
+| USD | 4,085 |
 | EUR | 776 |
 | SEK | 283 |
 | GBP | 273 |
 | PKR | 228 |
 | NOK | 107 |
-| AUD | 76 |
+| AUD | 77 |
 | DKK | 74 |
-| CAD | 50 |
+| CAD | 52 |
 | NZD | 11 |
 | GEL | 2 |
 | CNY | 1 |
@@ -128,14 +128,14 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 
 | | Count |
 |---|---|
-| Consumer & retail | 910 |
-| Finance | 888 |
-| Healthcare | 824 |
-| Industrials | 821 |
+| Consumer & retail | 911 |
+| Finance | 889 |
+| Healthcare | 864 |
+| Industrials | 822 |
 | Software & IT | 461 |
 | Energy & utilities | 391 |
-| Real estate | 367 |
-| Materials | 322 |
+| Real estate | 368 |
+| Materials | 328 |
 | Business services | 285 |
 | Media & telecom | 171 |
 | Technology hardware | 157 |
@@ -148,7 +148,7 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 
 | | Count |
 |---|---|
-| US | 3,416 |
+| US | 3,462 |
 | PK | 123 |
 | GB | 96 |
 | CA | 28 |
@@ -158,32 +158,32 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 
 | | Count |
 |---|---|
-| 10+ | 2,472 |
-| 6–9 | 1,735 |
-| 3–5 | 1,264 |
-| 1–2 | 329 |
-| 0 (quarters only) | 121 |
+| 10+ | 2,555 |
+| 6–9 | 1,787 |
+| 3–5 | 1,231 |
+| 1–2 | 299 |
+| 0 (quarters only) | 99 |
 
 ### Newest annual figures
 
 | | Count |
 |---|---|
-| FY 2025 | 4,796 |
-| FY 2026 | 702 |
-| FY 2024 | 263 |
-| none | 121 |
-| 2023 or older | 39 |
+| FY 2025 | 4,887 |
+| FY 2026 | 710 |
+| FY 2024 | 248 |
+| none | 99 |
+| 2023 or older | 27 |
 
 ### Rows
 
 | | Count |
 |---|---|
-| Companies | 5,921 |
-| Locations | 5,931 |
-| Annual periods | 42,037 |
-| Quarterly periods | 137,188 |
-| Pay rows | 88,799 |
-| People | 23,230 |
+| Companies | 5,971 |
+| Locations | 5,981 |
+| Annual periods | 43,083 |
+| Quarterly periods | 137,753 |
+| Pay rows | 89,686 |
+| People | 23,485 |
 
 ## Details
 
@@ -205,7 +205,15 @@ Neither its exchange nor the SEC gave a category (--enrich categories), so it is
 - PEB.NZ (Pacific Edge Limited): NZX
 - … and 89 more (all in the worklist)
 
-### Financials · Revenue jumps 10× in a year (196)
+### Financials · Negative revenue (3)
+
+Reported revenue below zero. Real for mortgage REITs and energy producers, whose revenue includes investment or hedging losses; otherwise a sign error.
+
+- MBIO (Mustang Bio, Inc.) Q4 2018: -50,000
+- NBP (NovaBridge Biosciences) FY 2022: -1,551,000
+- PZG (Paramount Gold Nevada Corp.) Q2 2017: -2,928
+
+### Financials · Revenue jumps 10× in a year (203)
 
 Year-on-year revenue up or down more than tenfold (the larger year ≥ $10M; a year with no sales is not judged) — a real acquisition or sale, or a switch of revenue definition or units.
 
@@ -221,9 +229,16 @@ Year-on-year revenue up or down more than tenfold (the larger year ≥ $10M; a y
 - BINV.ST (BioInvent International Aktiebolag): FY 2021 19.4M → FY 2022 326.1M
 - SAFETYB.ST (mySafety Group AB): FY 2022 889,000 → FY 2023 311.9M
 - ONCO.ST (Oncopeptides AB): FY 2021 118.3M → FY 2022 8.4M
-- … and 184 more (all in the worklist)
+- … and 191 more (all in the worklist)
 
-### Financials · Out of date (39)
+### Financials · Quarters don't add up to the year (2)
+
+For December year-ends, the four quarters differ from the annual figure by more than 2% (revenue ≥ $10M). Usually a restatement: the year was restated later (a business sold, an accounting change) while the quarters are as first reported.
+
+- CLBK (Columbia Financial, Inc./MD/) FY 2016: quarters 147.3M vs year 143.9M
+- CLBK (Columbia Financial, Inc./MD/) FY 2017: quarters 160.1M vs year 157.0M
+
+### Financials · Out of date (27)
 
 Newest annual figures are more than two years old — the company may have stopped reporting, been taken over, or changed filer.
 
@@ -239,25 +254,7 @@ Newest annual figures are more than two years old — the company may have stopp
 - VISC.ST (Gruvaktiebolaget Viscaria): latest FY 2023
 - TRUEB.ST (Truecaller AB): latest FY 2023
 - BINT.OL (Kmc Properties Asa): latest FY 2023
-- … and 27 more (all in the worklist)
-
-### Financials · Annual figures missing, quarters only (121)
-
-Shown with quarterly figures only; the headline 'annual revenue' comes from the last four quarters.
-
-- ADRX (ADARx Pharmaceuticals, Inc.)
-- ADIG (Adi Global Distribution Inc.)
-- AVEX (AEVEX Corp.)
-- AIAI (AIAI Holdings Corp)
-- AIB (AIB Data Centers Inc.)
-- AKTS (Aktis Oncology, Inc.)
-- ALMR (Alamar Biosciences, Inc.)
-- AMRO (Amaero Inc.)
-- AMSS (Amass Brands)
-- APUS (Apimeds Pharmaceuticals US, Inc.)
-- APMD (Apnimed, Inc.)
-- AADX (Applied Aerospace & Defense, Inc.)
-- … and 109 more (all in the worklist)
+- … and 15 more (all in the worklist)
 
 ### Pay · Record award checked by hand (1)
 
@@ -642,6 +639,108 @@ What a person decided about each finding, and why.
 - SEAT (Vivid Seats Inc.) FY 2024: quarters 647.9M vs year 775.6M — **source**: The SEC's quarterly figures carry only contract revenue; the years are total revenues set by hand from the 2025 10-K. (2026-11-25)
 - SEAT (Vivid Seats Inc.) FY 2025: quarters 450.5M vs year 570.8M — **source**: The SEC's quarterly figures carry only contract revenue; the years are total revenues set by hand from the 2025 10-K. (2026-11-25)
 - ZWS (Zurn Elkay Water Solutions Corp) FY 2017: quarters 1.99bn vs year 1.92bn — **real**: Its stored year end is 31 December (from its latest annual report), but earlier years ended in another month (a change of year end, or a predecessor's years), so their calendar-labelled quarters can't add up to them. Figures as filed; the year of the change not yet checked. (2026-11-24)
+
+### Financials · Annual figures missing, quarters only (99)
+
+- ADRX (ADARx Pharmaceuticals, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- ADIG (Adi Global Distribution Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- AVEX (AEVEX Corp.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- AIAI (AIAI Holdings Corp) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- AIB (AIB Data Centers Inc.) — **gap**: First annual report filed in 2026, but the SEC figures give no full year of revenue and net income for it. Not yet checked. (2026-11-28)
+- AKTS (Aktis Oncology, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- ALMR (Alamar Biosciences, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- AMRO (Amaero Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- AMSS (Amass Brands) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- APMD (Apnimed, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- AADX (Applied Aerospace & Defense, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- APC (ARKO Petroleum Corp.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- RNA (Atrium Therapeutics, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- ATTO (Attovia Therapeutics, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- AVAT (Avalanche Treasury Corp) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- BTGO (Bitgo Holdings, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- BXDC (Blackstone Digital Infrastructure Trust Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- BOBS (Bob's Discount Furniture, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- BRUN (Boost Run Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- BXBL (BOXABL Inc.) — **gap**: The 10-K facts on file are the listing shell's (no revenue, the year's result from trust interest); the merged company has filed quarterly reports only. Not yet checked filing by filing. (2026-11-28)
+- CBRS (Cerebras Systems Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- CTY (City Therapeutics, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- CMS-PB (Consumers Energy Co) — **source**: Files one combined 10-K with its parent; the SEC's figures for this filer have no annual-report facts (Southern California Edison's end with 2011). Not yet checked whether the combined report tags them under the parent. (2026-11-28)
+- CSQR (Csquare, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- EROK (EagleRock Land, LLC) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- ELMT (Elmet Group Co.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- EAI (Entergy Arkansas, LLC) — **source**: Files one combined 10-K with its parent; the SEC's figures for this filer have no annual-report facts (Southern California Edison's end with 2011). Not yet checked whether the combined report tags them under the parent. (2026-11-28)
+- EROC (ERock, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- EMAT (Evolution Metals & Technologies Corp.) — **gap**: The 10-K facts on file are the listing shell's (no revenue, the year's result from trust interest); the merged company has filed quarterly reports only. Not yet checked filing by filing. (2026-11-28)
+- FAC (Factorial Energy Inc.) — **gap**: The 10-K facts on file are the listing shell's (no revenue, the year's result from trust interest); the merged company has filed quarterly reports only. Not yet checked filing by filing. (2026-11-28)
+- FRVO (Fervo Energy Co) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- FCBM (First Carolina Financial Services, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- FRBT (Forbright, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- FRNM (Freenome, Inc.) — **gap**: The 10-K facts on file are the listing shell's (no revenue, the year's result from trust interest); the merged company has filed quarterly reports only. Not yet checked filing by filing. (2026-11-28)
+- GENB (Generate Biomedicines, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- GIW (GigCapital8 Corp.) — **real**: Blank-check company (SPAC) formed in 2025: no operating year yet. (2026-11-28)
+- GIX (GigCapital9 Corp.) — **real**: Blank-check company (SPAC) formed in 2025: no operating year yet. (2026-11-28)
+- GMRS (GMR Solutions Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- HAWK (HawkEye 360, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- HMH (HMH Holding Inc) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- HONA (Honeywell Aerospace Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- IAM (Iambic Therapeutics, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- IOND (Ionic Digital Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- ITG (ITG, Inc./DE/) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- JMKE (Jersey Mike's Subs Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- LFTO (Liftoff Mobile, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- LCLN (Lincoln International, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- LMRI (Lumexa Imaging Holdings, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- LYNX (Lyntris Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- MAIR (Madison Air Solutions Corp) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- MRLN (Merlin, Inc.) — **gap**: The 10-K facts on file are the listing shell's (no revenue, the year's result from trust interest); the merged company has filed quarterly reports only. Not yet checked filing by filing. (2026-11-28)
+- MFP (Midera Food Processing, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- MIST (Milestone Pharmaceuticals Inc.) — **gap**: Collaboration revenue in its 10-Ks, on a line the import does not read as revenue, so its years stay out rather than showing zero. Not yet checked. (2026-11-28)
+- INKT (MiNK Therapeutics, Inc.) — **gap**: No revenue line in its 10-K, but it tags no total operating expenses either, so the import can't tell a year without sales from revenue left untagged; the year stays out rather than showing zero. Not yet checked. (2026-11-28)
+- MOBI (Mobia Medical, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- MSGR (MSG Rangers Corp.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- NARA (Narragansett Bancorp, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- LIME (Neutron Holdings, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- NRT (North European Oil Royalty Trust) — **source**: The SEC's figures for the trust carry its 10-Qs only; its 10-Ks are not in them. Not yet checked why. (2026-11-28)
+- OCTV (Octave Intelligence plc) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- ODTX (Odyssey Therapeutics, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- OFRM (Once Upon a Farm, PBC) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- OIG (Orion180 Insurance Group Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- PCG-PA (PACIFIC GAS & ELECTRIC Co) — **source**: Files one combined 10-K with its parent; the SEC's figures for this filer have no annual-report facts (Southern California Edison's end with 2011). Not yet checked whether the combined report tags them under the parent. (2026-11-28)
+- PBLS (Parabilis Medicines, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- PARK (Park Dental Partners, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- PS (Pershing Square Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- PBAM (Private Bancorp of America, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- PAL (Proficient Auto Logistics, Inc) — **gap**: Its 10-Ks give net income but no revenue line in the SEC figures, while its 10-Qs do. Not yet checked. (2026-11-28)
+- QNT (Quantinuum Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- QMLS (QumulusAI, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- RAIN (Rain Enhancement Technologies Holdco, Inc.) — **gap**: No revenue line in its 10-K, but it tags no total operating expenses either, so the import can't tell a year without sales from revenue left untagged; the year stays out rather than showing zero. Not yet checked. (2026-11-28)
+- REAX (Real REMAX Group Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- REF (Reformation Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- SCTX (Scribe Therapeutics, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- SECZ (Securitize Corp.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- SVIA (Silvia, Inc.) — **gap**: First annual report filed in 2026, but the SEC figures give no full year of revenue and net income for it. Not yet checked. (2026-11-28)
+- SKYQ (Sky Quarry Inc.) — **gap**: Its operating loss ($9.2M in 2025) exceeds its operating expenses ($6.1M), so it had sales, on a line the import doesn't read. Not yet checked. (2026-11-28)
+- MWH (SOLV Energy, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- SCE-PG (SOUTHERN CALIFORNIA EDISON Co) — **source**: Files one combined 10-K with its parent; the SEC's figures for this filer have no annual-report facts (Southern California Edison's end with 2011). Not yet checked whether the combined report tags them under the parent. (2026-11-28)
+- SPCX (Space Exploration Technologies Corp) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- USDE (StableCoinX Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- STDN (Standard Nuclear, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- SWRD (Stewards, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- SUJA (Suja Life, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- RMIX (Suncrete, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- SSMR (Sunshine Silver Mining & Refining Co) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- SKT (Tanger Inc.) — **source**: Tanger's 10-Ks in the SEC's figures carry no revenue or net income lines, its 10-Qs do. Not yet checked why (it files jointly with its operating partnership). (2026-11-28)
+- TMS (Teamshares Inc) — **gap**: The 10-K facts on file are the listing shell's (no revenue, the year's result from trust interest); the merged company has filed quarterly reports only. Not yet checked filing by filing. (2026-11-28)
+- TMC (TMC the metals Co Inc.) — **gap**: No revenue line in its 10-K, but it tags no total operating expenses either, so the import can't tell a year without sales from revenue left untagged; the year stays out rather than showing zero. Not yet checked. (2026-11-28)
+- TPVG (TriplePoint Venture Growth BDC Corp.) — **gap**: Business development company: its annual reports tag total investment income (GrossInvestmentIncomeOperating), which the import doesn't read as revenue. Not yet checked across other BDCs. (2026-11-28)
+- VIDA (VIDA Global Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- VWAV (VisionWave Holdings, Inc.) — **gap**: The 10-K facts on file are the listing shell's (no revenue, the year's result from trust interest); the merged company has filed quarterly reports only. Not yet checked filing by filing. (2026-11-28)
+- VYLR (Vylor Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- WCCB (West Coast Community Bancorp) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- XE (X-Energy, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- XNDU (Xanadu Quantum Technologies Ltd) — **gap**: First annual report filed in 2026, but the SEC figures give no full year of revenue and net income for it. Not yet checked. (2026-11-28)
+- XTND (Xtend AI Robotics, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
+- YSS (York Space Systems Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
 
 ### EdgarTools · Revenue differs from the annual report (385)
 
@@ -1031,7 +1130,7 @@ What a person decided about each finding, and why.
 - NWGL (CL Workshop Group Ltd) FY 2024: ours 21.5M, 20-F 16.3M — **real**: Total revenue; EdgarTools read the at-a-point-in-time sub-line. (2026-11-25)
 - NCRA (Nocera, Inc.) FY 2025: ours 11.0M, 10-K 13.6M — **gap**: Small company; 2024 is on contract revenue ($17.0M), the latest report says $12.1M. Not yet checked. (2026-11-25)
 
-### EdgarTools · Net income differs from the annual report (104)
+### EdgarTools · Net income differs from the annual report (106)
 
 - IBKR (Interactive Brokers Group, Inc.) FY 2025: ours 984.0M, 10-K 4.36bn — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
 - IBKR (Interactive Brokers Group, Inc.) FY 2024: ours 755.0M, 10-K 3.41bn — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
@@ -1044,6 +1143,7 @@ What a person decided about each finding, and why.
 - SPG (Simon Property Group Inc.) FY 2025: ours 4.63bn, 10-K 5.36bn — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
 - THC (Tenet Healthcare Corp) FY 2023: ours 611.0M, 10-K 1.31bn — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
 - SRE (Sempra) FY 2024: ours 2.86bn, 10-K 3.50bn — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- SDEV (Stablecoin Development Corp) FY 2025: ours -630.8M, 10-K -22.1M — **source**: Its 10-K/A of 29 April 2026 restated 2025 net loss from $22.1M to $630.8M; ours follows the amendment, EdgarTools the original 10-K. The restatement itself not yet checked line by line. (2026-11-28)
 - GEF (Greif, Inc) FY 2024: ours 268.8M, 10-K 840.0M — **real**: EdgarTools put the figures under the wrong years; each of our years equals the filed figure for that year. (2026-11-28)
 - SRE (Sempra) FY 2023: ours 3.08bn, 10-K 3.62bn — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
 - QSR (Restaurant Brands International Inc.) FY 2023: ours 1.19bn, 10-K 1.72bn — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
@@ -1106,6 +1206,7 @@ What a person decided about each finding, and why.
 - TWFG (TWFG, Inc.) FY 2025: ours 8.0M, 10-K 41.2M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
 - CLPR (Clipper Realty Inc.) FY 2025: ours -19.9M, 10-K -52.3M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
 - VRTS (Virtus Investment Partners, Inc.) FY 2024: ours 121.7M, 10-K 152.5M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+- ENHA (Enhanced Group Inc.) FY 2025: ours -26.7M, 10-K 2.6M — **source**: EdgarTools read the 10-K of the listing shell (2025 profit $2.6M from trust interest); ours is the combined company's 2025 from its S-1. Not yet checked line by line. (2026-11-28)
 - WETO (Wetour Robotics Ltd) FY 2026: ours -4.6M, 20-F -31.1M — **real**: EdgarTools compared the yuan column; the filer tags yuan and dollars and we show dollars, equal to its USD figures. (2026-11-28)
 - KRC (Kilroy Realty Corp) FY 2023: ours 212.2M, 10-K 238.3M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
 - TXNM (Txnm Energy Inc) FY 2023: ours 88.3M, 10-K 106.9M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
