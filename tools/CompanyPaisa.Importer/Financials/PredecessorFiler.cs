@@ -28,6 +28,16 @@ internal static class PredecessorFiler
         var from = newestYear - years + 1;
         var periods = all.Where(p => p.FiscalYear >= (p.PeriodType == PeriodType.Annual ? from : from - 1))
             .OrderBy(p => p.PeriodType).ThenBy(p => p.SortKey).ToList();
+        // A year whose quarters come partly from each filer and don't add up to it mixes two bases: the new Enviri restated
+        // 2025's second and third quarters without the businesses it sold, while the year and its fourth quarter are the old
+        // filer's. As for any restated year, the year stays and those quarters go.
+        foreach (var year in periods.Where(p => p.PeriodType == PeriodType.Annual).ToList())
+        {
+            var quarters = periods.Where(p => p.PeriodType == PeriodType.Quarterly && p.FiscalYear == year.FiscalYear).ToList();
+            if (quarters.Count != 4 || quarters.All(added.Contains) || !quarters.Any(added.Contains)) continue;
+            if (Math.Abs(quarters.Sum(q => q.Revenue) - year.Revenue) <= 0.02m * Math.Abs(year.Revenue)) continue;
+            periods.RemoveAll(quarters.Contains);
+        }
         added = added.Where(periods.Contains).ToList();
         return successor with
         {

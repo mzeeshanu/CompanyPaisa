@@ -232,6 +232,9 @@ public sealed partial class XbrlFinancialsExtractor : IFinancialsExtractor
         if (consistent > 0) notes.Add($"{consistent} restated year(s) shown with a consistent set of quarters that adds up to the year.");
         if (restated > 0) notes.Add($"{restated} year(s) restated after their quarters were reported; those quarters left out.");
 
+        var preRevenue = PreRevenueYears(companyId, cik, gaap, currency, revenue, netIncome, quarters, statement, annual);
+        if (preRevenue > 0) notes.Add($"{preRevenue} year(s) with a net result and no revenue line, shown with no revenue.");
+
         var latestYear = annual.Count > 0 ? annual[^1].FiscalYear : DateTime.UtcNow.Year;
         var fromYear = latestYear - years + 1;
         var quarterly = quarters
@@ -253,6 +256,81 @@ public sealed partial class XbrlFinancialsExtractor : IFinancialsExtractor
         var yearEnd = revenue.Values.Where(f => f.Start is { } s && f.End.DayNumber - s.DayNumber > 300).Select(f => (DateOnly?)f.End).Max();
         return new FinancialsResult(periods, revenueConcept, notes) { LatestPeriodEnd = latestEnd, LatestYearEnd = yearEnd, Currency = currency };
     }
+
+    /// <summary>
+    /// Years an annual report gives a net result for but no revenue line: a company before its first sale (Oklo, Vera
+    /// Therapeutics, Nautilus), whose income statement starts at operating expenses. Shown with no revenue, as their quarters
+    /// already are, rather than left out. Only where nothing revenue-like is tagged anywhere in the year (Milestone's
+    /// collaboration revenue, a quarter's sales) and the report's own statement shows none: a revenue line we don't read
+    /// stays a gap, never a zero.
+    /// </summary>
+    private static int PreRevenueYears(string companyId, long cik, JsonElement gaap, string currency, Dictionary<string, Fact> revenue,
+        Dictionary<string, Fact> netIncome, Dictionary<(int Y, int Q), (decimal Rev, decimal Ni, string Acc)> quarters,
+        StatementReading? statement, List<FinancialPeriod> annual)
+    {
+        var added = 0;
+        List<(DateOnly? Start, DateOnly End)>? revenueLike = null;
+        foreach (var (frame, ni) in netIncome.Where(kv => AnnualFrame().IsMatch(kv.Key) && !revenue.ContainsKey(kv.Key)).OrderBy(kv => kv.Key, StringComparer.Ordinal))
+        {
+            if (ni.Start is not { } start || ni.End.DayNumber - start.DayNumber is < 350 or > 380) continue;
+            var year = FiscalYearLabel(ni.End);
+            if (annual.Any(p => p.FiscalYear == year)) continue;
+            if (QuartersOfYear(ni.End).Any(q => quarters.TryGetValue(q, out var v) && v.Rev != 0)) continue;
+            if (statement?.Years.Any(y => Math.Abs(y.End.DayNumber - ni.End.DayNumber) <= 7 && y.Revenue is not (null or 0)) == true) continue;
+            // No revenue tagged is not enough: American Homes 4 Rent's recent income statements are missing from the SEC's
+            // figures altogether. The year's own lines must show there was none: an operating loss the size of the
+            // operating expenses (Oklo, Vera), or a net loss of most of them (Nautilus, which tags no operating loss).
+            var expenses = YearValue(gaap, "OperatingExpenses", currency, start, ni.End) ?? YearValue(gaap, "CostsAndExpenses", currency, start, ni.End);
+            if (expenses is not > 0) continue;
+            var operating = YearValue(gaap, "OperatingIncomeLoss", currency, start, ni.End);
+            var noSales = operating is { } op ? Math.Abs(op + expenses.Value) <= 0.005m * expenses.Value : ni.Value <= -0.8m * expenses.Value;
+            if (!noSales) continue;
+            revenueLike ??= RevenueLikePeriods(gaap, currency);
+            if (revenueLike.Any(p => p.End.DayNumber > start.DayNumber && p.End.DayNumber <= ni.End.DayNumber + 7
+                                     && (p.Start ?? p.End).DayNumber >= start.DayNumber - 7)) continue;
+            annual.Add(new FinancialPeriod
+            {
+                CompanyId = companyId,
+                PeriodType = PeriodType.Annual,
+                FiscalYear = year,
+                Revenue = 0,
+                NetIncome = ni.Value,
+                SourceFiling = FilingUrl(cik, ni.Accession)
+            });
+            added++;
+        }
+        if (added > 0) annual.Sort((a, b) => a.FiscalYear.CompareTo(b.FiscalYear));
+        return added;
+    }
+
+    /// <summary>A concept's value for the period from <paramref name="start"/> to <paramref name="end"/> (within a week), newest filing first.</summary>
+    private static decimal? YearValue(JsonElement gaap, string concept, string currency, DateOnly start, DateOnly end) =>
+        Facts(gaap, concept, currency).Where(f => f.Start is { } s && Math.Abs(s.DayNumber - start.DayNumber) <= 7 && Math.Abs(f.End.DayNumber - end.DayNumber) <= 7)
+            .OrderByDescending(f => f.Filed, StringComparer.Ordinal).Select(f => (decimal?)f.Value).FirstOrDefault();
+
+    /// <summary>Periods with a non-zero fact whose concept names revenue or sales (not deferred, receivable, pro forma or costs).</summary>
+    private static List<(DateOnly? Start, DateOnly End)> RevenueLikePeriods(JsonElement gaap, string currency)
+    {
+        var list = new List<(DateOnly?, DateOnly)>();
+        foreach (var concept in gaap.EnumerateObject())
+        {
+            if (!RevenueLikeConcept().IsMatch(concept.Name) || NotRevenueConcept().IsMatch(concept.Name)) continue;
+            if (!concept.Value.TryGetProperty("units", out var units) || !units.TryGetProperty(currency, out var facts)) continue;
+            foreach (var f in facts.EnumerateArray())
+            {
+                if (!f.TryGetProperty("val", out var v) || v.ValueKind != JsonValueKind.Number || v.GetDecimal() == 0) continue;
+                if (!f.TryGetProperty("end", out var e) || !DateOnly.TryParse(e.GetString(), CultureInfo.InvariantCulture, out var end)) continue;
+                DateOnly? start = f.TryGetProperty("start", out var s) && DateOnly.TryParse(s.GetString(), CultureInfo.InvariantCulture, out var sd) ? sd : null;
+                if (start is null) continue;   // a balance, not a period's revenue
+                list.Add((start, end));
+            }
+        }
+        return list;
+    }
+
+    [GeneratedRegex("Revenue|Sales")] private static partial Regex RevenueLikeConcept();
+    [GeneratedRegex("ProForma|Deferred|Receivable|Cost|Proceeds|Gain|Loss|Unearned|Remaining|Percent|Tax|Expense|Escrow|Unbilled|Contract(Asset|Liabilit)|Allowance|Discount|Reserve|Return|Share|Stock|Securities|Investments|Property|Assets|Equity|Growth|Rate")]
+    private static partial Regex NotRevenueConcept();
 
     /// <summary>Retail-style years ending in January/February belong to the previous fiscal year (see <see cref="FinancialPeriod.FiscalYearOf"/>).</summary>
     internal static int FiscalYearLabel(DateOnly end) => FinancialPeriod.FiscalYearOf(end);
@@ -614,11 +692,27 @@ public sealed partial class XbrlFinancialsExtractor : IFinancialsExtractor
     private static string ReportingCurrency(JsonElement gaap, IEnumerable<string> concepts)
     {
         var counts = new Dictionary<string, int>();
+        var newest = new Dictionary<string, string>();
         foreach (var concept in concepts)
             if (gaap.TryGetProperty(concept, out var c) && c.TryGetProperty("units", out var units))
                 foreach (var unit in units.EnumerateObject().Where(u => u.Name.Length == 3 && u.Name.All(char.IsUpper)))
+                {
                     counts[unit.Name] = counts.GetValueOrDefault(unit.Name) + unit.Value.GetArrayLength();
-        return counts.ContainsKey("USD") || counts.Count == 0 ? "USD" : counts.MaxBy(kv => kv.Value).Key;
+                    foreach (var f in unit.Value.EnumerateArray())
+                        if (f.TryGetProperty("end", out var e) && e.GetString() is { } end && string.CompareOrdinal(end, newest.GetValueOrDefault(unit.Name)) > 0)
+                            newest[unit.Name] = end;
+                }
+        if (counts.Count == 0) return "USD";
+        var top = counts.MaxBy(kv => kv.Value).Key;
+        if (!counts.TryGetValue("USD", out var usd)) return top;
+        // A few stray dollar facts in an old report don't make a company a dollar reporter: Draganfly reports in Canadian
+        // dollars, but one 6-K of August 2024 tagged its half year in US dollars, which left only those quarters on the site.
+        // Dollars tagged beside the home currency in every report (Chinese filers' convenience columns) still win.
+        var stale = top != "USD" && usd * 4 < counts[top] &&
+                    DateOnly.TryParse(newest.GetValueOrDefault("USD"), CultureInfo.InvariantCulture, out var usdEnd) &&
+                    DateOnly.TryParse(newest.GetValueOrDefault(top), CultureInfo.InvariantCulture, out var topEnd) &&
+                    topEnd.DayNumber - usdEnd.DayNumber > 365;
+        return stale ? top : "USD";
     }
 
     /// <summary>

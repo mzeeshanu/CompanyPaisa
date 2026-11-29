@@ -1,14 +1,14 @@
-# EdgarTools cross-check — 2026-11-28 08:43 UTC
+# EdgarTools cross-check — 2026-11-29 00:41 UTC
 
 What the SEC import published (docs/edgartools-plan.md): revenue and net income against the headline lines of each company's latest annual report (10-K, 20-F or 40-F), read by [EdgarTools](https://github.com/dgunning/edgartools) (`tools/edgar/extract.py`). The import uses a report's top line only where it passes the checks; the rest are listed here. A report covers its latest three years.
 
 - Companies read: **3,986** (ok 3,881, no report 82, no figures 23)
-- Years in a report but not in our data: **205**
+- Years in a report but not in our data: **109**
 
 | Measure | Compared | Within 1% | 1–10% | Over 10% |
 |---|---|---|---|---|
-| Revenue | 9,439 | 9,024 | 25 | 390 |
-| Net income | 9,971 | 9,709 | 132 | 130 |
+| Revenue | 9,442 | 9,027 | 25 | 390 |
+| Net income | 10,065 | 9,797 | 134 | 134 |
 
 ## Revenue: more than 10% apart (390)
 
@@ -405,7 +405,7 @@ What the SEC import published (docs/edgartools-plan.md): revenue and net income 
 | ABVC (Abvc Biopharma, Inc.) | 2025 | 296,000 | 31,779 (10-K) | 831% | USD |
 | NRXP (NRX Pharmaceuticals, Inc.) | 2025 | 1.4M | 1.2M (10-K) | 18% | USD |
 
-## Net income: more than 10% apart (130)
+## Net income: more than 10% apart (134)
 
 | Company | FY | Ours | Annual report | Gap | Currency |
 |---|---|---|---|---|---|
@@ -420,6 +420,7 @@ What the SEC import published (docs/edgartools-plan.md): revenue and net income 
 | SPG (Simon Property Group Inc.) | 2025 | 4.63bn | 5.36bn (10-K) | 14% | USD |
 | THC (Tenet Healthcare Corp) | 2023 | 611.0M | 1.31bn (10-K) | 53% | USD |
 | SRE (Sempra) | 2024 | 2.86bn | 3.50bn (10-K) | 18% | USD |
+| SDEV (Stablecoin Development Corp) | 2025 | -630.8M | -22.1M (10-K) | 2749% | USD |
 | GEF (Greif, Inc) | 2024 | 268.8M | 840.0M (10-K) | 68% | USD |
 | SRE (Sempra) | 2023 | 3.08bn | 3.62bn (10-K) | 15% | USD |
 | QSR (Restaurant Brands International Inc.) | 2023 | 1.19bn | 1.72bn (10-K) | 31% | USD |
@@ -482,6 +483,7 @@ What the SEC import published (docs/edgartools-plan.md): revenue and net income 
 | TWFG (TWFG, Inc.) | 2025 | 8.0M | 41.2M (10-K) | 81% | USD |
 | CLPR (Clipper Realty Inc.) | 2025 | -19.9M | -52.3M (10-K) | 62% | USD |
 | VRTS (Virtus Investment Partners, Inc.) | 2024 | 121.7M | 152.5M (10-K) | 20% | USD |
+| ENHA (Enhanced Group Inc.) | 2025 | -26.7M | 2.6M (10-K) | 1138% | USD |
 | WETO (Wetour Robotics Ltd) | 2026 | -4.6M | -31.1M (20-F) | 85% | USD |
 | KRC (Kilroy Realty Corp) | 2023 | 212.2M | 238.3M (10-K) | 11% | USD |
 | TXNM (Txnm Energy Inc) | 2023 | 88.3M | 106.9M (10-K) | 17% | USD |
@@ -507,6 +509,7 @@ What the SEC import published (docs/edgartools-plan.md): revenue and net income 
 | SMA (SmartStop Self Storage REIT, Inc.) | 2025 | -8.8M | -1.7M (10-K) | 404% | USD |
 | RR (Richtech Robotics Inc.) | 2024 | -1.4M | -8.1M (10-K) | 83% | USD |
 | GPUS (Hyperscale Data, Inc.) | 2024 | -56.2M | -62.5M (10-K) | 10% | USD |
+| ENHA (Enhanced Group Inc.) | 2024 | -4.7M | -75,562 (10-K) | 6119% | USD |
 | CLPR (Clipper Realty Inc.) | 2024 | -2.5M | -6.6M (10-K) | 62% | USD |
 | SMC (Summit Midstream Corp) | 2025 | -5.9M | -1.9M (10-K) | 212% | USD |
 | FBYD (Falcon's Beyond Global, Inc.) | 2025 | 2.8M | 6.3M (10-K) | 55% | USD |
@@ -517,6 +520,7 @@ What the SEC import published (docs/edgartools-plan.md): revenue and net income 
 | KIQSF (Kelso Technologies Inc) | 2024 | -4.6M | -1.7M (20-F) | 180% | USD |
 | GEG (Great Elm Group, Inc.) | 2025 | 12.9M | 15.6M (10-K) | 17% | USD |
 | EONR (EON Resources Inc.) | 2025 | -7.5M | -10.1M (10-K) | 26% | USD |
+| QETA (Quetta Acquisition Corp) | 2024 | -56,011 | 2.1M (10-K) | 103% | USD |
 | KIQSF (Kelso Technologies Inc) | 2023 | -2.1M | -118,097 (20-F) | 1680% | USD |
 | BLGO (Biolargo, Inc.) | 2024 | -2.4M | -4.3M (10-K) | 45% | USD |
 | NABL (N-able, Inc.) | 2025 | -18.8M | -17.0M (10-K) | 10% | USD |
@@ -540,144 +544,80 @@ What the SEC import published (docs/edgartools-plan.md): revenue and net income 
 | KIQSF (Kelso Technologies Inc) | 2025 | 447,397 | 547,157 (20-F) | 18% | USD |
 | TRT (Trio-Tech International) | 2025 | -41,000 | 0 (10-K) | 100% | USD |
 
-## Years only the report has (138 companies)
+## Years only the report has (74 companies)
 
 A year missing from our data: a report newer than our last import, or a year our consistency rules dropped.
 
-- AARD (Aardvark Therapeutics, Inc.): FY 2024
-- ABEO (Abeona Therapeutics Inc.): FY 2024
 - ACB (Aurora Cannabis Inc): FY 2026
-- ACOG (Alpha Cognition Inc.): FY 2024
-- ADVB (Advanced Biomed Inc.): FY 2025
 - AEMD (Aethlon Medical Inc): FY 2025, 2026
 - AIB (AIB Data Centers Inc.): FY 2025
-- AKTX (Akari Therapeutics Plc): FY 2024, 2025
-- ALMS (Alumis Inc.): FY 2024
-- AMOD (Alpha Modus Holdings, Inc.): FY 2024
-- ANIX (Anixa Biosciences Inc): FY 2025
 - APLM (Apollomics Inc.): FY 2025
-- APUS (Apimeds Pharmaceuticals US, Inc.): FY 2024, 2025
-- AQB (Aquabounty Technologies Inc): FY 2024, 2025
-- AQMS (Aqua Metals, Inc.): FY 2025
-- ARAI (Arrive AI Inc.): FY 2024
-- ASBP (Aspire-Lakewood Holdings, Inc.): FY 2024
+- AQB (Aquabounty Technologies Inc): FY 2024
 - ASUR (Asure Software Inc): FY 2024, 2025
 - ATHE (Alterity Therapeutics Ltd): FY 2026
-- ATNM (Actinium Pharmaceuticals, Inc.): FY 2024
-- AVBP (ArriVent BioPharma, Inc.): FY 2024, 2025
-- BESS (Bimergen Energy Corp): FY 2024, 2025
-- BFRG (BullFrog AI Holdings, Inc.): FY 2024
-- BNTC (Benitec Biopharma Inc.): FY 2025, 2026
+- BESS (Bimergen Energy Corp): FY 2024
 - BXBL (BOXABL Inc.): FY 2025
 - BXMT (Blackstone Mortgage Trust, Inc.): FY 2024, 2025
 - CHGA (Change Agents Corporation.): FY 2025
 - CMS-PB (Consumers Energy Co): FY 2023, 2024, 2025
-- CNTN (Canton Strategic Holdings, Inc.): FY 2024, 2025
-- COCP (Cocrystal Pharma, Inc.): FY 2024, 2025
 - COOT (Australian Oilseeds Holdings Ltd): FY 2026
 - CTGO (Contango Silver & Gold Inc.): FY 2024, 2025
-- CTNM (Contineum Therapeutics, Inc.): FY 2025
-- CTOR (Citius Oncology, Inc.): FY 2024, 2025
-- CTXR (Citius Pharmaceuticals, Inc.): FY 2024, 2025
-- CYPH (Cypherpunk Technologies Inc.): FY 2024, 2025
-- DCOY (Decoy Therapeutics Inc.): FY 2024, 2025
-- DFNS (T3 Defense Inc.): FY 2025
-- DPRO (Draganfly Inc.): FY 2024, 2025
-- DRMA (Dermata Therapeutics, Inc.): FY 2024, 2025
-- DWTX (Dogwood Therapeutics, Inc.): FY 2024, 2025
 - EAI (Entergy Arkansas, LLC): FY 2023, 2024, 2025
 - ELAB (PMGC Holdings Inc.): FY 2024
 - EMAT (Evolution Metals & Technologies Corp.): FY 2024, 2025
-- ENHA (Enhanced Group Inc.): FY 2024, 2025
-- EQ (Equillium, Inc.): FY 2025
-- ERNA (Ernexa Therapeutics Inc.): FY 2025
 - ESOA (Energy Services of America CORP): FY 2024, 2025
 - FABC (Fabric.AI, Inc.): FY 2025
 - FAC (Factorial Energy Inc.): FY 2025
-- FFR (FF EAI Robotics Ecosystem Inc.): FY 2024, 2025
-- FRMM (FORUM MARKETS Inc): FY 2024
 - FRNM (Freenome, Inc.): FY 2025
 - GERN (Geron Corp): FY 2024, 2025
 - GGROU (Golden Growers Cooperative): FY 2024, 2025
-- GNPX (Genprex, Inc.): FY 2025
 - GP (GREENPOWER MOTOR Co INC.): FY 2025, 2026
-- GRDX (GridAI Technologies Corp.): FY 2024
-- IBO (Impact Biomedical Inc.): FY 2024
-- IKT (Inhibikase Therapeutics, Inc.): FY 2025
 - IMMP (IMMUTEP Ltd): FY 2026
-- IMSR (Terrestrial Energy Inc. /DE/): FY 2025
 - INKT (MiNK Therapeutics, Inc.): FY 2024, 2025
-- JSPR (Jasper Therapeutics, Inc.): FY 2024, 2025
+- JSPR (Jasper Therapeutics, Inc.): FY 2024
 - KFFB (Kentucky First Federal Bancorp): FY 2026
-- LITS (Lite Strategy, Inc.): FY 2026
 - LSPD (Lightspeed Commerce Inc.): FY 2026
-- MAIA (MAIA Biotechnology, Inc.): FY 2025
 - MAYS (Mays J W Inc): FY 2026
-- MAZE (Maze Therapeutics, Inc.): FY 2025
 - MBOT (Microbot Medical Inc.): FY 2024, 2025
 - MGYR (Magyar Bancorp, Inc.): FY 2024, 2025
 - MIST (Milestone Pharmaceuticals Inc.): FY 2024, 2025
-- MNOV (Medicinova Inc): FY 2024
 - MRLN (Merlin, Inc.): FY 2025
 - MTRI (Mentari Therapeutics, Inc.): FY 2026
-- NAUT (Nautilus Biotechnology, Inc.): FY 2024, 2025
-- NERV (Minerva Neurosciences, Inc.): FY 2025
 - NFGC (New Found Gold Corp.): FY 2024
-- NG (Novagold Resources Inc): FY 2023
-- NMAD (Nomad Power Solutions, Inc.): FY 2024, 2025
-- NNE (Nano Nuclear Energy Inc.): FY 2024, 2025
-- NORD (Nordicus Partners Corp): FY 2026
+- NMAD (Nomad Power Solutions, Inc.): FY 2025
 - NRP (Natural Resource Partners LP): FY 2025
 - NSARO (Nstar Electric Co): FY 2023, 2024, 2025
 - NWGL (CL Workshop Group Ltd): FY 2025
 - NXTS (Nexentis Technologies Inc.): FY 2025
-- OKLO (Oklo Inc.): FY 2024, 2025
-- OKUR (OnKure Therapeutics, Inc.): FY 2025
-- OMER (Omeros Corp): FY 2023, 2024, 2025
-- ORKA (Oruka Therapeutics, Inc.): FY 2025
+- OKLO (Oklo Inc.): FY 2024
+- OMER (Omeros Corp): FY 2023
 - ORMP (Oramed Pharmaceuticals Inc.): FY 2024
 - OTLK (Outlook Therapeutics, Inc.): FY 2024
 - PAL (Proficient Auto Logistics, Inc): FY 2023, 2024, 2025
 - PCG-PA (PACIFIC GAS & ELECTRIC Co): FY 2023, 2024, 2025
 - PEW (GrabAGun Digital Holdings Inc.): FY 2023
 - PFSA (Profusa, Inc.): FY 2025
-- PTPI (Petros Pharmaceuticals, Inc.): FY 2025
-- PULM (Pulmatrix, Inc.): FY 2025
-- PVLA (Palvella Therapeutics, Inc.): FY 2024, 2025
-- QETA (Quetta Acquisition Corp): FY 2024
+- PVLA (Palvella Therapeutics, Inc.): FY 2024
 - RADX (Radiopharm Theranostics Ltd): FY 2026
 - RAIN (Rain Enhancement Technologies Holdco, Inc.): FY 2024, 2025
-- RAPP (Rapport Therapeutics, Inc.): FY 2024, 2025
-- RKTO (Rocket One Inc.): FY 2024, 2025
-- RMSG (Real Messenger Corp): FY 2024, 2025
+- RKTO (Rocket One Inc.): FY 2024
 - RPT (Rithm Property Trust Inc.): FY 2025
 - RWT (Redwood Trust Inc): FY 2024, 2025
 - SACH (Sachem Capital Corp.): FY 2025
-- SDEV (Stablecoin Development Corp): FY 2025
 - SKT (Tanger Inc.): FY 2023, 2024, 2025
-- SKYA (SkyAI, Inc.): FY 2024
 - SKYQ (Sky Quarry Inc.): FY 2024, 2025
-- SMMT (Summit Therapeutics Inc.): FY 2025
-- SNGX (Soligenix, Inc.): FY 2025
 - SONM (DNA X, Inc.): FY 2025
 - SR (Spire Inc): FY 2026
-- SRRK (Scholar Rock Holding Corp): FY 2024
 - STCB (Starco Brands, Inc.): FY 2024, 2025
 - STEX (Streamex Corp.): FY 2025
-- STI (Solidion Technology Inc.): FY 2024
 - TIC (TIC Solutions, Inc.): FY 2023
 - TMC (TMC the metals Co Inc.): FY 2024, 2025
 - TMS (Teamshares Inc): FY 2025
-- TNYA (Tenaya Therapeutics, Inc.): FY 2024, 2025
-- TOVX (Theriva Biologics, Inc.): FY 2024, 2025
 - TVRD (Tvardi Therapeutics, Inc.): FY 2025
 - UBCP (United Bancorp Inc /Oh/): FY 2024, 2025
 - VBIO (Valion Bio, Inc.): FY 2025
-- VERA (Vera Therapeutics, Inc.): FY 2023, 2024, 2025
 - VERU (Veru Inc.): FY 2025
-- VHUB (VenHub Global, Inc.): FY 2024
 - VRMK (Erp Operating Ltd Partnership): FY 2023, 2024, 2025
-- VSTM (Verastem, Inc.): FY 2023
 - VWAV (VisionWave Holdings, Inc.): FY 2025
 - WETO (Wetour Robotics Ltd): FY 2024
 - XTLB (Xtl Biopharmaceuticals Ltd): FY 2023, 2025
