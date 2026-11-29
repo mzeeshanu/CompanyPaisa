@@ -1,0 +1,102 @@
+company_id,scheme,code,industry,name,reason,reviewed_on
+1AST.VI,ICB,5020,Industrials,Industrial Goods and Services,Its exchange publishes no category the import reads; ICB from the company's business (electrical components (winding wire)).,2026-11-28
+ACAG.VI,ICB,1010,Technology,Technology,Its exchange publishes no category the import reads; ICB from the company's business (payment cards and digital technology); Wiener Börse's own sector: Technology.,2026-11-28
+ADKO.VI,ICB,3010,Financials,Banks,Its exchange publishes no category the import reads; ICB from the company's business (bank).,2026-11-28
+AGR.VI,ICB,4510,Consumer Staples,"Food, Beverage and Tobacco","Its exchange publishes no category the import reads; ICB from the company's business (sugar, starch and fruit processing); Wiener Börse's own sector: Consumer Products.",2026-11-28
+AIR.NZ,ICB,40501010,Consumer Discretionary,Airlines,Its exchange publishes no category the import reads; ICB from the company's business (airline).,2026-11-28
+ALB.MC,ICB,3020,Financials,Financial Services,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (investment holding).,2026-11-28
+AMAG.VI,ICB,5510,Basic Materials,Basic Resources,Its exchange publishes no category the import reads; ICB from the company's business (aluminium producer); Wiener Börse's own sector: Basic Industries.,2026-11-28
+ANDR.VI,ICB,5020,Industrials,Industrial Goods and Services,Its exchange publishes no category the import reads; ICB from the company's business (plant and machinery maker); Wiener Börse's own sector: Industrial Goods & Services.,2026-11-28
+ATS.VI,ICB,101020,Technology,Technology Hardware and Equipment,Its exchange publishes no category the import reads; ICB from the company's business (printed circuit boards); Wiener Börse's own sector: Technology.,2026-11-28
+AWE.L,ICB,10102010,Technology,Semiconductors,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (semiconductor connectivity IP).,2026-11-28
+AYC.MC,ICB,3510,Real Estate,Real Estate,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (property company).,2026-11-28
+BAIN.MC,ICB,4510,Consumer Staples,"Food, Beverage and Tobacco",Not on its exchange's category list this run (not yet checked why); ICB from the company's business (nuts and dried fruit).,2026-11-28
+BG.VI,ICB,3010,Financials,Banks,Its exchange publishes no category the import reads; ICB from the company's business (bank); Wiener Börse's own sector: Financials.,2026-11-28
+BISI.L,ICB,6010,Energy,Energy,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (coal mining).,2026-11-28
+BKUS.VI,ICB,3010,Financials,Banks,Its exchange publishes no category the import reads; ICB from the company's business (bank).,2026-11-28
+BLT.NZ,ICB,2010,Health Care,Health Care,Its exchange publishes no category the import reads; ICB from the company's business (probiotics).,2026-11-28
+BMAG.VI,ICB,4010,Consumer Discretionary,Automobiles and Parts,Its exchange publishes no category the import reads; ICB from the company's business (motorcycles); Wiener Börse's own sector: Consumer Products.,2026-11-28
+CAI.VI,ICB,3510,Real Estate,Real Estate,Its exchange publishes no category the import reads; ICB from the company's business (property company); Wiener Börse's own sector: Real Estate.,2026-11-28
+CLEN.VI,ICB,6010,Energy,Energy,Its exchange publishes no category the import reads; ICB from the company's business (solar and renewable energy projects).,2026-11-28
+CPI.VI,ICB,3510,Real Estate,Real Estate,Its exchange publishes no category the import reads; ICB from the company's business (property company); Wiener Börse's own sector: Real Estate.,2026-11-28
+DOC.VI,ICB,4050,Consumer Discretionary,Travel and Leisure,"Its exchange publishes no category the import reads; ICB from the company's business (airline and event catering, restaurants); Wiener Börse's own sector: Consumer Products.",2026-11-28
+EBS.VI,ICB,3010,Financials,Banks,Its exchange publishes no category the import reads; ICB from the company's business (bank); Wiener Börse's own sector: Financials.,2026-11-28
+ECR.MC,ICB,5520,Basic Materials,Chemicals,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (chemicals).,2026-11-28
+ETS.VI,ICB,1510,Telecommunications,Telecommunications,Its exchange publishes no category the import reads; ICB from the company's business (telecom towers); Wiener Börse's own sector: Telecommunications.,2026-11-28
+EVN.VI,ICB,6510,Utilities,Utilities,Its exchange publishes no category the import reads; ICB from the company's business (energy and water utility); Wiener Börse's own sector: Utilities.,2026-11-28
+FAA.VI,ICB,1010,Technology,Technology,Its exchange publishes no category the import reads; ICB from the company's business (software).,2026-11-28
+FACC.VI,ICB,5020,Industrials,Industrial Goods and Services,Its exchange publishes no category the import reads; ICB from the company's business (aircraft components); Wiener Börse's own sector: Industrial Goods & Services.,2026-11-28
+FKA.VI,ICB,5020,Industrials,Industrial Goods and Services,"Its exchange publishes no category the import reads; ICB from the company's business (industrial holding (sanitary wholesale, components)).",2026-11-28
+FLU.VI,ICB,502060,Industrials,Industrial Transportation,Its exchange publishes no category the import reads; ICB from the company's business (Vienna airport operator); Wiener Börse's own sector: Industrial Goods & Services.,2026-11-28
+FPH.NZ,ICB,2010,Health Care,Health Care,Its exchange publishes no category the import reads; ICB from the company's business (medical devices).,2026-11-28
+FQT.VI,ICB,1010,Technology,Technology,Its exchange publishes no category the import reads; ICB from the company's business (air-traffic and safety software); Wiener Börse's own sector: Industrial Goods & Services.,2026-11-28
+GCO.MC,ICB,3030,Financials,Insurance,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (insurer).,2026-11-28
+GUD.AX,ICB,4010,Consumer Discretionary,Automobiles and Parts,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (automotive aftermarket parts).,2026-11-28
+HEAD.L,ICB,4020,Consumer Discretionary,Consumer Products and Services,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (floor coverings distribution).,2026-11-28
+INDV.L,ICB,2010,Health Care,Health Care,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (pharmaceuticals).,2026-11-28
+INFREA.ST,ICB,5010,Industrials,Construction and Materials,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (infrastructure services).,2026-11-28
+KPG.NZ,ICB,3510,Real Estate,Real Estate,Its exchange publishes no category the import reads; ICB from the company's business (property company).,2026-11-28
+KRKG.LJ,ICB,2010,Health Care,Health Care,Its exchange publishes no category the import reads; ICB from the company's business (pharmaceuticals).,2026-11-28
+KTCG.VI,ICB,5020,Industrials,Industrial Goods and Services,Its exchange publishes no category the import reads; ICB from the company's business (tolling and traffic systems); Wiener Börse's own sector: Industrial Goods & Services.,2026-11-28
+LIW.MC,ICB,4040,Consumer Discretionary,Retail,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (fashion retail).,2026-11-28
+LKPG.LJ,ICB,502060,Industrials,Industrial Transportation,Its exchange publishes no category the import reads; ICB from the company's business (Port of Koper operator).,2026-11-28
+LNZ.VI,ICB,5520,Basic Materials,Chemicals,Its exchange publishes no category the import reads; ICB from the company's business (wood-based fibres); Wiener Börse's own sector: Basic Industries.,2026-11-28
+LTH.VI,ICB,4020,Consumer Discretionary,Consumer Products and Services,Its exchange publishes no category the import reads; ICB from the company's business (textiles).,2026-11-28
+MFT.NZ,ICB,502060,Industrials,Industrial Transportation,Its exchange publishes no category the import reads; ICB from the company's business (freight and logistics).,2026-11-28
+MMK.VI,ICB,5020,Industrials,Industrial Goods and Services,Its exchange publishes no category the import reads; ICB from the company's business (cartonboard and packaging); Wiener Börse's own sector: Industrial Goods & Services.,2026-11-28
+MPD.MC,ICB,5510,Basic Materials,Basic Resources,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (fluorspar mining).,2026-11-28
+MT.LU,ICB,5510,Basic Materials,Basic Resources,Its exchange publishes no category the import reads; ICB from the company's business (steel).,2026-11-28
+NCCA.ST,ICB,5010,Industrials,Construction and Materials,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (construction).,2026-11-28
+NLBR.LJ,ICB,3010,Financials,Banks,Its exchange publishes no category the import reads; ICB from the company's business (bank).,2026-11-28
+NSX.AX,ICB,3020,Financials,Financial Services,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (stock exchange operator).,2026-11-28
+NZK.NZ,ICB,4510,Consumer Staples,"Food, Beverage and Tobacco",Its exchange publishes no category the import reads; ICB from the company's business (salmon farming).,2026-11-28
+OBS.VI,ICB,3010,Financials,Banks,Its exchange publishes no category the import reads; ICB from the company's business (bank).,2026-11-28
+OMV.VI,ICB,6010,Energy,Energy,"Its exchange publishes no category the import reads; ICB from the company's business (oil, gas and chemicals); Wiener Börse's own sector: Basic Industries.",2026-11-28
+ORCL.LU,ICB,3510,Real Estate,Real Estate,Its exchange publishes no category the import reads; ICB from the company's business (property company).,2026-11-28
+PAL.VI,ICB,5020,Industrials,Industrial Goods and Services,Its exchange publishes no category the import reads; ICB from the company's business (cranes and lifting equipment); Wiener Börse's own sector: Industrial Goods & Services.,2026-11-28
+PEB.NZ,ICB,2010,Health Care,Health Care,Its exchange publishes no category the import reads; ICB from the company's business (cancer diagnostics).,2026-11-28
+PETG.LJ,ICB,6010,Energy,Energy,Its exchange publishes no category the import reads; ICB from the company's business (fuel and energy retail).,2026-11-28
+PHLL.L,ICB,3020,Financials,Financial Services,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (private-equity stakes).,2026-11-28
+PNW.AX,ICB,4030,Consumer Discretionary,Media,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (radio and digital media).,2026-11-28
+PODP.L,ICB,5020,Industrials,Industrial Goods and Services,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (electric-vehicle chargers).,2026-11-28
+POS.VI,ICB,5010,Industrials,Construction and Materials,Its exchange publishes no category the import reads; ICB from the company's business (construction); Wiener Börse's own sector: Basic Industries.,2026-11-28
+POST.VI,ICB,502060,Industrials,Industrial Transportation,Its exchange publishes no category the import reads; ICB from the company's business (postal and parcel delivery).,2026-11-28
+PYT.VI,ICB,4010,Consumer Discretionary,Automobiles and Parts,Its exchange publishes no category the import reads; ICB from the company's business (automotive parts); Wiener Börse's own sector: Consumer Products.,2026-11-28
+QUB.AX,ICB,502060,Industrials,Industrial Transportation,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (ports and logistics).,2026-11-28
+RAT.VI,ICB,5010,Industrials,Construction and Materials,Its exchange publishes no category the import reads; ICB from the company's business (refractory products).,2026-11-28
+ROE1L.VS,ICB,3010,Financials,Banks,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (bank).,2026-11-28
+ROS.VI,ICB,5020,Industrials,Industrial Goods and Services,Its exchange publishes no category the import reads; ICB from the company's business (fire-fighting vehicles and equipment); Wiener Börse's own sector: Industrial Goods & Services.,2026-11-28
+RYM.NZ,ICB,2010,Health Care,Health Care,Its exchange publishes no category the import reads; ICB from the company's business (retirement villages and aged care).,2026-11-28
+SALR.LJ,ICB,2010,Health Care,Health Care,Its exchange publishes no category the import reads; ICB from the company's business (pharmaceutical wholesale).,2026-11-28
+SANT.VI,ICB,1010,Technology,Technology,Its exchange publishes no category the import reads; ICB from the company's business (IoT and embedded computing (Kontron)).,2026-11-28
+SBO.VI,ICB,6010,Energy,Energy,Its exchange publishes no category the import reads; ICB from the company's business (oilfield equipment); Wiener Börse's own sector: Basic Industries.,2026-11-28
+SEM.VI,ICB,5020,Industrials,Industrial Goods and Services,Its exchange publishes no category the import reads; ICB from the company's business (industrial rubber products); Wiener Börse's own sector: Industrial Goods & Services.,2026-11-28
+SKDR.LJ,ICB,3020,Financials,Financial Services,Its exchange publishes no category the import reads; ICB from the company's business (financial holding).,2026-11-28
+SMAR.BR,ICB,4040,Consumer Discretionary,Retail,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (online photo products).,2026-11-28
+SML.NZ,ICB,4510,Consumer Staples,"Food, Beverage and Tobacco",Its exchange publishes no category the import reads; ICB from the company's business (dairy).,2026-11-28
+STR.VI,ICB,5010,Industrials,Construction and Materials,Its exchange publishes no category the import reads; ICB from the company's business (construction); Wiener Börse's own sector: Basic Industries.,2026-11-28
+SUM.NZ,ICB,2010,Health Care,Health Care,Its exchange publishes no category the import reads; ICB from the company's business (retirement villages and aged care).,2026-11-28
+SVW.AX,ICB,5020,Industrials,Industrial Goods and Services,"Not on its exchange's category list this run (not yet checked why); ICB from the company's business (industrial services and equipment (WesTrac, Coates)).",2026-11-28
+SWUT.VI,ICB,5010,Industrials,Construction and Materials,Its exchange publishes no category the import reads; ICB from the company's business (concrete products and environmental engineering).,2026-11-28
+TCRG.LJ,ICB,4050,Consumer Discretionary,Travel and Leisure,Its exchange publishes no category the import reads; ICB from the company's business (spa resorts).,2026-11-28
+TKA.VI,ICB,1510,Telecommunications,Telecommunications,Its exchange publishes no category the import reads; ICB from the company's business (telecoms operator); Wiener Börse's own sector: Telecommunications.,2026-11-28
+TRG.MC,ICB,5510,Basic Materials,Basic Resources,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (steel tubes).,2026-11-28
+UBS.VI,ICB,3510,Real Estate,Real Estate,Its exchange publishes no category the import reads; ICB from the company's business (property developer); Wiener Börse's own sector: Real Estate.,2026-11-28
+UKIG.LJ,ICB,5020,Industrials,Industrial Goods and Services,Its exchange publishes no category the import reads; ICB from the company's business (forgings and hand tools).,2026-11-28
+UQA.VI,ICB,3030,Financials,Insurance,Its exchange publishes no category the import reads; ICB from the company's business (insurer); Wiener Börse's own sector: Financials.,2026-11-28
+URB.P.MC,ICB,5020,Industrials,Industrial Goods and Services,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (industrial vibration equipment).,2026-11-28
+VER.VI,ICB,6510,Utilities,Utilities,Its exchange publishes no category the import reads; ICB from the company's business (electricity utility); Wiener Börse's own sector: Utilities.,2026-11-28
+VGL.NZ,ICB,1010,Technology,Technology,Its exchange publishes no category the import reads; ICB from the company's business (cinema software).,2026-11-28
+VIG.VI,ICB,3030,Financials,Insurance,Its exchange publishes no category the import reads; ICB from the company's business (insurer); Wiener Börse's own sector: Financials.,2026-11-28
+VOE.VI,ICB,5510,Basic Materials,Basic Resources,Its exchange publishes no category the import reads; ICB from the company's business (steel); Wiener Börse's own sector: Basic Industries.,2026-11-28
+WCW.L,ICB,3020,Financials,Financial Services,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (stockbroking and wealth management).,2026-11-28
+WG.L,ICB,6010,Energy,Energy,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (energy engineering services).,2026-11-28
+WIE.VI,ICB,5010,Industrials,Construction and Materials,"Its exchange publishes no category the import reads; ICB from the company's business (bricks, roof tiles and pipes); Wiener Börse's own sector: Basic Industries.",2026-11-28
+WITH.HE,ICB,1010,Technology,Technology,Not on its exchange's category list this run (not yet checked why); ICB from the company's business (cyber-security software).,2026-11-28
+WOL.VI,ICB,4020,Consumer Discretionary,Consumer Products and Services,Its exchange publishes no category the import reads; ICB from the company's business (hosiery and apparel).,2026-11-28
+WPB.VI,ICB,3010,Financials,Banks,Its exchange publishes no category the import reads; ICB from the company's business (private bank).,2026-11-28
+WXF.VI,ICB,3510,Real Estate,Real Estate,Its exchange publishes no category the import reads; ICB from the company's business (property company).,2026-11-28
+ZAG.VI,ICB,5020,Industrials,Industrial Goods and Services,Its exchange publishes no category the import reads; ICB from the company's business (lighting); Wiener Börse's own sector: Industrial Goods & Services.,2026-11-28
+ZVTG.LJ,ICB,3030,Financials,Insurance,Its exchange publishes no category the import reads; ICB from the company's business (insurer).,2026-11-28
+AFCG,SIC,6798,,Real Estate Investment Trusts,No SIC code on its EDGAR record; the code its peers use (mortgage REIT (commercial real-estate lending)).,2026-11-28
+TPVG,SIC,6726,,Closed-End Management Investment Offices,No SIC code on its EDGAR record; the code its peers use (business development company lending to venture-backed companies).,2026-11-28

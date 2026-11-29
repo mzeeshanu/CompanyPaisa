@@ -44,6 +44,13 @@ public class DataValidatorTests
     }
 
     [Fact]
+    public void A_category_set_by_review_never_goes_stale()
+    {
+        var reviewed = Co("OMV") with { Classification = Co("OMV").Classification! with { CheckedOn = Today.AddDays(-400), Source = DataValidator.ReviewedCategory } };
+        Assert.Equal(0, Failures(Data([reviewed], [Hq("OMV", "UT", 40.4, -111.9)]), "Classification not checked recently"));
+    }
+
+    [Fact]
     public void Clean_data_passes_every_check()
     {
         var data = Data([Co("AAA")], [Hq("AAA", "UT", 40.4, -111.9)], [Year("AAA", 2024, 90_000_000m), Year("AAA", 2025, 100_000_000m)],
