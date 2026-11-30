@@ -129,6 +129,15 @@ runs while the file has no events, so it never doubles up. With a volume attache
 (Railway can't attach one volume to two containers at once).
 
 **Backups:** `/admin` → **Download events (CSV)** for any range, or copy the file off the volume.
+Since 2026-11-30 (CP-100) Railway also snapshots the volume: website service → **Backups**, schedules **Daily** (kept 6 days),
+**Weekly** (kept 27 days) and **Monthly** (kept 89 days), plus a first manual backup taken 2026-11-29 20:20 (Mountain time).
+Billed as volume storage ($0.15 per GB per month) for data not shared with other snapshots. Railway lists that first
+snapshot as 799 MB although the file is about 8 MB, probably the empty filesystem's own overhead on a 50 GB volume
+(not yet checked), so expect roughly $0.12 a month. **Restore:** **Backups → Restore** on a snapshot creates a new volume
+from it, mounted at `/data-volume` in place of the current one (which stays in the project, detached); review the staged
+change and **Deploy**. Not yet tried. Limits: the snapshots go when the volume is deleted, so they don't protect against
+losing the volume or the project (a copy off Railway would); Railway calls the feature still under development; it doesn't
+say whether a snapshot taken mid-write is consistent for SQLite.
 
 ## Who can use the API
 
