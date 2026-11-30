@@ -192,7 +192,8 @@ Cloudflare doesn't cache HTML until told to. Two things to set up, once:
    if present, bypass cache if not**; *Browser TTL*: **Respect origin**. Deploy.
 2. **Purge token.** **My Profile → API Tokens → Create Token → Custom token**: permission *Zone → Cache Purge → Purge*,
    zone resources *Include → Specific zone → companypaisa.com*. Copy the token. The zone ID is on the domain's
-   **Overview** page (right-hand column, *API*). Then in Railway → **Variables**:
+   **Overview** page (right-hand column, *API*). Then in Railway → **Variables** (set up 2026-11-29, token
+   *CompanyPaisa cache purge*):
 
 | Variable | Value |
 |---|---|
