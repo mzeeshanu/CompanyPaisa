@@ -101,7 +101,7 @@ then change `Analytics__ConnectionString`. Nothing in the code changes; `Analyti
 At a few visits a day, a whole Postgres service for analytics costs more than it earns. The SQLite adapter keeps the same
 tables in one file on a Railway volume, and `Analytics:ImportFrom` copies the history across on the first start.
 
-1. **Back up Postgres first.** Done 2026-11-29 the simple way: the Postgres service was kept running for a week as the backup, because it has no public address for `pg_dump`. Otherwise, on your PC: `pg_dump "<DATABASE_PUBLIC_URL>" --format=custom --file=companypaisa-analytics.dump`
+1. **Back up Postgres first.** Done 2026-11-29 the simple way: the Postgres service was kept running as the backup, because it has no public address for `pg_dump`. Zee checked `/admin` the same day and the service was deleted then (see step 5). Otherwise, on your PC: `pg_dump "<DATABASE_PUBLIC_URL>" --format=custom --file=companypaisa-analytics.dump`
    (Postgres service → Variables → `DATABASE_PUBLIC_URL`).
 2. **Add a volume:** website service → **Volumes → New Volume**, mount path `/data-volume` (1 GB is plenty; about $0.25 a month).
 3. **Variables** on the website service:
@@ -119,7 +119,9 @@ tables in one file on a Railway volume, and `Analytics:ImportFrom` copies the hi
    `unable to open database file` / permission denied, the volume is owned by root while the app runs as a normal user:
    add `RAILWAY_RUN_UID=0` to the variables and deploy again.
 5. **Clean up:** delete `Analytics__ImportFrom__Provider`, `Analytics__ImportFrom__ConnectionString` and `Analytics__ConnectionString`,
-   then delete the Postgres service (keep the dump).
+   then delete the Postgres service (keep the dump). Done 2026-11-30 (UTC). Deleting the service leaves its volume behind,
+   detached and still billed: delete `postgres-volume` too (**Volumes**, or `railway volume delete`). Railway keeps a
+   deleted volume for 48 hours before removing it for good.
 
 If the copy fails (Postgres asleep or unreachable for about a minute), the log says so, nothing is copied, and the site records
 new events without the history. To try again: fix the variables, delete `/data-volume/analytics.db` and redeploy — the copy only
