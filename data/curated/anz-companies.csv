@@ -9,7 +9,7 @@ ASX,ABB,Aussie Broadband,telecommunications,https://www.aussiebroadband.com.au/,
 ASX,ABC,Adelaide Brighton Cement,construction,https://www.adbri.com.au/,,Q4681680,,,
 ASX,ABP,Abacus Property Group,,https://www.abacusproperty.com.au,,Q106920455,,,
 ASX,ABR,AMERICAN PACIFIC BORATES LIMITED,,https://americanpacificborates.com/,,Q109626902,,,
-ASX,ABY,Adore Beauty,retail,https://www.adorebeauty.com.au/,,Q28130669,Southbank,-37.829,144.957
+ASX,ABY,Adore Beauty,e-commerce,https://www.adorebeauty.com.au/,,Q28130669,Southbank,-37.829,144.957
 ASX,ACL,Australian Clinical Labs,,https://www.clinicallabs.com.au/,,Q105256111,,,
 ASX,ADA,Adacel,software industry,https://www.adacel.com/,,Q4678335,Melbourne,-37.81417,144.96306
 ASX,ADH,Adairs,,https://www.adairs.co.nz,,Q109626904,,,
@@ -116,7 +116,7 @@ ASX,CWN,Crown Resorts Limited,gambling industry,https://www.crownresorts.com.au/
 ASX,CWY,Cleanaway,Industrials,https://www.cleanaway.com.au/,549300D5C72CV6CIBS66,Q7834757,Melbourne,-37.81417,144.96306
 ASX,CXL,Calix Limited,agriculture,http://www.calix.com.au/,,Q5021440,Pymble,-33.74833,151.14278
 ASX,CXO,CORE LITHIUM LTD,,https://www.corelithium.com.au/,529900FYS46XFGQKWI31,Q109626971,Adelaide,-34.9275,138.6
-ASX,CYB,Virgin Money UK plc,financial services,http://www.cybg.com,213800ZK9VGCYYR6O495,Q23022218,Glasgow,55.86111,-4.25
+ASX,CYB,Virgin Money UK plc,financial sector,http://www.cybg.com,213800ZK9VGCYYR6O495,Q23022218,Glasgow,55.86111,-4.25
 ASX,CYL,Catalyst Metals,Materials,,,,,,
 ASX,DBI,Dalrymple Bay Infrastructure,Industrials,,,Q109626972,,,
 ASX,DDR,Dicker Data,,https://www.dickerdata.com.au/,549300Z9AR1B5G2UQJ37,Q109625723,Sydney,-33.86778,151.21
@@ -126,7 +126,7 @@ ASX,DNL,Dyno Nobel,Materials,,,,,,
 ASX,DOW,Downer Group,Industrials,http://www.downergroup.com/,,Q5303114,Sydney,-33.86778,151.21
 ASX,DRO,Droneshield,Industrials,https://www.droneshield.com/,,Q112074473,Sydney,-33.86778,151.21
 ASX,DRR,Deterra Royalties,Materials,,,Q109625724,,,
-ASX,DTL,DATA#3 LIMITED,,https://www.data3.com/,,Q109626977,,,
+ASX,DTL,Data3,information technology,http://www.data3.com.au,,Q17002770,,,
 ASX,DUB,Dubber,,http://www.dubber.net,,Q28446217,Melbourne,-37.81417,144.96306
 ASX,DXS,Dexus,Real Estate,https://www.dexus.com/,,Q22907757,Australia Square,-33.865,151.20778
 ASX,DYL,Deep Yellow,Energy,https://deepyellow.com.au/,529900FL7FGTGTVII319,Q109626980,,,
@@ -359,7 +359,7 @@ ASX,TTS,Tatts Group,gambling,http://www.tattsgroup.com//,,Q7688473,Queensland,-2
 ASX,TUA,Tuas,Communication Services,,,Q109627136,,,
 ASX,TWE,Treasury Wine Estates,Consumer Staples,http://www.tweglobal.com/,,Q7836817,Melbourne,-37.81417,144.96306
 ASX,TYR,Tyro Payments,,http://www.tyro.com/,,Q7861540,Sydney,-33.86778,151.21
-ASX,TZL,TZ Limited,engineering,http://www.tzlimited.com,,Q7672614,Chicago,41.88194,-87.62778
+ASX,TZL,TZ Limited,engineering,https://tz.net/,,Q7672614,Chicago,41.88194,-87.62778
 ASX,UNI,Universal Store,fashion,https://www.universalstore.com/,,Q96412731,,,
 ASX,URW,Unibail Rodamco Westfield,,https://www.urw.com/,969500SHQITWXSIS7N89,Q608518,Paris,48.85667,2.35222
 ASX,VAH,Virgin Australia Regional Airlines,,http://www.virginaustralia.com/au/en/skywest/,,Q608421,Perth,-31.95583,115.85972
@@ -514,7 +514,7 @@ NZX,SML,Synlait,dairy industry,https://www.synlait.com/,,Q7662490,Dunsandel,-43.
 NZX,SMW,SMW Group,,,,,,,
 NZX,SNC,Southern Charter Financial Group,,,,,,,
 NZX,SPG,Stride Property & Stride Investment Management,,https://www.strideproperty.co.nz/,,Q109608705,Auckland Central,-36.847,174.765
-NZX,SPK,Spark New Zealand,mobile phone industry,https://www.spark.co.nz/,529900HUN51H3Y7QBB66,Q1549526,Auckland,-36.84917,174.76528
+NZX,SPK,Spark New Zealand,telecommunications industry,https://www.spark.co.nz/,529900HUN51H3Y7QBB66,Q1549526,Auckland,-36.84917,174.76528
 NZX,SPN,South Port New Zealand,,,,,,,
 NZX,SPY,Smartpay Holdings,,,,,,,
 NZX,STU,Steel & Tube,,http://www.steelandtube.co.nz/,,Q24998551,,,

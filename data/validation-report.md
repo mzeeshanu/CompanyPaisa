@@ -1,14 +1,14 @@
-# Data validation report — 2026-11-29 08:32 UTC
+# Data validation report — 2026-12-02 12:13 UTC
 
-Checks everything in `companypaisa.db` together, as the website sees it — markets: pk (pk-2026.09.19), anz (anz-2026.11.22), eu (eu-2026.11.29), uk (uk-2026.11.29), sec (sec-2026.11.29).
+Checks everything in `companypaisa.db` together, as the website sees it — markets: pk (pk-2026.09.19), uk (uk-2026.12.02), eu (eu-2026.12.02), anz (anz-2026.12.02), sec (sec-2026.12.02).
 
 **Errors** are values that can't be right. **Warnings** are unusual values worth a look — many are real (big acquisitions, holding-company gains, mega stock grants). Nothing here changes the data.
 
 Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are not counted again; they are listed with their decision at the end. Every open finding is in `data/audit-worklist.csv`.
 
 - Errors: **0**
-- Warnings (open): **0**
-- Reviewed: **1,211**
+- Warnings (open): **18**
+- Reviewed: **1,199**
 
 ## Checks
 
@@ -33,7 +33,7 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 | Financials | Revenue jumps 10× in a year | Warning | ✓ 0 | 259 |
 | Financials | Quarters don't add up to the year | Warning | ✓ 0 | 65 |
 | Financials | Out of date | Warning | ✓ 0 | 19 |
-| Financials | Annual figures missing, quarters only | Warning | ✓ 0 | 97 |
+| Financials | Annual figures missing, quarters only | Warning | 1 | 94 |
 | Pay | Negative amount | Error | ✓ 0 |  |
 | Pay | Year in the future | Error | ✓ 0 |  |
 | Pay | Person record missing | Error | ✓ 0 |  |
@@ -45,8 +45,8 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 | Pay | Tiny total | Warning | ✓ 0 |  |
 | Pay | Name doesn't look like a person | Warning | ✓ 0 | 1 |
 | Pay | Pieces don't add up to the total | Warning | ✓ 0 |  |
-| EdgarTools | Revenue differs from the annual report | Warning | ✓ 0 | 385 |
-| EdgarTools | Net income differs from the annual report | Warning | ✓ 0 | 106 |
+| EdgarTools | Revenue differs from the annual report | Warning | 14 | 381 |
+| EdgarTools | Net income differs from the annual report | Warning | 3 | 101 |
 
 ## Overview
 
@@ -54,14 +54,14 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 
 | | Count |
 |---|---|
-| US | 3,879 |
+| US | 3,871 |
 | GB | 336 |
 | SE | 300 |
 | PK | 228 |
 | FR | 194 |
 | NO | 151 |
-| IT | 146 |
-| CA | 140 |
+| IT | 147 |
+| CA | 138 |
 | ES | 109 |
 | AU | 93 |
 | DK | 84 |
@@ -79,16 +79,16 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 
 | | Count |
 |---|---|
-| Nasdaq | 2,212 |
-| NYSE | 1,437 |
+| Nasdaq | 2,207 |
+| NYSE | 1,432 |
 | LSE | 336 |
 | Nasdaq Stockholm | 300 |
 | Pakistan Stock Exchange | 228 |
-| OTC | 206 |
+| OTC | 208 |
 | Euronext Paris | 194 |
-| NYSE American | 170 |
+| NYSE American | 168 |
 | Oslo Børs | 151 |
-| Borsa Italiana | 146 |
+| Borsa Italiana | 147 |
 | Bolsa de Madrid | 109 |
 | Nasdaq Copenhagen | 84 |
 | Nasdaq Helsinki | 83 |
@@ -109,15 +109,15 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 
 | | Count |
 |---|---|
-| USD | 4,084 |
-| EUR | 780 |
+| USD | 4,076 |
+| EUR | 781 |
 | SEK | 285 |
 | GBP | 273 |
 | PKR | 228 |
 | NOK | 107 |
 | AUD | 77 |
 | DKK | 74 |
-| CAD | 52 |
+| CAD | 50 |
 | NZD | 11 |
 | GEL | 2 |
 | CNY | 1 |
@@ -128,15 +128,15 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 
 | | Count |
 |---|---|
-| Consumer & retail | 925 |
-| Finance | 908 |
-| Healthcare | 871 |
+| Consumer & retail | 924 |
+| Finance | 907 |
+| Healthcare | 869 |
 | Industrials | 843 |
-| Software & IT | 467 |
-| Energy & utilities | 399 |
-| Real estate | 377 |
-| Materials | 335 |
-| Business services | 285 |
+| Software & IT | 466 |
+| Energy & utilities | 398 |
+| Real estate | 376 |
+| Materials | 334 |
+| Business services | 284 |
 | Media & telecom | 174 |
 | Technology hardware | 158 |
 | Transportation | 122 |
@@ -148,7 +148,7 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 
 | | Count |
 |---|---|
-| US | 3,466 |
+| US | 3,461 |
 | PK | 123 |
 | GB | 96 |
 | CA | 29 |
@@ -158,34 +158,66 @@ Findings a person has already reviewed (`data/curated/audit-decisions.csv`) are 
 
 | | Count |
 |---|---|
-| 10+ | 2,557 |
-| 6–9 | 1,792 |
-| 3–5 | 1,235 |
-| 1–2 | 295 |
-| 0 (quarters only) | 97 |
+| 10+ | 2,551 |
+| 6–9 | 1,790 |
+| 3–5 | 1,234 |
+| 1–2 | 297 |
+| 0 (quarters only) | 95 |
 
 ### Newest annual figures
 
 | | Count |
 |---|---|
-| FY 2025 | 4,900 |
-| FY 2026 | 713 |
-| FY 2024 | 247 |
-| none | 97 |
+| FY 2025 | 4,862 |
+| FY 2026 | 745 |
+| FY 2024 | 246 |
+| none | 95 |
 | 2023 or older | 19 |
 
 ### Rows
 
 | | Count |
 |---|---|
-| Companies | 5,976 |
-| Locations | 5,986 |
-| Annual periods | 43,135 |
-| Quarterly periods | 137,710 |
-| Pay rows | 90,062 |
-| People | 23,565 |
+| Companies | 5,967 |
+| Locations | 5,977 |
+| Annual periods | 43,062 |
+| Quarterly periods | 137,382 |
+| Pay rows | 89,913 |
+| People | 23,523 |
 
 ## Details
+
+### Financials · Annual figures missing, quarters only (1)
+
+Shown with quarterly figures only; the headline 'annual revenue' comes from the last four quarters.
+
+- CLYD (Clywedog Therapeutics Holdings, Inc.)
+
+### EdgarTools · Revenue differs from the annual report (14)
+
+Our revenue is more than 10% away from the headline revenue line of the company's own 10-K/20-F/40-F income statement, as EdgarTools reads it. Either our concept choice or its mapping is wrong; data/edgar-crosscheck.md lists them all.
+
+- MGEE (Mge Energy Inc) FY 2025: ours 743.7M, 10-K 211.4M
+- MGEE (Mge Energy Inc) FY 2024: ours 676.9M, 10-K 178.6M
+- MGEE (Mge Energy Inc) FY 2023: ours 690.4M, 10-K 200.0M
+- BHRB (Burke & Herbert Financial Services Corp.) FY 2025: ours 342.0M, 10-K 10.5M
+- BHRB (Burke & Herbert Financial Services Corp.) FY 2024: ours 262.0M, 10-K 8.4M
+- MCBS (MetroCity Bankshares, Inc.) FY 2025: ours 155.6M, 10-K 9.7M
+- HBIA (Hills Bancorporation) FY 2025: ours 174.5M, 10-K 30.3M
+- MCBS (MetroCity Bankshares, Inc.) FY 2024: ours 141.2M, 10-K 8.9M
+- HBIA (Hills Bancorporation) FY 2023: ours 142.5M, 10-K 26.5M
+- HBIA (Hills Bancorporation) FY 2024: ours 142.6M, 10-K 28.2M
+- MCBS (MetroCity Bankshares, Inc.) FY 2023: ours 119.7M, 10-K 7.6M
+- BHRB (Burke & Herbert Financial Services Corp.) FY 2023: ours 111.7M, 10-K 5.4M
+- … and 2 more (all in the worklist)
+
+### EdgarTools · Net income differs from the annual report (3)
+
+Our net income is more than 10% away from the report's net income line. Often attributable-to-parent against consolidated (including minority interests); data/edgar-crosscheck.md lists them all.
+
+- VRM (Vroom, Inc.) FY 2024: ours -165.1M, 10-K -53.1M
+- AREC (American Resources Corp) FY 2025: ours -1.2M, 10-K 55.4M
+- BAFN (BayFirst Financial Corp.) FY 2024: ours 10.2M, 10-K 12.6M
 
 ## Reviewed
 
@@ -197,10 +229,10 @@ What a person decided about each finding, and why.
 
 ### Companies · Same name under two ids (5)
 
+- DOM.L, DPZ — Domino's Pizza — **real**: Two companies: Domino's Pizza Inc (US, Nasdaq DPZ) and Domino's Pizza Group plc (UK and Ireland master franchisee, LSE DOM). (2026-11-24)
 - ARG.PA, AGX — Argan — **real**: Two companies: Argan Inc (US electrical contractor, NYSE AGX) and Argan SA (French logistics property, Euronext ARG). (2026-11-24)
 - ITP.PA, IPAR — Interparfums — **real**: Interparfums SA is the Paris-listed subsidiary of Interparfums Inc (Nasdaq IPAR); both are listed and report their own accounts. (2026-11-24)
 - IRE.MI, IREN — Iren S.p.A. — **real**: Two companies: IREN Ltd (Australian data centres, Nasdaq IREN) and Iren SpA (Italian utility, Borsa Italiana IRE). (2026-11-24)
-- DOM.L, DPZ — Domino's Pizza — **real**: Two companies: Domino's Pizza Inc (US, Nasdaq DPZ) and Domino's Pizza Group plc (UK and Ireland master franchisee, LSE DOM). (2026-11-24)
 - FMCB, FMAO — Farmers & Merchants Bancorp — **real**: Two banks: Farmers & Merchants Bank of Long Beach (OTC FMCB) and Farmers & Merchants Bancorp Inc of Archbold, Ohio (Nasdaq FMAO). (2026-11-24)
 
 ### Financials · Negative revenue (155)
@@ -363,6 +395,12 @@ What a person decided about each finding, and why.
 
 ### Financials · Profit far bigger than revenue (52)
 
+- CNE.L (Capricorn Energy plc) FY 2021: revenue 57.1M, net income 894.5M — **real**: 2021: refund of Indian tax (about $1.06bn) under the retrospective-tax settlement. Revenue is the reported top line. (2026-11-24)
+- CREI.L (Custodian Property Income REIT plc) FY 2022: revenue 39.9M, net income 122.3M — **real**: 2022: property revaluation gains (financial year to March 2022). Revenue is the reported top line. (2026-11-24)
+- LMP.L (LondonMetric Property) FY 2022: revenue 133.2M, net income 734.5M — **real**: 2022: property revaluation gains. Revenue is the reported top line. (2026-11-24)
+- NOG.L (Nostrum Oil & Gas plc) FY 2023: revenue 119.6M, net income 831.7M — **real**: 2023: gain on restructuring its bonds. Revenue is the reported top line. (2026-11-24)
+- SGRO.L (Segro) FY 2020: revenue 432.0M, net income 1.43bn — **real**: 2020–21: property revaluation gains. Revenue is the reported top line. (2026-11-24)
+- SGRO.L (Segro) FY 2021: revenue 546.0M, net income 4.06bn — **real**: 2020–21: property revaluation gains. Revenue is the reported top line. (2026-11-24)
 - BLEE.PA (Bleecker) FY 2021: revenue 21.8M, net income 77.4M — **real**: 2021: property revaluation gains; revenue is rents. Revenue is the reported top line. (2026-11-24)
 - RF.PA (Eurazeo) FY 2023: revenue 343.7M, net income 1.82bn — **real**: 2023: investment company, profit includes portfolio gains; as filed. Revenue is the reported top line. (2026-11-24)
 - ALB.MC (Corporacion Financiera Alba, S.A.) FY 2023: revenue 50.7M, net income 234.0M — **real**: Investment company: profit is mainly gains and income from its holdings. Revenue is the reported top line. (2026-11-24)
@@ -389,12 +427,6 @@ What a person decided about each finding, and why.
 - ORCL.LU (Cpi Fim SA) FY 2021: revenue 67.6M, net income 294.1M — **real**: 2021–22: property company, profit includes revaluation and disposal gains; as filed. Revenue is the reported top line. (2026-11-24)
 - ORCL.LU (Cpi Fim SA) FY 2022: revenue 46.4M, net income 147.2M — **real**: 2021–22: property company, profit includes revaluation and disposal gains; as filed. Revenue is the reported top line. (2026-11-24)
 - IVL1L.VS (Akcinė bendrovė "Invalda INVL") FY 2024: revenue 14.1M, net income 44.4M — **real**: 2024: investment company: gains on its holdings. Revenue is the reported top line. (2026-11-24)
-- CNE.L (Capricorn Energy plc) FY 2021: revenue 57.1M, net income 894.5M — **real**: 2021: refund of Indian tax (about $1.06bn) under the retrospective-tax settlement. Revenue is the reported top line. (2026-11-24)
-- CREI.L (Custodian Property Income REIT plc) FY 2022: revenue 39.9M, net income 122.3M — **real**: 2022: property revaluation gains (financial year to March 2022). Revenue is the reported top line. (2026-11-24)
-- LMP.L (LondonMetric Property) FY 2022: revenue 133.2M, net income 734.5M — **real**: 2022: property revaluation gains. Revenue is the reported top line. (2026-11-24)
-- NOG.L (Nostrum Oil & Gas plc) FY 2023: revenue 119.6M, net income 831.7M — **real**: 2023: gain on restructuring its bonds. Revenue is the reported top line. (2026-11-24)
-- SGRO.L (Segro) FY 2020: revenue 432.0M, net income 1.43bn — **real**: 2020–21: property revaluation gains. Revenue is the reported top line. (2026-11-24)
-- SGRO.L (Segro) FY 2021: revenue 546.0M, net income 4.06bn — **real**: 2020–21: property revaluation gains. Revenue is the reported top line. (2026-11-24)
 - ACTG (Acacia Research Corp) FY 2020: revenue 29.8M, net income 109.2M — **real**: 2020: gains on its equity stakes (Arix Bioscience, Veritone) and investment income. Revenue is the reported top line. (2026-11-24)
 - AGIO (Agios Pharmaceuticals, Inc.) FY 2024: revenue 36.5M, net income 673.7M — **real**: 2024: $905M from selling its vorasidenib royalty to Royalty Pharma, booked as a gain. Revenue is the reported top line. (2026-11-24)
 - ABTC (American Bitcoin Corp.) FY 2024: revenue 71.5M, net income 428.9M — **real**: 2024: profit includes fair-value gains on digital assets; as filed. Revenue is the reported top line. (2026-11-24)
@@ -421,7 +453,9 @@ What a person decided about each finding, and why.
 - AICL.KA (Adamjee Insurance Company Limited): FY 2022 16.98bn → FY 2023 1.63bn — **source**: Pakistan stays at September's data; not yet checked (probably an insurer's revenue measure changing with IFRS 17). (2026-11-29)
 - ENGROH.KA (Engro Holdings Limited): FY 2024 14.47bn → FY 2025 549.0M — **source**: Pakistan stays at September's data; not yet checked (Engro's 2025 restructuring into Engro Holdings). (2026-11-29)
 - PKGP.KA (Pakgen Power Limited): FY 2024 11.32bn → FY 2025 925.4M — **source**: Pakistan stays at September's data; not yet checked. (2026-11-29)
-- SBM.AX (St Barbara): FY 2024 197.7M → FY 2025 15.0M — **real**: The 2026 annual report restates 2025 for continuing operations after the sale it records that year (a gain of A$490M); not yet checked further. (2026-11-29)
+- CSN.L (Chesnara): FY 2021 1.51bn → FY 2022 33.9M — **real**: The revenue measure changed between the years (restatement, discontinued operations or a new accounting standard); each year is as its latest report states it. (IFRS 17 from 2022) (2026-11-24)
+- ENOG.L (Energean): FY 2020 28.0M → FY 2021 497.0M — **real**: 2021: first full year after buying Edison's oil and gas business (completed December 2020); as filed. (2026-11-24)
+- LGEN.L (Legal & General): FY 2021 45.45bn → FY 2022 1.70bn — **real**: The revenue measure changed between the years (restatement, discontinued operations or a new accounting standard); each year is as its latest report states it. (IFRS 17 from 2022) (2026-11-24)
 - RF.PA (Eurazeo): FY 2022 4.64bn → FY 2023 343.7M — **real**: The revenue measure changed between the years (restatement, discontinued operations or a new accounting standard); each year is as its latest report states it. (investment entity from 2023: holdings no longer consolidated) (2026-11-24)
 - OSE.PA (Ose Immunotherapeutics): FY 2023 2.2M → FY 2024 69.9M — **real**: Licence and milestone revenue in 2024; each year as its ESEF reports give it. (2026-11-29)
 - OSE.PA (Ose Immunotherapeutics): FY 2024 69.9M → FY 2025 2.6M — **real**: Licence and milestone revenue in 2024; each year as its ESEF reports give it. (2026-11-29)
@@ -444,9 +478,7 @@ What a person decided about each finding, and why.
 - HYPRO.OL (Hydrogenpro Asa): FY 2022 56.4M → FY 2023 568.2M — **real**: Electrolyser deliveries began in 2023; each year as its reports give it. (2026-11-29)
 - STB.OL (Storebrand Asa): FY 2021 119.78bn → FY 2022 8.68bn — **real**: The revenue measure changed between the years (restatement, discontinued operations or a new accounting standard); each year is as its latest report states it. (IFRS 17 from 2022) (2026-11-24)
 - BANI.BR (Banimmo): FY 2020 3.3M → FY 2021 81.1M — **real**: Property sales in 2021; each year as its reports give it. (2026-11-29)
-- CSN.L (Chesnara): FY 2021 1.51bn → FY 2022 33.9M — **real**: The revenue measure changed between the years (restatement, discontinued operations or a new accounting standard); each year is as its latest report states it. (IFRS 17 from 2022) (2026-11-24)
-- ENOG.L (Energean): FY 2020 28.0M → FY 2021 497.0M — **real**: 2021: first full year after buying Edison's oil and gas business (completed December 2020); as filed. (2026-11-24)
-- LGEN.L (Legal & General): FY 2021 45.45bn → FY 2022 1.70bn — **real**: The revenue measure changed between the years (restatement, discontinued operations or a new accounting standard); each year is as its latest report states it. (IFRS 17 from 2022) (2026-11-24)
+- SBM.AX (St Barbara): FY 2024 197.7M → FY 2025 15.0M — **real**: The 2026 annual report restates 2025 for continuing operations after the sale it records that year (a gain of A$490M); not yet checked further. (2026-11-29)
 - FDMT (4D Molecular Therapeutics, Inc.): FY 2023 20.7M → FY 2024 37,000 — **real**: Both figures are in the same 10-K on the same revenue line, so the change is the company's own (licence or milestone revenue, a first launch, a sale or an acquisition); the cause for this company not yet checked. (2026-11-29)
 - FDMT (4D Molecular Therapeutics, Inc.): FY 2024 37,000 → FY 2025 85.2M — **real**: Both figures are in the same 10-K on the same revenue line, so the change is the company's own (licence or milestone revenue, a first launch, a sale or an acquisition); the cause for this company not yet checked. (2026-11-29)
 - ABCL (AbCellera Biologics Inc.): FY 2019 11.6M → FY 2020 233.2M — **real**: Covid-19 product or testing revenue rose and fell; as filed. (2026-11-24)
@@ -748,6 +780,9 @@ What a person decided about each finding, and why.
 
 ### Financials · Out of date (19)
 
+- IPO.L (IP Group): latest FY 2021 — **real**: An investment company: since 2022 its top line is portfolio return, tagged under its own concept and often negative, so there is no revenue to show. (2026-11-29)
+- GROW.L (Molten Ventures): latest FY 2022 — **real**: An investment company whose reports since 2023 tag no revenue or portfolio return line. (2026-11-29)
+- POLN.L (Pollen Street Group): latest FY 2023 — **source**: filings.xbrl.org has no report after 2023 for Pollen Street Group (not yet checked why). (2026-11-29)
 - ERC.AS (ER Capital N.V.): latest FY 2022 — **real**: Sold its business in 2023 (revenue €0 that year); its 2025 report tags no revenue. (2026-11-29)
 - EXO.AS (Exor N.V.): latest FY 2023 — **real**: Exor has reported as an investment entity since 2024, with no revenue line; the import leaves out its €0 years. (2026-11-29)
 - BEVER.AS (N.V. Bever Holding): latest FY 2023 — **real**: A shell with no revenue: its reports since 2024 tag only negative fair-value lines as revenue. (2026-11-29)
@@ -756,9 +791,6 @@ What a person decided about each finding, and why.
 - VISC.ST (Gruvaktiebolaget Viscaria): latest FY 2023 — **source**: Its 2024 and 2025 reports tag a profit but no revenue line. (2026-11-29)
 - BINT.OL (Kmc Properties Asa): latest FY 2023 — **source**: Its 2024 report on filings.xbrl.org has no figures in its data conversion. (2026-11-29)
 - FLUX.BR (Fluxys Belgium): latest FY 2023 — **gap**: Since 2024 its revenue is tagged under its own concept (flux:OperatingRevenue), which the import doesn't read yet (CP-49). (2026-11-29)
-- IPO.L (IP Group): latest FY 2021 — **real**: An investment company: since 2022 its top line is portfolio return, tagged under its own concept and often negative, so there is no revenue to show. (2026-11-29)
-- GROW.L (Molten Ventures): latest FY 2022 — **real**: An investment company whose reports since 2023 tag no revenue or portfolio return line. (2026-11-29)
-- POLN.L (Pollen Street Group): latest FY 2023 — **source**: filings.xbrl.org has no report after 2023 for Pollen Street Group (not yet checked why). (2026-11-29)
 - CTGO (Contango Silver & Gold Inc.): latest FY 2022 — **gap**: No annual revenue line since 2022; its income comes through its share of a joint venture. Not yet checked whether a revenue figure exists. (2026-11-29)
 - ESOA (Energy Services of America CORP): latest FY 2022 — **source**: The SEC's company facts carry no annual figures after FY2022, though its 10-Ks continue; the annual report's figures can't be checked against them, so they aren't used. (2026-11-29)
 - VRMK (Erp Operating Ltd Partnership): latest FY 2009 — **source**: ERP Operating LP is Equity Residential's operating partnership; it files a combined 10-K with its parent, and the SEC's company facts for its own CIK carry no recent annual figures. (2026-11-29)
@@ -768,7 +800,7 @@ What a person decided about each finding, and why.
 - NSARO (Nstar Electric Co): latest FY 2011 — **source**: NSTAR Electric is an Eversource subsidiary filing a combined 10-K; the SEC's company facts for its own CIK carry no recent annual figures. (2026-11-29)
 - RWT (Redwood Trust Inc): latest FY 2023 — **source**: Stopped tagging its non-interest income total after 2023, so the lender revenue measure can't be formed; its 10-Ks continue. (2026-11-29)
 
-### Financials · Annual figures missing, quarters only (97)
+### Financials · Annual figures missing, quarters only (94)
 
 - ADRX (ADARx Pharmaceuticals, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
 - ADIG (Adi Global Distribution Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
@@ -782,7 +814,6 @@ What a person decided about each finding, and why.
 - APMD (Apnimed, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
 - AADX (Applied Aerospace & Defense, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
 - APC (ARKO Petroleum Corp.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
-- RNA (Atrium Therapeutics, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
 - ATTO (Attovia Therapeutics, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
 - AVAT (Avalanche Treasury Corp) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
 - BTGO (Bitgo Holdings, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
@@ -795,7 +826,6 @@ What a person decided about each finding, and why.
 - CMS-PB (Consumers Energy Co) — **source**: Files one combined 10-K with its parent; the SEC's figures for this filer have no annual-report facts (Southern California Edison's end with 2011). Not yet checked whether the combined report tags them under the parent. (2026-11-28)
 - CSQR (Csquare, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
 - EROK (EagleRock Land, LLC) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
-- ELMT (Elmet Group Co.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
 - EAI (Entergy Arkansas, LLC) — **source**: Files one combined 10-K with its parent; the SEC's figures for this filer have no annual-report facts (Southern California Edison's end with 2011). Not yet checked whether the combined report tags them under the parent. (2026-11-28)
 - EROC (ERock, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
 - EMAT (Evolution Metals & Technologies Corp.) — **gap**: The 10-K facts on file are the listing shell's (no revenue, the year's result from trust interest); the merged company has filed quarterly reports only. Not yet checked filing by filing. (2026-11-28)
@@ -819,7 +849,6 @@ What a person decided about each finding, and why.
 - LCLN (Lincoln International, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
 - LMRI (Lumexa Imaging Holdings, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
 - LYNX (Lyntris Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
-- MAIR (Madison Air Solutions Corp) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
 - MRLN (Merlin, Inc.) — **gap**: The 10-K facts on file are the listing shell's (no revenue, the year's result from trust interest); the merged company has filed quarterly reports only. Not yet checked filing by filing. (2026-11-28)
 - MFP (Midera Food Processing, Inc.) — **real**: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K. (2026-11-28)
 - INKT (MiNK Therapeutics, Inc.) — **gap**: No revenue line in its 10-K, but it tags no total operating expenses either, so the import can't tell a year without sales from revenue left untagged; the year stays out rather than showing zero. Not yet checked. (2026-11-28)
@@ -944,11 +973,9 @@ What a person decided about each finding, and why.
 
 - JDMT.KA (Janana De Malucho Textile Mills Limited): "Lt. Gen. (Retd.) Ali Kuli Khan Khattak" — **real**: A real director's name with a military rank and "(Retd.)": Lt. Gen. (Retd.) Ali Kuli Khan Khattak. (2026-11-29)
 
-### EdgarTools · Revenue differs from the annual report (385)
+### EdgarTools · Revenue differs from the annual report (381)
 
 - FCNCA (First Citizens Bancshares Inc /De/) FY 2023: ours 18.79bn, 10-K 1.18bn — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
-- SLF (Sun Life Financial Inc) FY 2025: ours 41.90bn, 40-F 23.98bn — **real**: IFRS 17 total revenue (ifrs-full:Revenue); EdgarTools read insurance revenue, one line of it. (2026-11-25)
-- SLF (Sun Life Financial Inc) FY 2024: ours 38.80bn, 40-F 22.64bn — **real**: IFRS 17 total revenue (ifrs-full:Revenue); EdgarTools read insurance revenue, one line of it. (2026-11-25)
 - FCNCA (First Citizens Bancshares Inc /De/) FY 2024: ours 9.76bn, 10-K 1.37bn — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - FCNCA (First Citizens Bancshares Inc /De/) FY 2025: ours 9.54bn, 10-K 1.43bn — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - NTRS (Northern Trust Corp) FY 2024: ours 8.29bn, 10-K 4.73bn — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
@@ -978,7 +1005,6 @@ What a person decided about each finding, and why.
 - SSB (SouthState Bank Corp) FY 2023: ours 1.74bn, 10-K 244.8M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - SSB (SouthState Bank Corp) FY 2024: ours 1.72bn, 10-K 250.5M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - ASB (Associated Banc-Corp) FY 2025: ours 1.49bn, 10-K 67.8M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
-- RJF (Raymond James Financial Inc) FY 2023: ours 11.62bn, 10-K 12.99bn — **real**: Broker-dealer: revenue is net revenues (net of interest expense), as the company reports its headline; EdgarTools took total revenues before interest expense. (2026-11-25)
 - BANC (Banc Of California, Inc.) FY 2023: ours 298.8M, 10-K 1.52bn — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - HWC (Hancock Whitney Corp) FY 2025: ours 1.52bn, 10-K 338.9M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - GBFH (GBank Financial Holdings Inc.) FY 2025: ours 76.0M, 10-K 1.24bn — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
@@ -1028,6 +1054,7 @@ What a person decided about each finding, and why.
 - TBBK (Bancorp, Inc.) FY 2025: ours 703.8M, 10-K 141.1M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - FRME (First Merchants Corp) FY 2024: ours 646.7M, 10-K 90.8M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - BANF (Bancfirst Corp /Ok/) FY 2024: ours 631.4M, 10-K 91.4M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
+- CASH (Pathward Financial, Inc.) FY 2026: ours 822.2M, 10-K 284.2M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - CASH (Pathward Financial, Inc.) FY 2024: ours 797.4M, 10-K 263.8M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - BBT (Beacon Financial Corp) FY 2025: ours 553.0M, 10-K 33.5M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - BANF (Bancfirst Corp /Ok/) FY 2023: ours 609.9M, 10-K 96.2M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
@@ -1041,7 +1068,6 @@ What a person decided about each finding, and why.
 - CVBF (Cvb Financial Corp) FY 2024: ours 501.8M, 10-K 35.8M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - FBK (FB Financial Corp) FY 2025: ours 560.0M, 10-K 96.0M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - PRK (Park National Corp /Oh/) FY 2024: ours 520.6M, 10-K 63.2M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
-- CASH (Pathward Financial, Inc.) FY 2023: ours 727.7M, 10-K 281.8M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - BKV (BKV Corp) FY 2024: ours 1.04bn, 10-K 604.5M — **gap**: Latest 10-K restates revenue (derivative results moved); our years mix the old and new measures. Not yet checked line by line. (2026-11-25)
 - DCOM (Dime Commercial Bancshares, Inc. /NY/) FY 2025: ours 452.9M, 10-K 19.9M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - GEF (Greif, Inc) FY 2024: ours 4.35bn, 10-K 3.93bn — **real**: Fiscal-year change: EdgarTools paired a column with the wrong year end; ours is the tagged net sales for each year. (2026-11-25)
@@ -1132,6 +1158,7 @@ What a person decided about each finding, and why.
 - CHCO (City Holding Co) FY 2024: ours 293.6M, 10-K 72.0M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - CHCO (City Holding Co) FY 2023: ours 289.9M, 10-K 69.1M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - WABC (Westamerica Bancorporation) FY 2025: ours 258.1M, 10-K 37.9M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
+- CFFN (Capitol Federal Financial, Inc.) FY 2026: ours 235.5M, 10-K 16.3M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - MBWM (Mercantile Bank Corp) FY 2025: ours 242.7M, 10-K 23.6M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - CPF (Central Pacific Financial Corp) FY 2024: ours 250.5M, 10-K 38.7M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - MPB (Mid Penn Bancorp Inc) FY 2025: ours 225.9M, 10-K 14.6M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
@@ -1252,14 +1279,14 @@ What a person decided about each finding, and why.
 - MNSB (MainStreet Bancshares, Inc.) FY 2024: ours 65.8M, 10-K 2.0M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - HWBK (Hawthorn Bancshares, Inc.) FY 2024: ours 72.9M, 10-K 9.1M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - BMRC (Bank of Marin Bancorp) FY 2024: ours 70.2M, 10-K 6.6M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
-- EBMT (Eagle Bancorp Montana, Inc.) FY 2025: ours 91.6M, 10-K 31.0M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
+- EBMT (Opportunity Bancorp, Inc.) FY 2025: ours 91.6M, 10-K 31.0M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - LCNB (Lcnb Corp) FY 2023: ours 71.8M, 10-K 12.9M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - FCCO (First Community Corp /Sc/) FY 2023: ours 59.3M, 10-K 963,000 — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - HWBK (Hawthorn Bancshares, Inc.) FY 2023: ours 66.7M, 10-K 8.4M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - ATLO (Ames National Corp) FY 2025: ours 66.8M, 10-K 9.3M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - FXNC (First National Corp /Va/) FY 2024: ours 68.8M, 10-K 14.2M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - SFDL (Security Federal Corp) FY 2025: ours 58.7M, 10-K 4.5M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
-- EBMT (Eagle Bancorp Montana, Inc.) FY 2024: ours 81.2M, 10-K 27.2M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
+- EBMT (Opportunity Bancorp, Inc.) FY 2024: ours 81.2M, 10-K 27.2M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - CBNA (Chain Bridge Bancorp Inc) FY 2025: ours 55.0M, 10-K 2.4M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - STLE (Steele Bancorp Inc) FY 2025: ours 54.5M, 10-K 3.3M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - CBNA (Chain Bridge Bancorp Inc) FY 2024: ours 53.0M, 10-K 2.3M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
@@ -1296,9 +1323,7 @@ What a person decided about each finding, and why.
 - PROV (Provident Financial Holdings Inc) FY 2025: ours 39.0M, 10-K 2.4M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - FCAP (First Capital Inc) FY 2024: ours 43.4M, 10-K 7.1M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - NWPP (New Peoples Bankshares Inc) FY 2024: ours 39.8M, 10-K 3.8M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (Interest expense taken from the non-operating interest tag.) (2026-11-25)
-- CFFN (Capitol Federal Financial, Inc.) FY 2023: ours -18.2M, 10-K 17.6M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - FKYS (First Keystone Corp) FY 2024: ours 39.0M, 10-K 3.3M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
-- ELMES (Elme Communities) FY 2024: ours 241.9M, 10-K 206.4M — **real**: Total revenues as tagged; EdgarTools read a sub-line. (2026-11-25)
 - FCAP (First Capital Inc) FY 2023: ours 42.2M, 10-K 7.0M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - SFNC (Simmons First National Corp) FY 2025: ours 103.2M, 10-K 138.3M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
 - CBKM (Consumers Bancorp Inc /Oh/) FY 2025: ours 39.6M, 10-K 4.6M — **real**: Bank: revenue is net interest income + non-interest income, equal to the filed figures for that year; EdgarTools read only the non-interest income or fee line. (2026-11-25)
@@ -1332,7 +1357,7 @@ What a person decided about each finding, and why.
 - NWGL (CL Workshop Group Ltd) FY 2024: ours 21.5M, 20-F 16.3M — **real**: Total revenue; EdgarTools read the at-a-point-in-time sub-line. (2026-11-25)
 - NCRA (Nocera, Inc.) FY 2025: ours 11.0M, 10-K 13.6M — **gap**: Small company; 2024 is on contract revenue ($17.0M), the latest report says $12.1M. Not yet checked. (2026-11-25)
 
-### EdgarTools · Net income differs from the annual report (106)
+### EdgarTools · Net income differs from the annual report (101)
 
 - IBKR (Interactive Brokers Group, Inc.) FY 2025: ours 984.0M, 10-K 4.36bn — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
 - IBKR (Interactive Brokers Group, Inc.) FY 2024: ours 755.0M, 10-K 3.41bn — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
@@ -1363,9 +1388,7 @@ What a person decided about each finding, and why.
 - SRE (Sempra) FY 2025: ours 1.84bn, 10-K 2.07bn — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
 - MLGO (MicroAlgo Inc.) FY 2023: ours -37.6M, 20-F -266.2M — **real**: EdgarTools compared the yuan column; the filer tags yuan and dollars and we show dollars, equal to its USD figures. (2026-11-28)
 - IVZ (Invesco Ltd.) FY 2024: ours 538.0M, 10-K 752.4M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
-- CMP (Compass Minerals International Inc) FY 2024: ours -206.1M, 10-K 0 — **real**: EdgarTools read zero (2024-25) and a sub-line (2023); ours is the filed net income, 2023 as restated in the 10-K/A. (2026-11-28)
 - IVZ (Invesco Ltd.) FY 2023: ours -333.7M, 10-K -168.2M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
-- ELMES (Elme Communities) FY 2024: ours -13.1M, 10-K -154.2M — **real**: EdgarTools put the figures under the wrong years; each of our years equals the filed figure for that year. (2026-11-28)
 - DDC (DDC Enterprise Ltd) FY 2023: ours -23.4M, 20-F -162.0M — **real**: EdgarTools compared the yuan column; the filer tags yuan and dollars and we show dollars, equal to its USD figures. (2026-11-28)
 - WWW (Wolverine World Wide Inc /De/) FY 2025: ours 95.8M, 10-K -38.5M — **real**: EdgarTools put the figures under the wrong years; each of our years equals the filed figure for that year. (2026-11-28)
 - DDC (DDC Enterprise Ltd) FY 2024: ours -23.3M, 20-F -157.0M — **real**: EdgarTools compared the yuan column; the filer tags yuan and dollars and we show dollars, equal to its USD figures. (2026-11-28)
@@ -1380,7 +1403,6 @@ What a person decided about each finding, and why.
 - EE (Excelerate Energy, Inc.) FY 2023: ours 30.4M, 10-K 126.8M — **real**: Up-C structure: ours is the profit for Class A shareholders (filed $39.2M for 2025); EdgarTools read the consolidated figure including the LLC unit holders. (2026-11-28)
 - WWW (Wolverine World Wide Inc /De/) FY 2023: ours -38.5M, 10-K 45.2M — **real**: EdgarTools put the figures under the wrong years; each of our years equals the filed figure for that year. (2026-11-28)
 - BALY (Bally's Corp) FY 2024: ours -567.8M, 10-K -650.1M — **real**: Every filing tags 2024 net loss as -$567.8M; EdgarTools read another line (-$650.1M). (2026-11-28)
-- CMP (Compass Minerals International Inc) FY 2025: ours -79.8M, 10-K 0 — **real**: EdgarTools read zero (2024-25) and a sub-line (2023); ours is the filed net income, 2023 as restated in the 10-K/A. (2026-11-28)
 - EVC (Entravision Communications Corp) FY 2024: ours -148.9M, 10-K -70.3M — **real**: EdgarTools read profit from continuing operations; ours is net income including discontinued operations, as filed. (2026-11-28)
 - DOW (Dow Inc.) FY 2023: ours 589.0M, 10-K 660.0M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
 - HOLO (MicroCloud Hologram Inc.) FY 2023: ours -11.6M, 20-F -81.6M — **real**: EdgarTools compared the yuan column; the filer tags yuan and dollars and we show dollars, equal to its USD figures. (2026-11-28)
@@ -1398,7 +1420,6 @@ What a person decided about each finding, and why.
 - SBDS (Solo Brands, Inc.) FY 2025: ours -101.3M, 10-K -145.4M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
 - HOLO (MicroCloud Hologram Inc.) FY 2025: ours -7.0M, 20-F -50.2M — **real**: EdgarTools compared the yuan column; the filer tags yuan and dollars and we show dollars, equal to its USD figures. (2026-11-28)
 - FIP (FTAI Infrastructure Inc.) FY 2024: ours -223.6M, 10-K -266.1M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
-- ELMES (Elme Communities) FY 2023: ours -53.0M, 10-K -13.1M — **real**: EdgarTools put the figures under the wrong years; each of our years equals the filed figure for that year. (2026-11-28)
 - LEVI (Levi Strauss & Co) FY 2023: ours 249.6M, 10-K 210.6M — **real**: EdgarTools put the figures under the wrong years; each of our years equals the filed figure for that year. (2026-11-28)
 - LEVI (Levi Strauss & Co) FY 2024: ours 210.6M, 10-K 249.6M — **real**: EdgarTools put the figures under the wrong years; each of our years equals the filed figure for that year. (2026-11-28)
 - FIP (FTAI Infrastructure Inc.) FY 2023: ours -121.3M, 10-K -159.8M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
@@ -1417,7 +1438,6 @@ What a person decided about each finding, and why.
 - KRP (Kimbell Royalty Partners, LP) FY 2023: ours 66.5M, 10-K 83.0M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
 - REX (REX AMERICAN RESOURCES Corp) FY 2023: ours 60.9M, 10-K 75.9M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
 - SMA (SmartStop Self Storage REIT, Inc.) FY 2023: ours -2.7M, 10-K 11.6M — **real**: Ours is the filed net loss attributable to common stockholders (NetIncomeLoss); EdgarTools read the operating partnership's consolidated figure. (2026-11-28)
-- CMP (Compass Minerals International Inc) FY 2023: ours 10.5M, 10-K -3.1M — **real**: EdgarTools read zero (2024-25) and a sub-line (2023); ours is the filed net income, 2023 as restated in the 10-K/A. (2026-11-28)
 - REX (REX AMERICAN RESOURCES Corp) FY 2024: ours 58.2M, 10-K 71.5M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
 - SMC (Summit Midstream Corp) FY 2023: ours -51.5M, 10-K -38.9M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
 - SMA (SmartStop Self Storage REIT, Inc.) FY 2024: ours -18.4M, 10-K -5.9M — **real**: Ours is the filed net loss attributable to common stockholders (NetIncomeLoss); EdgarTools read the operating partnership's consolidated figure. (2026-11-28)
@@ -1440,6 +1460,18 @@ What a person decided about each finding, and why.
 - NABL (N-able, Inc.) FY 2025: ours -18.8M, 10-K -17.0M — **real**: A later 10-K/A restated the year; ours follows the amendment, EdgarTools the original 10-K. The restatement itself not yet checked line by line. (2026-11-28)
 - STSR (Strategic Student & Senior Housing Trust, Inc.) FY 2023: ours -11.1M, 10-K -9.8M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
 - KRP (Kimbell Royalty Partners, LP) FY 2024: ours 12.3M, 10-K 11.1M — **real**: EdgarTools read the group profit including minority holders (ProfitLoss); ours is the profit for the company's shareholders (NetIncomeLoss), as filed. (2026-11-28)
+
+## Decisions that no longer match anything
+
+The finding has gone (the data changed). Remove the line from the decisions file, or mark it `fixed`.
+
+- Revenue differs from the annual report · SLF — real: IFRS 17 total revenue (ifrs-full:Revenue); EdgarTools read insurance revenue, one line of it.
+- Revenue differs from the annual report · ELMES — real: Total revenues as tagged; EdgarTools read a sub-line.
+- Net income differs from the annual report · CMP — real: EdgarTools read zero (2024-25) and a sub-line (2023); ours is the filed net income, 2023 as restated in the 10-K/A.
+- Net income differs from the annual report · ELMES — real: EdgarTools put the figures under the wrong years; each of our years equals the filed figure for that year.
+- Annual figures missing, quarters only · ELMT — real: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K.
+- Annual figures missing, quarters only · MAIR — real: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K.
+- Annual figures missing, quarters only · RNA — real: No annual report yet under this SEC registration: listed, spun off or registered in 2025-26, or reorganised under a new holding company. Quarters only until its first 10-K.
 
 ## Figures set by hand (7)
 

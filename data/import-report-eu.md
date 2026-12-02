@@ -1,11 +1,11 @@
-# European import report — 2026-11-29 07:32 UTC
+# European import report — 2026-12-02 11:13 UTC
 
 Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belgium, Austria, Luxembourg, Lithuania, Slovenia — companies with shares on the home exchange that file ESEF annual reports. Financials only (no executives). Sources: filings.xbrl.org, GLEIF, OpenFIGI, GeoNames.
 
-- Companies included: **1286**
-- Years of figures: 6814
+- Companies included: **1287**
+- Years of figures: 6820
 - Postcodes written: 79695
-- Network requests this run: 0
+- Network requests this run: 2036
 
 | Country | Area | Companies |
 |---|---|---|
@@ -23,7 +23,7 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | France | Rest of France | 50 |
 | France | Lyon | 8 |
 | Italy | Rest of Italy | 67 |
-| Italy | Milan | 56 |
+| Italy | Milan | 57 |
 | Italy | Rome | 18 |
 | Italy | Turin | 5 |
 | Lithuania | Vilnius | 11 |
@@ -323,7 +323,7 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | WHA.AS | Wereldhave N.V. | Amsterdam | €215.9M | 2020–2025 |
 | WKL.AS | Wolters Kluwer N.V. | Alphen aan den Rijn | €6.13B | 2020–2025 |
 
-## Included — Italy (146)
+## Included — Italy (147)
 
 | Ticker | Company | City | Latest revenue | Years |
 |---|---|---|---|---|
@@ -339,6 +339,7 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | ASC.MI | Ascopiave S.p.A. | Pieve Di Soligo | €205.0M | 2020–2024 |
 | AVIO.MI | Avio S.p.A. | Roma | €583.7M | 2020–2025 |
 | B.MI | Bastogi S.p.A. | Milano | €60.4M | 2021–2025 |
+| BAMI.MI | Banco Bpm Societa' Per Azioni | Milano | €5.27B | 2020–2025 |
 | BAN.MI | Basic Net S.p.A. | Torino | €348.3M | 2021–2025 |
 | BC.MI | Brunello Cucinelli S.p.A. | Corciano | €1.28B | 2020–2024 |
 | BEC.MI | B&C Speakers S.p.A. | Bagno A Ripoli | €99.1M | 2023–2025 |

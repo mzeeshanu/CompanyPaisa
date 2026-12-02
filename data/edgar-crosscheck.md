@@ -1,22 +1,20 @@
-# EdgarTools cross-check — 2026-11-29 08:32 UTC
+# EdgarTools cross-check — 2026-12-02 12:13 UTC
 
 What the SEC import published (docs/edgartools-plan.md): revenue and net income against the headline lines of each company's latest annual report (10-K, 20-F or 40-F), read by [EdgarTools](https://github.com/dgunning/edgartools) (`tools/edgar/extract.py`). The import uses a report's top line only where it passes the checks; the rest are listed here. A report covers its latest three years.
 
-- Companies read: **3,986** (ok 3,881, no report 82, no figures 23)
-- Years in a report but not in our data: **94**
+- Companies read: **4,030** (ok 3,922, no report 84, no figures 24)
+- Years in a report but not in our data: **101**
 
 | Measure | Compared | Within 1% | 1–10% | Over 10% |
 |---|---|---|---|---|
-| Revenue | 9,451 | 9,036 | 25 | 390 |
-| Net income | 10,078 | 9,810 | 134 | 134 |
+| Revenue | 9,453 | 9,024 | 28 | 401 |
+| Net income | 10,215 | 9,945 | 138 | 132 |
 
-## Revenue: more than 10% apart (390)
+## Revenue: more than 10% apart (401)
 
 | Company | FY | Ours | Annual report | Gap | Currency |
 |---|---|---|---|---|---|
 | FCNCA (First Citizens Bancshares Inc /De/) | 2023 | 18.79bn | 1.18bn (10-K) | 1496% | USD |
-| SLF (Sun Life Financial Inc) | 2025 | 41.90bn | 23.98bn (40-F) | 75% | CAD |
-| SLF (Sun Life Financial Inc) | 2024 | 38.80bn | 22.64bn (40-F) | 71% | CAD |
 | FCNCA (First Citizens Bancshares Inc /De/) | 2024 | 9.76bn | 1.37bn (10-K) | 611% | USD |
 | FCNCA (First Citizens Bancshares Inc /De/) | 2025 | 9.54bn | 1.43bn (10-K) | 570% | USD |
 | NTRS (Northern Trust Corp) | 2024 | 8.29bn | 4.73bn (10-K) | 75% | USD |
@@ -46,7 +44,6 @@ What the SEC import published (docs/edgartools-plan.md): revenue and net income 
 | SSB (SouthState Bank Corp) | 2023 | 1.74bn | 244.8M (10-K) | 610% | USD |
 | SSB (SouthState Bank Corp) | 2024 | 1.72bn | 250.5M (10-K) | 586% | USD |
 | ASB (Associated Banc-Corp) | 2025 | 1.49bn | 67.8M (10-K) | 2093% | USD |
-| RJF (Raymond James Financial Inc) | 2023 | 11.62bn | 12.99bn (10-K) | 11% | USD |
 | BANC (Banc Of California, Inc.) | 2023 | 298.8M | 1.52bn (10-K) | 80% | USD |
 | HWC (Hancock Whitney Corp) | 2025 | 1.52bn | 338.9M (10-K) | 347% | USD |
 | GBFH (GBank Financial Holdings Inc.) | 2025 | 76.0M | 1.24bn (10-K) | 94% | USD |
@@ -96,11 +93,15 @@ What the SEC import published (docs/edgartools-plan.md): revenue and net income 
 | TBBK (Bancorp, Inc.) | 2025 | 703.8M | 141.1M (10-K) | 399% | USD |
 | FRME (First Merchants Corp) | 2024 | 646.7M | 90.8M (10-K) | 612% | USD |
 | BANF (Bancfirst Corp /Ok/) | 2024 | 631.4M | 91.4M (10-K) | 591% | USD |
+| CASH (Pathward Financial, Inc.) | 2026 | 822.2M | 284.2M (10-K) | 189% | USD |
 | CASH (Pathward Financial, Inc.) | 2024 | 797.4M | 263.8M (10-K) | 202% | USD |
+| MGEE (Mge Energy Inc) | 2025 | 743.7M | 211.4M (10-K) | 252% | USD |
 | BBT (Beacon Financial Corp) | 2025 | 553.0M | 33.5M (10-K) | 1551% | USD |
 | BANF (Bancfirst Corp /Ok/) | 2023 | 609.9M | 96.2M (10-K) | 534% | USD |
 | CVBF (Cvb Financial Corp) | 2023 | 547.3M | 34.4M (10-K) | 1491% | USD |
+| MGEE (Mge Energy Inc) | 2024 | 676.9M | 178.6M (10-K) | 279% | USD |
 | MLGO (MicroAlgo Inc.) | 2023 | 81.9M | 580.0M (20-F) | 86% | USD |
+| MGEE (Mge Energy Inc) | 2023 | 690.4M | 200.0M (10-K) | 245% | USD |
 | WWW (Wolverine World Wide Inc /De/) | 2023 | 2.24bn | 1.76bn (10-K) | 28% | USD |
 | PRK (Park National Corp /Oh/) | 2025 | 557.2M | 70.3M (10-K) | 693% | USD |
 | LEGN (Legend Biotech Corp) | 2024 | 627.3M | 144.7M (20-F) | 334% | USD |
@@ -109,7 +110,6 @@ What the SEC import published (docs/edgartools-plan.md): revenue and net income 
 | CVBF (Cvb Financial Corp) | 2024 | 501.8M | 35.8M (10-K) | 1304% | USD |
 | FBK (FB Financial Corp) | 2025 | 560.0M | 96.0M (10-K) | 484% | USD |
 | PRK (Park National Corp /Oh/) | 2024 | 520.6M | 63.2M (10-K) | 723% | USD |
-| CASH (Pathward Financial, Inc.) | 2023 | 727.7M | 281.8M (10-K) | 158% | USD |
 | BKV (BKV Corp) | 2024 | 1.04bn | 604.5M (10-K) | 72% | USD |
 | DCOM (Dime Commercial Bancshares, Inc. /NY/) | 2025 | 452.9M | 19.9M (10-K) | 2175% | USD |
 | GEF (Greif, Inc) | 2024 | 4.35bn | 3.93bn (10-K) | 11% | USD |
@@ -153,6 +153,7 @@ What the SEC import published (docs/edgartools-plan.md): revenue and net income 
 | BUSE (First Busey Corp /NV/) | 2023 | 441.8M | 108.4M (10-K) | 308% | USD |
 | MCHB (Mechanics Bancorp) | 2024 | 380.0M | 48.1M (10-K) | 690% | USD |
 | QCRH (Qcr Holdings Inc) | 2025 | 369.5M | 37.7M (10-K) | 881% | USD |
+| BHRB (Burke & Herbert Financial Services Corp.) | 2025 | 342.0M | 10.5M (10-K) | 3171% | USD |
 | SRCE (1St Source Corp) | 2024 | 387.1M | 57.4M (10-K) | 575% | USD |
 | FBNC (First Bancorp /Nc/) | 2025 | 390.3M | 67.6M (10-K) | 477% | USD |
 | QCRH (Qcr Holdings Inc) | 2023 | 353.7M | 31.6M (10-K) | 1019% | USD |
@@ -179,6 +180,7 @@ What the SEC import published (docs/edgartools-plan.md): revenue and net income 
 | BFST (Business First Bancshares, Inc.) | 2024 | 271.6M | 10.6M (10-K) | 2468% | USD |
 | SYBT (Stock Yards Bancorp, Inc.) | 2024 | 352.3M | 92.6M (10-K) | 280% | USD |
 | WABC (Westamerica Bancorporation) | 2024 | 293.8M | 38.6M (10-K) | 661% | USD |
+| BHRB (Burke & Herbert Financial Services Corp.) | 2024 | 262.0M | 8.4M (10-K) | 3014% | USD |
 | MCB (Metropolitan Bank Holding Corp.) | 2024 | 276.9M | 23.9M (10-K) | 1057% | USD |
 | UVSP (UNIVEST FINANCIAL Corp) | 2023 | 296.8M | 46.0M (10-K) | 545% | USD |
 | SYBT (Stock Yards Bancorp, Inc.) | 2023 | 339.6M | 89.5M (10-K) | 279% | USD |
@@ -200,6 +202,7 @@ What the SEC import published (docs/edgartools-plan.md): revenue and net income 
 | CHCO (City Holding Co) | 2024 | 293.6M | 72.0M (10-K) | 308% | USD |
 | CHCO (City Holding Co) | 2023 | 289.9M | 69.1M (10-K) | 320% | USD |
 | WABC (Westamerica Bancorporation) | 2025 | 258.1M | 37.9M (10-K) | 581% | USD |
+| CFFN (Capitol Federal Financial, Inc.) | 2026 | 235.5M | 16.3M (10-K) | 1345% | USD |
 | MBWM (Mercantile Bank Corp) | 2025 | 242.7M | 23.6M (10-K) | 926% | USD |
 | CPF (Central Pacific Financial Corp) | 2024 | 250.5M | 38.7M (10-K) | 547% | USD |
 | MPB (Mid Penn Bancorp Inc) | 2025 | 225.9M | 14.6M (10-K) | 1449% | USD |
@@ -233,6 +236,8 @@ What the SEC import published (docs/edgartools-plan.md): revenue and net income 
 | CFFN (Capitol Federal Financial, Inc.) | 2024 | 167.3M | 15.3M (10-K) | 993% | USD |
 | CAC (Camden National Corp) | 2024 | 177.0M | 28.4M (10-K) | 524% | USD |
 | NRIM (Northrim Bancorp Inc) | 2024 | 155.2M | 6.7M (10-K) | 2212% | USD |
+| MCBS (MetroCity Bankshares, Inc.) | 2025 | 155.6M | 9.7M (10-K) | 1510% | USD |
+| HBIA (Hills Bancorporation) | 2025 | 174.5M | 30.3M (10-K) | 477% | USD |
 | FMNB (Farmers National Banc Corp /Oh/) | 2025 | 188.6M | 46.9M (10-K) | 302% | USD |
 | FMNB (Farmers National Banc Corp /Oh/) | 2023 | 179.6M | 39.4M (10-K) | 356% | USD |
 | HBCP (Home Bancorp, Inc.) | 2025 | 148.7M | 12.1M (10-K) | 1129% | USD |
@@ -240,6 +245,7 @@ What the SEC import published (docs/edgartools-plan.md): revenue and net income 
 | ACNB (Acnb Corp) | 2025 | 151.7M | 18.1M (10-K) | 736% | USD |
 | FCBC (First Community Bankshares Inc /Va/) | 2023 | 165.1M | 31.8M (10-K) | 419% | USD |
 | FCBC (First Community Bankshares Inc /Va/) | 2024 | 165.9M | 32.9M (10-K) | 404% | USD |
+| MCBS (MetroCity Bankshares, Inc.) | 2024 | 141.2M | 8.9M (10-K) | 1483% | USD |
 | FCBC (First Community Bankshares Inc /Va/) | 2025 | 167.5M | 36.7M (10-K) | 356% | USD |
 | WBHC (Wilson Bank Holding Co) | 2025 | 226.8M | 357.5M (10-K) | 37% | USD |
 | INBK (First Internet Bancorp) | 2024 | 134.7M | 4.6M (10-K) | 2822% | USD |
@@ -254,13 +260,17 @@ What the SEC import published (docs/edgartools-plan.md): revenue and net income 
 | ALRS (Alerus Financial Corp) | 2024 | 222.0M | 102.6M (10-K) | 116% | USD |
 | EQBK (Equity Bancshares Inc) | 2023 | 139.9M | 21.2M (10-K) | 561% | USD |
 | PFIS (Peoples Financial Services Corp.) | 2024 | 134.3M | 16.1M (10-K) | 733% | USD |
+| HBIA (Hills Bancorporation) | 2023 | 142.5M | 26.5M (10-K) | 437% | USD |
 | ALRS (Alerus Financial Corp) | 2025 | 224.4M | 108.8M (10-K) | 106% | USD |
 | FMAO (Farmers & Merchants Bancorp Inc) | 2025 | 121.4M | 6.4M (10-K) | 1795% | USD |
+| HBIA (Hills Bancorporation) | 2024 | 142.6M | 28.2M (10-K) | 406% | USD |
+| MCBS (MetroCity Bankshares, Inc.) | 2023 | 119.7M | 7.6M (10-K) | 1480% | USD |
 | INBK (First Internet Bancorp) | 2025 | 116.5M | 4.6M (10-K) | 2416% | USD |
 | SFST (Southern First Bancshares Inc) | 2025 | 118.1M | 6.3M (10-K) | 1780% | USD |
 | CZNC (Citizens & Northern Corp) | 2025 | 122.7M | 11.2M (10-K) | 991% | USD |
 | MRBK (Meridian Corp) | 2024 | 112.3M | 5.7M (10-K) | 1859% | USD |
 | CBAN (Colony Bankcorp Inc) | 2025 | 132.2M | 25.7M (10-K) | 415% | USD |
+| BHRB (Burke & Herbert Financial Services Corp.) | 2023 | 111.7M | 5.4M (10-K) | 1986% | USD |
 | BWFG (Bankwell Financial Group, Inc.) | 2025 | 108.3M | 2.8M (10-K) | 3733% | USD |
 | UNTY (Unity Bancorp Inc /Nj/) | 2024 | 107.1M | 3.6M (10-K) | 2911% | USD |
 | BMRC (Bank of Marin Bancorp) | 2023 | 105.3M | 6.6M (10-K) | 1507% | USD |
@@ -320,14 +330,14 @@ What the SEC import published (docs/edgartools-plan.md): revenue and net income 
 | MNSB (MainStreet Bancshares, Inc.) | 2024 | 65.8M | 2.0M (10-K) | 3198% | USD |
 | HWBK (Hawthorn Bancshares, Inc.) | 2024 | 72.9M | 9.1M (10-K) | 699% | USD |
 | BMRC (Bank of Marin Bancorp) | 2024 | 70.2M | 6.6M (10-K) | 963% | USD |
-| EBMT (Eagle Bancorp Montana, Inc.) | 2025 | 91.6M | 31.0M (10-K) | 195% | USD |
+| EBMT (Opportunity Bancorp, Inc.) | 2025 | 91.6M | 31.0M (10-K) | 195% | USD |
 | LCNB (Lcnb Corp) | 2023 | 71.8M | 12.9M (10-K) | 454% | USD |
 | FCCO (First Community Corp /Sc/) | 2023 | 59.3M | 963,000 (10-K) | 6059% | USD |
 | HWBK (Hawthorn Bancshares, Inc.) | 2023 | 66.7M | 8.4M (10-K) | 698% | USD |
 | ATLO (Ames National Corp) | 2025 | 66.8M | 9.3M (10-K) | 622% | USD |
 | FXNC (First National Corp /Va/) | 2024 | 68.8M | 14.2M (10-K) | 385% | USD |
 | SFDL (Security Federal Corp) | 2025 | 58.7M | 4.5M (10-K) | 1201% | USD |
-| EBMT (Eagle Bancorp Montana, Inc.) | 2024 | 81.2M | 27.2M (10-K) | 198% | USD |
+| EBMT (Opportunity Bancorp, Inc.) | 2024 | 81.2M | 27.2M (10-K) | 198% | USD |
 | CBNA (Chain Bridge Bancorp Inc) | 2025 | 55.0M | 2.4M (10-K) | 2213% | USD |
 | STLE (Steele Bancorp Inc) | 2025 | 54.5M | 3.3M (10-K) | 1562% | USD |
 | CBNA (Chain Bridge Bancorp Inc) | 2024 | 53.0M | 2.3M (10-K) | 2190% | USD |
@@ -356,17 +366,17 @@ What the SEC import published (docs/edgartools-plan.md): revenue and net income 
 | CSBB (CSB Bancorp, Inc.) | 2024 | 44.0M | 5.1M (10-K) | 756% | USD |
 | RVSB (Riverview Bancorp Inc) | 2025 | 50.6M | 11.9M (10-K) | 325% | USD |
 | FUSB (First US Bancshares, Inc.) | 2024 | 39.7M | 1.2M (10-K) | 3125% | USD |
+| BVFL (BV Financial, Inc.) | 2025 | 39.6M | 1.2M (10-K) | 3292% | USD |
 | ASRV (Ameriserv Financial Inc /Pa/) | 2024 | 54.0M | 15.6M (10-K) | 246% | USD |
 | SLBK (Skyline Bankshares, Inc.) | 2024 | 46.8M | 8.7M (10-K) | 435% | USD |
 | NKSH (National Bankshares Inc) | 2024 | 45.4M | 7.4M (10-K) | 509% | USD |
 | PROV (Provident Financial Holdings Inc) | 2026 | 40.1M | 2.3M (10-K) | 1664% | USD |
 | RVSB (Riverview Bancorp Inc) | 2024 | 48.3M | 11.6M (10-K) | 317% | USD |
 | PROV (Provident Financial Holdings Inc) | 2025 | 39.0M | 2.4M (10-K) | 1541% | USD |
+| BVFL (BV Financial, Inc.) | 2024 | 37.7M | 1.1M (10-K) | 3230% | USD |
 | FCAP (First Capital Inc) | 2024 | 43.4M | 7.1M (10-K) | 515% | USD |
 | NWPP (New Peoples Bankshares Inc) | 2024 | 39.8M | 3.8M (10-K) | 936% | USD |
-| CFFN (Capitol Federal Financial, Inc.) | 2023 | -18.2M | 17.6M (10-K) | 203% | USD |
 | FKYS (First Keystone Corp) | 2024 | 39.0M | 3.3M (10-K) | 1082% | USD |
-| ELMES (Elme Communities) | 2024 | 241.9M | 206.4M (10-K) | 17% | USD |
 | FCAP (First Capital Inc) | 2023 | 42.2M | 7.0M (10-K) | 502% | USD |
 | SFNC (Simmons First National Corp) | 2025 | 103.2M | 138.3M (10-K) | 25% | USD |
 | CBKM (Consumers Bancorp Inc /Oh/) | 2025 | 39.6M | 4.6M (10-K) | 757% | USD |
@@ -402,10 +412,11 @@ What the SEC import published (docs/edgartools-plan.md): revenue and net income 
 | NWGL (CL Workshop Group Ltd) | 2024 | 21.5M | 16.3M (20-F) | 32% | USD |
 | NCRA (Nocera, Inc.) | 2025 | 11.0M | 13.6M (10-K) | 19% | USD |
 | BENF (Beneficient) | 2025 | -6.5M | -7.9M (10-K) | 18% | USD |
+| AUC (ATIF Holdings Ltd) | 2024 | 620,000 | 200,000 (20-F) | 210% | USD |
 | ABVC (Abvc Biopharma, Inc.) | 2025 | 296,000 | 31,779 (10-K) | 831% | USD |
 | NRXP (NRX Pharmaceuticals, Inc.) | 2025 | 1.4M | 1.2M (10-K) | 18% | USD |
 
-## Net income: more than 10% apart (134)
+## Net income: more than 10% apart (132)
 
 | Company | FY | Ours | Annual report | Gap | Currency |
 |---|---|---|---|---|---|
@@ -438,15 +449,14 @@ What the SEC import published (docs/edgartools-plan.md): revenue and net income 
 | SRE (Sempra) | 2025 | 1.84bn | 2.07bn (10-K) | 11% | USD |
 | MLGO (MicroAlgo Inc.) | 2023 | -37.6M | -266.2M (20-F) | 86% | USD |
 | IVZ (Invesco Ltd.) | 2024 | 538.0M | 752.4M (10-K) | 28% | USD |
-| CMP (Compass Minerals International Inc) | 2024 | -206.1M | 0 (10-K) | 100% | USD |
 | IVZ (Invesco Ltd.) | 2023 | -333.7M | -168.2M (10-K) | 98% | USD |
-| ELMES (Elme Communities) | 2024 | -13.1M | -154.2M (10-K) | 92% | USD |
 | DDC (DDC Enterprise Ltd) | 2023 | -23.4M | -162.0M (20-F) | 86% | USD |
 | WWW (Wolverine World Wide Inc /De/) | 2025 | 95.8M | -38.5M (10-K) | 349% | USD |
 | DDC (DDC Enterprise Ltd) | 2024 | -23.3M | -157.0M (20-F) | 85% | USD |
 | EE (Excelerate Energy, Inc.) | 2025 | 39.2M | 167.0M (10-K) | 77% | USD |
 | FBYD (Falcon's Beyond Global, Inc.) | 2024 | 22.1M | 149.5M (10-K) | 85% | USD |
 | EE (Excelerate Energy, Inc.) | 2024 | 32.9M | 153.0M (10-K) | 79% | USD |
+| VRM (Vroom, Inc.) | 2024 | -165.1M | -53.1M (10-K) | 211% | USD |
 | MLGO (MicroAlgo Inc.) | 2025 | 18.1M | 127.6M (20-F) | 86% | USD |
 | IVZ (Invesco Ltd.) | 2025 | -281.7M | -174.8M (10-K) | 61% | USD |
 | CMI (Cummins Inc) | 2023 | 735.0M | 840.0M (10-K) | 13% | USD |
@@ -455,13 +465,13 @@ What the SEC import published (docs/edgartools-plan.md): revenue and net income 
 | EE (Excelerate Energy, Inc.) | 2023 | 30.4M | 126.8M (10-K) | 76% | USD |
 | WWW (Wolverine World Wide Inc /De/) | 2023 | -38.5M | 45.2M (10-K) | 185% | USD |
 | BALY (Bally's Corp) | 2024 | -567.8M | -650.1M (10-K) | 13% | USD |
-| CMP (Compass Minerals International Inc) | 2025 | -79.8M | 0 (10-K) | 100% | USD |
 | EVC (Entravision Communications Corp) | 2024 | -148.9M | -70.3M (10-K) | 112% | USD |
 | DOW (Dow Inc.) | 2023 | 589.0M | 660.0M (10-K) | 11% | USD |
 | HOLO (MicroCloud Hologram Inc.) | 2023 | -11.6M | -81.6M (20-F) | 86% | USD |
 | SBDS (Solo Brands, Inc.) | 2024 | -113.4M | -180.2M (10-K) | 37% | USD |
 | POWW (Outdoor Holding Co) | 2025 | -130.8M | -65.2M (10-K) | 101% | USD |
 | HGTY (Hagerty, Inc.) | 2024 | 17.0M | 78.3M (10-K) | 78% | USD |
+| AREC (American Resources Corp) | 2025 | -1.2M | 55.4M (10-K) | 102% | USD |
 | INFQ (Infleqtion, Inc.) | 2024 | -55.7M | -51,910 (10-K) | 107282% | USD |
 | HOLO (MicroCloud Hologram Inc.) | 2024 | -9.0M | -64.2M (20-F) | 86% | USD |
 | NHC (National Healthcare Corp) | 2025 | 120.0M | 66.8M (10-K) | 80% | USD |
@@ -473,7 +483,6 @@ What the SEC import published (docs/edgartools-plan.md): revenue and net income 
 | SBDS (Solo Brands, Inc.) | 2025 | -101.3M | -145.4M (10-K) | 30% | USD |
 | HOLO (MicroCloud Hologram Inc.) | 2025 | -7.0M | -50.2M (20-F) | 86% | USD |
 | FIP (FTAI Infrastructure Inc.) | 2024 | -223.6M | -266.1M (10-K) | 16% | USD |
-| ELMES (Elme Communities) | 2023 | -53.0M | -13.1M (10-K) | 304% | USD |
 | LEVI (Levi Strauss & Co) | 2023 | 249.6M | 210.6M (10-K) | 19% | USD |
 | LEVI (Levi Strauss & Co) | 2024 | 210.6M | 249.6M (10-K) | 16% | USD |
 | FIP (FTAI Infrastructure Inc.) | 2023 | -121.3M | -159.8M (10-K) | 24% | USD |
@@ -492,7 +501,6 @@ What the SEC import published (docs/edgartools-plan.md): revenue and net income 
 | KRP (Kimbell Royalty Partners, LP) | 2023 | 66.5M | 83.0M (10-K) | 20% | USD |
 | REX (REX AMERICAN RESOURCES Corp) | 2023 | 60.9M | 75.9M (10-K) | 20% | USD |
 | SMA (SmartStop Self Storage REIT, Inc.) | 2023 | -2.7M | 11.6M (10-K) | 124% | USD |
-| CMP (Compass Minerals International Inc) | 2023 | 10.5M | -3.1M (10-K) | 439% | USD |
 | REX (REX AMERICAN RESOURCES Corp) | 2024 | 58.2M | 71.5M (10-K) | 19% | USD |
 | SMC (Summit Midstream Corp) | 2023 | -51.5M | -38.9M (10-K) | 32% | USD |
 | SMA (SmartStop Self Storage REIT, Inc.) | 2024 | -18.4M | -5.9M (10-K) | 212% | USD |
@@ -520,6 +528,7 @@ What the SEC import published (docs/edgartools-plan.md): revenue and net income 
 | KIQSF (Kelso Technologies Inc) | 2024 | -4.6M | -1.7M (20-F) | 180% | USD |
 | GEG (Great Elm Group, Inc.) | 2025 | 12.9M | 15.6M (10-K) | 17% | USD |
 | EONR (EON Resources Inc.) | 2025 | -7.5M | -10.1M (10-K) | 26% | USD |
+| BAFN (BayFirst Financial Corp.) | 2024 | 10.2M | 12.6M (10-K) | 19% | USD |
 | QETA (Quetta Acquisition Corp) | 2024 | -56,011 | 2.1M (10-K) | 103% | USD |
 | KIQSF (Kelso Technologies Inc) | 2023 | -2.1M | -118,097 (20-F) | 1680% | USD |
 | BLGO (Biolargo, Inc.) | 2024 | -2.4M | -4.3M (10-K) | 45% | USD |
@@ -544,7 +553,7 @@ What the SEC import published (docs/edgartools-plan.md): revenue and net income 
 | KIQSF (Kelso Technologies Inc) | 2025 | 447,397 | 547,157 (20-F) | 18% | USD |
 | TRT (Trio-Tech International) | 2025 | -41,000 | 0 (10-K) | 100% | USD |
 
-## Years only the report has (68 companies)
+## Years only the report has (73 companies)
 
 A year missing from our data: a report newer than our last import, or a year our consistency rules dropped.
 
@@ -554,6 +563,7 @@ A year missing from our data: a report newer than our last import, or a year our
 - APLM (Apollomics Inc.): FY 2025
 - AQB (Aquabounty Technologies Inc): FY 2024
 - ATHE (Alterity Therapeutics Ltd): FY 2026
+- AUC (ATIF Holdings Ltd): FY 2026
 - BESS (Bimergen Energy Corp): FY 2024
 - BXBL (BOXABL Inc.): FY 2025
 - CHGA (Change Agents Corporation.): FY 2025
@@ -570,6 +580,7 @@ A year missing from our data: a report newer than our last import, or a year our
 - GGROU (Golden Growers Cooperative): FY 2024, 2025
 - GP (GREENPOWER MOTOR Co INC.): FY 2025, 2026
 - IMMP (IMMUTEP Ltd): FY 2026
+- IMRN (Immuron Ltd): FY 2026
 - INKT (MiNK Therapeutics, Inc.): FY 2024, 2025
 - JSPR (Jasper Therapeutics, Inc.): FY 2024
 - KFFB (Kentucky First Federal Bancorp): FY 2026
@@ -581,6 +592,7 @@ A year missing from our data: a report newer than our last import, or a year our
 - MRLN (Merlin, Inc.): FY 2025
 - MTRI (Mentari Therapeutics, Inc.): FY 2026
 - NFGC (New Found Gold Corp.): FY 2024
+- NIKI (Niki BioSolutions, Inc.): FY 2025
 - NMAD (Nomad Power Solutions, Inc.): FY 2025
 - NRP (Natural Resource Partners LP): FY 2025
 - NSARO (Nstar Electric Co): FY 2023, 2024, 2025
@@ -609,15 +621,17 @@ A year missing from our data: a report newer than our last import, or a year our
 - TIC (TIC Solutions, Inc.): FY 2023
 - TMC (TMC the metals Co Inc.): FY 2024, 2025
 - TMS (Teamshares Inc): FY 2025
+- TPVG (TriplePoint Venture Growth BDC Corp.): FY 2023, 2024, 2025
 - TVRD (Tvardi Therapeutics, Inc.): FY 2025
 - VBIO (Valion Bio, Inc.): FY 2025
 - VERU (Veru Inc.): FY 2025
 - VRMK (Erp Operating Ltd Partnership): FY 2023, 2024, 2025
 - VWAV (VisionWave Holdings, Inc.): FY 2025
 - WETO (Wetour Robotics Ltd): FY 2024
+- XBIT (XBiotech Inc.): FY 2025
 - XTLB (Xtl Biopharmaceuticals Ltd): FY 2023, 2025
 
-## Not read (105)
+## Not read (108)
 
 - AKTS (Aktis Oncology, Inc.): no figures
 - AMRC (Ameresco, Inc.): no figures
@@ -631,6 +645,7 @@ A year missing from our data: a report newer than our last import, or a year our
 - GIW (GigCapital8 Corp.): no figures
 - GIX (GigCapital9 Corp.): no figures
 - LMRI (Lumexa Imaging Holdings, Inc.): no figures
+- MBIO (Mustang Bio, Inc.): no figures
 - MWH (SOLV Energy, Inc.): no figures
 - NRT (North European Oil Royalty Trust): no figures
 - OFRM (Once Upon a Farm, PBC): no figures
@@ -660,7 +675,9 @@ A year missing from our data: a report newer than our last import, or a year our
 - BXDC (Blackstone Digital Infrastructure Trust Inc.): no report
 - CBRS (Cerebras Systems Inc.): no report
 - CLBK (Columbia Financial, Inc./MD/): no report
+- CLYD (Clywedog Therapeutics Holdings, Inc.): no report
 - CSQR (Csquare, Inc.): no report
+- CTY (City Therapeutics, Inc.): no report
 - DMRC (Digimarc Corp): no report
 - ELMT (Elmet Group Co.): no report
 - EROC (ERock, Inc.): no report

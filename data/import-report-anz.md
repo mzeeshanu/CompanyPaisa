@@ -1,4 +1,4 @@
-# Australia / New Zealand import report — 2026-11-22 11:15 UTC
+# Australia / New Zealand import report — 2026-12-02 11:14 UTC
 
 Scope: ASX and NZX companies known to Wikidata or in Wikipedia's S&P/ASX 200 and NZX tables, whose latest annual report could be found on their own website and read. Financials only. The exchanges' own websites aren't used (their terms don't allow automated access). Sources: Wikidata, Wikipedia, companies' websites, GLEIF, GeoNames.
 
@@ -255,7 +255,7 @@ Scope: ASX and NZX companies known to Wikidata or in Wikipedia's S&P/ASX 200 and
 - DOW.NZ Downer EDI Works: no address found
 - DRO.AX Droneshield: no revenue and profit read from its report (layout not recognised)
 - DRR.AX Deterra Royalties: no website known (add one in data/curated/anz-companies.csv)
-- DTL.AX DATA#3 LIMITED: no revenue and profit read from its report (layout not recognised)
+- DTL.AX Data3: no revenue and profit read from its report (layout not recognised)
 - DUB.AX Dubber: no annual report found on its website
 - DXS.AX Dexus: no annual report found on its website
 - DYL.AX Deep Yellow: no revenue and profit read from its report (layout not recognised)

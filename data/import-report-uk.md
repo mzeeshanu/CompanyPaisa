@@ -1,4 +1,4 @@
-# UK import report — 2026-11-29 07:32 UTC
+# UK import report — 2026-12-02 10:46 UTC
 
 Scope: UK companies on the London Stock Exchange Main Market that file ESEF annual reports (FTSE 350 plus the rest; tickers via GLEIF ISINs and OpenFIGI), minus investment trusts and funds. Sources: ESEF annual reports (filings.xbrl.org), GLEIF headquarters addresses, GeoNames postcode districts.
 
@@ -6,7 +6,7 @@ Scope: UK companies on the London Stock Exchange Main Market that file ESEF annu
 - Years of figures: 1751
 - Directors' pay rows: 560 for 261 directors (104 add up exactly), from 973 annual reports
 - Postcode districts written: 3002
-- Network requests this run: 0
+- Network requests this run: 612
 
 | Area | Companies |
 |---|---|
@@ -413,7 +413,7 @@ Scope: UK companies on the London Stock Exchange Main Market that file ESEF annu
 | OXB.L | Oxford Biomedica | Oxford | Healthcare | £168.7M | 2021–2025 | 3 | 2022–2024 |
 | RM.L | Rm plc | Abingdon | Other | £162.1M | 2021–2025 | 0 | — |
 
-## Excluded (209)
+## Excluded (208)
 
 - 0QKU Royal Bank of Canada: headquartered outside the UK (Toronto, CA)
 - 1SNA First Tin plc: no revenue in its tagged reports
@@ -613,7 +613,6 @@ Scope: UK companies on the London Stock Exchange Main Market that file ESEF annu
 - TRY TR Property Investment Trust: Investment Trusts (investment trust / fund)
 - TTE TotalEnergies SE: headquartered outside the UK (Courbevoie, FR)
 - UEM Utilico Emerging Markets: Investment Trusts (investment trust / fund)
-- UPL Upland Resources Limited: no revenue in its tagged reports
 - USA Baillie Gifford US Growth Trust: Investment Trusts (investment trust / fund)
 - UTG Unite Group: Real estate investment trusts (investment trust / fund)
 - VEIL Vietnam Enterprise Investments: headquartered outside the UK (HO CHI MINH, VN)
