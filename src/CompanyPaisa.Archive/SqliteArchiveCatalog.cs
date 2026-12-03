@@ -27,6 +27,9 @@ public sealed class SqliteArchiveCatalog : IArchiveCatalog, IDisposable
                 PRIMARY KEY (source, accession));
             CREATE INDEX IF NOT EXISTS filings_by_company ON filings (source, cik);
             CREATE TABLE IF NOT EXISTS scans (source TEXT NOT NULL, cik TEXT NOT NULL, scanned_on TEXT NOT NULL, PRIMARY KEY (source, cik));
+            CREATE TABLE IF NOT EXISTS filing_companies (
+                source TEXT NOT NULL, accession TEXT NOT NULL, cik TEXT NOT NULL, PRIMARY KEY (source, cik, accession));
+            INSERT OR IGNORE INTO filing_companies (source, accession, cik) SELECT source, accession, cik FROM filings;
             """);
     }
 
@@ -59,10 +62,18 @@ public sealed class SqliteArchiveCatalog : IArchiveCatalog, IDisposable
                 INSERT INTO filings (source, accession, cik, form, filed, report_date, primary_document, complete, missing, updated_utc)
                 VALUES ($s, $a, $c, $f, $filed, $r, $pd, $done, $m, $u)
                 ON CONFLICT (source, accession) DO UPDATE SET complete = excluded.complete, missing = excluded.missing,
-                    updated_utc = excluded.updated_utc, primary_document = excluded.primary_document
+                    updated_utc = excluded.updated_utc, primary_document = excluded.primary_document;
+                INSERT OR IGNORE INTO filing_companies (source, accession, cik) VALUES ($s, $a, $c);
                 """, ("$s", f.Source), ("$a", f.Accession), ("$c", f.Cik), ("$f", f.Form), ("$filed", f.Filed.ToString("O")),
                 ("$r", f.ReportDate?.ToString("O")), ("$pd", f.PrimaryDocument), ("$done", f.Complete ? 1 : 0), ("$m", f.Missing),
                 ("$u", f.UpdatedUtc.ToString("O")));
+    }
+
+    public void LinkFiling(string source, string accession, string cik)
+    {
+        lock (_lock)
+            Execute("INSERT OR IGNORE INTO filing_companies (source, accession, cik) VALUES ($s, $a, $c)",
+                ("$s", source), ("$a", accession), ("$c", cik));
     }
 
     public ArchivedFiling? FindFiling(string source, string accession)
@@ -75,8 +86,11 @@ public sealed class SqliteArchiveCatalog : IArchiveCatalog, IDisposable
     public IReadOnlyList<ArchivedFiling> Filings(string source, string? cik = null)
     {
         lock (_lock)
-            return Query("SELECT * FROM filings WHERE source = $s AND ($c IS NULL OR cik = $c) ORDER BY cik, filed",
-                ReadFiling, ("$s", source), ("$c", cik));
+            return Query("""
+                SELECT * FROM filings f WHERE f.source = $s AND ($c IS NULL OR EXISTS (
+                    SELECT 1 FROM filing_companies l WHERE l.source = f.source AND l.cik = $c AND l.accession = f.accession))
+                ORDER BY f.cik, f.filed
+                """, ReadFiling, ("$s", source), ("$c", cik));
     }
 
     public DateOnly? LastScan(string source, string cik)

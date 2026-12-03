@@ -177,9 +177,9 @@ and Unsupported figures go to `data/audit-report.md` and the worklist. Blocking 
 
 | Piece | What it does |
 |---|---|
-| `src/CompanyPaisa.Archive` | `IBlobStore` (port) + `LocalDiskBlobStore` (temp file, flush, rename without overwrite); `SqliteArchiveCatalog` (files, filings, scans); `FileArchive` (gzip for text, sha256 of the bytes as sent, refuses changed bytes under a known key, adopts a blob left by a crash, `VerifyAsync`); `Sec/SecFetcher` (sec.gov over HTTPS only, paced, backoff); `Sec/SecIndexes` (pure readers: submissions and older pages, filing folder index, XBRL instance, FilingSummary, income statement pages); `Sec/SecArchiver` (the shell); `AddFilingArchive()` (the composition root). |
+| `src/CompanyPaisa.Archive` | `IBlobStore` (port) + `LocalDiskBlobStore` (temp file, flush, rename without overwrite); `SqliteArchiveCatalog` (files, filings, filing_companies, scans); `FileArchive` (gzip for text, sha256 of the bytes as sent, refuses changed bytes under a known key, adopts a blob left by a crash, `VerifyAsync`); `Sec/SecFetcher` (sec.gov over HTTPS only, follows redirects itself and only within sec.gov, paced, backoff); `Sec/SecIndexes` (pure readers: submissions and older pages, filing folder index, XBRL instance, FilingSummary, income statement pages); `Sec/SecArchiver` (the shell); `AddFilingArchive()` (the composition root). |
 | `tools/CompanyPaisa.Archiver` | `sec [--tickers A,B] [--limit N]`, `verify`, `stats`. Companies: every SEC company in `data/companypaisa.db`. Identity: `Archive:Sec:UserAgent`, else the importer's. Run log: `E:\CompanyPaisa\logs`. Ctrl+C is safe. |
-| `tests/CompanyPaisa.Archive.Tests` (61) | Blob store contract (local disk and in-memory), archive behaviour, key safety, SEC index readers on real index files from the first run, and the archiver end to end offline (layout, a same-day rerun asks nothing, next month only new snapshots, a failed filing retried). |
+| `tests/CompanyPaisa.Archive.Tests` (65) | Blob store contract (local disk and in-memory), archive behaviour, key safety, SEC index readers on real index files from the first run, and the archiver end to end offline (layout, a same-day rerun asks nothing, next month only new snapshots, a failed filing retried, a joint filing listed for both companies; the fetcher's redirect and timeout handling). |
 
 Per filing it keeps: `index.json`, the primary document, the XBRL instance, `FilingSummary.xml` and the income statement
 page(s). Per company and run day: the submissions index (plus older pages the first time; Goldman Sachs has 39) and
@@ -189,6 +189,14 @@ Measured on the first four (Apple, Goldman Sachs, Camden Property Trust, First C
 248 requests in 39 s (6.4 a second), 520 MB as fetched, ~30 MB on disk. A same-day rerun made no requests; `verify`
 found all 248 intact. These four are large filers, so the full run should be roughly 4,000 × 60 requests ≈ 10 hours
 and 10–20 GB on disk.
+
+Full run (2026-12-03): 4,029 of 4,029 filers, 0 problems; 36,279 annual reports (all complete) from 3,942 filers;
+187,652 files; 266.8 GB as fetched, 16.4 GB on disk; 87 filers have no annual report in 10 years.
+
+**Joint filings.** One 10-K can cover two companies (Eversource and NSTAR Electric, Entergy and its utilities, PG&E,
+Edison, CMS). It is kept once, in the folder of the company archived first (`ArchivedFiling.Cik`), and
+`filing_companies` lists it for each company, so `Filings(source, cik)` returns it for both. Five published companies
+had 48 such reports; all are linked. Readers must take the folder from the filing's `Cik`, not from the company asked for.
 
 ## Decisions taken (Zee, 2026-12-02)
 

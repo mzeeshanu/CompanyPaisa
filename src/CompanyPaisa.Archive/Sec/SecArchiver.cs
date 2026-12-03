@@ -72,20 +72,25 @@ public sealed class SecArchiver(ISecFetcher sec, IArchive archive, IArchiveCatal
         foreach (var filing in selected)
         {
             ct.ThrowIfCancellationRequested();
-            if (catalog.FindFiling(Source, filing.Accession) is { Complete: true }) { alreadyComplete++; continue; }
+            var known = catalog.FindFiling(Source, filing.Accession);
+            // A joint filing (one 10-K for two companies) lives in the folder of whichever archived it first; the link
+            // records that it is this company's too.
+            var owner = known?.Cik ?? cik10;
+            if (owner != cik10) catalog.LinkFiling(Source, filing.Accession, cik10);
+            if (known is { Complete: true }) { alreadyComplete++; continue; }
             try
             {
-                var (files, missing) = await ArchiveFilingAsync(cik, filing, ct);
+                var (files, missing) = await ArchiveFilingAsync(owner, filing, ct);
                 stored += files;
                 archived++;
-                catalog.RecordFiling(new ArchivedFiling(Source, SecIndexes.Cik10(cik), filing.Accession, filing.Form, filing.Filed,
+                catalog.RecordFiling(new ArchivedFiling(Source, owner, filing.Accession, filing.Form, filing.Filed,
                     filing.ReportDate, filing.PrimaryDocument, Complete: true, missing.Count == 0 ? null : string.Join("; ", missing), clock.GetUtcNow()));
             }
             catch (Exception e) when (e is HttpRequestException or ArchiveConflictException or System.Text.Json.JsonException or System.Xml.XmlException)
             {
                 // Recorded as incomplete, so the next run tries it again; one bad filing never stops the company.
                 problems.Add($"{filing.Accession} ({filing.Form}): {e.Message}");
-                catalog.RecordFiling(new ArchivedFiling(Source, SecIndexes.Cik10(cik), filing.Accession, filing.Form, filing.Filed,
+                catalog.RecordFiling(new ArchivedFiling(Source, owner, filing.Accession, filing.Form, filing.Filed,
                     filing.ReportDate, filing.PrimaryDocument, Complete: false, e.Message, clock.GetUtcNow()));
                 logger.LogWarning("CIK {Cik} {Accession}: {Message}", cik, filing.Accession, e.Message);
             }

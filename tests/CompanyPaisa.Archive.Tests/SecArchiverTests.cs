@@ -67,6 +67,24 @@ public sealed class SecArchiverTests : IDisposable
     }
 
     [Fact]
+    public async Task A_joint_annual_report_is_kept_once_and_listed_for_both_companies()
+    {
+        // Like Eversource and NSTAR Electric: one 10-K, listed in both companies' submissions.
+        _sec.Serve(SecIndexes.SubmissionsUrl("43"), Submissions(recent: [(Recent10K, "10-K", "2026-02-20", "co-20251231.htm")], older: []));
+        _sec.Serve(SecIndexes.CompanyFactsUrl("43"), """{"cik":43,"facts":{}}""");
+        await _archiver.ArchiveCompanyAsync(Cik);
+
+        var second = await _archiver.ArchiveCompanyAsync("43");
+
+        Assert.Empty(second.Problems);
+        Assert.Equal(1, second.FilingsAlreadyComplete);
+        Assert.DoesNotContain(_sec.Asked, u => u.Contains("/data/43/"));
+        var shared = Assert.Single(_catalog.Filings("sec", "0000000043"));
+        Assert.Equal((Recent10K, "0000000042"), (shared.Accession, shared.Cik));   // its files are in 42's folder
+        Assert.Equal(2, _catalog.Filings("sec", "0000000042").Count);
+    }
+
+    [Fact]
     public async Task A_second_run_the_same_day_asks_the_sec_nothing()
     {
         await _archiver.ArchiveCompanyAsync(Cik);
