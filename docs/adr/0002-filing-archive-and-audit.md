@@ -1,0 +1,210 @@
+# ADR 0002 — Services, a local SEC filing archive, and an audit engine that proves every number
+
+- **Status:** Accepted, 2026-12-02 (CP-104). Zee chose the archive on E:, annual reports first, report-only, and building it alongside Sprint 2 (see "Decisions taken" at the end).
+- **Epics:** E04 data quality (CP-4), E03 data refresh and storage (CP-3), E12 SEC filings feed (CP-55), E09 jobs agent (CP-52).
+
+## Context
+
+Zee (2026-12-02): re-audit every company against its SEC filings, so that no number is **ballooned** (ours bigger than
+the filing) and no number is **taken away** (ours smaller, or a year the filing has and we don't). Build an engine that
+downloads the filings and keeps them archived on the PC; EdgarTools and our own readers run on that archive; then audit.
+Design the application as services on SOLID and DI, unit- and functionally testable, with data anyone can verify.
+
+What we have today:
+
+- **One importer process does everything**: it downloads, caches, parses, decides and publishes
+  (`tools/CompanyPaisa.Importer`, ~20 singletons in one `Program.cs`). Parsing and downloading are mixed, so a reader
+  can't be tested on a filing without the HTTP client behind it.
+- **The "archive" is an HTTP cache**: `data/cache/sec` holds ~56,700 files named by a hash of the URL. Nothing records
+  which company, filing or form a file is, when it was fetched, or its checksum. Company facts are cached for
+  `IndexCacheHours` and then overwritten, so the input a published number came from is gone after the next refresh.
+- **It sits in OneDrive** (`F:\OneDrive\…\data\cache`), which syncs tens of thousands of small files, and EdgarTools'
+  own cache is a second copy in another format. Drive C: has 3 GB free.
+- **A cross-check exists and already finds problems**: `data/edgar-crosscheck.md` (2026-12-02) compares 9,453 revenue
+  and 10,215 net-income years with each company's latest annual report. 401 revenue years and 132 net-income years
+  differ by more than 10%. Roughly:
+
+  | Gap over 10% | Ours higher (ballooned?) | Ours lower (taken away?) |
+  |---|---|---|
+  | Revenue, banks and other financials | ~105 companies | ~5 |
+  | Revenue, everyone else | ~32 companies | ~9 |
+  | Net income | a handful | ~36 companies |
+
+  Plus 73 companies with years only the report has, and 108 not read. Some gaps are our error (bank gross revenue,
+  Tigo's 1,000× scale), some are EdgarTools' error (Camden Property Trust read at $13M against $1.57bn). **Today no one
+  decides which side is right except by hand**, and the cross-check covers only the latest three years of one form.
+
+## Decision 1: four stages, each its own service, each reading only the previous stage's output
+
+```
+ SEC EDGAR ──▶ ① Archive ──▶ ② Extract ──▶ ③ Audit ──▶ ④ Publish ──▶ companypaisa.db ──▶ API / site
+  (network)     raw filings    facts with    verdict per   only verified
+                immutable,     provenance,   number, with  numbers, each
+                checksummed    3 readers     evidence      with its source
+```
+
+| Stage | Project (new or reshaped) | Only it may… | Reads | Writes |
+|---|---|---|---|---|
+| ① Archive | `CompanyPaisa.Archive` | talk to the SEC | the network | the archive (blobs + `catalog.db`) |
+| ② Extract | `CompanyPaisa.Extraction` (our XBRL reader moved here) + `tools/edgar` | parse filings | the archive, **network blocked** | `facts.db`: one row per figure per reader, with provenance |
+| ③ Audit | `CompanyPaisa.Audit` (the validator and cross-check moved here) | decide what is true | `facts.db`, the published db, `audit-decisions.csv` | `audit.db` + `data/audit-report.md` |
+| ④ Publish | `CompanyPaisa.Importer` (shrinks to this) | write the site's db | verified facts | `data/companypaisa.db` |
+
+Why this shape:
+
+- **Reproducible.** Extract and Audit never touch the network, so running them twice on the same archive gives the same
+  answer. A wrong number can always be replayed from the exact bytes it came from.
+- **Testable at every seam.** Each stage is a pure-ish function of files. Unit tests feed a reader one archived filing;
+  functional tests run the whole chain on a small frozen archive in `tests/fixtures`.
+- **Each stage is a job in the agent's catalog** (ADR 0001): `archive-sec`, `extract`, `audit`, `publish`, with "one SEC
+  client at a time" only on `archive-sec`. The daily filings feed (CP-80/81) becomes "archive what landed today", and
+  everything after it is unchanged.
+- **Other markets later** (UK, EU, ANZ, PK) plug in as more archive sources and readers; nothing in stages ③–④ is
+  SEC-specific.
+
+## Decision 2: the archive
+
+**Where:** `E:\CompanyPaisa\archive` (2.7 TB free; not OneDrive, and not C:, which has 3 GB free). Set by `Archive:Root`, so it can move.
+Like the monthly jobs, it lives on the PC only and is never committed. Off-site backup is a later decision (open
+question 3).
+
+**Layout:** human-browsable, by company and filing, so Zee can open any file in Explorer:
+
+```
+E:\CompanyPaisa\archive\
+  catalog.db                                   index: every file, its source URL, sha256, size, fetched time
+  sec\
+    bulk\2026-12-02\companyfacts.zip           SEC nightly bulk files, one dated snapshot per refresh, kept
+    bulk\2026-12-02\submissions.zip
+    cik\0000320193\                            Apple
+      company\facts-2026-12-02.json.gz         company facts as of that day (they change; every snapshot kept)
+      filings\0000320193-25-000079\            one folder per accession number
+        index.json                             the filing index (form, period, filed date, file list)
+        aapl-20250927.htm.gz                   primary document
+        aapl-20250927_htm.xml.gz               XBRL instance
+        FilingSummary.xml.gz                   which statement is which (R2.htm = income statement, …)
+        R2.htm.gz, R4.htm.gz                   the rendered statements the SEC shows
+```
+
+**Rules:**
+- **Immutable.** A filing's files never change once fetched; write to a temp file, verify, rename. Re-fetching an
+  existing accession is a no-op. Snapshots (facts, bulk zips) are new dated files, never overwrites.
+- **Checksummed.** sha256 in the catalog; a `verify` command re-hashes everything and reports rot.
+- **Gzip** for text files (5–10× smaller), as `CompressCache` already does.
+- **Bulk first.** Company facts and submissions for every filer come from the SEC's two nightly zips: 2 requests instead
+  of ~8,000. Individual filings are fetched only for the forms we read.
+- **What we keep, per company, 10 years back:** 10-K, 10-K/A, 10-Q, 20-F, 40-F, DEF 14A, and 8-K item 5.02; primary
+  document, XBRL instance, FilingSummary and the statement R pages. Not exhibits, images or the full submission `.txt`.
+- **Polite.** Same identity (sec.gov only), the importer's pace (8 requests a second, under the SEC's 10), retries, one SEC client at a time.
+
+**Size and time (estimates; the first run measures them):** ~4,000 companies × 10 years × ~6 filings × ~4 files ≈
+1M files, roughly 100–200 GB gzipped. At 8 requests a second the first full fetch is ~2–3 days of running time,
+done in resumable batches (annual reports first, which is all the audit needs: ~10 hours, measured below). After that a month adds
+only what was filed that month.
+
+## Decision 3: the audit engine — three independent readers and a verdict per number
+
+Every published figure (company, year, measure) is checked against what the archive says, by readers that don't share
+code:
+
+| Reader | Source in the archive | Strength |
+|---|---|---|
+| **A — Company facts** (our current extractor) | the facts snapshot, **filtered to the fact's own accession** (as filed, not as later restated) | covers 10 years |
+| **B — The statement as presented** | the filing's XBRL + FilingSummary: the line the company itself calls total revenue / net income | sees what the reader of the 10-K sees; fixes bank-style formulas |
+| **C — EdgarTools** | the same archived filing, read offline | an outside opinion with its own mapping |
+
+Then **rules** that need no reader: a 1,000× scale jump, sign flips, four quarters ≠ the year, revenue below net
+income for a non-bank, a year that vanished since the last publish.
+
+**Verdicts**, per figure:
+
+| Verdict | Meaning | Published? |
+|---|---|---|
+| Verified | ours equals B (or A and C agree with ours) within 0.5% | yes |
+| Ballooned | ours is more than 10% above the filing's own statement | yes, reported (Zee chose report-only) |
+| Shrunk | ours is more than 10% below it | yes, reported |
+| Missing | the filing has the year, we don't | listed; added once verified |
+| Unsupported | we have a year no archived filing supports | no |
+| Disputed | readers disagree with each other and no rule decides | yes, flagged, goes to the worklist |
+| Decided | a human ruled on it (`audit-decisions.csv`, with the filing link) | as decided |
+
+Every verdict carries **evidence**: accession, form, the line's label and XBRL concept, the period, the value each
+reader saw, and the sec.gov link. `data/audit-report.md` lists every non-verified figure; the site can show "Source:
+10-K filed 2025-10-31" for each year.
+
+**Publish gate: report only (Zee, 2026-12-02).** Stage ④ keeps publishing every figure. Ballooned, Shrunk, Missing
+and Unsupported figures go to `data/audit-report.md` and the worklist. Blocking them stays a switch
+(`Audit:BlockOnGap`, off) for when the backlog is cleared.
+
+## Decision 4: how the code is built
+
+- **SOLID.** One reason to change per class: `IFilingSource` (fetch), `IArchiveStore` (keep bytes), `IArchiveCatalog`
+  (index), `IFactReader` (one per reader A/B/C), `IAuditRule` (one class per rule), `IVerdictPolicy` (turns readings into
+  a verdict), `IPublisher`. New readers and rules are added by registering a class, not by editing a switch (open/closed).
+- **DI everywhere**, composed in one place per host (`AddArchive()`, `AddExtraction()`, `AddAudit()` extension
+  methods), options bound and validated at startup, as the API already does.
+- **Functional core, imperative shell.** Readers, rules and verdicts are pure functions over immutable records
+  (`Filing`, `Fact`, `Reading`, `Verdict`): no I/O, no clock, no statics. I/O lives only in the store, the source and the
+  hosts. This is what makes them unit-testable without mocks.
+- **Ports and adapters.** `IArchiveStore` has a local-disk adapter now; R2/S3 later is another adapter behind the same
+  contract tests (like analytics and edge cache, E02).
+- **Stable ids and provenance** as the platform rule (platform vision): CIK + accession + concept + period identify
+  every fact, so investment engines and the /v1 API can cite them later.
+
+**Tests:**
+
+| Kind | What | Where |
+|---|---|---|
+| Unit | each reader on real archived filings (a bank, a REIT, a 20-F filer, a 1,000× scale error, a restatement); each rule; the verdict policy | `tests/CompanyPaisa.Audit.Tests`, `…Extraction.Tests` |
+| Contract | any `IArchiveStore` adapter: immutability, checksum, resume after a crash | `tests/CompanyPaisa.Archive.Tests` |
+| Functional | the whole chain, offline, on a frozen mini-archive of ~15 companies committed in `tests/fixtures/archive` | same projects |
+| Golden set | ~50 companies whose figures Zee or Claude checked by hand against the 10-K page, with the link; the audit must reproduce every one | `tests/fixtures/golden.csv` |
+| Network-free proof | stages ②–④ run with outbound network blocked in tests; any request fails the test | test host |
+
+## Plan (each line becomes a CP ticket once agreed)
+
+1. Archive skeleton: `IArchiveStore` (local disk), catalog, contract tests. **3**
+2. SEC source: bulk zips, filing index, forms list; resumable `archive-sec` job; first run on annual reports. **5**
+3. Reader A on the archive (move the extractor; as-filed by accession). **3**
+4. Reader B: statement-as-presented from FilingSummary/XBRL. **5**
+5. Reader C: EdgarTools offline on the archive (confirm its local mode in a spike; else parse the archived XBRL with its `XBRL` class). **3**
+6. Audit engine: readings, rules, verdict policy, evidence, report; golden set. **5**
+7. **The re-audit itself:** run it on all ~4,000 SEC companies, triage every Ballooned / Shrunk / Missing, fix or decide each, ticket each group. **8**
+8. Provenance on the site ("Source: 10-K …"); the blocking switch exists but stays off. **3**
+9. Move the remaining importer pieces behind the same seams (compensation, new hires); then other markets. later
+
+## As built: the archive (CP-105, CP-106, 2026-12-02)
+
+| Piece | What it does |
+|---|---|
+| `src/CompanyPaisa.Archive` | `IBlobStore` (port) + `LocalDiskBlobStore` (temp file, flush, rename without overwrite); `SqliteArchiveCatalog` (files, filings, filing_companies, scans); `FileArchive` (gzip for text, sha256 of the bytes as sent, refuses changed bytes under a known key, adopts a blob left by a crash, `VerifyAsync`); `Sec/SecFetcher` (sec.gov over HTTPS only, follows redirects itself and only within sec.gov, paced, backoff); `Sec/SecIndexes` (pure readers: submissions and older pages, filing folder index, XBRL instance, FilingSummary, income statement pages); `Sec/SecArchiver` (the shell); `AddFilingArchive()` (the composition root). |
+| `tools/CompanyPaisa.Archiver` | `sec [--tickers A,B] [--limit N]`, `verify`, `stats`. Companies: every SEC company in `data/companypaisa.db`. Identity: `Archive:Sec:UserAgent`, else the importer's. Run log: `E:\CompanyPaisa\logs`. Ctrl+C is safe. |
+| `tests/CompanyPaisa.Archive.Tests` (65) | Blob store contract (local disk and in-memory), archive behaviour, key safety, SEC index readers on real index files from the first run, and the archiver end to end offline (layout, a same-day rerun asks nothing, next month only new snapshots, a failed filing retried, a joint filing listed for both companies; the fetcher's redirect and timeout handling). |
+
+Per filing it keeps: `index.json`, the primary document, the XBRL instance, `FilingSummary.xml` and the income statement
+page(s). Per company and run day: the submissions index (plus older pages the first time; Goldman Sachs has 39) and
+company facts.
+
+Measured on the first four (Apple, Goldman Sachs, Camden Property Trust, First Citizens): 42 annual reports, 248 files,
+248 requests in 39 s (6.4 a second), 520 MB as fetched, ~30 MB on disk. A same-day rerun made no requests; `verify`
+found all 248 intact. These four are large filers, so the full run should be roughly 4,000 × 60 requests ≈ 10 hours
+and 10–20 GB on disk.
+
+Full run (2026-12-03): 4,029 of 4,029 filers, 0 problems; 36,279 annual reports (all complete) from 3,942 filers;
+187,652 files; 266.8 GB as fetched, 16.4 GB on disk; 87 filers have no annual report in 10 years.
+
+**Joint filings.** One 10-K can cover two companies (Eversource and NSTAR Electric, Entergy and its utilities, PG&E,
+Edison, CMS). It is kept once, in the folder of the company archived first (`ArchivedFiling.Cik`), and
+`filing_companies` lists it for each company, so `Filings(source, cik)` returns it for both. Five published companies
+had 48 such reports; all are linked. Readers must take the folder from the filing's `Cik`, not from the company asked for.
+
+## Decisions taken (Zee, 2026-12-02)
+
+1. **Archive location:** `E:\CompanyPaisa\archive` (setting `Archive:Root`).
+2. **Depth:** annual reports first (10-K, 10-K/A, 10-KT, 20-F, 40-F, 10 years) plus company facts. 10-Q, DEF 14A and
+   8-K 5.02 come in later batches.
+3. **Publish gate:** report only. Gaps are listed, nothing is blocked.
+4. **Order:** alongside Sprint 2 (the agent and console work).
+
+Still open: **backup of the archive.** Until decided, none: every file can be downloaded again from the SEC, and the
+catalog's checksums show if a re-download differs.

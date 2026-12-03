@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="920" viewBox="0 0 680 460" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<title>CompanyPaisa verified data pipeline (ADR 0002, 2026-12-03)</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="680" height="460" fill="#FFFFFF"/>
+<g font-size="14" font-weight="500">
+<rect x="40" y="30" width="125" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="102" y="54" text-anchor="middle" fill="#444441">SEC EDGAR</text>
+<text x="102" y="73" text-anchor="middle" font-size="12" font-weight="400" fill="#5F5E5A">the network</text>
+<rect x="40" y="130" width="125" height="72" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="102" y="154" text-anchor="middle" fill="#3C3489">1 Archive</text>
+<text x="102" y="173" text-anchor="middle" font-size="12" font-weight="400" fill="#534AB7">only SEC client</text>
+<text x="102" y="190" text-anchor="middle" font-size="12" font-weight="400" fill="#534AB7">immutable, sha256</text>
+<rect x="190" y="130" width="140" height="72" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="260" y="154" text-anchor="middle" fill="#3C3489">2 Extract</text>
+<text x="260" y="173" text-anchor="middle" font-size="12" font-weight="400" fill="#534AB7">offline, 3 readers</text>
+<text x="260" y="190" text-anchor="middle" font-size="12" font-weight="400" fill="#534AB7">facts + provenance</text>
+<rect x="355" y="130" width="140" height="72" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="425" y="154" text-anchor="middle" fill="#3C3489">3 Audit</text>
+<text x="425" y="173" text-anchor="middle" font-size="12" font-weight="400" fill="#534AB7">verdict per figure</text>
+<text x="425" y="190" text-anchor="middle" font-size="12" font-weight="400" fill="#534AB7">with evidence</text>
+<rect x="520" y="130" width="120" height="72" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text x="580" y="154" text-anchor="middle" fill="#3C3489">4 Publish</text>
+<text x="580" y="173" text-anchor="middle" font-size="12" font-weight="400" fill="#534AB7">site database</text>
+<text x="580" y="190" text-anchor="middle" font-size="12" font-weight="400" fill="#534AB7">report only</text>
+<rect x="40" y="240" width="125" height="44" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="102" y="267" text-anchor="middle" font-size="12" font-weight="400" fill="#444441">E: archive</text>
+<rect x="190" y="240" width="140" height="44" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="260" y="267" text-anchor="middle" font-size="12" font-weight="400" fill="#444441">facts.db</text>
+<rect x="355" y="240" width="140" height="44" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="425" y="267" text-anchor="middle" font-size="12" font-weight="400" fill="#444441">audit.db, audit-report.md</text>
+<rect x="520" y="240" width="120" height="44" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+<text x="580" y="267" text-anchor="middle" font-size="12" font-weight="400" fill="#444441">companypaisa.db</text>
+<rect x="190" y="320" width="450" height="110" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text x="210" y="344" fill="#085041">Three independent readers (Extract)</text>
+<text x="210" y="368" font-size="12" font-weight="400" fill="#0F6E56">A  Company facts as filed (C#, by the fact's own accession)</text>
+<text x="210" y="388" font-size="12" font-weight="400" fill="#0F6E56">B  The statement as presented (C#, FilingSummary + XBRL)</text>
+<text x="210" y="408" font-size="12" font-weight="400" fill="#0F6E56">C  EdgarTools, read offline (Python)</text>
+<rect x="40" y="320" width="125" height="110" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+<text x="102" y="344" text-anchor="middle" fill="#712B13">Verdicts</text>
+<text x="102" y="366" text-anchor="middle" font-size="11" font-weight="400" fill="#993C1D">Verified, Decided</text>
+<text x="102" y="384" text-anchor="middle" font-size="11" font-weight="400" fill="#993C1D">Ballooned, Shrunk</text>
+<text x="102" y="402" text-anchor="middle" font-size="11" font-weight="400" fill="#993C1D">Missing, Unsupported</text>
+<text x="102" y="420" text-anchor="middle" font-size="11" font-weight="400" fill="#993C1D">Disputed</text>
+</g>
+<g stroke="#5F5E5A" stroke-width="1.2" fill="none" marker-end="url(#a)">
+<line x1="102" y1="88" x2="102" y2="128"/>
+<line x1="167" y1="166" x2="188" y2="166"/>
+<line x1="332" y1="166" x2="353" y2="166"/>
+<line x1="497" y1="166" x2="518" y2="166"/>
+<line x1="102" y1="204" x2="102" y2="238"/>
+<line x1="260" y1="204" x2="260" y2="238"/>
+<line x1="425" y1="204" x2="425" y2="238"/>
+<line x1="580" y1="204" x2="580" y2="238"/>
+</g>
+</svg>
