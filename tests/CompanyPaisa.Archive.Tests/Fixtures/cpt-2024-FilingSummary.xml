@@ -1,0 +1,806 @@
+<?xml version='1.0' encoding='utf-8'?>
+<FilingSummary>
+  <Version>3.25.0.1</Version>
+  <ProcessingTime/>
+  <ReportFormat>html</ReportFormat>
+  <ContextCount>572</ContextCount>
+  <ElementCount>399</ElementCount>
+  <EntityCount>1</EntityCount>
+  <FootnotesReported>true</FootnotesReported>
+  <SegmentCount>263</SegmentCount>
+  <ScenarioCount>0</ScenarioCount>
+  <TuplesReported>false</TuplesReported>
+  <UnitCount>7</UnitCount>
+  <MyReports>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R1.htm</HtmlFileName>
+      <LongName>0000001 - Document - Document And Entity Information</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/DocumentAndEntityInformation</Role>
+      <ShortName>Document And Entity Information</ShortName>
+      <MenuCategory>Cover</MenuCategory>
+      <Position>1</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R2.htm</HtmlFileName>
+      <LongName>0000002 - Document - Audit Information</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/AuditInformation</Role>
+      <ShortName>Audit Information</ShortName>
+      <MenuCategory>Cover</MenuCategory>
+      <Position>2</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R3.htm</HtmlFileName>
+      <LongName>9952151 - Statement - Consolidated Balance Sheets</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/ConsolidatedBalanceSheets</Role>
+      <ShortName>Consolidated Balance Sheets</ShortName>
+      <MenuCategory>Statements</MenuCategory>
+      <Position>3</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R4.htm</HtmlFileName>
+      <LongName>9952152 - Statement - Consolidated Balance Sheets (Parenthetical)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/ConsolidatedBalanceSheetsParenthetical</Role>
+      <ShortName>Consolidated Balance Sheets (Parenthetical)</ShortName>
+      <MenuCategory>Statements</MenuCategory>
+      <Position>4</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R5.htm</HtmlFileName>
+      <LongName>9952153 - Statement - Consolidated Statements Of Income And Comprehensive Income</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/ConsolidatedStatementsOfIncomeAndComprehensiveIncome</Role>
+      <ShortName>Consolidated Statements Of Income And Comprehensive Income</ShortName>
+      <MenuCategory>Statements</MenuCategory>
+      <Position>5</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R6.htm</HtmlFileName>
+      <LongName>9952154 - Statement - Consolidated Statements Of Equity</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/ConsolidatedStatementsOfEquity</Role>
+      <ShortName>Consolidated Statements Of Equity</ShortName>
+      <MenuCategory>Statements</MenuCategory>
+      <Position>6</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R7.htm</HtmlFileName>
+      <LongName>9952155 - Statement - Consolidated Statements Of Equity (Parentheticals)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/ConsolidatedStatementsOfEquityParentheticals</Role>
+      <ShortName>Consolidated Statements Of Equity (Parentheticals)</ShortName>
+      <MenuCategory>Statements</MenuCategory>
+      <Position>7</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R8.htm</HtmlFileName>
+      <LongName>9952156 - Statement - Consolidated Statements Of Cash Flows</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/ConsolidatedStatementsOfCashFlows</Role>
+      <ShortName>Consolidated Statements Of Cash Flows</ShortName>
+      <MenuCategory>Statements</MenuCategory>
+      <Position>8</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R9.htm</HtmlFileName>
+      <LongName>9952160 - Disclosure - Description Of Business</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/DescriptionOfBusiness</Role>
+      <ShortName>Description Of Business</ShortName>
+      <MenuCategory>Notes</MenuCategory>
+      <Position>9</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R10.htm</HtmlFileName>
+      <LongName>9952161 - Disclosure - Summary of Significant Accounting Policies and Recent Accounting Pronouncements</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/SummaryofSignificantAccountingPoliciesandRecentAccountingPronouncements</Role>
+      <ShortName>Summary of Significant Accounting Policies and Recent Accounting Pronouncements</ShortName>
+      <MenuCategory>Notes</MenuCategory>
+      <Position>10</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R11.htm</HtmlFileName>
+      <LongName>9952162 - Disclosure - Per Share Data</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/PerShareData</Role>
+      <ShortName>Per Share Data</ShortName>
+      <MenuCategory>Notes</MenuCategory>
+      <Position>11</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R12.htm</HtmlFileName>
+      <LongName>9952163 - Disclosure - Common Shares</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/CommonShares</Role>
+      <ShortName>Common Shares</ShortName>
+      <MenuCategory>Notes</MenuCategory>
+      <Position>12</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R13.htm</HtmlFileName>
+      <LongName>9952164 - Disclosure - Operating Partnerships</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/OperatingPartnerships</Role>
+      <ShortName>Operating Partnerships</ShortName>
+      <MenuCategory>Notes</MenuCategory>
+      <Position>13</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R14.htm</HtmlFileName>
+      <LongName>9952165 - Disclosure - Income Taxes</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/IncomeTaxes</Role>
+      <ShortName>Income Taxes</ShortName>
+      <MenuCategory>Notes</MenuCategory>
+      <Position>14</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R15.htm</HtmlFileName>
+      <LongName>9952166 - Disclosure - Acquisitions and Dispositions</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/AcquisitionsandDispositions</Role>
+      <ShortName>Acquisitions and Dispositions</ShortName>
+      <MenuCategory>Notes</MenuCategory>
+      <Position>15</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R16.htm</HtmlFileName>
+      <LongName>9952168 - Disclosure - Notes Payable</LongName>
+      <ReportType>Notes</ReportType>
+      <Role>http://www.camdenliving.com/role/NotesPayable</Role>
+      <ShortName>Notes Payable</ShortName>
+      <MenuCategory>Notes</MenuCategory>
+      <Position>16</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R17.htm</HtmlFileName>
+      <LongName>9952169 - Disclosure - Derivative Financial Instruments and Hedging Activities</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/DerivativeFinancialInstrumentsandHedgingActivities</Role>
+      <ShortName>Derivative Financial Instruments and Hedging Activities</ShortName>
+      <MenuCategory>Notes</MenuCategory>
+      <Position>17</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R18.htm</HtmlFileName>
+      <LongName>9952170 - Disclosure - Share-Based Compensation and Benefit Plans</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/ShareBasedCompensationandBenefitPlans</Role>
+      <ShortName>Share-Based Compensation and Benefit Plans</ShortName>
+      <MenuCategory>Notes</MenuCategory>
+      <Position>18</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R19.htm</HtmlFileName>
+      <LongName>9952171 - Disclosure - Fair Value Measurements</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/FairValueMeasurements</Role>
+      <ShortName>Fair Value Measurements</ShortName>
+      <MenuCategory>Notes</MenuCategory>
+      <Position>19</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R20.htm</HtmlFileName>
+      <LongName>9952172 - Disclosure - Net Change In Operating Accounts</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/NetChangeInOperatingAccounts</Role>
+      <ShortName>Net Change In Operating Accounts</ShortName>
+      <MenuCategory>Notes</MenuCategory>
+      <Position>20</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R21.htm</HtmlFileName>
+      <LongName>9952173 - Disclosure - Commitments And Contingencies</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/CommitmentsAndContingencies</Role>
+      <ShortName>Commitments And Contingencies</ShortName>
+      <MenuCategory>Notes</MenuCategory>
+      <Position>21</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R22.htm</HtmlFileName>
+      <LongName>9952174 - Disclosure - Segment Reporting</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/SegmentReporting</Role>
+      <ShortName>Segment Reporting</ShortName>
+      <MenuCategory>Notes</MenuCategory>
+      <Position>22</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R23.htm</HtmlFileName>
+      <LongName>9952175 - Disclosure - Schedule III - Real Estate and Accumulated Depreciation</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/ScheduleIIIRealEstateandAccumulatedDepreciation</Role>
+      <ShortName>Schedule III - Real Estate and Accumulated Depreciation</ShortName>
+      <MenuCategory>Notes</MenuCategory>
+      <Position>23</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R24.htm</HtmlFileName>
+      <LongName>9952176 - Disclosure - Schedule IV - Mortgage Loans on Real Estate</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/ScheduleIVMortgageLoansonRealEstate</Role>
+      <ShortName>Schedule IV - Mortgage Loans on Real Estate</ShortName>
+      <MenuCategory>Notes</MenuCategory>
+      <Position>24</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R25.htm</HtmlFileName>
+      <LongName>995410 - Disclosure - Pay vs Performance Disclosure</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://xbrl.sec.gov/ecd/role/PvpDisclosure</Role>
+      <ShortName>Pay vs Performance Disclosure</ShortName>
+      <MenuCategory>Notes</MenuCategory>
+      <Position>25</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R26.htm</HtmlFileName>
+      <LongName>995445 - Disclosure - Insider Trading Arrangements</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://xbrl.sec.gov/ecd/role/InsiderTradingArrangements</Role>
+      <ShortName>Insider Trading Arrangements</ShortName>
+      <MenuCategory>Notes</MenuCategory>
+      <Position>26</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R27.htm</HtmlFileName>
+      <LongName>995550 - Disclosure - Cybersecurity Risk Management and Strategy Disclosure</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://xbrl.sec.gov/cyd/role/CybersecurityRiskManagementAndStrategyDisclosure</Role>
+      <ShortName>Cybersecurity Risk Management and Strategy Disclosure</ShortName>
+      <MenuCategory>Notes</MenuCategory>
+      <Position>27</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R28.htm</HtmlFileName>
+      <LongName>9955511 - Disclosure - Summary of Significant Accounting Policies and Recent Accounting Pronouncements (Policies)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/SummaryofSignificantAccountingPoliciesandRecentAccountingPronouncementsPolicies</Role>
+      <ShortName>Summary of Significant Accounting Policies and Recent Accounting Pronouncements (Policies)</ShortName>
+      <MenuCategory>Policies</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/SummaryofSignificantAccountingPoliciesandRecentAccountingPronouncements</ParentRole>
+      <Position>28</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R29.htm</HtmlFileName>
+      <LongName>9955512 - Disclosure - Summary of Significant Accounting Policies and Recent Accounting Pronouncements (Tables)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/SummaryofSignificantAccountingPoliciesandRecentAccountingPronouncementsTables</Role>
+      <ShortName>Summary of Significant Accounting Policies and Recent Accounting Pronouncements (Tables)</ShortName>
+      <MenuCategory>Tables</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/SummaryofSignificantAccountingPoliciesandRecentAccountingPronouncements</ParentRole>
+      <Position>29</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R30.htm</HtmlFileName>
+      <LongName>9955513 - Disclosure - Per Share Data (Tables)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/PerShareDataTables</Role>
+      <ShortName>Per Share Data (Tables)</ShortName>
+      <MenuCategory>Tables</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/PerShareData</ParentRole>
+      <Position>30</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R31.htm</HtmlFileName>
+      <LongName>9955515 - Disclosure - Income Taxes Income Taxes (Tables)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/IncomeTaxesIncomeTaxesTables</Role>
+      <ShortName>Income Taxes Income Taxes (Tables)</ShortName>
+      <MenuCategory>Tables</MenuCategory>
+      <Position>31</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R32.htm</HtmlFileName>
+      <LongName>9955518 - Disclosure - Notes Payable (Tables)</LongName>
+      <ReportType>Notes</ReportType>
+      <Role>http://www.camdenliving.com/role/NotesPayableTables</Role>
+      <ShortName>Notes Payable (Tables)</ShortName>
+      <MenuCategory>Tables</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/NotesPayable</ParentRole>
+      <Position>32</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R33.htm</HtmlFileName>
+      <LongName>9955520 - Disclosure - Share-Based Compensation and Benefit Plans (Tables)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/ShareBasedCompensationandBenefitPlansTables</Role>
+      <ShortName>Share-Based Compensation and Benefit Plans (Tables)</ShortName>
+      <MenuCategory>Tables</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/ShareBasedCompensationandBenefitPlans</ParentRole>
+      <Position>33</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R34.htm</HtmlFileName>
+      <LongName>9955521 - Disclosure - Fair Value Measurements (Tables)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/FairValueMeasurementsTables</Role>
+      <ShortName>Fair Value Measurements (Tables)</ShortName>
+      <MenuCategory>Tables</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/FairValueMeasurements</ParentRole>
+      <Position>34</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R35.htm</HtmlFileName>
+      <LongName>9955522 - Disclosure - Net Change In Operating Accounts (Tables)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/NetChangeInOperatingAccountsTables</Role>
+      <ShortName>Net Change In Operating Accounts (Tables)</ShortName>
+      <MenuCategory>Tables</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/NetChangeInOperatingAccounts</ParentRole>
+      <Position>35</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R36.htm</HtmlFileName>
+      <LongName>9955523 - Disclosure - Commitments And Contingencies Leases (Tables)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/CommitmentsAndContingenciesLeasesTables</Role>
+      <ShortName>Commitments And Contingencies Leases (Tables)</ShortName>
+      <MenuCategory>Tables</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/CommitmentsAndContingencies</ParentRole>
+      <Position>36</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R37.htm</HtmlFileName>
+      <LongName>9955524 - Disclosure - Segment Reporting (Tables)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/SegmentReportingTables</Role>
+      <ShortName>Segment Reporting (Tables)</ShortName>
+      <MenuCategory>Tables</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/SegmentReporting</ParentRole>
+      <Position>37</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R38.htm</HtmlFileName>
+      <LongName>9955525 - Disclosure - Schedule III - Real Estate and Accumulated Depreciation (Summary) (Tables)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/ScheduleIIIRealEstateandAccumulatedDepreciationSummaryTables</Role>
+      <ShortName>Schedule III - Real Estate and Accumulated Depreciation (Summary) (Tables)</ShortName>
+      <MenuCategory>Tables</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/ScheduleIIIRealEstateandAccumulatedDepreciation</ParentRole>
+      <Position>38</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R39.htm</HtmlFileName>
+      <LongName>9955526 - Disclosure - Schedule IV - Mortgage Loans on Real Estate (Tables)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/ScheduleIVMortgageLoansonRealEstateTables</Role>
+      <ShortName>Schedule IV - Mortgage Loans on Real Estate (Tables)</ShortName>
+      <MenuCategory>Tables</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/ScheduleIVMortgageLoansonRealEstate</ParentRole>
+      <Position>39</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R40.htm</HtmlFileName>
+      <LongName>9955527 - Disclosure - Description Of Business (Details)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/DescriptionOfBusinessDetails</Role>
+      <ShortName>Description Of Business (Details)</ShortName>
+      <MenuCategory>Details</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/DescriptionOfBusiness</ParentRole>
+      <Position>40</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R41.htm</HtmlFileName>
+      <LongName>9955528 - Disclosure - Summary of Significant Accounting Policies and Recent Accounting Pronouncements (Narrative) (Details)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/SummaryofSignificantAccountingPoliciesandRecentAccountingPronouncementsNarrativeDetails</Role>
+      <ShortName>Summary of Significant Accounting Policies and Recent Accounting Pronouncements (Narrative) (Details)</ShortName>
+      <MenuCategory>Details</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/SummaryofSignificantAccountingPoliciesandRecentAccountingPronouncementsTables</ParentRole>
+      <Position>41</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R42.htm</HtmlFileName>
+      <LongName>9955531 - Disclosure - Summary of Significant Accounting Policies and Recent Accounting Pronouncements (Expected Useful Lives Of Depreciable Property) (Details)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/SummaryofSignificantAccountingPoliciesandRecentAccountingPronouncementsExpectedUsefulLivesOfDepreciablePropertyDetails</Role>
+      <ShortName>Summary of Significant Accounting Policies and Recent Accounting Pronouncements (Expected Useful Lives Of Depreciable Property) (Details)</ShortName>
+      <MenuCategory>Details</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/SummaryofSignificantAccountingPoliciesandRecentAccountingPronouncementsTables</ParentRole>
+      <Position>42</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R43.htm</HtmlFileName>
+      <LongName>9955532 - Disclosure - Summary of Significant Accounting Policies and Recent Accounting Pronouncements Summary of Significant Accounting Policies and Recent Accounting Pronouncments (Revenue Recognition Leases, Operating) (Details)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/SummaryofSignificantAccountingPoliciesandRecentAccountingPronouncementsSummaryofSignificantAccountingPoliciesandRecentAccountingPronouncmentsRevenueRecognitionLeasesOperatingDetails</Role>
+      <ShortName>Summary of Significant Accounting Policies and Recent Accounting Pronouncements Summary of Significant Accounting Policies and Recent Accounting Pronouncments (Revenue Recognition Leases, Operating) (Details)</ShortName>
+      <MenuCategory>Details</MenuCategory>
+      <Position>43</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R44.htm</HtmlFileName>
+      <LongName>9955533 - Disclosure - Per Share Data (Calculation Of Basic And Diluted Earnings Per Share) (Details)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/PerShareDataCalculationOfBasicAndDilutedEarningsPerShareDetails</Role>
+      <ShortName>Per Share Data (Calculation Of Basic And Diluted Earnings Per Share) (Details)</ShortName>
+      <MenuCategory>Details</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/PerShareDataTables</ParentRole>
+      <Position>44</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R45.htm</HtmlFileName>
+      <LongName>9955534 - Disclosure - Common Shares (Narrative) (Details)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/CommonSharesNarrativeDetails</Role>
+      <ShortName>Common Shares (Narrative) (Details)</ShortName>
+      <MenuCategory>Details</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/CommonShares</ParentRole>
+      <Position>45</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R46.htm</HtmlFileName>
+      <LongName>9955536 - Disclosure - Operating Partnerships (Details)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/OperatingPartnershipsDetails</Role>
+      <ShortName>Operating Partnerships (Details)</ShortName>
+      <MenuCategory>Details</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/OperatingPartnerships</ParentRole>
+      <Position>46</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R47.htm</HtmlFileName>
+      <LongName>9955537 - Disclosure - Income Taxes (Details)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/IncomeTaxesDetails</Role>
+      <ShortName>Income Taxes (Details)</ShortName>
+      <MenuCategory>Details</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/IncomeTaxesIncomeTaxesTables</ParentRole>
+      <Position>47</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R48.htm</HtmlFileName>
+      <LongName>9955538 - Disclosure - Income Taxes (Schedule of Per Share Distributions Reported to Shareholders) (Details)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/IncomeTaxesScheduleofPerShareDistributionsReportedtoShareholdersDetails</Role>
+      <ShortName>Income Taxes (Schedule of Per Share Distributions Reported to Shareholders) (Details)</ShortName>
+      <MenuCategory>Details</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/IncomeTaxesIncomeTaxesTables</ParentRole>
+      <Position>48</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R49.htm</HtmlFileName>
+      <LongName>9955539 - Disclosure - Acquisitions and Dispositions (Narrative) (Details)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/AcquisitionsandDispositionsNarrativeDetails</Role>
+      <ShortName>Acquisitions and Dispositions (Narrative) (Details)</ShortName>
+      <MenuCategory>Details</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/AcquisitionsandDispositions</ParentRole>
+      <Position>49</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R50.htm</HtmlFileName>
+      <LongName>9955543 - Disclosure - Notes Payable (Summary Of Indebtedness) (Details)</LongName>
+      <ReportType>Notes</ReportType>
+      <Role>http://www.camdenliving.com/role/NotesPayableSummaryOfIndebtednessDetails</Role>
+      <ShortName>Notes Payable (Summary Of Indebtedness) (Details)</ShortName>
+      <MenuCategory>Details</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/NotesPayableTables</ParentRole>
+      <Position>50</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R51.htm</HtmlFileName>
+      <LongName>9955544 - Disclosure - Notes Payable (Narrative) (Details)</LongName>
+      <ReportType>Notes</ReportType>
+      <Role>http://www.camdenliving.com/role/NotesPayableNarrativeDetails</Role>
+      <ShortName>Notes Payable (Narrative) (Details)</ShortName>
+      <MenuCategory>Details</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/NotesPayableTables</ParentRole>
+      <Position>51</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R52.htm</HtmlFileName>
+      <LongName>9955545 - Disclosure - Notes Payable (Scheduled Repayments On Outstanding Debt) (Details)</LongName>
+      <ReportType>Notes</ReportType>
+      <Role>http://www.camdenliving.com/role/NotesPayableScheduledRepaymentsOnOutstandingDebtDetails</Role>
+      <ShortName>Notes Payable (Scheduled Repayments On Outstanding Debt) (Details)</ShortName>
+      <MenuCategory>Details</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/NotesPayableTables</ParentRole>
+      <Position>52</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R53.htm</HtmlFileName>
+      <LongName>9955546 - Disclosure - Derivative Financial Instruments and Hedging Activities (Details)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/DerivativeFinancialInstrumentsandHedgingActivitiesDetails</Role>
+      <ShortName>Derivative Financial Instruments and Hedging Activities (Details)</ShortName>
+      <MenuCategory>Details</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/DerivativeFinancialInstrumentsandHedgingActivities</ParentRole>
+      <Position>53</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R54.htm</HtmlFileName>
+      <LongName>9955548 - Disclosure - Share-Based Compensation and Benefit Plans (Narrative) (Details)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/ShareBasedCompensationandBenefitPlansNarrativeDetails</Role>
+      <ShortName>Share-Based Compensation and Benefit Plans (Narrative) (Details)</ShortName>
+      <MenuCategory>Details</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/ShareBasedCompensationandBenefitPlansTables</ParentRole>
+      <Position>54</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R55.htm</HtmlFileName>
+      <LongName>9955550 - Disclosure - Share-Based Compensation and Benefit Plans (Summary Of Share Incentive Plans) (Details)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/ShareBasedCompensationandBenefitPlansSummaryOfShareIncentivePlansDetails</Role>
+      <ShortName>Share-Based Compensation and Benefit Plans (Summary Of Share Incentive Plans) (Details)</ShortName>
+      <MenuCategory>Details</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/ShareBasedCompensationandBenefitPlansTables</ParentRole>
+      <Position>55</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R56.htm</HtmlFileName>
+      <LongName>9955551 - Disclosure - Share-Based Compensation and Benefit Plans (Employee Share Purchase Plan Activity) (Details)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/ShareBasedCompensationandBenefitPlansEmployeeSharePurchasePlanActivityDetails</Role>
+      <ShortName>Share-Based Compensation and Benefit Plans (Employee Share Purchase Plan Activity) (Details)</ShortName>
+      <MenuCategory>Details</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/ShareBasedCompensationandBenefitPlansTables</ParentRole>
+      <Position>56</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R57.htm</HtmlFileName>
+      <LongName>9955554 - Disclosure - Fair Value Measurements (Financial Assets And Liabilities Measured At Fair Value) (Details)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/FairValueMeasurementsFinancialAssetsAndLiabilitiesMeasuredAtFairValueDetails</Role>
+      <ShortName>Fair Value Measurements (Financial Assets And Liabilities Measured At Fair Value) (Details)</ShortName>
+      <MenuCategory>Details</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/FairValueMeasurementsTables</ParentRole>
+      <Position>57</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R58.htm</HtmlFileName>
+      <LongName>9955555 - Disclosure - Fair Value Measurements (Fair Value Of Notes Payable) (Details)</LongName>
+      <ReportType>Notes</ReportType>
+      <Role>http://www.camdenliving.com/role/FairValueMeasurementsFairValueOfNotesPayableDetails</Role>
+      <ShortName>Fair Value Measurements (Fair Value Of Notes Payable) (Details)</ShortName>
+      <MenuCategory>Details</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/FairValueMeasurementsTables</ParentRole>
+      <Position>58</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R59.htm</HtmlFileName>
+      <LongName>9955556 - Disclosure - Fair Value Measurements (Narrative) (Details)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/FairValueMeasurementsNarrativeDetails</Role>
+      <ShortName>Fair Value Measurements (Narrative) (Details)</ShortName>
+      <MenuCategory>Details</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/FairValueMeasurementsTables</ParentRole>
+      <Position>59</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R60.htm</HtmlFileName>
+      <LongName>9955557 - Disclosure - Net Change In Operating Accounts (Effect Of Changes In The Operating Accounts On Cash Flows From Operating Activities) (Details)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/NetChangeInOperatingAccountsEffectOfChangesInTheOperatingAccountsOnCashFlowsFromOperatingActivitiesDetails</Role>
+      <ShortName>Net Change In Operating Accounts (Effect Of Changes In The Operating Accounts On Cash Flows From Operating Activities) (Details)</ShortName>
+      <MenuCategory>Details</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/NetChangeInOperatingAccountsTables</ParentRole>
+      <Position>60</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R61.htm</HtmlFileName>
+      <LongName>9955558 - Disclosure - Commitments And Contingencies (Details)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/CommitmentsAndContingenciesDetails</Role>
+      <ShortName>Commitments And Contingencies (Details)</ShortName>
+      <MenuCategory>Details</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/CommitmentsAndContingenciesLeasesTables</ParentRole>
+      <Position>61</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R62.htm</HtmlFileName>
+      <LongName>9955559 - Disclosure - Segment Reporting (Details)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/SegmentReportingDetails</Role>
+      <ShortName>Segment Reporting (Details)</ShortName>
+      <MenuCategory>Details</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/SegmentReportingTables</ParentRole>
+      <Position>62</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R63.htm</HtmlFileName>
+      <LongName>9955560 - Disclosure - Schedule III - Real Estate and Accumulated Depreciation (Details)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/ScheduleIIIRealEstateandAccumulatedDepreciationDetails</Role>
+      <ShortName>Schedule III - Real Estate and Accumulated Depreciation (Details)</ShortName>
+      <MenuCategory>Details</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/ScheduleIIIRealEstateandAccumulatedDepreciationSummaryTables</ParentRole>
+      <Position>63</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R64.htm</HtmlFileName>
+      <LongName>9955561 - Disclosure - Schedule III - Real Estate and Accumulated Depreciation (Changes in Total Real Estate Assets and Accumulated Depreciation) (Details)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/ScheduleIIIRealEstateandAccumulatedDepreciationChangesinTotalRealEstateAssetsandAccumulatedDepreciationDetails</Role>
+      <ShortName>Schedule III - Real Estate and Accumulated Depreciation (Changes in Total Real Estate Assets and Accumulated Depreciation) (Details)</ShortName>
+      <MenuCategory>Details</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/ScheduleIIIRealEstateandAccumulatedDepreciationSummaryTables</ParentRole>
+      <Position>64</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R65.htm</HtmlFileName>
+      <LongName>9955562 - Disclosure - Schedule IV - Mortgage Loans on Real Estate (Details)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/ScheduleIVMortgageLoansonRealEstateDetails</Role>
+      <ShortName>Schedule IV - Mortgage Loans on Real Estate (Details)</ShortName>
+      <MenuCategory>Details</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/ScheduleIVMortgageLoansonRealEstateTables</ParentRole>
+      <Position>65</Position>
+    </Report>
+    <Report instance="cpt-20241231.htm">
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <HtmlFileName>R66.htm</HtmlFileName>
+      <LongName>9955563 - Disclosure - Schedule IV - Mortgage Loans on Real Estate (Changes in Mortgage Loans) (Details)</LongName>
+      <ReportType>Sheet</ReportType>
+      <Role>http://www.camdenliving.com/role/ScheduleIVMortgageLoansonRealEstateChangesinMortgageLoansDetails</Role>
+      <ShortName>Schedule IV - Mortgage Loans on Real Estate (Changes in Mortgage Loans) (Details)</ShortName>
+      <MenuCategory>Details</MenuCategory>
+      <ParentRole>http://www.camdenliving.com/role/ScheduleIVMortgageLoansonRealEstateTables</ParentRole>
+      <Position>66</Position>
+    </Report>
+    <Report>
+      <IsDefault>false</IsDefault>
+      <HasEmbeddedReports>false</HasEmbeddedReports>
+      <LongName>All Reports</LongName>
+      <ReportType>Book</ReportType>
+      <ShortName>All Reports</ShortName>
+    </Report>
+  </MyReports>
+  <InputFiles>
+    <File doctype="10-K" isDefinitelyFs="true" isUsgaap="true" original="cpt-20241231.htm">cpt-20241231.htm</File>
+    <File>cpt-20241231.xsd</File>
+    <File>cpt-20241231_cal.xml</File>
+    <File>cpt-20241231_def.xml</File>
+    <File>cpt-20241231_lab.xml</File>
+    <File>cpt-20241231_pre.xml</File>
+  </InputFiles>
+  <SupplementalFiles>
+    <File>cpt-20241231_g1.jpg</File>
+  </SupplementalFiles>
+  <BaseTaxonomies>
+    <BaseTaxonomy items="27">http://fasb.org/srt/2024</BaseTaxonomy>
+    <BaseTaxonomy items="2124">http://fasb.org/us-gaap/2024</BaseTaxonomy>
+    <BaseTaxonomy items="16">http://xbrl.sec.gov/cyd/2024</BaseTaxonomy>
+    <BaseTaxonomy items="40">http://xbrl.sec.gov/dei/2024</BaseTaxonomy>
+    <BaseTaxonomy items="4">http://xbrl.sec.gov/ecd/2024</BaseTaxonomy>
+  </BaseTaxonomies>
+  <HasPresentationLinkbase>true</HasPresentationLinkbase>
+  <HasCalculationLinkbase>true</HasCalculationLinkbase>
+</FilingSummary>
