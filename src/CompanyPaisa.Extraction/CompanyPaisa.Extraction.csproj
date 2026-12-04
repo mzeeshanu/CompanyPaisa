@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Stage 2 of the data pipeline (ADR 0002): readers that turn archived filings into figures with provenance, written
+       to facts.db. Reads the archive only: this project has no HTTP client and must never get one. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CompanyPaisa.Archive\CompanyPaisa.Archive.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="CompanyPaisa.Extraction.Tests" />
+  </ItemGroup>
+
+</Project>

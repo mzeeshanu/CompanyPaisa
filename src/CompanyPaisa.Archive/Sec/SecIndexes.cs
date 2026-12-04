@@ -93,6 +93,15 @@ public static partial class SecIndexes
             .FirstOrDefault();
     }
 
+    /// <summary>
+    /// The XBRL schema and the linkbases a statement is built from (presentation: which lines in which order; label: the
+    /// printed names; calculation: which lines add up to which). Small files, but without them a reader sees only loose
+    /// facts, not the statement. The definition linkbase isn't needed.
+    /// </summary>
+    public static IReadOnlyList<string> XbrlStatementFiles(IReadOnlyList<string> names) =>
+        names.Where(n => n.EndsWith(".xsd", StringComparison.OrdinalIgnoreCase) || StatementLinkbase().IsMatch(n))
+            .OrderBy(n => n, StringComparer.OrdinalIgnoreCase).ToList();
+
     /// <summary>The statement pages a FilingSummary.xml lists.</summary>
     public static IReadOnlyList<SecReport> ParseFilingSummary(byte[] xml)
     {
@@ -109,14 +118,19 @@ public static partial class SecIndexes
     /// <summary>
     /// The income statement pages: in the "Statements" menu, named for operations, income, earnings or loss, and not a
     /// balance sheet, cash flow, equity or parenthetical page. Comprehensive income only when nothing else matches
-    /// (some companies combine the two).
+    /// (some companies combine the two). The SEC's renderer files some statements under "Uncategorized" (Coca-Cola's
+    /// 2021 income statement, beside a comprehensive income page under "Statements"); one named as a statement counts,
+    /// after the "Statements" menu's own.
     /// </summary>
     public static IReadOnlyList<SecReport> IncomeStatementPages(IReadOnlyList<SecReport> reports, int max)
     {
-        var statements = reports.Where(r => r.MenuCategory.Equals("Statements", StringComparison.OrdinalIgnoreCase)
-                                            && IncomeName().IsMatch(r.ShortName) && !NotIncome().IsMatch(r.ShortName)).ToList();
-        var plain = statements.Where(r => !r.ShortName.Contains("comprehensive", StringComparison.OrdinalIgnoreCase)).ToList();
-        return (plain.Count > 0 ? plain : statements).Take(max).ToList();
+        var income = reports.Where(r => IncomeName().IsMatch(r.ShortName) && !NotIncome().IsMatch(r.ShortName)).ToList();
+        var statements = income.Where(r => r.MenuCategory.Equals("Statements", StringComparison.OrdinalIgnoreCase)).ToList();
+        var uncategorized = income.Where(r => r.MenuCategory.Equals("Uncategorized", StringComparison.OrdinalIgnoreCase)
+                                              && r.ShortName.Contains("statement", StringComparison.OrdinalIgnoreCase)).ToList();
+        static bool Plain(SecReport r) => !r.ShortName.Contains("comprehensive", StringComparison.OrdinalIgnoreCase);
+        var plain = statements.Where(Plain).Concat(uncategorized.Where(Plain)).ToList();
+        return (plain.Count > 0 ? plain : statements.Concat(uncategorized).ToList()).Take(max).ToList();
     }
 
     private static List<SecFilingRef> ParseFilingColumns(JsonElement columns)
@@ -150,6 +164,9 @@ public static partial class SecIndexes
 
     [GeneratedRegex(@"_(cal|def|lab|pre)\.xml$", RegexOptions.IgnoreCase)]
     private static partial Regex LinkbaseName();
+
+    [GeneratedRegex(@"_(cal|lab|pre)\.xml$", RegexOptions.IgnoreCase)]
+    private static partial Regex StatementLinkbase();
 
     [GeneratedRegex(@"\d{8}\.xml$", RegexOptions.IgnoreCase)]
     private static partial Regex XbrlInstanceName();

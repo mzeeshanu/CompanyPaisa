@@ -56,7 +56,7 @@ public sealed class SecArchiverTests : IDisposable
         foreach (var (acc, primary) in new[] { (Recent10K, "co-20251231.htm"), (Older10K, "co-20181231.htm") })
         {
             var folder = Path.Combine(_folder.Path, "sec", "cik", "0000000042", "filings", acc);
-            foreach (var name in new[] { "index.json", primary, "aapl-20250927_htm.xml", "FilingSummary.xml", "R3.htm" })
+            foreach (var name in new[] { "index.json", primary, "aapl-20250927_htm.xml", "FilingSummary.xml", "R3.htm" }.Concat(StatementFiles))
                 Assert.True(File.Exists(Path.Combine(folder, name + ".gz")), $"{acc}/{name}");
             Assert.True(_catalog.FindFiling("sec", acc)!.Complete);
         }
@@ -64,6 +64,23 @@ public sealed class SecArchiverTests : IDisposable
         Assert.True(_archive.Contains(SecArchiver.FactsKey(Cik, Today)));
         // The 8-K and the 424B2 aren't annual reports.
         Assert.DoesNotContain(_sec.Asked, u => u.Contains("000000004226000002") || u.Contains("000000004219000002"));
+    }
+
+    [Fact]
+    public async Task A_filing_archived_before_the_statement_files_gets_only_those_and_nothing_else_again()
+    {
+        // As the first full run left them: complete, without the schema and linkbases.
+        foreach (var name in StatementFiles) _sec.Unserve(SecIndexes.FilingFileUrl(Cik, Recent10K, name));
+        await _archiver.ArchiveCompanyAsync(Cik);
+        Assert.True(_catalog.FindFiling("sec", Recent10K)!.Complete);
+        foreach (var name in StatementFiles)
+            _sec.Serve(SecIndexes.FilingFileUrl(Cik, Recent10K, name), $"<xml>{name}</xml>");
+        var before = _sec.Asked.Count;
+
+        var again = await _archiver.ArchiveCompanyAsync(Cik);
+
+        Assert.Equal(StatementFiles.Select(n => SecIndexes.FilingFileUrl(Cik, Recent10K, n).ToString()).Order(), _sec.Asked.Skip(before).Order());
+        Assert.Equal((1, 1, 4), (again.FilingsArchived, again.FilingsAlreadyComplete, again.FilesStored));
     }
 
     [Fact]
@@ -93,7 +110,7 @@ public sealed class SecArchiverTests : IDisposable
         var again = await _archiver.ArchiveCompanyAsync(Cik);
 
         Assert.Equal(asked, _sec.Requests);
-        Assert.Equal(1, again.FilingsAlreadyComplete);   // the older page was read in full today, so it isn't listed again
+        Assert.Equal(2, again.FilingsAlreadyComplete);   // both checked against the archive, without asking the SEC
         Assert.Equal(0, again.FilesStored);
     }
 
@@ -109,7 +126,7 @@ public sealed class SecArchiverTests : IDisposable
         Assert.Equal(asked + 2, _sec.Requests);   // today's submissions index and company facts only
         Assert.True(_archive.Contains(SecArchiver.SubmissionsKey(Cik, Today)));
         Assert.True(_archive.Contains(SecArchiver.SubmissionsKey(Cik, Today.AddDays(30))));
-        Assert.Equal(1, later.FilingsAlreadyComplete);   // the recent one; the older page wasn't needed
+        Assert.Equal(2, later.FilingsAlreadyComplete);   // both, from the catalog; the older page wasn't fetched again
         Assert.Empty(later.Problems);
     }
 
@@ -211,7 +228,12 @@ public sealed class SecArchiverTests : IDisposable
         _sec.Serve(SecIndexes.FilingFileUrl(Cik, accession, "aapl-20250927_htm.xml"), $"<xbrl>{accession}</xbrl>");
         _sec.Serve(SecIndexes.FilingFileUrl(Cik, accession, "FilingSummary.xml"), Fixtures.Bytes("aapl-2025-FilingSummary.xml"));
         _sec.Serve(SecIndexes.FilingFileUrl(Cik, accession, "R3.htm"), $"<html>income {accession}</html>");
+        foreach (var name in StatementFiles)
+            _sec.Serve(SecIndexes.FilingFileUrl(Cik, accession, name), $"<xml>{name} {accession}</xml>");
     }
+
+    private static readonly string[] StatementFiles =
+        ["aapl-20250927.xsd", "aapl-20250927_cal.xml", "aapl-20250927_lab.xml", "aapl-20250927_pre.xml"];
 
     private static string Submissions((string Acc, string Form, string Filed, string Primary)[] recent, (string Name, string From, string To)[] older) =>
         JsonSerializer.Serialize(new

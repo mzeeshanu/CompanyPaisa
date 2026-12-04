@@ -60,10 +60,19 @@ public class SecIndexesTests
     public void Finds_the_xbrl_instance_not_its_linkbases(string index, string expected) =>
         Assert.Equal(expected, SecIndexes.FindXbrlInstance(SecIndexes.ParseFolderIndex(Fixtures.Bytes(index))));
 
+    [Fact]
+    public void Keeps_the_schema_and_the_linkbases_a_statement_is_built_from()
+    {
+        var names = SecIndexes.ParseFolderIndex(Fixtures.Bytes("aapl-2025-index.json"));
+        Assert.Equal(["aapl-20250927.xsd", "aapl-20250927_cal.xml", "aapl-20250927_lab.xml", "aapl-20250927_pre.xml"],
+            SecIndexes.XbrlStatementFiles(names));
+    }
+
     [Theory]
     [InlineData("aapl-2025-FilingSummary.xml", "R3.htm")]   // Consolidated Statements of Operations
     [InlineData("gs-2018-FilingSummary.xml", "R2.htm")]     // Consolidated Statements of Earnings
     [InlineData("cpt-2024-FilingSummary.xml", "R5.htm")]    // Statements Of Income And Comprehensive Income (combined)
+    [InlineData("ko-2021-FilingSummary.xml", "R3.htm")]     // filed under "Uncategorized", beside comprehensive income in "Statements"
     public void Picks_the_income_statement_page(string summary, string expected)
     {
         var pages = SecIndexes.IncomeStatementPages(SecIndexes.ParseFilingSummary(Fixtures.Bytes(summary)), max: 3);

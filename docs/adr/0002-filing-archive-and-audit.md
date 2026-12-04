@@ -179,7 +179,7 @@ and Unsupported figures go to `data/audit-report.md` and the worklist. Blocking 
 |---|---|
 | `src/CompanyPaisa.Archive` | `IBlobStore` (port) + `LocalDiskBlobStore` (temp file, flush, rename without overwrite); `SqliteArchiveCatalog` (files, filings, filing_companies, scans); `FileArchive` (gzip for text, sha256 of the bytes as sent, refuses changed bytes under a known key, adopts a blob left by a crash, `VerifyAsync`); `Sec/SecFetcher` (sec.gov over HTTPS only, follows redirects itself and only within sec.gov, paced, backoff); `Sec/SecIndexes` (pure readers: submissions and older pages, filing folder index, XBRL instance, FilingSummary, income statement pages); `Sec/SecArchiver` (the shell); `AddFilingArchive()` (the composition root). |
 | `tools/CompanyPaisa.Archiver` | `sec [--tickers A,B] [--limit N]`, `verify`, `stats`. Companies: every SEC company in `data/companypaisa.db`. Identity: `Archive:Sec:UserAgent`, else the importer's. Run log: `E:\CompanyPaisa\logs`. Ctrl+C is safe. |
-| `tests/CompanyPaisa.Archive.Tests` (65) | Blob store contract (local disk and in-memory), archive behaviour, key safety, SEC index readers on real index files from the first run, and the archiver end to end offline (layout, a same-day rerun asks nothing, next month only new snapshots, a failed filing retried, a joint filing listed for both companies; the fetcher's redirect and timeout handling). |
+| `tests/CompanyPaisa.Archive.Tests` (70) | Blob store contract (local disk and in-memory), archive behaviour, key safety, SEC index readers on real index files from the first run, and the archiver end to end offline (layout, a same-day rerun asks nothing, next month only new snapshots, a failed filing retried, a joint filing listed for both companies; the fetcher's redirect and timeout handling). |
 
 Per filing it keeps: `index.json`, the primary document, the XBRL instance, `FilingSummary.xml` and the income statement
 page(s). Per company and run day: the submissions index (plus older pages the first time; Goldman Sachs has 39) and
@@ -197,6 +197,43 @@ Full run (2026-12-03): 4,029 of 4,029 filers, 0 problems; 36,279 annual reports 
 Edison, CMS). It is kept once, in the folder of the company archived first (`ArchivedFiling.Cik`), and
 `filing_companies` lists it for each company, so `Filings(source, cik)` returns it for both. Five published companies
 had 48 such reports; all are linked. Readers must take the folder from the filing's `Cik`, not from the company asked for.
+
+**Statement files (added with CP-107).** Reader C needs what EdgarTools builds a statement from, so each filing now
+also keeps its XBRL schema (`.xsd`) and its presentation, calculation and label linkbases (`_pre`, `_cal`, `_lab`; the
+definition linkbase isn't needed). A rerun visits finished filings too and fetches only the files they lack. The SEC's
+renderer files some income statements under "Uncategorized" (about 1% of filings, mostly 2022: Coca-Cola's sits beside
+a comprehensive income page under "Statements"); those count after the "Statements" menu's own.
+
+**Holding-company CIKs.** A reorganisation gives a company a new CIK (Exxon 34088 → 2115436; also CLBK, DMRC, NVRI,
+NAVI). The archiver now archives every CIK the published data cites for a company, not only the newest.
+
+## As built: extraction (CP-107, 2026-12-03)
+
+| Piece | What it does |
+|---|---|
+| `src/CompanyPaisa.Extraction` | Pure readers behind `IFactReader.Read(FilingInput) → readings`. **A** (`CompanyFactsReader`): the company-facts snapshot kept to the filing's own accession and full years; every revenue and net income concept is a reading, the headline is the largest value in the first tier that has one (totals; then sales, contract revenue and rent; then a bank's interest income). **B** (`StatementReader`): the archived R page of the income statement (`RPage`: title, currency, scale, period columns, lines with their concepts; footnote cells and segment breakdowns left out) — the line the company prints as its revenue total and as net income, with the exact value from the XBRL instance (`XbrlInstance`, consolidated facts only) when it rounds to the printed one. `ArchiveFilings` + `Extractor` are the shell; `SqliteFactsStore` writes facts.db. `AddExtraction()` registers no HTTP client. |
+| `tools/CompanyPaisa.Extractor` | `extract [--tickers] [--limit]`, `show TICKER` (A and B per year, restatements marked), `stats`. Composed from `AddArchiveStore()` + `AddExtraction()`: no SEC client exists in the process. |
+| `tools/edgar/read_archive.py` | **C**: `run.ps1 read-archive [--ciks] [--limit] [--workers] [--force]`. Unpacks each filing's instance, schema and linkbases to a temp folder, `XBRL.from_files` + EdgarTools' own `Financials` revenue and net income per year, the line's concept and label, the fact's start and currency. Every non-loopback socket is refused before EdgarTools loads. Resumes by accession (`reader_c_progress`); a filing whose statement files aren't archived yet stays unread. |
+| `DataSets/` (reader **D**, CP-121) | The SEC's quarterly Financial Statement Data Sets, archived as `sec/datasets/financial-statements/YYYYqN.zip` by the archiver's `datasets` command. `StatementDataSet` streams sub, pre and num (columns by header name; consolidated amounts in a currency only); `DataSetReader` takes the filing's first income statement and picks by its own rules, shared with no other reader: revenue = a general revenue total if printed, else the largest revenue or sales line, else a bank's interest and dividend income; net income = NetIncomeLoss, then the IFRS owners' share, then ProfitLoss, then what is left for common. An element named for an expense, cost, gain or loss is never revenue ("Sales and marketing"), and revenue net of excise taxes wins over revenue including them. The extractor's `datasets` command writes "D" rows. Independent of A–C because the SEC did the extraction. The data sets round period ends to the month end (Apple's 27 September is 30 September), so comparisons match D's periods within 7 days. First run: 40 quarters (2016q4–2026q3, 3.8 GB), 33,038 filings, 172,000 readings for 3,924 companies in 13 minutes; filings not yet in a published quarter have no D row. |
+| `E:\CompanyPaisa\facts.db` | `readings`: reader, cik, accession, form, filed, measure, period, value, unit, concept, label, headline, note. A filing shared by two companies is read for each. Never published. |
+| `tests/CompanyPaisa.Extraction.Tests` (61) | On real archived files: Apple (with its instance), Goldman Sachs 2016 (a bank's net revenues below a partial total), Camden Property Trust (a REIT: rent, not its sliver of contract revenue; footnote cells), Stratasys (segment breakdown), Canada Goose (IFRS 20-F in CAD), Tigo Energy (a fact tagged 1,000× too big kept as filed but not the headline; only the filing's own facts), Goldman's 2017 restatement kept as each filing reported it; the extraction host has no HTTP client; an archived filing end to end into facts.db; reader D on a hand-built data set (segments, co-registrants and quarters left out; the pre-2024 layout) and on `datasets-2025.zip`, cut from the SEC's 2025 quarters to five annual reports (Goldman's net revenues, not its gross interest income; Camden's property revenues; Tigo's net loss; Canada Goose's owners' share in CAD; Apple). |
+
+**First full run (2026-12-04, 4,034 companies).** facts.db holds 774,000 readings: A 272,000, B 172,000, C 158,000,
+D 172,000. Per fiscal year of a filing every reader attempted (D's periods matched within 7 days, values within 0.5%):
+
+| Measure | Years | All four agree | At least three agree | Two or fewer agree |
+|---|---|---|---|---|
+| Revenue | 79,920 | 67,315 (84%) | 76,080 (95%) | 3,840 (5%) |
+| Net income | 82,806 | 76,478 (92%) | 80,499 (97%) | 2,307 (3%) |
+
+Most revenue disputes are banks: the statement's interest and dividend income (D, often B) against fee revenue
+(C, sometimes A). Reader C read 31,136 filings; 3,351 have no XBRL linkbases to build from, and 5 have broken period
+dates EdgarTools refuses.
+
+Where B can differ from A for a good reason, and the audit (CP-108) must not call it an error: a statement that
+prints no revenue total (Camden 2016–2018 prints rental and other property revenues only), a statement that prints
+only the line attributable to common shareholders or only the consolidated net loss (no NetIncomeLoss line), and an
+IFRS filer whose statement shows profit before the owners' share.
 
 ## Decisions taken (Zee, 2026-12-02)
 

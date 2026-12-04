@@ -58,6 +58,7 @@ public sealed class FakeSecFetcher : ISecFetcher
 
     public FakeSecFetcher Serve(Uri url, string body) { _responses[url.ToString()] = Encoding.UTF8.GetBytes(body); return this; }
     public FakeSecFetcher Serve(Uri url, byte[] body) { _responses[url.ToString()] = body; return this; }
+    public FakeSecFetcher Unserve(Uri url) { _responses.Remove(url.ToString()); return this; }
 
     public Task<byte[]?> GetAsync(Uri url, CancellationToken ct = default)
     {

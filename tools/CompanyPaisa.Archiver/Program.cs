@@ -2,6 +2,7 @@
 //   dotnet run --project tools/CompanyPaisa.Archiver -c Release -- sec                       every SEC company the site publishes
 //   dotnet run --project tools/CompanyPaisa.Archiver -c Release -- sec --tickers AAPL,GS     a few
 //   dotnet run --project tools/CompanyPaisa.Archiver -c Release -- sec --limit 50            the first 50
+//   dotnet run --project tools/CompanyPaisa.Archiver -c Release -- datasets [--from 2016q1]  the SEC's quarterly statement data sets
 //   dotnet run --project tools/CompanyPaisa.Archiver -c Release -- verify                    re-check every checksum
 //   dotnet run --project tools/CompanyPaisa.Archiver -c Release -- stats
 // Stopping it (Ctrl+C) is safe: the next run carries on from the first filing that isn't complete.
@@ -36,6 +37,7 @@ Console.CancelKeyPress += (_, e) => { e.Cancel = true; cts.Cancel(); logger.LogW
 return args switch
 {
     ["sec", .. var rest] => await ArchiveSecAsync(rest),
+    ["datasets", .. var rest] => await ArchiveDataSetsAsync(rest),
     ["verify"] => await VerifyAsync(),
     ["stats"] => Stats(),
     _ => Usage()
@@ -103,6 +105,24 @@ async Task<int> ArchiveSecAsync(string[] rest)
     return cts.IsCancellationRequested ? 2 : 0;
 }
 
+async Task<int> ArchiveDataSetsAsync(string[] rest)
+{
+    var archiver = (SecDataSetArchiver)host.Services.GetRequiredService<ISecDataSetArchiver>();
+    var from = Option(rest, "--from") is { } f && System.Text.RegularExpressions.Regex.Match(f, @"^(\d{4})q([1-4])$") is { Success: true } m
+        ? new Quarter(int.Parse(m.Groups[1].Value), int.Parse(m.Groups[2].Value))
+        : archiver.DefaultFrom();
+    var clock = Stopwatch.StartNew();
+    try
+    {
+        var result = await archiver.ArchiveAsync(from, cts.Token);
+        logger.LogInformation("Data sets from {From}: {Quarters} quarters, {Stored} fetched, {Already} already archived, not published: {NotPublished} ({Elapsed:hh\\:mm\\:ss})",
+            from, result.Quarters, result.Stored, result.AlreadyArchived, string.Join(", ", result.NotPublished), clock.Elapsed);
+    }
+    catch (OperationCanceledException) { logger.LogWarning("Stopped; run again to carry on."); return 2; }
+    Stats();
+    return 0;
+}
+
 async Task<int> VerifyAsync()
 {
     var archive = host.Services.GetRequiredService<IArchive>();
@@ -125,7 +145,7 @@ int Stats()
 
 int Usage()
 {
-    Console.Error.WriteLine("Usage: sec [--tickers A,B] [--limit N] | verify | stats");
+    Console.Error.WriteLine("Usage: sec [--tickers A,B] [--limit N] | datasets [--from 2016q1] | verify | stats");
     return 64;
 }
 
