@@ -3,11 +3,14 @@ using Microsoft.Data.Sqlite;
 
 namespace CompanyPaisa.Archiver;
 
-/// <summary>A company the site publishes, with the SEC CIK its figures come from.</summary>
+/// <summary>A company the site publishes, with an SEC CIK its figures come from.</summary>
 public sealed record SecCompany(string CompanyId, string Cik);
 
-/// <summary>Which companies to archive: every SEC company in the published database (data/companypaisa.db), with the CIK
-/// of the filing its newest figures cite (as tools/edgar/extract.py does).</summary>
+/// <summary>
+/// Which companies to archive and read: every SEC company in the published database (data/companypaisa.db), once for
+/// each CIK its figures cite. Usually one; a company that reorganised under a new holding company has two (ExxonMobil:
+/// 34088, then ExxonMobil Holdings 2115436), and its earlier annual reports are filed under the old one.
+/// </summary>
 public static partial class PublishedSecCompanies
 {
     public static IReadOnlyList<SecCompany> Read(string databaseFile)
@@ -15,21 +18,19 @@ public static partial class PublishedSecCompanies
         using var db = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = databaseFile, Mode = SqliteOpenMode.ReadOnly }.ToString());
         db.Open();
         using var cmd = db.CreateCommand();
-        // SQLite takes the bare f.url from the row holding max(fiscal_year).
         cmd.CommandText = """
-            SELECT c.company_id, f.url, max(x.fiscal_year)
+            SELECT DISTINCT c.company_id, f.url
             FROM companies c
             JOIN financials x ON x.company_id = c.company_id AND x.market = c.market
             JOIN filings f ON f.id = x.filing_id
             WHERE c.market = 'sec'
-            GROUP BY c.company_id
             """;
         using var r = cmd.ExecuteReader();
-        var list = new List<SecCompany>();
+        var set = new HashSet<SecCompany>();
         while (r.Read())
             if (CikOf(r.IsDBNull(1) ? null : r.GetString(1)) is { } cik)
-                list.Add(new SecCompany(r.GetString(0), cik));
-        return list.OrderBy(c => c.CompanyId, StringComparer.Ordinal).ToList();
+                set.Add(new SecCompany(r.GetString(0), cik));
+        return set.OrderBy(c => c.CompanyId, StringComparer.Ordinal).ThenBy(c => long.Parse(c.Cik)).ToList();
     }
 
     /// <summary>The CIK in a filing link: "~sec/320193/…" or ".../edgar/data/320193/…".</summary>

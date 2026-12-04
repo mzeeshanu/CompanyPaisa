@@ -26,5 +26,10 @@ if (-not (Test-Path $python) -or -not (Test-Path $stamp) -or (Get-Content $stamp
 }
 
 # -I: isolated mode, so nothing in the working directory can shadow a library module.
-& $python -I (Join-Path $here 'extract.py') @args
+# "read-archive" runs reader C over the filing archive, offline (read_archive.py); anything else is the cross-check.
+if ($args.Count -gt 0 -and $args[0] -eq 'read-archive') {
+    & $python -I (Join-Path $here 'read_archive.py') @($args | Select-Object -Skip 1)
+} else {
+    & $python -I (Join-Path $here 'extract.py') @args
+}
 exit $LASTEXITCODE

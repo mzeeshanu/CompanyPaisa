@@ -13,15 +13,18 @@
     <Project Path="src/CompanyPaisa.Data.Sqlite/CompanyPaisa.Data.Sqlite.csproj" />
     <Project Path="src/CompanyPaisa.EdgeCache.Cloudflare/CompanyPaisa.EdgeCache.Cloudflare.csproj" />
     <Project Path="src/CompanyPaisa.EdgeCache/CompanyPaisa.EdgeCache.csproj" />
+    <Project Path="src/CompanyPaisa.Extraction/CompanyPaisa.Extraction.csproj" />
     <Project Path="src/CompanyPaisa.Infrastructure/CompanyPaisa.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/CompanyPaisa.Api.Tests/CompanyPaisa.Api.Tests.csproj" />
     <Project Path="tests/CompanyPaisa.Archive.Tests/CompanyPaisa.Archive.Tests.csproj" />
     <Project Path="tests/CompanyPaisa.Core.Tests/CompanyPaisa.Core.Tests.csproj" />
+    <Project Path="tests/CompanyPaisa.Extraction.Tests/CompanyPaisa.Extraction.Tests.csproj" />
   </Folder>
   <Folder Name="/tools/">
     <Project Path="tools/CompanyPaisa.Archiver/CompanyPaisa.Archiver.csproj" />
+    <Project Path="tools/CompanyPaisa.Extractor/CompanyPaisa.Extractor.csproj" />
     <Project Path="tools/CompanyPaisa.Importer/CompanyPaisa.Importer.csproj" />
     <Project Path="tools/CompanyPaisa.SampleData/CompanyPaisa.SampleData.csproj" />
   </Folder>

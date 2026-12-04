@@ -11,14 +11,7 @@ public static class ArchiveServiceCollectionExtensions
     /// every host that archives (the archiver tool now, the jobs agent later).</summary>
     public static IServiceCollection AddFilingArchive(this IServiceCollection services, IConfiguration configuration)
     {
-        services.AddOptions<ArchiveOptions>().Bind(configuration.GetSection(ArchiveOptions.SectionName))
-            .ValidateDataAnnotations().ValidateOnStart();
-        services.AddSingleton<IValidateOptions<ArchiveOptions>, ArchiveOptionsValidator>();
-        services.AddSingleton(TimeProvider.System);
-        services.AddSingleton<IBlobStore>(sp => new LocalDiskBlobStore(sp.GetRequiredService<IOptions<ArchiveOptions>>().Value.Root));
-        services.AddSingleton<IArchiveCatalog>(sp =>
-            new SqliteArchiveCatalog(Path.Combine(sp.GetRequiredService<IOptions<ArchiveOptions>>().Value.Root, FileArchive.CatalogFileName)));
-        services.AddSingleton<IArchive, FileArchive>();
+        services.AddArchiveStore(configuration);
         services.AddHttpClient(nameof(SecFetcher), http => http.Timeout = TimeSpan.FromMinutes(5))
             .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler
             {
@@ -29,6 +22,22 @@ public static class ArchiveServiceCollectionExtensions
         services.AddSingleton<ISecFetcher>(sp => ActivatorUtilities.CreateInstance<SecFetcher>(sp,
             sp.GetRequiredService<IHttpClientFactory>().CreateClient(nameof(SecFetcher))));
         services.AddSingleton<ISecArchiver, SecArchiver>();
+        services.AddSingleton<ISecDataSetArchiver, SecDataSetArchiver>();
+        return services;
+    }
+
+    /// <summary>The archive and its catalog only, without the SEC source: for hosts that read the archive (extraction,
+    /// audit), which must not be able to reach the network.</summary>
+    public static IServiceCollection AddArchiveStore(this IServiceCollection services, IConfiguration configuration)
+    {
+        services.AddOptions<ArchiveOptions>().Bind(configuration.GetSection(ArchiveOptions.SectionName))
+            .ValidateDataAnnotations().ValidateOnStart();
+        services.AddSingleton<IValidateOptions<ArchiveOptions>, ArchiveOptionsValidator>();
+        services.AddSingleton(TimeProvider.System);
+        services.AddSingleton<IBlobStore>(sp => new LocalDiskBlobStore(sp.GetRequiredService<IOptions<ArchiveOptions>>().Value.Root));
+        services.AddSingleton<IArchiveCatalog>(sp =>
+            new SqliteArchiveCatalog(Path.Combine(sp.GetRequiredService<IOptions<ArchiveOptions>>().Value.Root, FileArchive.CatalogFileName)));
+        services.AddSingleton<IArchive, FileArchive>();
         return services;
     }
 }

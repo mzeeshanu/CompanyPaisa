@@ -57,8 +57,9 @@ public sealed class SecArchiver(ISecFetcher sec, IArchive archive, IArchiveCatal
             if (bytes is null) { problems.Add($"older submissions page {page.Name} not found"); pagesRead = false; }
             else all.AddRange(SecIndexes.ParseOlderPage(bytes));
         }
-        // Filings a past run couldn't finish are tried again even when their page wasn't read this time.
-        all.AddRange(catalog.Filings(Source, cik10).Where(f => !f.Complete)
+        // Every filing already in the catalog is visited too, even when its page wasn't read this time: one a past run
+        // couldn't finish is tried again, and a finished one gets any file this archiver now keeps that it lacks.
+        all.AddRange(catalog.Filings(Source, cik10)
             .Select(f => new SecFilingRef(f.Accession, f.Form, f.Filed, f.ReportDate, f.PrimaryDocument)));
 
         // 2. Company facts (today's snapshot): what the XBRL frames say now, kept so a later restatement can't erase it.
@@ -66,7 +67,8 @@ public sealed class SecArchiver(ISecFetcher sec, IArchive archive, IArchiveCatal
         stored += factsFresh;
         if (facts is null) problems.Add("no company facts at the SEC");
 
-        // 3. Each annual report not yet complete in the catalog.
+        // 3. Each annual report. One already complete is checked against the archive only (no network) and gets just the
+        //    files a newer version of this archiver keeps that it lacks (the XBRL statement files were added later).
         var selected = SecIndexes.SelectFilings(all, _options.EffectiveForms, since);
         int archived = 0, alreadyComplete = 0;
         foreach (var filing in selected)
@@ -77,11 +79,11 @@ public sealed class SecArchiver(ISecFetcher sec, IArchive archive, IArchiveCatal
             // records that it is this company's too.
             var owner = known?.Cik ?? cik10;
             if (owner != cik10) catalog.LinkFiling(Source, filing.Accession, cik10);
-            if (known is { Complete: true }) { alreadyComplete++; continue; }
             try
             {
                 var (files, missing) = await ArchiveFilingAsync(owner, filing, ct);
                 stored += files;
+                if (known is { Complete: true } && files == 0) { alreadyComplete++; continue; }
                 archived++;
                 catalog.RecordFiling(new ArchivedFiling(Source, owner, filing.Accession, filing.Form, filing.Filed,
                     filing.ReportDate, filing.PrimaryDocument, Complete: true, missing.Count == 0 ? null : string.Join("; ", missing), clock.GetUtcNow()));
@@ -99,7 +101,8 @@ public sealed class SecArchiver(ISecFetcher sec, IArchive archive, IArchiveCatal
         return new CompanyArchiveResult(cik, selected.Count, archived, alreadyComplete, stored, problems);
     }
 
-    /// <summary>The filing's folder index, primary document, XBRL instance, FilingSummary and income statement pages.</summary>
+    /// <summary>The filing's folder index, primary document, XBRL instance and statement files (schema, presentation,
+    /// label and calculation linkbases), FilingSummary and income statement pages.</summary>
     private async Task<(int Stored, List<string> Missing)> ArchiveFilingAsync(string cik, SecFilingRef filing, CancellationToken ct)
     {
         var missing = new List<string>();
@@ -113,10 +116,11 @@ public sealed class SecArchiver(ISecFetcher sec, IArchive archive, IArchiveCatal
         var wanted = new List<string>();
         if (filing.PrimaryDocument.Length > 0) wanted.Add(filing.PrimaryDocument);
         if (SecIndexes.FindXbrlInstance(names) is { } instance) wanted.Add(instance);
+        wanted.AddRange(SecIndexes.XbrlStatementFiles(names));
         foreach (var name in wanted.Distinct(StringComparer.OrdinalIgnoreCase))
         {
-            var r = await FetchAndStoreAsync(FilingFileKey(cik, filing.Accession, name), SecIndexes.FilingFileUrl(cik, filing.Accession, name), ct);
-            if (r.Bytes is null) missing.Add(name); else stored += r.Fresh;
+            var r = await EnsureStoredAsync(FilingFileKey(cik, filing.Accession, name), SecIndexes.FilingFileUrl(cik, filing.Accession, name), ct);
+            if (r is null) missing.Add(name); else stored += r.Value;
         }
 
         if (names.Contains("FilingSummary.xml", StringComparer.OrdinalIgnoreCase))
@@ -129,9 +133,9 @@ public sealed class SecArchiver(ISecFetcher sec, IArchive archive, IArchiveCatal
                 stored += summary.Fresh;
                 foreach (var page in SecIndexes.IncomeStatementPages(SecIndexes.ParseFilingSummary(summary.Bytes), _options.MaxStatementPages))
                 {
-                    var r = await FetchAndStoreAsync(FilingFileKey(cik, filing.Accession, page.HtmlFileName),
+                    var r = await EnsureStoredAsync(FilingFileKey(cik, filing.Accession, page.HtmlFileName),
                         SecIndexes.FilingFileUrl(cik, filing.Accession, page.HtmlFileName), ct);
-                    if (r.Bytes is null) missing.Add(page.HtmlFileName); else stored += r.Fresh;
+                    if (r is null) missing.Add(page.HtmlFileName); else stored += r.Value;
                 }
             }
         }
@@ -146,5 +150,16 @@ public sealed class SecArchiver(ISecFetcher sec, IArchive archive, IArchiveCatal
         if (bytes is null) return (null, 0);
         await archive.StoreAsync(key, bytes, url.ToString(), ct);
         return (bytes, 1);
+    }
+
+    /// <summary>Makes sure the file is archived without reading it back: 0 when it already was, 1 when it was fetched now,
+    /// null when the SEC doesn't have it.</summary>
+    private async Task<int?> EnsureStoredAsync(ArchiveKey key, Uri url, CancellationToken ct)
+    {
+        if (archive.Contains(key)) return 0;
+        var bytes = await sec.GetAsync(url, ct);
+        if (bytes is null) return null;
+        await archive.StoreAsync(key, bytes, url.ToString(), ct);
+        return 1;
     }
 }
