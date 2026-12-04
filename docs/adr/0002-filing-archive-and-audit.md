@@ -227,8 +227,13 @@ D 172,000. Per fiscal year of a filing every reader attempted (D's periods match
 | Net income | 82,806 | 76,478 (92%) | 80,499 (97%) | 2,307 (3%) |
 
 Most revenue disputes are banks: the statement's interest and dividend income (D, often B) against fee revenue
-(C, sometimes A). Reader C read 31,136 filings; 3,351 have no XBRL linkbases to build from, and 5 have broken period
-dates EdgarTools refuses.
+(C, sometimes A). Reader C reads 32,926 filings. Since about 2024 many filers embed their linkbases in the schema
+instead of separate `_pre`/`_cal`/`_lab` files; reader C takes those, and strips whitespace around an instance's
+period dates (five filings wrote "
+2015-12-31", which EdgarTools can't parse). The 1,453 filings no reader can use
+have no XBRL at the SEC at all: 1,033 amendments (mostly Part III only) and 420 original reports (older 20-F and 40-F,
+a few small or late filers). A later filing's comparatives cover 305 of those years; 115 company-years have no
+machine-readable figures anywhere and need the document itself read (CP-124).
 
 Where B can differ from A for a good reason, and the audit (CP-108) must not call it an error: a statement that
 prints no revenue total (Camden 2016–2018 prints rental and other property revenues only), a statement that prints

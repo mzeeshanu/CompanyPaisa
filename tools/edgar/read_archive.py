@@ -8,7 +8,7 @@ concept, label and period of the line EdgarTools chose.
 
 Nothing here touches the network: every socket that isn't loopback is refused before EdgarTools is imported (asyncio
 needs a loopback socket pair on Windows). Filings already read are skipped (table reader_c_progress), so a stopped run
-picks up where it left off; --force reads them again.
+picks up where it left off (filings that failed are tried again); --force reads them all again.
 
     powershell -ExecutionPolicy Bypass -File tools\\edgar\\run.ps1 read-archive [--ciks 320193,886982] [--limit 50]
         [--workers 4] [--force]
@@ -108,7 +108,31 @@ def statement_files(folder: Path) -> dict[str, Path] | None:
             found["label_file"] = folder / (name + ".gz")
         elif INSTANCE.search(name) and not LINKBASE.search(name) and "instance_file" not in found:
             found["instance_file"] = folder / (name + ".gz")
-    return found if {"instance_file", "schema_file", "presentation_file"} <= found.keys() else None
+    if not {"instance_file", "schema_file"} <= found.keys():
+        return None
+    # Since about 2024 many filers embed their linkbases in the schema instead of separate _pre/_cal/_lab files.
+    if "presentation_file" not in found and not embeds_presentation(found["schema_file"]):
+        return None
+    return found
+
+
+def embeds_presentation(schema: Path) -> bool:
+    """Whether a (gzipped) schema carries its own presentation linkbase."""
+    with gzip.open(schema, "rb") as f:
+        return b"presentationLink" in f.read()
+
+
+# A period date with whitespace around it ("\n2015-12-31"): EdgarTools reads the first ten characters and fails.
+PERIOD_DATE = re.compile(rb"(<(?:\w+:)?(?:startDate|endDate|instant)>)\s*([^<]*?)\s*(</)")
+
+
+def unpack(path: Path, target: Path, role: str) -> None:
+    """Un-gzip one archived file; an instance's period dates lose surrounding whitespace (XML-insignificant here)."""
+    with gzip.open(path, "rb") as source:
+        data = source.read()
+    if role == "instance_file":
+        data = PERIOD_DATE.sub(rb"\1\2\3", data)
+    target.write_bytes(data)
 
 
 def number(value) -> float | None:
@@ -156,8 +180,7 @@ def read_filing(job: dict, archive: str) -> dict:
         unpacked = {}
         for role, path in files.items():
             target = scratch / path.name[:-3]
-            with gzip.open(path, "rb") as source, open(target, "wb") as out:
-                shutil.copyfileobj(source, out)
+            unpack(path, target, role)
             unpacked[role] = target
         from edgar.financials import Financials
         from edgar.xbrl import XBRL
@@ -223,7 +246,7 @@ def main() -> int:
     db = sqlite3.connect(facts, timeout=60)
     db.executescript("PRAGMA journal_mode = WAL; PRAGMA busy_timeout = 60000;" + READINGS_TABLE)
     if not args.force:
-        done = {a for (a,) in db.execute("SELECT accession FROM reader_c_progress")}
+        done = {a for (a,) in db.execute("SELECT accession FROM reader_c_progress WHERE status <> 'error'")}
         jobs = [j for j in jobs if j["accession"] not in done]
     print(f"Reader C: {len(jobs):,} filings to read with {args.workers} workers (archive {archive}, facts {facts})", flush=True)
 
