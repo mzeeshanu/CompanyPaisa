@@ -45,30 +45,43 @@ public sealed class ApiKeyValidator(IOptionsMonitor<ApiOptions> options, ClientI
     /// <summary>
     /// The visitor's IP: from the CDN's header when configured and valid, else the connection's address. Anyone reaching
     /// the server without going through the CDN can send that header too — with a search engine's address to skip the
-    /// hourly caps — so a header on a connection from outside Cloudflare's networks is logged, and with
-    /// <paramref name="onlyFromCloudflare"/> ignored.
+    /// hourly caps — so a header without proof that it came through Cloudflare is logged, and with
+    /// <paramref name="onlyFromCloudflare"/> ignored. The proof is the shared secret Cloudflare adds to every request it
+    /// forwards (<paramref name="originSecret"/> in <paramref name="originHeader"/>), or else a connection from one of
+    /// Cloudflare's networks. On Railway the connection never is: Railway's edge, with CDN77 in front of it, sits between
+    /// Cloudflare and the app, so only the secret works there.
     /// </summary>
-    public static string ClientIp(HttpContext context, string? header, bool onlyFromCloudflare = false, ILogger? log = null)
+    public static string ClientIp(HttpContext context, string? header, bool onlyFromCloudflare = false, ILogger? log = null,
+        string? originHeader = null, string? originSecret = null)
     {
         var remote = context.Connection.RemoteIpAddress;
         if (!string.IsNullOrWhiteSpace(header) && context.Request.Headers[header].ToString() is { Length: > 0 } value &&
             System.Net.IPAddress.TryParse(value.Split(',')[0].Trim(), out var fromCdn))
         {
-            if (remote is not null && Cloudflare.Contains(remote)) return fromCdn.ToString();
-            ReportOutsideCloudflare(log, header, remote);
+            if (FromCloudflare(context, remote, originHeader, originSecret)) return fromCdn.ToString();
+            ReportOutsideCloudflare(log, header, remote, !string.IsNullOrEmpty(originSecret));
             if (!onlyFromCloudflare) return fromCdn.ToString();
         }
         return remote?.ToString() ?? "unknown";
     }
 
+    private static bool FromCloudflare(HttpContext context, System.Net.IPAddress? remote, string? originHeader, string? originSecret)
+    {
+        if (!string.IsNullOrEmpty(originSecret) && !string.IsNullOrWhiteSpace(originHeader) &&
+            context.Request.Headers[originHeader].ToString() is { Length: > 0 } presented && FixedTimeEquals(originSecret, presented))
+            return true;
+        return remote is not null && Cloudflare.Contains(remote);
+    }
+
     /// <summary>At most one warning every ten minutes: enough to see whether real traffic would be affected.</summary>
-    private static void ReportOutsideCloudflare(ILogger? log, string header, System.Net.IPAddress? remote)
+    private static void ReportOutsideCloudflare(ILogger? log, string header, System.Net.IPAddress? remote, bool secretConfigured)
     {
         if (log is null) return;
         var now = Environment.TickCount64;
         var last = Interlocked.Read(ref _lastReport);
         if (last != 0 && now - last < 600_000 || Interlocked.CompareExchange(ref _lastReport, now, last) != last) return;
-        log.LogWarning("{Header} sent from {Remote}, which is not a Cloudflare address", header, remote?.ToString() ?? "unknown");
+        log.LogWarning("{Header} sent from {Remote} without Cloudflare's origin secret ({Configured}), and that is not a Cloudflare address",
+            header, remote?.ToString() ?? "unknown", secretConfigured ? "missing or wrong" : "not configured");
     }
 
     private static long _lastReport;
@@ -78,15 +91,16 @@ public sealed class ApiKeyValidator(IOptionsMonitor<ApiOptions> options, ClientI
 }
 
 /// <summary>
-/// The visitor's IP as Api:ClientIpHeader and Api:ClientIpHeaderOnlyFromCloudflare say to read it (see
-/// <see cref="ApiKeyValidator.ClientIp(HttpContext, string?, bool, ILogger?)"/>); a header sent from outside Cloudflare is logged.
+/// The visitor's IP as Api:ClientIpHeader, Api:ClientIpHeaderOnlyFromCloudflare and Api:CloudflareOriginSecret say to read
+/// it (see <see cref="ApiKeyValidator.ClientIp"/>); a header without proof that it came through Cloudflare is logged.
 /// </summary>
 public sealed class ClientIpReader(IOptionsMonitor<ApiOptions> options, ILogger<ClientIpReader> log)
 {
     public string Read(HttpContext context)
     {
         var o = options.CurrentValue;
-        return ApiKeyValidator.ClientIp(context, o.ClientIpHeader, o.ClientIpHeaderOnlyFromCloudflare, log);
+        return ApiKeyValidator.ClientIp(context, o.ClientIpHeader, o.ClientIpHeaderOnlyFromCloudflare, log,
+            o.CloudflareOriginHeader, o.CloudflareOriginSecret);
     }
 }
 

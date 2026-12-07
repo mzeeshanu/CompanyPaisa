@@ -43,13 +43,27 @@ public sealed class ApiOptions
     public string? ClientIpHeader { get; set; }
 
     /// <summary>
-    /// Believe <see cref="ClientIpHeader"/> only on connections from Cloudflare's networks: anyone who reaches the server
-    /// directly can send that header with someone else's address (a search engine's, to skip the hourly caps). Off, a
-    /// header from elsewhere is still believed but logged ("… is not a Cloudflare address"); turn it on once the logs show
-    /// real visitors arrive from Cloudflare addresses (if they arrived through another proxy, everyone would share its
-    /// address and the hourly caps).
+    /// Believe <see cref="ClientIpHeader"/> only on requests that prove they came through Cloudflare (see
+    /// <see cref="CloudflareOriginSecret"/>): anyone who reaches the server directly can send that header with someone
+    /// else's address (a search engine's, to skip the hourly caps). Off, an unproven header is still believed but logged
+    /// ("… without Cloudflare's origin secret"); turn it on once the logs show real visitors carry the proof (without it,
+    /// everyone would share the proxy's address and the hourly caps).
     /// </summary>
     public bool ClientIpHeaderOnlyFromCloudflare { get; set; }
+
+    /// <summary>
+    /// Header a Cloudflare request header transform rule adds to every request it forwards, holding
+    /// <see cref="CloudflareOriginSecret"/>.
+    /// </summary>
+    public string CloudflareOriginHeader { get; set; } = "X-Origin-Secret";
+
+    /// <summary>
+    /// The value Cloudflare puts in <see cref="CloudflareOriginHeader"/>: a request carrying it came through Cloudflare. A
+    /// connection from Cloudflare's own networks counts too, but on Railway none does (Railway's edge sits in between).
+    /// A secret: set it in Railway's variables (Api__CloudflareOriginSecret), never in appsettings. Empty = only the
+    /// network check.
+    /// </summary>
+    public string? CloudflareOriginSecret { get; set; }
 
     /// <summary>Origins (other websites) allowed to call the API from a browser. The site itself doesn't need an entry.</summary>
     public List<string> CorsAllowedOrigins { get; set; } = [];

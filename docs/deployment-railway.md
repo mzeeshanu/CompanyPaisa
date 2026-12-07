@@ -171,16 +171,26 @@ Limits per visitor IP without a key: 120 API calls a minute and 2,000 an hour; 1
 **Only believe Cloudflare's visitor address from Cloudflare.** The app reads each visitor's IP from Cloudflare's
 `CF-Connecting-IP` header (`Api:ClientIpHeader`). Someone who sends requests straight to Railway, skipping Cloudflare,
 can fake that header — with a Google crawler's address, to skip the hourly caps. `Api:ClientIpHeaderOnlyFromCloudflare`
-ignores the header unless the connection comes from one of Cloudflare's networks. It is **off** until checked:
+ignores the header unless the request proves it came through Cloudflare.
 
-1. Deploy, browse the site for a few minutes, then open Railway → the service → **Logs** and search for
-   `is not a Cloudflare address`.
-2. **No such line:** real visitors arrive from Cloudflare addresses. In Railway → **Variables**, add
-   `Api__ClientIpHeaderOnlyFromCloudflare` = `true` and redeploy.
-3. **Lines for ordinary visits:** traffic reaches the app through another proxy first; leave the setting off (turned on,
-   every visitor would share that proxy's address and the hourly caps) and look into the proxy's forwarding headers.
+The connection's address can't be that proof here. Railway's edge sits between Cloudflare and the app, with CDN77
+(AS60068) in front of it on some routes, so the app sees a CDN77 address, never a Cloudflare one (checked 2026-12-07, CP-125:
+every warning over three days came from CDN77). The proof is instead a shared secret that Cloudflare adds to every
+request it forwards (`Api:CloudflareOriginHeader`, default `X-Origin-Secret`, holding `Api:CloudflareOriginSecret`).
+Nobody going around Cloudflare knows it. To set it up:
 
-Lines that appear later, with the setting on, are someone going around Cloudflare; the setting already ignores them.
+1. Make a secret: `[Convert]::ToBase64String((1..32 | % { Get-Random -Max 256 }) -as [byte[]])` in PowerShell.
+2. **Cloudflare → companypaisa.com → Rules → Transform Rules → Modify Request Header → Create rule**: name *Origin
+   secret*, *All incoming requests*, **Set static** header `X-Origin-Secret` = the secret. Deploy the rule.
+3. **Railway → the service → Variables**: `Api__CloudflareOriginSecret` = the same secret. **Secret.** Railway redeploys.
+4. A few minutes later, check Railway → **Logs** for `without Cloudflare's origin secret`. **No such line** (or only
+   rare ones from odd addresses): add `Api__ClientIpHeaderOnlyFromCloudflare` = `true`. **Lines every ten minutes**:
+   the rule isn't reaching the app; check its header name and value before turning enforcement on (turned on without
+   the proof, every visitor would share the proxy's address and the hourly caps).
+
+Lines that appear later, with enforcement on, are someone going around Cloudflare; the setting already ignores them.
+To change the secret, update Cloudflare's rule and Railway's variable one right after the other. In between, requests
+are logged and, with enforcement on, counted by the proxy's address.
 
 ## Page caching (Cloudflare)
 
