@@ -187,6 +187,34 @@ public class ApiTests(SampleDataFactory factory) : IClassFixture<SampleDataFacto
         Assert.Equal(expected, CompanyPaisa.Api.Security.ApiKeyValidator.ClientIp(context, "CF-Connecting-IP", enforce));
     }
 
+    /// <summary>On Railway the connection comes from Railway's edge (CDN77 addresses), never from Cloudflare, so the shared
+    /// secret Cloudflare adds to each request is the proof that the visitor header came through Cloudflare.</summary>
+    [Theory]
+    [InlineData("s3cret-value", "66.249.66.1")]   // Cloudflare's secret: the visitor's address
+    [InlineData("wrong", "152.233.30.101")]        // a guess: the sender's own address
+    [InlineData("s3cret-valuex", "152.233.30.101")]
+    [InlineData(null, "152.233.30.101")]           // straight to Railway with a faked header
+    public void With_an_origin_secret_the_cdn_header_counts_only_when_the_secret_matches(string? presented, string expected)
+    {
+        var context = new Microsoft.AspNetCore.Http.DefaultHttpContext();
+        context.Connection.RemoteIpAddress = System.Net.IPAddress.Parse("152.233.30.101");
+        context.Request.Headers["CF-Connecting-IP"] = "66.249.66.1";
+        if (presented is not null) context.Request.Headers["X-Origin-Secret"] = presented;
+        Assert.Equal(expected, CompanyPaisa.Api.Security.ApiKeyValidator.ClientIp(context, "CF-Connecting-IP", onlyFromCloudflare: true,
+            originHeader: "X-Origin-Secret", originSecret: "s3cret-value"));
+    }
+
+    [Fact]
+    public void Without_a_configured_secret_a_presented_one_proves_nothing()
+    {
+        var context = new Microsoft.AspNetCore.Http.DefaultHttpContext();
+        context.Connection.RemoteIpAddress = System.Net.IPAddress.Parse("152.233.30.101");
+        context.Request.Headers["CF-Connecting-IP"] = "66.249.66.1";
+        context.Request.Headers["X-Origin-Secret"] = "";
+        Assert.Equal("152.233.30.101", CompanyPaisa.Api.Security.ApiKeyValidator.ClientIp(context, "CF-Connecting-IP", onlyFromCloudflare: true,
+            originHeader: "X-Origin-Secret", originSecret: null));
+    }
+
     [Fact]
     public void A_cached_search_costs_one_unit_per_row()
     {
