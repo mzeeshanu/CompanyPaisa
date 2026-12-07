@@ -5,6 +5,7 @@
     <Project Path="src/CompanyPaisa.Analytics.Postgres/CompanyPaisa.Analytics.Postgres.csproj" />
     <Project Path="src/CompanyPaisa.Analytics.Sqlite/CompanyPaisa.Analytics.Sqlite.csproj" />
     <Project Path="src/CompanyPaisa.Archive/CompanyPaisa.Archive.csproj" />
+    <Project Path="src/CompanyPaisa.Audit/CompanyPaisa.Audit.csproj" />
     <Project Path="src/CompanyPaisa.Client/CompanyPaisa.Client.csproj" />
     <Project Path="src/CompanyPaisa.Contracts/CompanyPaisa.Contracts.csproj" />
     <Project Path="src/CompanyPaisa.Core/CompanyPaisa.Core.csproj" />
@@ -19,11 +20,13 @@
   <Folder Name="/tests/">
     <Project Path="tests/CompanyPaisa.Api.Tests/CompanyPaisa.Api.Tests.csproj" />
     <Project Path="tests/CompanyPaisa.Archive.Tests/CompanyPaisa.Archive.Tests.csproj" />
+    <Project Path="tests/CompanyPaisa.Audit.Tests/CompanyPaisa.Audit.Tests.csproj" />
     <Project Path="tests/CompanyPaisa.Core.Tests/CompanyPaisa.Core.Tests.csproj" />
     <Project Path="tests/CompanyPaisa.Extraction.Tests/CompanyPaisa.Extraction.Tests.csproj" />
   </Folder>
   <Folder Name="/tools/">
     <Project Path="tools/CompanyPaisa.Archiver/CompanyPaisa.Archiver.csproj" />
+    <Project Path="tools/CompanyPaisa.Auditor/CompanyPaisa.Auditor.csproj" />
     <Project Path="tools/CompanyPaisa.Extractor/CompanyPaisa.Extractor.csproj" />
     <Project Path="tools/CompanyPaisa.Importer/CompanyPaisa.Importer.csproj" />
     <Project Path="tools/CompanyPaisa.SampleData/CompanyPaisa.SampleData.csproj" />

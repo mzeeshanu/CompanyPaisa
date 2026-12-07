@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Stage 3 of the data pipeline (ADR 0002): a verdict per published figure, with the filings as evidence. Reads
+       facts.db and the published figures; never the network. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CompanyPaisa.Extraction\CompanyPaisa.Extraction.csproj" />
+    <ProjectReference Include="..\CompanyPaisa.Core\CompanyPaisa.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="CompanyPaisa.Audit.Tests" />
+  </ItemGroup>
+
+</Project>
