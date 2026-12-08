@@ -16,6 +16,10 @@ public sealed class AuditOptions
     /// missing (the site starts its SEC history in 2016).</summary>
     public int FirstYear { get; set; } = 2016;
 
+    /// <summary>How many years the site shows per company (the importer's History:Years): a filing's year older than the
+    /// company's latest published year less this is outside the window, not missing (CP-109: 412 of 642 "missing" years).</summary>
+    [System.ComponentModel.DataAnnotations.Range(1, 50)] public int HistoryYears { get; set; } = 10;
+
     /// <summary>Stop publishing figures the audit doesn't support. Off: report only (Zee, 2026-12-02). Not read yet; the
     /// publish stage will.</summary>
     public bool BlockOnGap { get; set; }

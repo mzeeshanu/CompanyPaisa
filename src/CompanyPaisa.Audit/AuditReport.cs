@@ -24,8 +24,9 @@ public static class AuditReport
         (Verdict.Decided, "Decided", "A reviewer ruled on these (data/curated/audit-decisions.csv)."),
     ];
 
+    /// <param name="fromFilings">Company-years the site shows the filing's own figure for (stage 4's filing_figures).</param>
     public static string Write(IReadOnlyList<Finding> findings, DateOnly runDate,
-        string publishedVersion, IReadOnlyList<VanishedYear> vanished)
+        string publishedVersion, IReadOnlyList<VanishedYear> vanished, int fromFilings = 0)
     {
         var md = new StringBuilder();
         md.AppendLine("# Audit report").AppendLine();
@@ -48,6 +49,8 @@ public static class AuditReport
                 md.AppendLine().Append(Invariant, $"{Name(measure)}: {verified:N0} of {checkedFigures:N0} published years inside the archive verified ({100.0 * verified / checkedFigures:F1}%).");
         }
         md.AppendLine().AppendLine();
+        if (fromFilings > 0)
+            md.AppendLine(Invariant, $"Stage 4: for {fromFilings:N0} company-years the site shows the filing's own figure, where the readers agreed on it and the import differed (the `filing_figures` table; the auditor's publish command). They count as verified above.").AppendLine();
 
         md.AppendLine("## Years gone since the last audit").AppendLine();
         if (vanished.Count == 0) md.AppendLine("None.").AppendLine();

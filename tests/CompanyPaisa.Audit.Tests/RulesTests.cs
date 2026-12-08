@@ -37,6 +37,25 @@ public class RulesTests
     }
 
     [Fact]
+    public void A_finance_company_by_its_industry_code_is_a_lender()
+    {
+        // Synchrony 2022: the readers see only "Interchange revenue" ($982m); ours is interest plus other income.
+        var context = new RuleContext(new AuditCompany("SYF", "USD", ["0001601712"], [], [], Sic: "6199"));
+        Assert.NotNull(new LenderRevenueRule().Explain(Finding(Measure.Revenue, Verdict.Ballooned, 16_000, 982), context));
+        Assert.False(new RuleContext(new AuditCompany("X", "USD", [], [], [], Sic: "6311")).IsLender);   // an insurer
+    }
+
+    [Fact]
+    public void Revenue_net_of_interest_expense_is_by_design_and_non_interest_income_marks_a_lender()
+    {
+        var net = E("A", 11_620, headline: false, concept: "us-gaap:RevenuesNetOfInterestExpense");
+        var f = Finding(Measure.Revenue, Verdict.Shrunk, 11_620, 12_990) with { Evidence = [net] };
+        Assert.Contains("net of interest expense", new LenderRevenueRule().Explain(f, Context()));
+        var arbor = new RuleContext(new AuditCompany("ABR", "USD", [], [], [R("B", Measure.Revenue, 2024, 510, "us-gaap:NoninterestIncome")]));
+        Assert.True(arbor.IsLender);
+    }
+
+    [Fact]
     public void A_lenders_negative_revenue_is_not_by_design() =>
         // Capitol Federal 2023: ours -$18.2m.
         Assert.Null(new LenderRevenueRule().Explain(Finding(Measure.Revenue, Verdict.Ballooned, -18_183, 17_600), Context(lender: true)));
@@ -58,6 +77,18 @@ public class RulesTests
     {
         var attributable = E("B", 3078, concept: "us-gaap:NetIncomeLoss");
         Assert.Null(new ShareholdersShareRule().Explain(Finding(Measure.NetIncome, Verdict.Differs, 3056, 3078, attributable), Context()));
+    }
+
+    [Theory]
+    [InlineData(50_350, true)]   // Arbor 2016: the company's share before preferred dividends
+    [InlineData(62_480, false)]  // the group's profit itself
+    [InlineData(70_000, false)]  // above both lines
+    public void Between_the_groups_profit_and_the_common_line_is_the_shareholders_share(decimal ours, bool explained)
+    {
+        Evidence[] evidence = [E("B", 42_796, concept: "us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic"),
+            E("C", 62_480, concept: "us-gaap:ProfitLoss")];
+        var f = Finding(Measure.NetIncome, Verdict.Ballooned, ours, 42_796, evidence[0]) with { Evidence = evidence };
+        Assert.Equal(explained, new ShareholdersShareRule().Explain(f, Context()) is not null);
     }
 
     [Fact]

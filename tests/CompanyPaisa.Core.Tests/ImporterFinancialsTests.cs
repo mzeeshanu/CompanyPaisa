@@ -31,6 +31,26 @@ public class XbrlFinancialsExtractorTests
         Assert.Equal(16_240_000_000m, annual[^1].NetIncome);
     }
 
+    /// <summary>Canada Goose 2025 (CP-127): the group's profit C$103.6m, the shareholders' share C$94.8m. Net income is the
+    /// shareholders' share (decided 2026-11-28); a year that tags only the group's profit keeps it.</summary>
+    [Fact]
+    public void An_ifrs_filers_net_income_is_the_owners_share()
+    {
+        var json = $$"""
+            { "facts": {
+                "ifrs-full": {
+                  "Revenue": { "units": { "CAD": [ {{Fact("CY2024", "2024-03-31", "2025-03-30", 1_348_400_000m)}}, {{Fact("CY2023", "2023-04-03", "2024-03-31", 1_333_800_000m)}} ] } },
+                  "ProfitLoss": { "units": { "CAD": [ {{Fact("CY2024", "2024-03-31", "2025-03-30", 103_600_000m)}}, {{Fact("CY2023", "2023-04-03", "2024-03-31", 58_400_000m)}} ] } },
+                  "ProfitLossAttributableToOwnersOfParent": { "units": { "CAD": [ {{Fact("CY2024", "2024-03-31", "2025-03-30", 94_800_000m)}} ] } }
+                } } }
+            """;
+
+        var annual = new XbrlFinancialsExtractor().Extract("GOOS", 1690511, json, years: 10).Periods
+            .Where(p => p.PeriodType == PeriodType.Annual).OrderBy(p => p.FiscalYear).ToList();
+
+        Assert.Equal([58_400_000m, 94_800_000m], annual.Select(p => p.NetIncome));
+    }
+
     [Fact]
     public void Prefers_us_dollars_when_a_company_reports_in_them()
     {

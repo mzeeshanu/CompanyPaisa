@@ -35,8 +35,9 @@ public sealed record PublishedFigure(Measure Measure, int FiscalYear, decimal Va
 /// <summary>Everything the audit needs for one published company.</summary>
 /// <param name="Currency">The currency the site shows its figures in; readings in other currencies are left out.</param>
 /// <param name="Ciks">Every SEC filer the company's figures come from (10 digits; two after a reorganisation).</param>
+/// <param name="Sic">The company's SEC industry code (SIC), when the site has it.</param>
 public sealed record AuditCompany(string CompanyId, string Currency, IReadOnlyList<string> Ciks, IReadOnlyList<PublishedFigure> Figures,
-    IReadOnlyList<Reading> Readings);
+    IReadOnlyList<Reading> Readings, string? Sic = null);
 
 /// <summary>One reader's figure for the year, from one filing.</summary>
 /// <param name="OwnYear">True when this is the filing's own fiscal year; false for a comparative (an earlier year it repeats).</param>
@@ -56,9 +57,13 @@ public sealed record Evidence(string Reader, string Cik, string Accession, strin
 /// <param name="Decision">The reviewer's note when <see cref="Verdict.Decided"/>.</param>
 /// <param name="ByDesign">A rule recognised the gap as one of our own decisions about how a figure is shown (a lender's net
 /// revenue, the shareholders' share of profit): not an error, listed apart in the report.</param>
+/// <param name="Lender">Revenue of a lender: its revenue is ours by decision (net interest plus non-interest income), so
+/// stage 4 never replaces it with a filing's line.</param>
+/// <param name="Recast">Ours comes from a filing that is no annual report (an 8-K or 10-Q recasting the year after a sale
+/// or spin-off: DuPont 2018, Coherus 2023), which the readers don't read: stage 4 keeps ours, the report asks for review.</param>
 public sealed record Finding(string CompanyId, Measure Measure, int FiscalYear, decimal? Ours, Verdict Verdict, decimal? Filed,
     IReadOnlyList<string> Support, Evidence? Source, IReadOnlyList<string> Causes, IReadOnlyList<Evidence> Evidence, string? Decision = null,
-    bool ByDesign = false)
+    bool ByDesign = false, bool Lender = false, bool Recast = false)
 {
     /// <summary>Ours over the filing's figure, when both are there and the filing's isn't zero.</summary>
     public decimal? Ratio => Ours is { } o && Filed is { } f && f != 0 ? o / f : null;

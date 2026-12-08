@@ -49,8 +49,11 @@ public static class SubmissionsParser
         if (root.TryGetProperty("addresses", out var addrs) && addrs.TryGetProperty("business", out var b) && b.ValueKind == JsonValueKind.Object)
         {
             var street = string.Join(" ", new[] { Str(b, "street1"), Str(b, "street2") }.Where(s => !string.IsNullOrWhiteSpace(s)));
-            // Foreign addresses can leave stateOrCountry empty and put EDGAR's code (A6 = Ontario) in countryCode instead.
-            address = new SecAddress(street, Str(b, "city") ?? "", Str(b, "stateOrCountry") ?? Str(b, "countryCode") ?? "", (Str(b, "zipCode") ?? "").Trim());
+            // Foreign addresses can leave stateOrCountry empty ("", not missing) and put EDGAR's code (A6 = Ontario) in
+            // countryCode instead: the SEC's records changed to this on 2026-12-07 and Royal Bank, RB Global and other
+            // Canadian companies fell out of the import as "abroad" (CP-109).
+            address = new SecAddress(street, Str(b, "city") ?? "", NonEmpty(Str(b, "stateOrCountry")) ?? NonEmpty(Str(b, "countryCode")) ?? "",
+                (Str(b, "zipCode") ?? "").Trim());
         }
 
         var company = new SecCompany(
@@ -88,6 +91,8 @@ public static class SubmissionsParser
                 list.Add(new SecFiling(forms[i], d, acc[i], docs[i], i < items.Count ? items[i] : ""));
         return list;
     }
+
+    private static string? NonEmpty(string? s) => string.IsNullOrWhiteSpace(s) ? null : s;
 
     private static string? Str(JsonElement e, string name) =>
         e.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() : null;

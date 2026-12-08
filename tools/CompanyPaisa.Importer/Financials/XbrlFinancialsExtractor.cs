@@ -137,6 +137,7 @@ public sealed partial class XbrlFinancialsExtractor : IFinancialsExtractor
         if (statement is not null) UseStatementRevenue(gaap, currency, statement, chosen, netIncome, lenderFrames, notes);
         // After the statement check, which matches the report's bottom line: that is the group's profit (FG Communities 2024).
         if (netIncomeConcepts == NetIncomeConcepts) UseShareholdersProfit(gaap, currency, netIncome);
+        else UseOwnersShare(gaap, currency, netIncome);
         var revenueConcept = chosen.Values.GroupBy(b => b.Concept).MaxBy(g => g.Count())?.Key;
         var revenue = chosen.ToDictionary(kv => kv.Key, kv => kv.Value.Fact);
         if (revenueConcept == BankRevenue) notes.Add("Revenue = interest & dividend income + non-interest income (bank).");
@@ -559,6 +560,18 @@ public sealed partial class XbrlFinancialsExtractor : IFinancialsExtractor
             if (!own.ContainsKey(frame) && group.TryGetValue(frame, out var whole) && chosen == whole && minority.TryGetValue(frame, out var theirs)
                 && Math.Abs(theirs.Value) < 0.95m * Math.Abs(whole.Value))
                 profit[frame] = whole with { Value = whole.Value - theirs.Value };
+    }
+
+    /// <summary>
+    /// IFRS: the profit attributable to the owners of the parent wherever it is tagged, in place of the group's profit
+    /// (the shareholders' share, decided 2026-11-28; Canada Goose 2025: C$94.8m, not C$103.6m). The group's profit is
+    /// read first only so the statement check above can match the report's bottom line. CP-109 found 191 IFRS years
+    /// showing the group's profit.
+    /// </summary>
+    private static void UseOwnersShare(JsonElement ifrs, string currency, Dictionary<string, Fact> profit)
+    {
+        foreach (var g in Facts(ifrs, "ProfitLossAttributableToOwnersOfParent", currency).Where(f => f.Frame is not null).GroupBy(f => f.Frame!))
+            if (profit.ContainsKey(g.Key)) profit[g.Key] = g.First();
     }
 
     /// <summary>

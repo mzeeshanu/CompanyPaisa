@@ -45,7 +45,8 @@ public static class FinancialCorrections
         return (output, covered, byYear.Where(p => !matched.Contains(p.Key)).Select(p => p.Value).ToList());
     }
 
-    private sealed class KeyComparer : IEqualityComparer<(string CompanyId, int FiscalYear)>
+    /// <summary>Company (any case) and year.</summary>
+    public sealed class KeyComparer : IEqualityComparer<(string CompanyId, int FiscalYear)>
     {
         public bool Equals((string CompanyId, int FiscalYear) a, (string CompanyId, int FiscalYear) b) =>
             a.FiscalYear == b.FiscalYear && string.Equals(a.CompanyId, b.CompanyId, StringComparison.OrdinalIgnoreCase);

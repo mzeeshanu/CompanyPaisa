@@ -7,8 +7,12 @@ public sealed record RuleContext(AuditCompany Company)
 {
     private bool? _lender;
 
-    /// <summary>A bank or other lender: some filing of the company tags interest income as a line of its income statement.</summary>
-    public bool IsLender => _lender ??= Company.Readings.Any(r => LenderRevenueRule.InterestIncome.Contains(r.Concept));
+    /// <summary>A bank or other lender: some filing of the company tags interest income, or non-interest income (which only
+    /// a lender prints: Arbor, TPG RE Finance), as a line of its income statement,
+    /// or its SEC industry code is 6000–6199 (banks, savings institutions, credit and finance companies: Synchrony, 6199,
+    /// whose filings the readers see only interchange fees in).</summary>
+    public bool IsLender => _lender ??= Company.Readings.Any(r => LenderRevenueRule.InterestIncome.Contains(r.Concept) || r.Concept == "us-gaap:NoninterestIncome")
+        || int.TryParse(Company.Sic, out var sic) && sic is >= 6000 and <= 6199;
 
     public decimal? Published(Measure measure, int fiscalYear) =>
         Company.Figures.FirstOrDefault(f => f.Measure == measure && f.FiscalYear == fiscalYear)?.Value;
@@ -68,16 +72,26 @@ public sealed class LenderRevenueRule : IDecidedPolicyRule
         "us-gaap:InterestIncome",
     };
 
-    public string? Explain(Finding f, RuleContext context) =>
-        f.Measure == Measure.Revenue && IDecidedPolicyRule.IsGap(f.Verdict) && f.Ours > 0 && context.IsLender
+    public string? Explain(Finding f, RuleContext context)
+    {
+        if (f.Measure != Measure.Revenue || !IDecidedPolicyRule.IsGap(f.Verdict) || f.Ours is not > 0) return null;
+        // A broker or other firm whose statement prints revenue net of interest expense (Raymond James): ours is that line.
+        if (f.Evidence.Any(e => e.Concept == "us-gaap:RevenuesNetOfInterestExpense" && VerdictPolicy.Agree(f.Ours.Value, e.Value)))
+            return "a lender: the site shows revenue net of interest expense, the filing's own line (decided 2026-11-09)";
+        return context.IsLender
             ? "a lender: the site shows net interest income plus non-interest income, which is no single line of the statement (decided 2026-11-09)"
             : null;
+    }
 }
 
-/// <summary>Net income: the readers' line is the group's profit including minority holders, the site shows the
-/// shareholders' share (decided 2026-11-28). In a profit year ours is below theirs (the minority took a share of it); in a
-/// loss year ours is a smaller loss (the minority took a share of the loss: SHO 2020). Ours above a profit is no minority's
-/// doing (Mastercard 2020).</summary>
+/// <summary>Net income as the shareholders' share (decided 2026-11-28), where the readers took another line:
+/// <list type="bullet">
+/// <item>the group's profit including minority holders: in a profit year ours is below it (the minority took a share);
+/// in a loss year ours is a smaller loss (SHO 2020). Ours above a profit is no minority's doing (Mastercard 2020).</item>
+/// <item>the common shareholders' line, after preferred dividends, when the statement prints no line for the company's
+/// own share: ours lies between that line and the group's profit (Arbor 2016: group $62.5m, common $42.8m, ours
+/// $50.4m, the company's share before preferred dividends; Caterpillar 2016, a loss year with a minority profit).</item>
+/// </list></summary>
 public sealed class ShareholdersShareRule : IDecidedPolicyRule
 {
     private static readonly HashSet<string> GroupProfit = new(StringComparer.Ordinal)
@@ -86,11 +100,25 @@ public sealed class ShareholdersShareRule : IDecidedPolicyRule
         "us-gaap:IncomeLossFromContinuingOperationsIncludingPortionAttributableToNoncontrollingInterest",
     };
 
-    public string? Explain(Finding f, RuleContext _) =>
-        f.Measure == Measure.NetIncome && IDecidedPolicyRule.IsGap(f.Verdict) && f.Source is { } s && GroupProfit.Contains(s.Concept)
-            && f.Ours is { } o && f.Filed is { } x && (x >= 0 ? o < x : o > x && o <= 0)
-            ? "the readers' line is the group's profit including minority holders; the site shows the shareholders' share (decided 2026-11-28)"
+    /// <summary>Lines for one class of shareholder's part of the profit (the common shareholders', the owners').</summary>
+    private static bool IsShareLine(string concept) =>
+        concept.Contains("AvailableToCommonStockholders", StringComparison.Ordinal)
+        || concept.Contains("AttributableToOrdinary", StringComparison.Ordinal)
+        || concept == "us-gaap:NetIncomeLoss" || concept == "ifrs-full:ProfitLossAttributableToOwnersOfParent";
+
+    public string? Explain(Finding f, RuleContext _)
+    {
+        if (f.Measure != Measure.NetIncome || !IDecidedPolicyRule.IsGap(f.Verdict) || f.Ours is not { } o) return null;
+        if (f.Source is { } s && GroupProfit.Contains(s.Concept) && f.Filed is { } x && (x >= 0 ? o < x : o > x && o <= 0))
+            return "the readers' line is the group's profit including minority holders; the site shows the shareholders' share (decided 2026-11-28)";
+        // Readers' headline choices only: a filing that mixes years' columns offers lines from other years (DDC 2023).
+        var groups = f.Evidence.Where(e => e.Headline && GroupProfit.Contains(e.Concept)).Select(e => e.Value).Distinct().ToList();
+        var shares = f.Evidence.Where(e => e.Headline && IsShareLine(e.Concept)).Select(e => e.Value).Distinct().ToList();
+        // Ours equal to the group's profit is the group's profit, not a share of it (Canada Goose 2025).
+        return groups.Any(g => !VerdictPolicy.Agree(o, g) && shares.Any(c => g != c && o >= Math.Min(g, c) - 1 && o <= Math.Max(g, c) + 1))
+            ? "between the group's profit and the common shareholders' line: the company's own share before preferred dividends (decided 2026-11-28)"
             : null;
+    }
 }
 
 /// <summary>Our own figures: revenue below net income for a company that isn't a lender or an investment holder is

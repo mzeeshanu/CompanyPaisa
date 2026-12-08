@@ -62,6 +62,9 @@ public static class SqliteDataStore
         CREATE TABLE IF NOT EXISTS financial_corrections (
             company_id TEXT NOT NULL COLLATE NOCASE, fiscal_year INTEGER NOT NULL, revenue NUMERIC, net_income NUMERIC,
             source TEXT NOT NULL, note TEXT NOT NULL, PRIMARY KEY (company_id, fiscal_year));
+        CREATE TABLE IF NOT EXISTS filing_figures (
+            company_id TEXT NOT NULL COLLATE NOCASE, fiscal_year INTEGER NOT NULL, revenue NUMERIC, net_income NUMERIC,
+            source TEXT NOT NULL, note TEXT NOT NULL, PRIMARY KEY (company_id, fiscal_year));
         """;
 
     private static readonly JsonSerializerOptions PackageJson = new(JsonSerializerDefaults.Web)
@@ -380,8 +383,54 @@ public static class SqliteDataStore
             : Query(db, "SELECT company_id, fiscal_year, revenue, net_income, source, note FROM financial_corrections ORDER BY company_id, fiscal_year",
                 r => new FinancialCorrection(r.GetString(0), r.GetInt32(1), Money(r, 2), Money(r, 3), r.GetString(4), r.GetString(5)));
 
+    /// <summary>
+    /// Replaces the filing's figures (ADR 0002 stage 4: the auditor's publish command). Like the corrections: written to a
+    /// copy, checked with the API's rules, then moved over the old file.
+    /// </summary>
+    public static void ReplaceFilingFigures(string path, IReadOnlyList<FilingFigure> figures)
+    {
+        var staging = path + ".new";
+        if (File.Exists(staging)) File.Delete(staging);
+        File.Copy(path, staging);
+        try
+        {
+            using (var db = Open(staging, readOnly: false))
+            {
+                Prepare(db, path);
+                using (var tx = db.BeginTransaction())
+                {
+                    Execute(db, "DELETE FROM filing_figures");
+                    using (var cmd = Command(db, "INSERT OR REPLACE INTO filing_figures (company_id, fiscal_year, revenue, net_income, source, note) VALUES ($0, $1, $2, $3, $4, $5)", null, 6))
+                        foreach (var f in figures) Run(cmd, f.CompanyId, f.FiscalYear, f.Revenue, f.NetIncome, f.Source, f.Note);
+                    tx.Commit();
+                }
+            }
+            DataRules.Check(Read(staging, DateTimeOffset.UtcNow), staging);
+            File.Move(staging, path, overwrite: true);
+        }
+        finally
+        {
+            if (File.Exists(staging)) File.Delete(staging);
+        }
+    }
+
+    /// <summary>The filing's figures the auditor published (files written before they existed have no such table).</summary>
+    public static List<FilingFigure> ReadFilingFigures(string path)
+    {
+        using var db = Open(path, readOnly: true);
+        return ReadFilingFigures(db);
+    }
+
+    private static List<FilingFigure> ReadFilingFigures(SqliteConnection db) =>
+        Convert.ToInt64(Scalar(db, "SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name = 'filing_figures'"), CultureInfo.InvariantCulture) == 0
+            ? []
+            : Query(db, "SELECT company_id, fiscal_year, revenue, net_income, source, note FROM filing_figures ORDER BY company_id, fiscal_year",
+                r => new FilingFigure(r.GetString(0), r.GetInt32(1), Money(r, 2), Money(r, 3), r.GetString(4), r.GetString(5)));
+
     /// <summary>Every market's rows as one data set; metadata combined across markets.</summary>
-    public static CompanyData Read(string path, DateTimeOffset loadedAt)
+    /// <param name="withFilingFigures">Apply the filing_figures table (the default, as the site loads); false gives the
+    /// importer's figures with only the hand corrections, for the auditor's publish command to judge.</param>
+    public static CompanyData Read(string path, DateTimeOffset loadedAt, bool withFilingFigures = true)
     {
         if (!File.Exists(path)) throw new FileNotFoundException($"Database not found at '{path}'. Check DataSource:Sqlite:Path in appsettings.", path);
         using var db = Open(path, readOnly: true);
@@ -477,8 +526,18 @@ public static class SqliteDataStore
         // Figures set by hand after review first (kept apart from the imported rows, so a re-import never loses them); then
         // figures a filing tagged in the wrong unit (1,000× off what the company's own quarters or neighbouring years say),
         // and fourth quarters worked out from them, corrected as they load — the reviewed years left alone.
+        // Then the filing's own figure where the audit's readers agree on it and ours differed (ADR 0002 stage 4), unless
+        // the caller wants the importer's figures as they are (the auditor's publish command judges those).
         var corrected = FinancialCorrections.Apply(financials, ReadCorrections(db));
-        financials = FinancialsCleanup.Apply(corrected.Financials, corrected.Covered).Financials.ToList();
+        var reviewed = new HashSet<(string CompanyId, int FiscalYear)>(corrected.Covered, new FinancialCorrections.KeyComparer());
+        financials = corrected.Financials;
+        if (withFilingFigures)
+        {
+            var filed = FilingFigures.Apply(financials, ReadFilingFigures(db), corrected.Covered);
+            financials = filed.Financials;
+            reviewed.UnionWith(filed.Covered);
+        }
+        financials = FinancialsCleanup.Apply(financials, reviewed).Financials.ToList();
         var cleaned = ExecutivePayCleanup.Apply(pay, people);
         pay = cleaned.Pay.ToList();
         people = cleaned.People.ToList();
