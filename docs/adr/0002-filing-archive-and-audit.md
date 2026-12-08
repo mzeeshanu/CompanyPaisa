@@ -114,7 +114,8 @@ code:
 | **C — EdgarTools** | the same archived filing, read offline | an outside opinion with its own mapping |
 
 Then **rules** that need no reader: a 1,000× scale jump, sign flips, four quarters ≠ the year, revenue below net
-income for a non-bank, a year that vanished since the last publish.
+income for a non-bank, a year that vanished since the last publish. (As built, the quarters rule was dropped: see "As
+built: audit".)
 
 **Verdicts**, per figure:
 
@@ -158,7 +159,7 @@ and Unsupported figures go to `data/audit-report.md` and the worklist. Blocking 
 | Unit | each reader on real archived filings (a bank, a REIT, a 20-F filer, a 1,000× scale error, a restatement); each rule; the verdict policy | `tests/CompanyPaisa.Audit.Tests`, `…Extraction.Tests` |
 | Contract | any `IArchiveStore` adapter: immutability, checksum, resume after a crash | `tests/CompanyPaisa.Archive.Tests` |
 | Functional | the whole chain, offline, on a frozen mini-archive of ~15 companies committed in `tests/fixtures/archive` | same projects |
-| Golden set | ~50 companies whose figures Zee or Claude checked by hand against the 10-K page, with the link; the audit must reproduce every one | `tests/fixtures/golden.csv` |
+| Golden set | ~50 companies whose figures Zee or Claude checked by hand against the 10-K page, with the link; the audit must reproduce every one | `tests/CompanyPaisa.Audit.Tests/Fixtures/golden.csv` (as built: 56 figures, 42 companies) |
 | Network-free proof | stages ②–④ run with outbound network blocked in tests; any request fails the test | test host |
 
 ## Plan (each line becomes a CP ticket once agreed)
@@ -239,6 +240,50 @@ Where B can differ from A for a good reason, and the audit (CP-108) must not cal
 prints no revenue total (Camden 2016–2018 prints rental and other property revenues only), a statement that prints
 only the line attributable to common shareholders or only the consolidated net loss (no NetIncomeLoss line), and an
 IFRS filer whose statement shows profit before the owners' share.
+
+## As built: audit (CP-108, 2026-12-07)
+
+| Piece | What it does |
+|---|---|
+| `src/CompanyPaisa.Audit` | Pure. `YearEvidence` keeps full-year readings (330–395 days) in the currency the site shows, files each under the fiscal year the site would label it, and marks a filing's own year apart from its comparatives; a year is *covered* between the first and last own year the archive has. `VerdictPolicy` (`IVerdictPolicy`) gives the verdict; `IAuditRule` classes give causes; `Auditor` runs both per company and applies `audit-decisions.csv`; `AuditReport` writes the markdown; `SqliteAuditStore` keeps every run in `E:\CompanyPaisa\audit.db` (`runs`, `findings`), which is how "years gone since the last audit" is found. `AddAudit()` registers no HTTP client. |
+| `tools/CompanyPaisa.Auditor` | `run` (all SEC companies: audit.db + `data/audit-report.md`), `run --tickers A,B` (console only), `show TICKER` (every year's verdict and what each reader saw), `fixture --tickers … --out` (freezes companies for the golden test). Reads `data/companypaisa.db` exactly as the API loads it (hand corrections and load-time cleanup applied), so it audits what visitors see. |
+| `tests/CompanyPaisa.Audit.Tests` (102) | The policy, each rule, the auditor, decisions, report and store on hand-made cases; the golden set below. |
+
+**The policy as built.** A filing's figure counts when reader B prints it or two readers agree on it (0.5% of the
+larger, plus one unit). Ours is compared with every filing that has the year, so a later restatement verifies it
+(Wells Fargo 2021: $21,548m as first filed, $22,109m restated in the 2024 10-K). Three verdicts were added to the
+table above: **OtherLine** (ours is in the filing on a line the readers didn't take as headline, and the readers don't
+agree among themselves), **Differs** (0.5–10% from the readers' agreed figure), **NotCovered** (a year before the
+company's first archived annual report). When two readers agree, the gap to their figure is the verdict even if ours
+appears on another line: Mastercard 2020 shows revenue before rebates ($23.6bn), the statement's net revenue is
+$15.3bn. A revenue of 0 in a year that has net income but no revenue line is verified (decided 2026-11-28). Missing is
+reported only from 2016 (`Audit:FirstYear`), where the site's SEC history starts.
+
+**Rules as built.** A 1,000× or 1,000,000× units slip; a turned sign; revenue below net income for a non-lender (asked
+of every figure, verified or not). Two rules recognise **our own decided policies** and mark the gap *by design*,
+listed apart in the report: a lender's revenue (net interest plus non-interest income, decided 2026-11-09; any filing
+tagging interest income makes a lender; a revenue of 0 or below is never by design), and net income as the
+shareholders' share when the readers took the group's profit (decided 2026-11-28; ours below a profit, or a smaller
+loss: a minority above the group's profit is no minority's doing). "Four quarters ≠ the year" was dropped: off-calendar
+years made it flag correct figures, and the validator already checks quarters properly.
+
+**First full run (2026-12-07, 3,934 companies).** Revenue: 30,230 of 33,497 published years inside the archive
+verified (90.2%); net income: 32,899 of 33,499 (98.2%). Of the gaps, most revenue ones are by design (lenders): left
+unexplained are revenue 111 Ballooned, 64 Shrunk, 132 Differs, 19 Disputed; net income 107 Ballooned, 62 Shrunk, 209
+Differs, 5 Disputed; plus 642 Missing years and 26 Unsupported. These are the re-audit's worklist (CP-109).
+
+**The golden set** (`Fixtures/golden.csv`): 56 figures of 42 companies, each checked by hand against the income
+statement page in the archive, with what it prints; their readings and published figures are frozen in
+`golden-companies.json.gz` (88 KB) so the test needs neither E: nor the network. 36 verified (Apple, Microsoft,
+Amazon, JPMorgan, Goldman, Bank of America, Wells Fargo restated, Exxon, Walmart, Costco, Philip Morris, Tesla, Nvidia,
+Coca-Cola, Home Depot, UnitedHealth, Pfizer, Netflix, Deere, Take-Two, Plexus, Under Armour, Camden, Canada Goose in
+CAD, Tigo, a no-sales year), and 20 that are not: real errors in our data (Coherus 2023 and Bakkt 2022 revenue a
+fraction of the statement's, INFQ, ENHA and QETA net income, Mastercard 2020 revenue and net income, Canada Goose 2025
+net income being the group's profit against the 2026-11-28 decision, Capitol Federal's negative revenue), by-design
+gaps (Sunstone, Acadia, Occidental, 1st Source, Riverview), Missing (Tigo 2021, Aurora 2026), Disputed (DDC 2023) and
+Unsupported (Descartes 2022: that 40-F's XBRL tags only its cover page). Two are **known false flags**, kept so a fix
+shows: Instil Bio 2025 (readers A and D take sublease income, printed below the operating loss, as revenue; ours 0 is
+right) and L3Harris 2025 revenue (B and C read the full year with a quarter's start date, A has none; ours is right).
 
 ## Decisions taken (Zee, 2026-12-02)
 
