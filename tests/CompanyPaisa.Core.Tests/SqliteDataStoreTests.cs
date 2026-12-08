@@ -95,6 +95,26 @@ public sealed class SqliteDataStoreTests : IDisposable
     }
 
     [Fact]
+    public void Filing_figures_apply_as_the_data_loads_after_hand_corrections_and_outlive_a_reimport()
+    {
+        const string filing = "https://www.sec.gov/Archives/edgar/data/1856031/000119312526103023/";
+        SqliteDataStore.ReplaceMarket(_db, "sec", Market("SEAT", 647_891_000m, "https://www.sec.gov/Archives/edgar/data/1856031/a/"), Meta("sec-1"));
+        SqliteDataStore.ReplaceFilingFigures(_db, [new Core.Services.FilingFigure("SEAT", 2025, 700_000_000m, -1_000_000m, filing, "readers BCD")]);
+        SqliteDataStore.ReplaceMarket(_db, "sec", Market("SEAT", 647_891_000m, "https://www.sec.gov/Archives/edgar/data/1856031/a/"), Meta("sec-2"));
+
+        var published = Annual(true);
+        Assert.Equal((700_000_000m, -1_000_000m, filing), (published.Revenue, published.NetIncome, published.SourceFiling));
+        Assert.Equal(647_891_000m, Annual(false).Revenue);   // the importer's own figure, for the auditor to judge
+
+        SqliteDataStore.ReplaceCorrections(_db, [new Core.Services.FinancialCorrection("SEAT", 2025, 775_586_000m, null, filing, "by hand")]);
+        Assert.Equal(775_586_000m, Annual(true).Revenue);
+        Assert.Single(SqliteDataStore.ReadFilingFigures(_db));
+
+        FinancialPeriod Annual(bool withFilingFigures) =>
+            SqliteDataStore.Read(_db, DateTimeOffset.UtcNow, withFilingFigures).Financials.Single(f => f.PeriodType == PeriodType.Annual);
+    }
+
+    [Fact]
     public void Replacing_one_market_leaves_the_others_alone()
     {
         SqliteDataStore.ReplaceMarket(_db, "sec", Market("AAPL", 100m, "https://www.sec.gov/Archives/edgar/data/1/a/"), Meta("sec-1"));

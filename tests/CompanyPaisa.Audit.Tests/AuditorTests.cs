@@ -38,6 +38,29 @@ public class AuditorTests
     }
 
     [Fact]
+    public void Years_before_the_companys_ten_year_window_are_not_missing()
+    {
+        var readings = TwoReaders(Measure.Revenue, 2016, 90).Concat(TwoReaders(Measure.Revenue, 2017, 95)).ToList();
+        var figures = Enumerable.Range(2017, 10).Select(y => new PublishedFigure(Measure.Revenue, y, y == 2017 ? 95 : 100)).ToList();
+        var findings = Auditor().Audit(Company(figures, readings), []);
+        Assert.DoesNotContain(findings, f => f.FiscalYear == 2016);
+        Assert.Equal(Verdict.Verified, findings.Single(f => f.FiscalYear == 2017).Verdict);
+    }
+
+    [Fact]
+    public void Ours_from_a_filing_that_is_no_annual_report_is_a_recast_kept_for_review()
+    {
+        // Coherus 2023: ours $1.2m from a 2025 8-K recasting the year after selling its products; the 10-K said $257m.
+        var readings = TwoReaders(Measure.Revenue, 2023, 257_244);
+        var f = Auditor().Audit(Company([new(Measure.Revenue, 2023, 1_218, "~sec/1512762/000110465925111484/")], readings), []).Single();
+        Assert.True(f.Recast);
+        Assert.Contains(f.Causes, c => c.Contains("0001104659-25-111484"));
+        Assert.False(FilingFigureSelection.Publishable(f));
+        var fromReport = Auditor().Audit(Company([new(Measure.Revenue, 2023, 1_218, $"~sec/1/{readings[0].Accession.Replace("-", "")}/")], readings), []).Single();
+        Assert.False(fromReport.Recast);
+    }
+
+    [Fact]
     public void A_reviewers_decision_settles_a_finding()
     {
         var decisions = new[] { new AuditDecision("x", Measure.Revenue, 2024, "accept", "checked by hand", "2026-12-07") };

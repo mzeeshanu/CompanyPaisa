@@ -285,6 +285,47 @@ Unsupported (Descartes 2022: that 40-F's XBRL tags only its cover page). Two are
 shows: Instil Bio 2025 (readers A and D take sublease income, printed below the operating loss, as revenue; ours 0 is
 right) and L3Harris 2025 revenue (B and C read the full year with a quarter's start date, A has none; ours is right).
 
+## As built: re-audit and stage 4 (CP-109, 2026-12-07)
+
+Zee: "Start CP-109", then "go with stage 4, publish the readers' figure".
+
+**Stage 4, publish.** `Auditor publish` reads companypaisa.db without filing figures, audits it, and writes the
+`filing_figures` table (company, year, revenue and/or net income, the filing's sec.gov folder, a note naming the line,
+the readers and what the import had). `SqliteDataStore.Read` applies the table as the data loads, after the hand
+corrections (which win), and drops that year's four quarters only when they added up to the old figure and don't add up
+to the new one. A re-import leaves the table alone. A gap is published only when:
+
+- it is Ballooned, Shrunk or Differs, and the support is B plus one more reader (on a standard us-gaap or ifrs-full
+  line), or any three readers (Instil Bio 2025, where A and D read sublease income, and Vroom 2024, where B and D read
+  its own "CarStory revenue" line, stay out);
+- it isn't by design, a lender's revenue, or ruled on in `audit-decisions.csv`;
+- ours doesn't come from a filing that is no annual report. An 8-K or 10-Q recasting the year after a sale or spin-off
+  is something the readers never read (DuPont 2018, Exelon 2019, Coherus 2023, Bakkt 2022, INFQ 2024): the finding is
+  flagged *Recast* and kept for review;
+- no later annual report gives the year another figure (Sphere 2021: $180.4m as filed, $814.2m after the MSG Networks
+  merger, $647.5m after the 2023 spin-off). Which version a series shows is a decision, not a reading;
+- for net income, the readers' line isn't the common shareholders' share after preferred dividends (UMH, Summit
+  Hotels). Net income is the company's share before them (2026-11-28).
+
+**Fixes found by the re-audit.**
+
+- **IFRS net income** is now the owners' share (`ProfitLossAttributableToOwnersOfParent`) where the filing tags it:
+  Canada Goose 2025 is C$94.8m, not the group's C$103.6m.
+- **Company address:** since 2026-12-07 the SEC's submissions give an empty state for Canadian filers, with the province
+  in `countryCode`. The importer had dropped Royal Bank, RBA, Ero and others; it now falls back to `countryCode`.
+- **The audit window** is the last 10 years each company publishes (`Audit:HistoryYears`), not every year back to
+  2016.
+- **Lenders:** a company with SEC industry code 6000–6199 (Synchrony) or a non-interest income line (Arbor, TPG RE
+  Finance) also counts as a lender. A broker whose statement prints revenue net of interest expense (Raymond James)
+  matches that line by design.
+- **The shareholders' share rule** also covers ours lying between the group's profit and the common shareholders' line,
+  using headline readings only.
+
+**Run 18 (2026-12-07, 3,932 companies).** Revenue 30,331 of 33,477 years verified (90.6%); net income 33,057 of
+33,479 (98.7%). Stage 4 shows the filing's figure for 129 company-years (121 revenue, 9 net income). 77 findings are
+flagged Recast. Still unexplained: revenue 22 Ballooned, 51 Shrunk, 56 Differs and 19 Disputed; net income 19
+Ballooned, 34 Shrunk, 29 Differs and 5 Disputed; plus 562 Missing years.
+
 ## Decisions taken (Zee, 2026-12-02)
 
 1. **Archive location:** `E:\CompanyPaisa\archive` (setting `Archive:Root`).

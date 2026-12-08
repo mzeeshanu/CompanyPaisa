@@ -2,6 +2,8 @@
 //   dotnet run --project tools/CompanyPaisa.Auditor -c Release -- run                     all; writes audit.db and data/audit-report.md
 //   dotnet run --project tools/CompanyPaisa.Auditor -c Release -- run --tickers AAPL,GS   a few (report to the console only)
 //   dotnet run --project tools/CompanyPaisa.Auditor -c Release -- show GS                 each year's verdict and what every reader saw
+//   dotnet run --project tools/CompanyPaisa.Auditor -c Release -- publish                 stage 4: the filing's figure where the readers
+//                                                      agree and the import differs, into companypaisa.db's filing_figures; then run
 //   dotnet run --project tools/CompanyPaisa.Auditor -c Release -- fixture --tickers A,B --out f.json.gz
 //                                                      freeze those companies' figures and readings for the golden test
 // Offline: reads data/companypaisa.db, facts.db and data/curated/audit-decisions.csv; no HTTP client is registered.
@@ -29,6 +31,7 @@ var logger = host.Services.GetRequiredService<ILoggerFactory>().CreateLogger("Au
 return args switch
 {
     ["run", .. var rest] => Run(rest),
+    ["publish"] => Publish(),
     ["show", var ticker] => Show(ticker),
     ["fixture", "--tickers", var list, "--out", var output] => Fixture(list, output),
     _ => Usage()
@@ -38,7 +41,7 @@ int Run(string[] rest)
 {
     var clock = Stopwatch.StartNew();
     var tickers = rest is ["--tickers", var list] ? list.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries).ToHashSet(StringComparer.OrdinalIgnoreCase) : null;
-    var (companies, version) = Published(tickers);
+    var (companies, version) = Published(tickers, withFilingFigures: true);
     var findings = AuditAll(companies);
     logger.LogInformation("Audited {Companies:N0} companies in {Elapsed:mm\\:ss}: {Summary}", companies.Count, clock.Elapsed,
         string.Join(", ", findings.GroupBy(f => f.Verdict).OrderBy(g => g.Key).Select(g => $"{g.Key} {g.Count():N0}")));
@@ -54,7 +57,7 @@ int Run(string[] rest)
         .Select(kv => new VanishedYear(kv.Key.CompanyId, kv.Key.Measure, kv.Key.FiscalYear, kv.Value)).ToList();
     var now = DateTimeOffset.UtcNow;
     var run = store.Save(now, version, findings);
-    var report = AuditReport.Write(findings, DateOnly.FromDateTime(now.UtcDateTime), version, vanished);
+    var report = AuditReport.Write(findings, DateOnly.FromDateTime(now.UtcDateTime), version, vanished, SqliteDataStore.ReadFilingFigures(DbPath()).Count);
     var path = Path.Combine(repo, "data", "audit-report.md");
     File.WriteAllText(path, report);
     logger.LogInformation("Run {Run} saved to audit.db; {Vanished} years gone since the last run; report: {Path}", run, vanished.Count, path);
@@ -63,7 +66,7 @@ int Run(string[] rest)
 
 int Show(string ticker)
 {
-    var (companies, _) = Published(new HashSet<string>(StringComparer.OrdinalIgnoreCase) { ticker });
+    var (companies, _) = Published(new HashSet<string>(StringComparer.OrdinalIgnoreCase) { ticker }, withFilingFigures: true);
     if (companies.Count == 0) { Console.Error.WriteLine($"No published SEC company {ticker}."); return 1; }
     foreach (var f in AuditAll(companies).OrderBy(f => f.Measure).ThenBy(f => f.FiscalYear))
     {
@@ -74,10 +77,9 @@ int Show(string ticker)
     return 0;
 }
 
-(IReadOnlyList<PublishedCompany> Companies, string Version) Published(ISet<string>? tickers)
+(IReadOnlyList<PublishedCompany> Companies, string Version) Published(ISet<string>? tickers, bool withFilingFigures)
 {
-    var dbPath = Path.Combine(repo, "data", "companypaisa.db");
-    var data = SqliteDataStore.Read(dbPath, DateTimeOffset.UtcNow);
+    var data = SqliteDataStore.Read(DbPath(), DateTimeOffset.UtcNow, withFilingFigures);
     var all = PublishedFigures.From(data);
     return (tickers is null ? all : all.Where(c => tickers.Contains(c.Ticker) || tickers.Contains(c.CompanyId)).ToList(), data.Metadata.DataVersion);
 }
@@ -93,7 +95,7 @@ List<Finding> AuditAll(IReadOnlyList<PublishedCompany> companies)
     foreach (var c in companies)
     {
         var readings = c.Ciks.SelectMany(cik => facts.Readings(cik)).ToList();
-        findings.AddRange(auditor.Audit(new AuditCompany(c.CompanyId, c.Currency, c.Ciks, c.Figures, readings), [.. byCompany[c.CompanyId]]));
+        findings.AddRange(auditor.Audit(new AuditCompany(c.CompanyId, c.Currency, c.Ciks, c.Figures, readings, c.Sic), [.. byCompany[c.CompanyId]]));
     }
     return findings;
 }
@@ -101,10 +103,10 @@ List<Finding> AuditAll(IReadOnlyList<PublishedCompany> companies)
 int Fixture(string list, string output)
 {
     var tickers = list.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries).ToHashSet(StringComparer.OrdinalIgnoreCase);
-    var (companies, _) = Published(tickers);
+    var (companies, _) = Published(tickers, withFilingFigures: false);
     var facts = host.Services.GetRequiredService<IFactsStore>();
     var frozen = companies.OrderBy(c => c.CompanyId, StringComparer.Ordinal)
-        .Select(c => new AuditCompany(c.CompanyId, c.Currency, c.Ciks, c.Figures, c.Ciks.SelectMany(cik => facts.Readings(cik)).ToList()))
+        .Select(c => new AuditCompany(c.CompanyId, c.Currency, c.Ciks, c.Figures, c.Ciks.SelectMany(cik => facts.Readings(cik)).ToList(), c.Sic))
         .ToList();
     using (var file = File.Create(output))
     using (var gz = new System.IO.Compression.GZipStream(file, System.IO.Compression.CompressionLevel.SmallestSize))
@@ -114,9 +116,23 @@ int Fixture(string list, string output)
     return 0;
 }
 
+// Stage 4: judge the importer's own figures (hand corrections applied, no filing figures), replace the filing_figures
+// table with the filing's figure wherever the readers agree on it, then audit what the site now shows.
+int Publish()
+{
+    var (companies, _) = Published(null, withFilingFigures: false);
+    var figures = FilingFigureSelection.Figures(AuditAll(companies));
+    SqliteDataStore.ReplaceFilingFigures(DbPath(), figures);
+    logger.LogInformation("Published the filing's figure for {Years:N0} company-years ({Revenue:N0} revenue, {Profit:N0} net income) into {Path}",
+        figures.Count, figures.Count(f => f.Revenue is not null), figures.Count(f => f.NetIncome is not null), DbPath());
+    return Run([]);
+}
+
+string DbPath() => Path.Combine(repo, "data", "companypaisa.db");
+
 int Usage()
 {
-    Console.Error.WriteLine("usage: run [--tickers A,B] | show TICKER | fixture --tickers A,B --out FILE.json.gz");
+    Console.Error.WriteLine("usage: run [--tickers A,B] | publish | show TICKER | fixture --tickers A,B --out FILE.json.gz");
     return 1;
 }
 
