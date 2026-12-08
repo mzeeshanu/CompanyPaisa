@@ -60,7 +60,8 @@ public sealed record Evidence(string Reader, string Cik, string Accession, strin
 /// <param name="Lender">Revenue of a lender: its revenue is ours by decision (net interest plus non-interest income), so
 /// stage 4 never replaces it with a filing's line.</param>
 /// <param name="Recast">Ours comes from a filing that is no annual report (an 8-K or 10-Q recasting the year after a sale
-/// or spin-off: DuPont 2018, Coherus 2023), which the readers don't read: stage 4 keeps ours, the report asks for review.</param>
+/// or spin-off: DuPont 2018, Coherus 2023), which the readers don't read: stage 4 keeps ours. When no later annual report
+/// gives the year again, it is the year's latest version, which the site shows (decided 2026-12-08): by design.</param>
 public sealed record Finding(string CompanyId, Measure Measure, int FiscalYear, decimal? Ours, Verdict Verdict, decimal? Filed,
     IReadOnlyList<string> Support, Evidence? Source, IReadOnlyList<string> Causes, IReadOnlyList<Evidence> Evidence, string? Decision = null,
     bool ByDesign = false, bool Lender = false, bool Recast = false)

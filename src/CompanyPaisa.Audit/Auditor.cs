@@ -42,7 +42,13 @@ public sealed class Auditor(IVerdictPolicy policy, IEnumerable<IAuditRule> rules
                 Recast = sources.GetValueOrDefault((measure, year)) is { } source && !annualReports.Contains(source),
             };
             if (finding.Recast && !verified)
-                finding = finding with { Causes = [.. finding.Causes, $"ours comes from {sources[(measure, year)]}, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review"] };
+                finding = IDecidedPolicyRule.IsGap(finding.Verdict) && RecastLatest(sources[(measure, year)]!, finding)
+                    ? finding with
+                    {
+                        Causes = [.. finding.Causes, $"a recast: ours comes from {sources[(measure, year)]}, filed after the annual reports, and the site shows a year's latest version (decided 2026-12-08)"],
+                        ByDesign = true,
+                    }
+                    : finding with { Causes = [.. finding.Causes, $"ours comes from {sources[(measure, year)]}, a filing that is no annual report, and a later annual report gives the year again: for review"] };
             if (!verified && decisions.FirstOrDefault(d => d.Measure == measure && d.FiscalYear == year
                     && string.Equals(d.CompanyId, company.CompanyId, StringComparison.OrdinalIgnoreCase)) is { } decided)
                 finding = finding with { Verdict = Verdict.Decided, Decision = $"{decided.Decision}: {decided.Note} ({decided.ReviewedOn})" };
@@ -50,6 +56,12 @@ public sealed class Auditor(IVerdictPolicy policy, IEnumerable<IAuditRule> rules
         }
         return findings;
     }
+
+    /// <summary>A recast filing (8-K, 10-Q) no annual report has superseded: filed in the year of the latest annual report
+    /// that gives the year, or later. An accession's middle part is the year it was filed (0001104659-25-111484: 2025).</summary>
+    internal static bool RecastLatest(string accession, Finding f) =>
+        int.TryParse(accession.AsSpan(11, 2), out var yy)
+        && (f.Evidence.Count == 0 || 2000 + yy >= f.Evidence.Max(e => e.Filed.Year));
 
     /// <summary>The accession in a filing link ("~sec/320193/000032019326000026/" → 0000320193-26-000026).</summary>
     internal static string? Accession(string? link)

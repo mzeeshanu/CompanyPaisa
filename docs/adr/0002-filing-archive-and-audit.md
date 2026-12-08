@@ -326,6 +326,27 @@ to the new one. A re-import leaves the table alone. A gap is published only when
 flagged Recast. Still unexplained: revenue 22 Ballooned, 51 Shrunk, 56 Differs and 19 Disputed; net income 19
 Ballooned, 34 Shrunk, 29 Differs and 5 Disputed; plus 562 Missing years.
 
+## Decided: a recast year shows its latest version (CP-128, 2026-12-08)
+
+Zee chose "Latest recast" over "as first filed" and "case by case". When a company recasts a year after a spin-off,
+a sale or a merger, the site shows the newest version of that year, so recent years compare like for like. This was
+mostly the site's behaviour already, because the importer takes the SEC's newest figure for each year. Older years
+outside the recast window stay as filed, so a series can have a step.
+
+- **Audit.** Our figure may come from an 8-K or 10-Q recast filed in the year of the latest annual report that gives
+  the year, or later. Such a gap is *by design*, with the cause "a recast … (decided 2026-12-08)". This covers Coherus
+  2023, Bakkt 2022, and INFQ, ENHA and QETA after their reverse mergers. The golden set now expects these as by design.
+  If a later annual report gives the year again, the recast was superseded, and the gap stays open for review.
+- **Stage 4.** When a later annual report restates the year, the site publishes the figure the readers agree on in the
+  newest annual report that gives the year, with the same agreement rule (B plus one more reader on a standard line,
+  or three readers). Sphere 2021 becomes $647.5m. The note says "the latest version (restated)".
+- **Guards.** Nothing is published when the newest line has lost its scale (ours is 1,000× it: SUNation 2021's
+  comparative is tagged $38,162 for $38.2m). Nor when the line is after preferred dividends, which now also covers
+  `UndistributedEarnings…` (Summit Hotels 2022).
+- **Run 20.** Revenue 30,407 of 33,477 years verified (90.8%); net income 33,065 of 33,479 (98.8%). Stage 4 shows
+  the filing's figure for 211 company-years (197 revenue, 17 net income). Still unexplained: revenue 40 gaps and net
+  income 59, plus 562 Missing years.
+
 ## Decisions taken (Zee, 2026-12-02)
 
 1. **Archive location:** `E:\CompanyPaisa\archive` (setting `Archive:Root`).
