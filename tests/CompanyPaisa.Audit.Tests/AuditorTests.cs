@@ -48,14 +48,22 @@ public class AuditorTests
     }
 
     [Fact]
-    public void Ours_from_a_filing_that_is_no_annual_report_is_a_recast_kept_for_review()
+    public void A_recast_no_annual_report_has_superseded_is_the_latest_version_by_design()
     {
         // Coherus 2023: ours $1.2m from a 2025 8-K recasting the year after selling its products; the 10-K said $257m.
         var readings = TwoReaders(Measure.Revenue, 2023, 257_244);
         var f = Auditor().Audit(Company([new(Measure.Revenue, 2023, 1_218, "~sec/1512762/000110465925111484/")], readings), []).Single();
         Assert.True(f.Recast);
-        Assert.Contains(f.Causes, c => c.Contains("0001104659-25-111484"));
+        Assert.True(f.ByDesign);
+        Assert.Contains(f.Causes, c => c.Contains("0001104659-25-111484") && c.Contains("decided 2026-12-08"));
         Assert.False(FilingFigureSelection.Publishable(f));
+        // A 2023 recast of 2022, then the 2024 10-K gives 2022 again: the recast is superseded, for review.
+        var superseded = Auditor().Audit(Company([new(Measure.Revenue, 2022, 1_000, "~sec/1/000110465923000001/")],
+            [.. TwoReaders(Measure.Revenue, 2022, 2_000),
+             R("A", Measure.Revenue, 2022, 2_100, accession: "0000000001-24-000009") with { Filed = new DateOnly(2024, 2, 20) },
+             R("B", Measure.Revenue, 2022, 2_100, accession: "0000000001-24-000009") with { Filed = new DateOnly(2024, 2, 20) }]), []).Single();
+        Assert.True(superseded.Recast);
+        Assert.False(superseded.ByDesign);
         var fromReport = Auditor().Audit(Company([new(Measure.Revenue, 2023, 1_218, $"~sec/1/{readings[0].Accession.Replace("-", "")}/")], readings), []).Single();
         Assert.False(fromReport.Recast);
     }

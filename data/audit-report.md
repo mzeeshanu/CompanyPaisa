@@ -6,20 +6,20 @@ Readers: **A** company facts as filed, **B** the income statement as printed, **
 
 | Verdict | Revenue | of which by design | Net income | of which by design |
 |---|---:|---:|---:|---:|
-| Verified | 30,331 |  | 33,057 |  |
+| Verified | 30,407 |  | 33,065 |  |
 | OtherLine | 170 |  | 14 |  |
-| Differs | 699 | 643 | 239 | 210 |
-| Ballooned | 1,351 | 1,329 | 44 | 25 |
-| Shrunk | 801 | 750 | 118 | 84 |
+| Differs | 654 | 651 | 233 | 213 |
+| Ballooned | 1,337 | 1,331 | 43 | 31 |
+| Shrunk | 784 | 772 | 117 | 95 |
 | Disputed | 101 | 82 | 5 |  |
 | Missing | 146 |  | 416 |  |
 | Unsupported | 24 |  | 2 |  |
 | NotCovered | 91 |  | 89 |  |
 
-Revenue: 30,331 of 33,477 published years inside the archive verified (90.6%).
-Net income: 33,057 of 33,479 published years inside the archive verified (98.7%).
+Revenue: 30,407 of 33,477 published years inside the archive verified (90.8%).
+Net income: 33,065 of 33,479 published years inside the archive verified (98.8%).
 
-Stage 4: for 129 company-years the site shows the filing's own figure, where the readers agreed on it and the import differed (the `filing_figures` table; the auditor's publish command). They count as verified above.
+Stage 4: for 211 company-years the site shows the filing's own figure, where the readers agreed on it and the import differed (the `filing_figures` table; the auditor's publish command). They count as verified above.
 
 ## Years gone since the last audit
 
@@ -73,6 +73,7 @@ Verified figures that a rule about our own data flags (revenue below net income)
 | CMCT | Revenue | 2017 | 236.1M | revenue below net income |
 | CMCT | Revenue | 2019 | 140.0M | revenue below net income |
 | CME | Revenue | 2017 | 3.6bn | revenue below net income |
+| CNNE | Revenue | 2020 | 585.7M | revenue below net income |
 | COO | Revenue | 2021 | 2.9bn | revenue below net income |
 | CRON | Revenue | 2019 | 23.8M | revenue below net income |
 | CTO | Revenue | 2017 | 38.7M | revenue below net income |
@@ -185,57 +186,34 @@ Verified figures that a rule about our own data flags (revenue below net income)
 | WKHS | Revenue | 2020 | 1.4M | revenue below net income |
 | XOS | Revenue | 2021 | 5.0M | revenue below net income |
 
-## Ballooned (1,395)
+## Ballooned (1,380)
 
 Ours is more than 10% above what two or more readers agree the filing says.
 
-Causes the rules recognised: a lender (1,329); ours is the filing's us-gaap:Revenues, not the readers' headline (44); between the group's profit and the common shareholders' line (25); ours is the filing's us-gaap:RevenuesNetOfInterestExpense, not the readers' headline (10); ours is the filing's us-gaap:ProfitLoss, not the readers' headline (8); ours is the filing's us-gaap:NetIncomeLoss, not the readers' headline (6); ours is the filing's us-gaap:InterestAndDividendIncomeOperating, not the readers' headline (6); ours is the filing's us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax, not the readers' headline (5); ours is the filing's us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic, not the readers' headline (4); ours comes from 0001193125-26-364151, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (2); ours is the filing's us-gaap:SalesRevenueServicesNet, not the readers' headline (1); ours comes from 0001493152-26-035630, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0001679688-20-000007, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0001628280-23-037944, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0001628280-21-011732, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0000798941-24-000042, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours is the filing's ifrs-full:ProfitLossAttributableToOwnersOfParent, not the readers' headline (1); the filing's figure with the opposite sign (1); ours comes from 0001628280-26-057508, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours is the filing's us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax, not the readers' headline (1); ours comes from 0001193125-25-060339, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0001193125-24-002445, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0000950170-25-067188, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0000092230-24-000029, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0001193125-24-174152, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0001423902-19-000046, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1).
+Causes the rules recognised: a lender (1,329); ours is the filing's us-gaap:Revenues, not the readers' headline (38); between the group's profit and the common shareholders' line (25); a recast (14); ours is the filing's us-gaap:RevenuesNetOfInterestExpense, not the readers' headline (10); ours is the filing's us-gaap:ProfitLoss, not the readers' headline (8); ours is the filing's us-gaap:NetIncomeLoss, not the readers' headline (6); ours is the filing's us-gaap:InterestAndDividendIncomeOperating, not the readers' headline (6); ours is the filing's us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic, not the readers' headline (4); ours is the filing's us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax, not the readers' headline (2); ours is the filing's ifrs-full:ProfitLossAttributableToOwnersOfParent, not the readers' headline (1); the filing's figure with the opposite sign (1).
 
 | Company | Measure | Year | Ours | Filing | Gap | Readers | Line | Filing | Cause |
 |---|---|---:|---:|---:|---:|---|---|---|---|
 | CFFN | Revenue | 2023 | -18.2M | 17.6M | -203.3% | ABCD | Revenue from contracts with customers | [10-K 2023-11-29](https://www.sec.gov/Archives/edgar/data/1490906/000149090623000028/) |  |
-| ENHA | Net income | 2025 | -26.7M | 2.6M | -1138.0% | ABCD | Net income (loss) | [10-K 2026-02-09](https://www.sec.gov/Archives/edgar/data/1956439/000121390026013706/) | ours comes from 0001193125-26-364151, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
 | SGRP | Net income | 2021 | 2.0M | -1.8M | -212.4% | ABCD | Net (loss) income attributable to SPAR Group, Inc. | [10-K 2022-04-15](https://www.sec.gov/Archives/edgar/data/1004989/000143774922009005/) | ours is the filing's us-gaap:ProfitLoss, not the readers' headline |
-| SPWR | Net income | 2021 | -9.3M | 5.1M | -281.0% | ABCD | Net income (loss) | [10-K 2022-04-13](https://www.sec.gov/Archives/edgar/data/1838987/000121390022019483/) | ours comes from 0001193125-24-002445, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| INFQ | Net income | 2024 | -55.7M | -51,910 | +107282.0% | ABCD | NET LOSS | [10-K 2026-03-31](https://www.sec.gov/Archives/edgar/data/2007825/000119312526134544/) | ours comes from 0001628280-26-057508, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
 | AERA | Revenue | 2016 | 2.8M | 28,200 | +9900.0% | ABCD | REVENUE | [10-K 2016-12-16](https://www.sec.gov/Archives/edgar/data/1605331/000164033416002243/) | ours is the filing's us-gaap:Revenues, not the readers' headline |
-| ENHA | Net income | 2024 | -4.7M | -75,562 | +6119.4% | ABCD | Net income (loss) | [10-K 2026-02-09](https://www.sec.gov/Archives/edgar/data/1956439/000121390026013706/) | ours comes from 0001193125-26-364151, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
 | VRM | Revenue | 2025 | 157.5M | 6.9M | +2178.7% | BD | CarStory revenue | [10-K 2026-03-26](https://www.sec.gov/Archives/edgar/data/1580864/000119312526126253/) |  |
 | VRM | Revenue | 2024 | 168.8M | 11.6M | +1354.1% | BD | CarStory revenue | [10-K 2025-03-11](https://www.sec.gov/Archives/edgar/data/1580864/000095017025037265/) |  |
-| AWHL | Revenue | 2023 | 87.0M | 9.2M | +850.4% | ABCD | Revenue | [10-K 2024-04-01](https://www.sec.gov/Archives/edgar/data/926617/000092661724000015/) | ours is the filing's us-gaap:Revenues, not the readers' headline |
-| AUC | Revenue | 2020 | 6.3M | 685,999 | +818.4% | ABCD | Total Revenue | [20-F 2020-12-31](https://www.sec.gov/Archives/edgar/data/1755058/000110465920140671/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax, not the readers' headline |
 | UMH | Net income | 2024 | 21.6M | 2.5M | +775.2% | AB | Net Income (Loss) Attributable to Common Shareholders | [10-K 2025-02-26](https://www.sec.gov/Archives/edgar/data/752642/000149315225008351/) |  |
 | SUNE | Revenue | 2021 | 38.2M | 7.0M | +444.4% | ABCD | Sales | [10-K 2022-03-14](https://www.sec.gov/Archives/edgar/data/22701/000002270122000004/) |  |
-| CNNE | Revenue | 2020 | 3.0bn | 585.7M | +406.2% | BCD | Total operating revenues | [10-K 2021-02-26](https://www.sec.gov/Archives/edgar/data/1704720/000170472021000024/) | ours is the filing's us-gaap:Revenues, not the readers' headline |
 | UMH | Net income | 2025 | 26.5M | 6.0M | +344.2% | AB | Net Income (Loss) Attributable to Common Shareholders | [10-K 2026-02-25](https://www.sec.gov/Archives/edgar/data/752642/000149315226008042/) |  |
-| SPHR | Revenue | 2021 | 789.9M | 180.4M | +337.9% | ABCD | Revenues | [10-K/A 2022-02-09](https://www.sec.gov/Archives/edgar/data/1795250/000119312522032688/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax, not the readers' headline |
-| TCRT | Revenue | 2017 | 15.9M | 6.4M | +148.9% | BCD | Collaboration revenue | [10-K 2018-03-01](https://www.sec.gov/Archives/edgar/data/1107421/000119312518067077/) | ours is the filing's us-gaap:Revenues, not the readers' headline |
-| VAI | Revenue | 2022 | 11.7M | 4.9M | +139.0% | BCD | Revenues | [10-K 2022-07-15](https://www.sec.gov/Archives/edgar/data/1711012/000141057822001945/) | ours is the filing's us-gaap:Revenues, not the readers' headline |
-| TKO | Revenue | 2022 | 2.7bn | 1.1bn | +134.5% | ABCD | Revenue | [10-K 2025-02-26](https://www.sec.gov/Archives/edgar/data/1973266/000095017025027778/) | ours comes from 0000950170-25-067188, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
 | KWY | Net income | 2016 | 803,000 | 405,000 | +98.3% | AB | Net income (loss) attributable to common shareholders | [10-K 2017-03-13](https://www.sec.gov/Archives/edgar/data/1072627/000107262717000030/) |  |
-| CAPN | Net income | 2025 | 3.0M | 1.6M | +85.0% | ABCD | Net Income | [10-K 2026-03-24](https://www.sec.gov/Archives/edgar/data/2024203/000149315226012409/) | ours comes from 0001493152-26-035630, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| DBRHP | Revenue | 2016 | 642.5M | 398.5M | +61.2% | ABCD | Total revenues | [10-K 2017-02-28](https://www.sec.gov/Archives/edgar/data/1679688/000167968817000017/) | ours comes from 0001679688-20-000007, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| BIAF | Revenue | 2022 | 6,900 | 4,803 | +43.7% | ABCD | Revenue | [10-K 2023-03-31](https://www.sec.gov/Archives/edgar/data/1712762/000149315223010186/) |  |
 | HPP | Net income | 2017 | 94.6M | 67.6M | +39.9% | AB | Net income (loss) attributable to Hudson Pacific Properties, Inc. common stockholders | [10-K 2018-02-16](https://www.sec.gov/Archives/edgar/data/1482512/000148251218000031/) | ours is the filing's us-gaap:ProfitLoss, not the readers' headline |
 | NMRK | Net income | 2020 | 109.3M | 80.1M | +36.5% | ABCD | Net income available to common stockholders | [10-K 2021-03-01](https://www.sec.gov/Archives/edgar/data/1690680/000169068021000013/) | ours is the filing's us-gaap:ProfitLoss, not the readers' headline |
 | NMRK | Net income | 2022 | 112.5M | 83.3M | +35.1% | ABCD | Net income available to common stockholders | [10-K 2023-03-16](https://www.sec.gov/Archives/edgar/data/1690680/000169068023000018/) | ours is the filing's us-gaap:ProfitLoss, not the readers' headline |
-| CNNE | Revenue | 2019 | 1.4bn | 1.1bn | +34.9% | BCD | Total operating revenues | [10-K 2020-03-02](https://www.sec.gov/Archives/edgar/data/1704720/000170472020000017/) | ours is the filing's us-gaap:Revenues, not the readers' headline |
-| BYRN | Revenue | 2016 | 203,662 | 154,015 | +32.2% | ABCD | SALES | [10-K 2017-03-13](https://www.sec.gov/Archives/edgar/data/1354866/000106299317001346/) | ours is the filing's us-gaap:SalesRevenueServicesNet, not the readers' headline |
 | NMRK | Net income | 2021 | 978.1M | 750.7M | +30.3% | ABCD | Net income available to common stockholders | [10-K 2022-03-01](https://www.sec.gov/Archives/edgar/data/1690680/000169068022000011/) | ours is the filing's us-gaap:ProfitLoss, not the readers' headline |
-| ARES | Revenue | 2018 | 1.2bn | 958.5M | +27.1% | BCD | Revenues | [10-K 2019-02-26](https://www.sec.gov/Archives/edgar/data/1176948/000162828019001988/) | ours is the filing's us-gaap:Revenues, not the readers' headline |
 | BGC | Net income | 2021 | 153.5M | 124.0M | +23.8% | ABCD | Net income (loss) available to common stockholders | [10-K 2022-02-28](https://www.sec.gov/Archives/edgar/data/1094831/000162828022004275/) | ours is the filing's us-gaap:ProfitLoss, not the readers' headline |
 | BGC | Net income | 2022 | 58.9M | 48.7M | +20.8% | ABCD | Net income available to common stockholders | [10-K 2023-03-01](https://www.sec.gov/Archives/edgar/data/1094831/000162828023005839/) | ours is the filing's us-gaap:ProfitLoss, not the readers' headline |
-| PALI | Revenue | 2023 | 300,000 | 250,000 | +20.0% | BCD | License revenue | [10-K 2024-03-26](https://www.sec.gov/Archives/edgar/data/1357459/000095017024036402/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax, not the readers' headline |
-| WES | Net income | 2016 | 407.1M | 345.8M | +17.7% | ABCD | Net income (loss) attributable to Western Gas Equity Partners, LP | [10-K 2017-02-23](https://www.sec.gov/Archives/edgar/data/1423902/000142390217000012/) | ours comes from 0001423902-19-000046, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| ACB | Revenue | 2021 | 288.6M | 245.3M | +17.7% | ACD | ifrs-full:Revenue | [40-F 2021-09-27](https://www.sec.gov/Archives/edgar/data/1683541/000168354121000003/) |  |
-| ERII | Revenue | 2016 | 57.8M | 49.7M | +16.2% | ABCD | Product revenue | [10-K 2017-03-10](https://www.sec.gov/Archives/edgar/data/1421517/000143774917004189/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax, not the readers' headline |
 | MHH | Revenue | 2020 | 222.0M | 194.1M | +14.4% | ABCD | Revenues | [10-K 2021-03-16](https://www.sec.gov/Archives/edgar/data/1437226/000119312521082076/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax, not the readers' headline |
 | HPP | Net income | 2018 | 111.8M | 98.1M | +14.0% | AB | Net income (loss) attributable to Hudson Pacific Properties, Inc. common stockholders | [10-K 2019-02-19](https://www.sec.gov/Archives/edgar/data/1482512/000148251219000031/) | ours is the filing's us-gaap:ProfitLoss, not the readers' headline |
 | JEF | Net income | 2025 | 710.5M | 630.8M | +12.6% | AB | Net earnings attributable to common shareholders | [10-K 2026-01-28](https://www.sec.gov/Archives/edgar/data/96223/000009622326000009/) |  |
-| ACB | Revenue | 2020 | 313.0M | 278.9M | +12.2% | ACD | ifrs-full:Revenue | [40-F 2020-09-25](https://www.sec.gov/Archives/edgar/data/1683541/000162828020013898/) |  |
-| KRP | Net income | 2024 | 12.3M | 11.1M | +11.3% | ACD | us-gaap:ProfitLoss | [10-K 2025-02-27](https://www.sec.gov/Archives/edgar/data/1657788/000155837025001800/) |  |
 
-By design (1,354): the gap is one of our own decisions about how the figure is shown. One line per company.
+By design (1,362): the gap is one of our own decisions about how the figure is shown. One line per company.
 
 | Company | Measure | Years | Gap | Line | Cause |
 |---|---|---|---|---|---|
@@ -273,6 +251,7 @@ By design (1,354): the gap is one of our own decisions about how the figure is s
 | BYFC | Revenue | 2017–2025 | +2245% to +23386% | Service charges | a lender |
 | CAC | Revenue | 2016–2017, 2020–2021 | +13% to +26% | Total interest income | a lender |
 | CANG | Revenue | 2023 | +610% | Total Revenues | ours is the filing's us-gaap:Revenues, not the readers' headline |
+| CAPN | Net income | 2025 | +85% | Net Income | a recast |
 | CARE | Revenue | 2019–2021 | +604% to +911% | In-Scope Revenue Streams | a lender |
 | CARV | Revenue | 2018, 2022 | +22% to +37% | Total interest income | a lender |
 | CASH | Revenue | 2017–2025 | +49% to +2169% | Total interest and dividend income | a lender |
@@ -309,6 +288,7 @@ By design (1,354): the gap is one of our own decisions about how the figure is s
 | CWBC | Revenue | 2016–2020 | +14% to +18% | Total interest income | a lender |
 | CZFS | Revenue | 2018–2020 | +742% to +1005% | Revenue from customers | a lender |
 | CZNC | Revenue | 2016–2025 | +981% to +6756% | Trust revenue | a lender |
+| DBRHP | Revenue | 2016 | +61% | Total revenues | a recast |
 | DCOM | Revenue | 2016–2025 | +1406% to +2479% | Service charges and other fees | a lender |
 | EBC | Revenue | 2018–2021 | +17% to +37% | Total interest and dividend income | a lender |
 | EBMT | Revenue | 2016–2022 | +20% to +86% | Total interest and dividend income | a lender |
@@ -316,6 +296,7 @@ By design (1,354): the gap is one of our own decisions about how the figure is s
 | EFSC | Revenue | 2016, 2021 | +12% to +2345% | Wealth management revenue | a lender |
 | EFSI | Revenue | 2016–2018, 2020–2022 | +14% to +23% | Total interest and dividend income | a lender |
 | ENBP | Revenue | 2016–2022 | +15% to +34% | Total interest and dividend income | a lender |
+| ENHA | Net income | 2024–2025 | -1138% to +6119% | Net income (loss) | a recast |
 | EQBK | Revenue | 2021 | +11% | Total interest and dividend income | a lender |
 | ESQ | Revenue | 2016–2023 | +22% to +45% | Total interest income | a lender |
 | EWBC | Revenue | 2021 | +12% | Total interest and dividend income | a lender |
@@ -377,6 +358,7 @@ By design (1,354): the gap is one of our own decisions about how the figure is s
 | IBOC | Revenue | 2016–2022 | +20% to +49% | Total interest income | a lender |
 | INBK | Revenue | 2017–2019 | +591% to +1142% | Noninterest income | a lender |
 | INDB | Revenue | 2016–2022 | +13% to +26% | Total interest and dividend income | a lender |
+| INFQ | Net income | 2024 | +107282% | NET LOSS | a recast |
 | ISBA | Revenue | 2022 | +13% | Total interest income | a lender |
 | JUVF | Revenue | 2016–2017 | +11% to +15% | Total interest income | a lender |
 | KEY | Revenue | 2016–2017 | +42% to +50% | Total interest income | a lender |
@@ -460,6 +442,7 @@ By design (1,354): the gap is one of our own decisions about how the figure is s
 | SMC | Net income | 2025 | +212% | Net loss | ours is the filing's us-gaap:NetIncomeLoss, not the readers' headline |
 | SNUS-PH | Revenue | 2016–2022 | +17% to +46% | TOTAL INTEREST INCOME | a lender |
 | SPFI | Revenue | 2018–2022 | +21% to +62% | Total interest income | a lender |
+| SPWR | Net income | 2021 | -281% | Net income (loss) | a recast |
 | SRCE | Revenue | 2016–2022 | +15% to +35% | Total interest income | a lender |
 | SSB | Revenue | 2016–2018, 2020–2022 | +16% to +34% | Total interest income | a lender |
 | STBA | Revenue | 2016, 2021 | +13% to +18% | Total Interest Income | a lender |
@@ -471,6 +454,7 @@ By design (1,354): the gap is one of our own decisions about how the figure is s
 | TFC | Revenue | 2016–2022 | +20% to +53% | Total interest income | a lender |
 | TFIN | Revenue | 2022 | +16% | Total interest and dividend income | a lender |
 | THFF | Revenue | 2016–2022 | +16% to +3278% | TOTAL INTEREST AND DIVIDEND INCOME | a lender |
+| TKO | Revenue | 2022 | +135% | Revenue | a recast |
 | TMP | Revenue | 2016–2018, 2020–2022, 2025 | +15% to +25% | Total Interest and Dividend Income | a lender |
 | TRMK | Revenue | 2016–2022 | +19% to +50% | Total Interest Income | a lender |
 | TRTX | Revenue | 2016–2025 | +242% to +32856% | Total Other Revenue | a lender |
@@ -492,6 +476,7 @@ By design (1,354): the gap is one of our own decisions about how the figure is s
 | WAL | Revenue | 2021, 2024–2025 | +18% to +4454% | Net loan servicing revenue | a lender |
 | WBHC | Revenue | 2016–2017, 2021 | +15% to +16% | Total interest income | a lender |
 | WELL | Net income | 2017 | +13% | Net income attributable to common stockholders | between the group's profit and the common shareholders' line |
+| WES | Net income | 2016 | +18% | Net income (loss) attributable to Western Gas Equity Partners, LP | a recast |
 | WSBC | Revenue | 2016–2025 | +5092% to +9718% | Net securities brokerage revenue | a lender |
 | WSBF | Revenue | 2016–2025 | +20% to +279% | Total interest income | a lender |
 | WSFS | Revenue | 2016–2022 | +21% to +40% | Total interest income | a lender |
@@ -499,11 +484,11 @@ By design (1,354): the gap is one of our own decisions about how the figure is s
 | XRN | Net income | 2022–2024 | +39% to +718% | Net income (loss) attributable to common stockholders | between the group's profit and the common shareholders' line |
 | ZION | Revenue | 2016–2018, 2020–2022 | +12% to +28% | us-gaap:InterestAndDividendIncomeOperating | a lender |
 
-## Shrunk (919)
+## Shrunk (901)
 
 Ours is more than 10% below it.
 
-Causes the rules recognised: a lender (750); the readers' line is the group's profit including minority holders; the site shows the shareholders' share (decided 2026-11-28) (67); ours is the filing's us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic, not the readers' headline (35); ours is the filing's us-gaap:NetIncomeLoss, not the readers' headline (22); between the group's profit and the common shareholders' line (17); ours is the filing's us-gaap:RevenuesNetOfInterestExpense, not the readers' headline (14); ours is the filing's ifrs-full:ProfitLossAttributableToOwnersOfParent, not the readers' headline (12); the filing's figure with the opposite sign (10); ours is the filing's us-gaap:SalesRevenueGoodsNet, not the readers' headline (8); ours is the filing's us-gaap:Revenues, not the readers' headline (6); ours is the filing's us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax, not the readers' headline (4); ours is the filing's ifrs-full:Revenue, not the readers' headline (3); ours comes from 0001193125-26-371874, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (3); ours is the filing's us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax, not the readers' headline (2); ours is the filing's us-gaap:ProfitLoss, not the readers' headline (2); ours comes from 0001104659-23-073738, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (2); ours comes from 0001493152-26-052967, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (2); ours comes from 0000950170-24-104428, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours is the filing's ifrs-full:RevenueFromContractsWithCustomers, not the readers' headline (1); ours comes from 0001171843-25-004558, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0001628280-25-056295, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0001558370-19-006119, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0000950170-25-084281, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0001130310-20-000049, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0001104659-25-111484, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0001193125-23-301206, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0000950170-23-061206, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0001666700-21-000050, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0001193125-21-331206, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0000059478-19-000274, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0001558370-23-019243, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0001109357-22-000076, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0000895126-19-000146, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0001828937-23-000105, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0000037785-19-000101, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0001683168-25-007036, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0000040545-23-000137, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0001123360-25-000080, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); 1/1,000 of the filing's figure: a units slip (1); ours comes from 0001628280-25-055209, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0001564708-25-000266, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0001140361-25-000344, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0001800227-25-000031, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0000052827-25-000192, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0001596961-23-000039, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0001047469-16-014916, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours is the filing's us-gaap:SalesRevenueServicesNet, not the readers' headline (1); ours comes from 0001558370-22-018349, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0001437749-23-021281, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0000950170-25-067188, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0001213900-19-009915, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0000106640-21-000070, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0001193125-22-178777, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1).
+Causes the rules recognised: a lender (750); the readers' line is the group's profit including minority holders; the site shows the shareholders' share (decided 2026-11-28) (67); a recast (39); ours is the filing's us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic, not the readers' headline (35); ours is the filing's us-gaap:NetIncomeLoss, not the readers' headline (22); between the group's profit and the common shareholders' line (17); ours is the filing's us-gaap:RevenuesNetOfInterestExpense, not the readers' headline (14); ours is the filing's ifrs-full:ProfitLossAttributableToOwnersOfParent, not the readers' headline (12); the filing's figure with the opposite sign (10); ours is the filing's us-gaap:Revenues, not the readers' headline (6); ours is the filing's us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax, not the readers' headline (1); ours is the filing's us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax, not the readers' headline (1); ours is the filing's us-gaap:SalesRevenueGoodsNet, not the readers' headline (1); 1/1,000 of the filing's figure: a units slip (1); ours comes from 0001047469-16-014916, a filing that is no annual report, and a later annual report gives the year again: for review (1); ours is the filing's us-gaap:ProfitLoss, not the readers' headline (1).
 
 | Company | Measure | Year | Ours | Filing | Gap | Readers | Line | Filing | Cause |
 |---|---|---:|---:|---:|---:|---|---|---|---|
@@ -511,89 +496,38 @@ Causes the rules recognised: a lender (750); the readers' line is the group's pr
 | AARD | Revenue | 2025 | 0 | 5.1M | -100.0% | BD | Interest and dividend income | [10-K 2026-03-23](https://www.sec.gov/Archives/edgar/data/1774857/000119312526119770/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax, not the readers' headline |
 | GYRE | Net income | 2022 | 4.3M | -8.2M | -152.3% | ABCD | Net loss | [10-K 2023-03-30](https://www.sec.gov/Archives/edgar/data/1124105/000156459023004830/) | ours is the filing's us-gaap:NetIncomeLoss, not the readers' headline |
 | HBNC | Revenue | 2025 | -27.0M | 362.8M | -107.4% | ABD | Total interest income | [10-K 2026-03-13](https://www.sec.gov/Archives/edgar/data/706129/000070612926000024/) |  |
-| HURA | Net income | 2017 | -8.1M | 8.1M | -200.0% | AD | us-gaap:NetIncomeLoss | [10-K 2017-09-27](https://www.sec.gov/Archives/edgar/data/1498382/000121390017010055/) | ours is the filing's us-gaap:ProfitLoss, not the readers' headline; the filing's figure with the opposite sign; ours comes from 0001213900-19-009915, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
 | INN | Net income | 2022 | 1.5M | -16.9M | -108.7% | ABCD | Net loss attributable to common stockholders, basic | [10-K 2023-02-27](https://www.sec.gov/Archives/edgar/data/1497645/000149764523000006/) |  |
 | INOD | Net income | 2019 | 617,000 | -1.6M | -138.5% | ABCD | Net loss attributable to Innodata Inc. and Subsidiaries | [10-K 2020-03-16](https://www.sec.gov/Archives/edgar/data/903651/000110465920034167/) | ours is the filing's us-gaap:NetIncomeLoss, not the readers' headline |
 | LFST | Net income | 2019 | 5.7M | -58.9M | -109.6% | BCD | NET LOSS AVAILABLE TO COMMON STOCKHOLDERS/MEMBERS | [10-K 2022-03-17](https://www.sec.gov/Archives/edgar/data/1845257/000095017022004096/) | ours is the filing's us-gaap:NetIncomeLoss, not the readers' headline |
-| LUVU | Net income | 2020 | -221 | 860,000 | -100.0% | BC | Net income (loss) | [10-K 2020-10-01](https://www.sec.gov/Archives/edgar/data/1374567/000101738620000391/) | ours is the filing's us-gaap:ProfitLoss, not the readers' headline |
-| MYND | Net income | 2020 | 1.9M | -37.3M | -105.0% | AB | Net loss attributable to ordinary shareholders of RYB Education, Inc. | [20-F 2021-05-14](https://www.sec.gov/Archives/edgar/data/1708441/000110465921066849/) | ours comes from 0001104659-23-073738, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| QETA | Net income | 2024 | -56,011 | 2.1M | -102.7% | ABCD | Net income | [10-K 2025-04-07](https://www.sec.gov/Archives/edgar/data/1978528/000164117225002974/) | ours comes from 0001493152-26-052967, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| QETA | Net income | 2025 | 323,454 | -780,924 | -141.4% | ABCD | Net income (loss) | [10-K 2026-04-23](https://www.sec.gov/Archives/edgar/data/1978528/000149315226018655/) | ours comes from 0001493152-26-052967, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
 | RWT | Revenue | 2020 | -351.4M | 571.9M | -161.5% | ABD | Total interest income | [10-K 2021-02-26](https://www.sec.gov/Archives/edgar/data/930236/000093023621000007/) |  |
 | RWT | Revenue | 2022 | -7.2M | 707.9M | -101.0% | ABD | Total interest income | [10-K 2023-03-01](https://www.sec.gov/Archives/edgar/data/930236/000093023623000008/) |  |
 | TIL | Revenue | 2024 | 0 | 4.3M | -100.0% | AD | us-gaap:OperatingLeaseLeaseIncome | [10-K 2025-03-04](https://www.sec.gov/Archives/edgar/data/1789769/000178976925000017/) |  |
 | TIL | Revenue | 2025 | 0 | 9.0M | -100.0% | AD | us-gaap:OperatingLeaseLeaseIncome | [10-K 2026-03-27](https://www.sec.gov/Archives/edgar/data/1789769/000178976926000019/) |  |
 | UMH | Net income | 2023 | 8.0M | -8.7M | -191.9% | AB | Net Income (Loss) Attributable to Common Shareholders | [10-K 2024-02-28](https://www.sec.gov/Archives/edgar/data/752642/000149315224008183/) |  |
-| CHRS | Revenue | 2023 | 1.2M | 257.2M | -99.5% | ABCD | Net revenue | [10-K 2024-03-15](https://www.sec.gov/Archives/edgar/data/1512762/000155837024003436/) | ours comes from 0001104659-25-111484, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
 | ANNA | Net income | 2024 | -12.3M | -167.8M | -92.6% | AB | Net loss attributable to Class A Common stockholders or holders of Common Member Units | [10-K 2025-03-31](https://www.sec.gov/Archives/edgar/data/1845123/000121390025026222/) |  |
 | UMH | Net income | 2022 | -4.9M | -36.3M | -86.6% | AB | Net Income (Loss) Attributable to Common Shareholders | [10-K 2023-02-28](https://www.sec.gov/Archives/edgar/data/752642/000149315223006265/) |  |
-| TLPH | Revenue | 2021 | 378,000 | 2.8M | -86.6% | ABCD | Revenue | [10-K 2022-03-10](https://www.sec.gov/Archives/edgar/data/1427925/000143774922005888/) | ours comes from 0001437749-23-021281, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
 | TRCK | Net income | 2016 | -1.5M | -8.5M | -82.0% | ABCD | Net loss attributable to common stockholders | [10-K 2016-12-20](https://www.sec.gov/Archives/edgar/data/1045942/000165495416005033/) |  |
-| DNTH | Net income | 2021 | -13.1M | -71.1M | -81.6% | ABCD | Net loss | [10-K 2022-03-08](https://www.sec.gov/Archives/edgar/data/1690585/000119312522068759/) | ours comes from 0001193125-23-301206, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| DD | Revenue | 2018 | 16.4bn | 86.0bn | -81.0% | ABCD | Net sales | [10-K 2019-02-11](https://www.sec.gov/Archives/edgar/data/1666700/000166670019000006/) | ours comes from 0001666700-21-000050, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| RTB | Revenue | 2017 | 431,018 | 2.1M | -79.8% | ABCD | Total revenues | [10-K 2018-04-20](https://www.sec.gov/Archives/edgar/data/1419275/000118518518000726/) | ours is the filing's us-gaap:SalesRevenueServicesNet, not the readers' headline |
-| MYND | Revenue | 2020 | 26.0M | 109.7M | -76.3% | ABCD | Net revenues | [20-F 2021-05-14](https://www.sec.gov/Archives/edgar/data/1708441/000110465921066849/) | ours comes from 0001104659-23-073738, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| MFC | Revenue | 2023 | 6.7bn | 24.0bn | -71.9% | BD | Insurance revenue (note 7) | [40-F 2024-02-14](https://www.sec.gov/Archives/edgar/data/1086888/000119312524036601/) | ours is the filing's ifrs-full:Revenue, not the readers' headline |
-| MFC | Revenue | 2024 | 7.6bn | 26.6bn | -71.5% | BD | Insurance revenue (note 6) | [40-F 2025-02-19](https://www.sec.gov/Archives/edgar/data/1086888/000108688825000054/) | ours is the filing's ifrs-full:Revenue, not the readers' headline |
-| ECVT | Revenue | 2018 | 527.7M | 1.6bn | -67.2% | ABCD | Sales | [10-K 2019-03-01](https://www.sec.gov/Archives/edgar/data/1708035/000170803519000005/) | ours comes from 0001193125-21-331206, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
 | INN | Net income | 2023 | -9.5M | -28.0M | -66.1% | ABCD | Net loss attributable to common stockholders, basic | [10-K 2024-02-29](https://www.sec.gov/Archives/edgar/data/1497645/000149764524000013/) |  |
-| MFC | Revenue | 2022 | 6.2bn | 17.1bn | -63.9% | ABCD | Total revenue | [40-F 2023-02-15](https://www.sec.gov/Archives/edgar/data/1086888/000119312523040346/) | ours is the filing's ifrs-full:Revenue, not the readers' headline |
-| CNX | Revenue | 2016 | 793.2M | 2.0bn | -60.9% | ABCD | Total Revenue and Other Income | [10-K 2017-02-08](https://www.sec.gov/Archives/edgar/data/1070412/000107041217000017/) |  |
-| ELUT | Revenue | 2021 | 20.5M | 47.4M | -56.8% | ABCD | Net sales | [10-K 2022-03-08](https://www.sec.gov/Archives/edgar/data/1708527/000155837022003073/) | ours comes from 0001558370-23-019243, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
 | FGC | Net income | 2024 | -1.2M | -2.6M | -55.0% | AB | Net loss attributable to common shareholders | [10-K 2025-03-31](https://www.sec.gov/Archives/edgar/data/1591890/000164117225001679/) |  |
 | XRN | Net income | 2025 | -5.8M | -12.1M | -51.8% | AB | Net (loss) income attributable to common stockholders | [10-K 2026-03-02](https://www.sec.gov/Archives/edgar/data/1533615/000110465926021956/) |  |
-| EXC | Revenue | 2019 | 16.7bn | 34.4bn | -51.4% | ABCD | Total operating revenues | [10-K 2020-02-11](https://www.sec.gov/Archives/edgar/data/1109357/000110935720000053/) | ours comes from 0001109357-22-000076, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| RDNW | Revenue | 2021 | 463.3M | 938.4M | -50.6% | ABCD | Total revenue | [10-K 2022-04-08](https://www.sec.gov/Archives/edgar/data/1596961/000159696122000008/) | ours comes from 0001596961-23-000039, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
 | BENF | Revenue | 2023 | -54.0M | -104.9M | -48.5% | ABCD | Total revenues | [10-K 2023-07-13](https://www.sec.gov/Archives/edgar/data/1775734/000177573423000008/) |  |
 | POWW | Net income | 2026 | -3.5M | -6.6M | -46.3% | BD | Net loss attributable to common stock shareholders | [10-K 2026-06-22](https://www.sec.gov/Archives/edgar/data/1015383/000119312526276653/) | ours is the filing's us-gaap:NetIncomeLoss, not the readers' headline |
 | SMA | Net income | 2021 | -16.9M | -29.4M | -42.5% | AB | Net loss attributable to SmartStop Self Storage REIT, Inc. common stockholders | [10-K 2022-03-23](https://www.sec.gov/Archives/edgar/data/1585389/000095017022004427/) |  |
 | FCX | Net income | 2019 | -139.0M | -239.0M | -41.8% | AB | Net (loss) income attributable to common stockholders | [10-K 2020-02-14](https://www.sec.gov/Archives/edgar/data/831259/000083125920000004/) |  |
-| JEF | Revenue | 2017 | 7.4bn | 12.4bn | -40.7% | ABCD | Total revenues | [10-K 2018-02-27](https://www.sec.gov/Archives/edgar/data/96223/000009622318000009/) | ours is the filing's us-gaap:SalesRevenueGoodsNet, not the readers' headline |
-| CNP | Revenue | 2017 | 5.7bn | 9.6bn | -40.7% | AD | us-gaap:Revenues | [10-K 2018-02-22](https://www.sec.gov/Archives/edgar/data/1130310/000113031018000003/) | ours comes from 0001130310-20-000049, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| RYN | Revenue | 2022 | 577.2M | 909.1M | -36.5% | ABCD | SALES (NOTE 3) | [10-K 2023-02-24](https://www.sec.gov/Archives/edgar/data/52827/000005282723000035/) | ours comes from 0000052827-25-000192, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| NORD | Revenue | 2018 | 1.9M | 2.9M | -36.3% | ABCD | Total revenues | [10-K 2018-07-16](https://www.sec.gov/Archives/edgar/data/1011060/000155624418000089/) | ours is the filing's us-gaap:SalesRevenueGoodsNet, not the readers' headline |
-| PPLI | Revenue | 2022 | 3.3bn | 5.2bn | -36.1% | ABCD | Revenue | [10-K 2023-03-01](https://www.sec.gov/Archives/edgar/data/1800227/000180022723000009/) | ours comes from 0001800227-25-000031, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| SGST | Net income | 2025 | -23.5M | -36.6M | -35.7% | AB | Net loss attributable to Strategic Storage Trust VI, Inc. common stockholders | [10-K 2026-03-24](https://www.sec.gov/Archives/edgar/data/1852575/000119312526121831/) | ours comes from 0001193125-26-371874, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| JEF | Revenue | 2016 | 7.0bn | 10.9bn | -35.4% | ABCD | Total revenues | [10-K 2017-02-27](https://www.sec.gov/Archives/edgar/data/96223/000009622317000009/) | ours is the filing's us-gaap:SalesRevenueGoodsNet, not the readers' headline |
 | FIP | Net income | 2023 | -121.3M | -183.7M | -34.0% | AB | Net loss attributable to stockholders and Former Parent | [10-K 2024-03-27](https://www.sec.gov/Archives/edgar/data/1899883/000189988324000012/) |  |
-| FMC | Revenue | 2016 | 2.3bn | 3.3bn | -30.7% | ABCD | Revenue | [10-K 2017-02-28](https://www.sec.gov/Archives/edgar/data/37785/000003778517000011/) | ours comes from 0000037785-19-000101, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| MUR | Revenue | 2018 | 1.8bn | 2.6bn | -29.7% | ABCD | Total revenues | [10-K/A 2019-02-28](https://www.sec.gov/Archives/edgar/data/717423/000071742319000020/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax, not the readers' headline |
-| SKIL | Revenue | 2019 | 365.6M | 514.0M | -28.9% | ABCD | Total revenues | [10-K 2022-04-18](https://www.sec.gov/Archives/edgar/data/1774675/000155837022005527/) | ours comes from 0001558370-22-018349, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| GE | Revenue | 2020 | 58.0bn | 79.6bn | -27.1% | ABCD | Total revenues (Note 25) | [10-K 2021-02-12](https://www.sec.gov/Archives/edgar/data/40545/000004054521000011/) | ours comes from 0000040545-23-000137, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| SGST | Net income | 2024 | -34.7M | -47.3M | -26.5% | AB | Net loss attributable to Strategic Storage Trust V1, Inc. common stockholders | [10-K 2025-03-31](https://www.sec.gov/Archives/edgar/data/1852575/000095017025047586/) | ours comes from 0001193125-26-371874, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| AKTX | Net income | 2022 | -13.1M | -17.7M | -26.3% | ABCD | Net loss | [20-F 2023-05-01](https://www.sec.gov/Archives/edgar/data/1541157/000141057823000848/) | ours comes from 0000950170-24-104428, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| JACK | Revenue | 2017 | 1.2bn | 1.6bn | -25.8% | ABCD | Total revenue | [10-K 2017-11-30](https://www.sec.gov/Archives/edgar/data/807882/000080788217000020/) | ours is the filing's us-gaap:SalesRevenueGoodsNet, not the readers' headline |
-| PAR | Revenue | 2021 | 210.4M | 282.9M | -25.6% | ABCD | Revenue | [10-K 2022-03-01](https://www.sec.gov/Archives/edgar/data/708821/000070882122000012/) | ours comes from 0001140361-25-000344, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
 | BKV | Revenue | 2025 | 1.1bn | 1.5bn | -25.5% | BD | Total revenues and other operating income | [10-K/A 2026-08-19](https://www.sec.gov/Archives/edgar/data/1838406/000110465926098821/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax, not the readers' headline |
 | ESRT | Net income | 2020 | -12.5M | -16.7M | -25.1% | AB | Net income (loss) attributable to common stockholders | [10-K 2021-02-26](https://www.sec.gov/Archives/edgar/data/1541401/000162828021003417/) |  |
-| XTIA | Revenue | 2017 | 33.9M | 45.1M | -24.8% | ABD | Total Revenues | [10-K 2018-03-27](https://www.sec.gov/Archives/edgar/data/1529113/000121390018003538/) | ours is the filing's us-gaap:SalesRevenueGoodsNet, not the readers' headline |
-| JACK | Revenue | 2016 | 1.2bn | 1.6bn | -24.7% | ABCD | Total revenue | [10-K 2017-11-30](https://www.sec.gov/Archives/edgar/data/807882/000080788217000020/) | ours is the filing's us-gaap:SalesRevenueGoodsNet, not the readers' headline |
 | FIP | Net income | 2024 | -223.6M | -294.5M | -24.0% | AB | Net loss attributable to stockholders/Former Parent | [10-K 2025-03-13](https://www.sec.gov/Archives/edgar/data/1899883/000189988325000007/) |  |
-| GPN | Revenue | 2022 | 6.8bn | 9.0bn | -23.9% | ABCD | Revenues | [10-K 2023-02-17](https://www.sec.gov/Archives/edgar/data/1123360/000112336023000009/) | ours comes from 0001123360-25-000080, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| SGST | Net income | 2023 | -32.0M | -40.8M | -21.6% | AB | Net loss attributable to Strategic Storage Trust V1, Inc. common stockholders | [10-K 2024-03-29](https://www.sec.gov/Archives/edgar/data/1852575/000095017024038556/) | ours comes from 0001193125-26-371874, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| EXE | Net income | 2016 | -3.5bn | -4.4bn | -20.6% | ABCD | NET INCOME (LOSS) ATTRIBUTABLE TO CHESAPEAKE | [10-K 2017-03-03](https://www.sec.gov/Archives/edgar/data/895126/000089512617000068/) | ours comes from 0000895126-19-000146, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| RGLD | Revenue | 2016 | 288.8M | 359.8M | -19.7% | BCD | Revenue | [10-K 2018-08-09](https://www.sec.gov/Archives/edgar/data/85535/000155837018006805/) | ours comes from 0001047469-16-014916, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
+| RGLD | Revenue | 2016 | 288.8M | 359.8M | -19.7% | BCD | Revenue | [10-K 2018-08-09](https://www.sec.gov/Archives/edgar/data/85535/000155837018006805/) | ours comes from 0001047469-16-014916, a filing that is no annual report, and a later annual report gives the year again: for review |
 | ARES | Revenue | 2016 | 964.8M | 1.2bn | -19.5% | ABCD | Total revenues | [10-K 2017-02-27](https://www.sec.gov/Archives/edgar/data/1176948/000162828017001756/) | ours is the filing's us-gaap:Revenues, not the readers' headline |
-| NWSA | Revenue | 2022 | 8.4bn | 10.4bn | -18.8% | ABCD | Total Revenues | [10-K 2022-08-12](https://www.sec.gov/Archives/edgar/data/1564708/000156470822000265/) | ours comes from 0001564708-25-000266, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| WHR | Net income | 2018 | -149.0M | -183.0M | -18.6% | ABCD | Net earnings (loss) available to Whirlpool | [10-K 2019-02-12](https://www.sec.gov/Archives/edgar/data/106640/000010664019000016/) | ours comes from 0000106640-21-000070, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
 | SMA | Net income | 2020 | -44.3M | -54.4M | -18.5% | AB | Net loss attributable to SmartStop Self Storage REIT, Inc. common stockholders | [10-K 2021-03-26](https://www.sec.gov/Archives/edgar/data/1585389/000156459021015769/) |  |
 | BENF | Revenue | 2025 | -6.5M | -7.9M | -18.2% | ABCD | Total revenues | [10-K 2025-09-29](https://www.sec.gov/Archives/edgar/data/1775734/000177573425000022/) |  |
-| D | Revenue | 2021 | 11.7bn | 14.0bn | -16.5% | ABCD | Operating Revenue | [10-K 2022-02-24](https://www.sec.gov/Archives/edgar/data/715957/000156459022006589/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax, not the readers' headline |
 | SHEN | Net income | 2025 | -32.9M | -39.4M | -16.4% | BD | Net (loss) income attributable to common shareholders | [10-K 2026-02-26](https://www.sec.gov/Archives/edgar/data/354963/000035496326000125/) | ours is the filing's us-gaap:NetIncomeLoss, not the readers' headline |
-| KMB | Revenue | 2022 | 17.0bn | 20.2bn | -16.0% | ABCD | Net Sales | [10-K 2023-02-09](https://www.sec.gov/Archives/edgar/data/55785/000005578523000012/) | ours comes from 0001628280-25-055209, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| D | Revenue | 2020 | 11.9bn | 14.2bn | -15.9% | ABCD | Operating Revenue | [10-K 2021-02-25](https://www.sec.gov/Archives/edgar/data/715957/000156459021008442/) | ours comes from 0000950170-23-061206, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| D | Revenue | 2022 | 14.6bn | 17.2bn | -15.3% | ABCD | Operating Revenue | [10-K 2023-02-21](https://www.sec.gov/Archives/edgar/data/715957/000095017023003287/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax, not the readers' headline |
-| BTSG | Revenue | 2022 | 6.6bn | 7.7bn | -14.0% | ABCD | Total revenues | [10-K 2025-03-06](https://www.sec.gov/Archives/edgar/data/1865782/000095017025034196/) | ours comes from 0000950170-25-084281, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| LLY | Revenue | 2016 | 18.3bn | 21.2bn | -13.7% | ABCD | Revenue | [10-K 2017-02-21](https://www.sec.gov/Archives/edgar/data/59478/000005947817000098/) | ours comes from 0000059478-19-000274, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
 | FIP | Net income | 2022 | -153.6M | -177.2M | -13.3% | AB | Net loss attributable to stockholders and Former Parent | [10-K 2023-03-09](https://www.sec.gov/Archives/edgar/data/1899883/000189988323000002/) |  |
-| ZBH | Revenue | 2019 | 7.0bn | 8.0bn | -12.8% | ABCD | Net Sales | [10-K 2020-02-21](https://www.sec.gov/Archives/edgar/data/1136869/000156459020005657/) | ours comes from 0001193125-22-178777, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| AIFC | Revenue | 2022 | 35.0M | 39.6M | -11.6% | ABCD | Revenues | [10-K 2023-04-17](https://www.sec.gov/Archives/edgar/data/862861/000095017023013095/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax, not the readers' headline |
 | EVC | Net income | 2022 | 16.1M | 18.1M | -11.3% | ABD | Net income (loss) attributable to common stockholders | [10-K 2023-03-16](https://www.sec.gov/Archives/edgar/data/1109116/000095017023008445/) |  |
-| CLF | Revenue | 2017 | 2.1bn | 2.3bn | -10.3% | ABCD | TOTAL REVENUES | [10-K 2018-02-14](https://www.sec.gov/Archives/edgar/data/764065/000076406518000035/) | ours is the filing's us-gaap:SalesRevenueGoodsNet, not the readers' headline |
 | FCX | Net income | 2016 | -3.7bn | -4.2bn | -10.1% | AB | Net loss attributable to common stockholders | [10-K 2017-02-24](https://www.sec.gov/Archives/edgar/data/831259/000083125917000012/) |  |
-| ACB | Revenue | 2024 | 269.6M | 299.8M | -10.1% | BCD | Revenue | [40-F 2024-06-20](https://www.sec.gov/Archives/edgar/data/1683541/000168354124000009/) | ours is the filing's ifrs-full:RevenueFromContractsWithCustomers, not the readers' headline |
 
-By design (834): the gap is one of our own decisions about how the figure is shown. One line per company.
+By design (867): the gap is one of our own decisions about how the figure is shown. One line per company.
 
 | Company | Measure | Years | Gap | Line | Cause |
 |---|---|---|---|---|---|
@@ -603,6 +537,7 @@ By design (834): the gap is one of our own decisions about how the figure is sho
 | AIFC | Net income | 2017 | -107% | Net income | ours is the filing's us-gaap:NetIncomeLoss, not the readers' headline |
 | AIV | Net income | 2022 | -19% | Net income (loss) | ours is the filing's us-gaap:NetIncomeLoss, not the readers' headline |
 | AKR | Net income | 2016, 2020, 2022 | -86% to -37% | Net (loss) income | ours is the filing's us-gaap:NetIncomeLoss, not the readers' headline |
+| AKTX | Net income | 2022 | -26% | Net loss | a recast |
 | ALRS | Revenue | 2025 | -20% | Total interest income | a lender |
 | AMAL | Revenue | 2023–2025 | -22% to -19% | Total interest and dividend income | a lender |
 | AMTB | Revenue | 2018–2019, 2023–2025 | -44% to -12% | Total interest income | a lender |
@@ -638,6 +573,7 @@ By design (834): the gap is one of our own decisions about how the figure is sho
 | BSBK | Revenue | 2018–2020, 2022–2025 | -71% to -20% | Total interest income | a lender |
 | BSRR | Revenue | 2023–2024 | -12% to -12% | Total interest income | a lender |
 | BSVN | Revenue | 2018–2019, 2023–2025 | -26% to -12% | us-gaap:InterestAndDividendIncomeOperating | a lender |
+| BTSG | Revenue | 2022 | -14% | Total revenues | a recast |
 | BWB | Revenue | 2016–2025 | -55% to -11% | Total Interest Income | a lender |
 | BWFG | Revenue | 2016–2017 | -17% to -15% | Total interest and dividend income | a lender |
 | BXMT | Revenue | 2023 | -34% | Interest and related income | a lender |
@@ -655,11 +591,13 @@ By design (834): the gap is one of our own decisions about how the figure is sho
 | CFBK | Revenue | 2016–2018, 2022–2025 | -56% to -13% | Total interest and dividend income | a lender |
 | CHMG | Revenue | 2023–2025 | -28% to -12% | Total interest and dividend income | a lender |
 | CHMI | Net income | 2018 | -10% | Net Income | the readers' line is the group's profit including minority holders; the site shows the shareholders' share (decided 2026-11-28) |
+| CHRS | Revenue | 2023 | -100% | Net revenue | a recast |
 | CLBK | Revenue | 2016–2020, 2023–2025 | -60% to -14% | Total interest income | a lender |
 | CLST | Revenue | 2024–2025 | -59% to -20% | Total interest income | a lender |
 | CMI | Net income | 2023 | -13% | CONSOLIDATED NET INCOME | ours is the filing's us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic, not the readers' headline |
 | CMTV | Revenue | 2023–2025 | -24% to -12% | Total interest income | a lender |
 | CNOB | Revenue | 2016–2020, 2022–2025 | -49% to -13% | Total interest income | a lender |
+| CNP | Revenue | 2017 | -41% | us-gaap:Revenues | a recast |
 | COFS | Revenue | 2023–2025 | -24% to -18% | Total interest income | a lender |
 | CPBI | Revenue | 2024–2026 | -23% to -17% | Total interest and dividend income | a lender |
 | CPF | Revenue | 2024 | -18% | Total interest income | a lender |
@@ -668,18 +606,25 @@ By design (834): the gap is one of our own decisions about how the figure is sho
 | CWBC | Revenue | 2023–2025 | -27% to -13% | Total interest income | a lender |
 | CZFS | Revenue | 2023–2025 | -34% to -28% | TOTAL INTEREST AND DIVIDEND INCOME | a lender |
 | CZWI | Revenue | 2023–2025 | -37% to -29% | Total interest and dividend income | a lender |
+| D | Revenue | 2020 | -16% | Operating Revenue | a recast |
+| DD | Revenue | 2018 | -81% | Net sales | a recast |
+| DNTH | Net income | 2021 | -82% | Net loss | a recast |
 | DOW | Net income | 2017, 2023 | -22% to -11% | Net income (loss) | ours is the filing's us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic, not the readers' headline |
 | EBC | Revenue | 2023–2025 | -61% to -23% | Total interest and dividend income | a lender |
 | EBMT | Revenue | 2024–2025 | -22% to -16% | Total interest and dividend income | a lender |
 | ECBK | Revenue | 2021–2023 | -53% to -11% | Total interest and dividend income | a lender |
+| ECVT | Revenue | 2018 | -67% | Sales | a recast |
 | EFSC | Revenue | 2023–2025 | -25% to -17% | Interest and Dividend Income, Operating, Total | a lender |
 | EFSI | Revenue | 2023–2025 | -30% to -20% | Total interest and dividend income | a lender |
 | EGBN | Revenue | 2018–2019, 2022–2025 | -55% to -14% | Total interest income | a lender |
+| ELUT | Revenue | 2021 | -57% | Net sales | a recast |
 | EMYB | Revenue | 2018–2019, 2023–2025 | -39% to -11% | Total Interest Income | a lender |
 | ENBP | Revenue | 2023–2025 | -19% to -14% | Total interest and dividend income | a lender |
 | EQBK | Revenue | 2018–2019, 2023–2025 | -43% to -11% | Total interest and dividend income | a lender |
 | EWBC | Revenue | 2019, 2023–2025 | -38% to -10% | Total interest and dividend income | a lender |
 | EWSB | Revenue | 2024–2025 | -48% to -43% | Total interest income | a lender |
+| EXC | Revenue | 2019 | -51% | Total operating revenues | a recast |
+| EXE | Net income | 2016 | -21% | NET INCOME (LOSS) ATTRIBUTABLE TO CHESAPEAKE | a recast |
 | FBIZ | Revenue | 2023–2025 | -34% to -26% | Total interest income | a lender |
 | FBK | Revenue | 2023–2025 | -37% to -30% | us-gaap:InterestAndDividendIncomeOperating | a lender |
 | FBLA | Revenue | 2025 | -21% | Total interest and dividend income | a lender |
@@ -695,6 +640,7 @@ By design (834): the gap is one of our own decisions about how the figure is sho
 | FLUT | Net income | 2024 | -33% | Net income (loss) | the readers' line is the group's profit including minority holders; the site shows the shareholders' share (decided 2026-11-28) |
 | FMAO | Revenue | 2023–2025 | -38% to -30% | Total interest income | a lender |
 | FMBM | Revenue | 2023–2025 | -31% to -22% | Total interest and dividend income | a lender |
+| FMC | Revenue | 2016 | -31% | Revenue | a recast |
 | FMCB | Revenue | 2024–2025 | -16% to -13% | Total interest income | a lender |
 | FMCC | Revenue | 2016 | -77% | Total interest income | a lender |
 | FMFG | Revenue | 2019, 2023–2025 | -41% to -12% | Total interest income | a lender |
@@ -721,7 +667,9 @@ By design (834): the gap is one of our own decisions about how the figure is sho
 | GBCI | Revenue | 2023–2025 | -27% to -20% | Total interest income | a lender |
 | GBFH | Revenue | 2024 | -17% | Total interest income | a lender |
 | GCBC | Revenue | 2023–2026 | -37% to -13% | Total interest income | a lender |
+| GE | Revenue | 2020 | -27% | Total revenues (Note 25) | a recast |
 | GLBZ | Revenue | 2024 | -20% | Total Interest Income | a lender |
+| GPN | Revenue | 2022 | -24% | Revenues | a recast |
 | GPUS | Net income | 2024 | -10% | Net loss | ours is the filing's us-gaap:NetIncomeLoss, not the readers' headline |
 | GSBC | Revenue | 2019, 2023–2025 | -32% to -10% | Total Interest Income | a lender |
 | HAFC | Revenue | 2018–2019 | -18% to -12% | Total interest and dividend income | a lender |
@@ -735,6 +683,7 @@ By design (834): the gap is one of our own decisions about how the figure is sho
 | HNVR | Revenue | 2020, 2023–2025 | -49% to -29% | Total interest income | a lender |
 | HOMB | Revenue | 2023–2025 | -22% to -15% | Total interest income | a lender |
 | HOPE | Revenue | 2018–2020, 2022–2025 | -50% to -12% | Total interest income | a lender |
+| HURA | Net income | 2017 | -200% | us-gaap:NetIncomeLoss | ours is the filing's us-gaap:ProfitLoss, not the readers' headline |
 | HWBK | Revenue | 2023–2025 | -27% to -18% | Total interest income | a lender |
 | HWC | Revenue | 2023–2024 | -15% to -14% | Total interest income | a lender |
 | HYNE | Revenue | 2024–2025 | -36% to -25% | Total interest income | a lender |
@@ -753,6 +702,7 @@ By design (834): the gap is one of our own decisions about how the figure is sho
 | JUVF | Revenue | 2023–2025 | -23% to -16% | Total interest income | a lender |
 | KEY | Revenue | 2024 | -46% | Total interest income | a lender |
 | KFFB | Revenue | 2018–2023 | -28% to -11% | Total interest income | a lender |
+| KMB | Revenue | 2022 | -16% | Net Sales | a recast |
 | KRC | Net income | 2022–2023 | -11% to -10% | NET INCOME | ours is the filing's us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic, not the readers' headline |
 | KRNY | Revenue | 2017–2019, 2023–2026 | -57% to -18% | Total Interest Income | a lender |
 | KRP | Net income | 2019–2021, 2023 | -56% to -20% | us-gaap:ProfitLoss | the readers' line is the group's profit including minority holders; the site shows the shareholders' share (decided 2026-11-28) |
@@ -760,6 +710,7 @@ By design (834): the gap is one of our own decisions about how the figure is sho
 | LARK | Revenue | 2023–2025 | -18% to -13% | Total interest income | a lender |
 | LCNB | Revenue | 2024–2025 | -23% to -10% | TOTAL INTEREST INCOME | a lender |
 | LKFN | Revenue | 2023–2025 | -32% to -28% | Total interest income | a lender |
+| LLY | Revenue | 2016 | -14% | Revenue | a recast |
 | LSBK | Revenue | 2024–2025 | -30% to -23% | Total Interest Income | a lender |
 | MBBC | Revenue | 2023–2026 | -30% to -11% | Total interest income | a lender |
 | MBIN | Revenue | 2019, 2023–2025 | -49% to -20% | Total interest income | a lender |
@@ -776,14 +727,18 @@ By design (834): the gap is one of our own decisions about how the figure is sho
 | MSS | Net income | 2022 | -200% | Net Income (Loss) | ours is the filing's us-gaap:NetIncomeLoss, not the readers' headline |
 | MVBF | Revenue | 2023–2024 | -25% to -18% | Total interest income | a lender |
 | MYFW | Revenue | 2023–2025 | -40% to -36% | Total interest and dividend income | a lender |
+| MYND | Revenue | 2020 | -76% | Net revenues | a recast |
+| MYND | Net income | 2020 | -105% | Net loss attributable to ordinary shareholders of RYB Education, Inc. | a recast |
 | NBBK | Revenue | 2023–2025 | -41% to -33% | Total interest and dividend income | a lender |
 | NECB | Revenue | 2020, 2023–2025 | -34% to -15% | Total Interest Income | a lender |
 | NIC | Revenue | 2023–2025 | -28% to -17% | Total interest income | a lender |
 | NWBI | Revenue | 2024–2025 | -22% to -13% | Total interest income | a lender |
+| NWSA | Revenue | 2022 | -19% | Total Revenues | a recast |
 | OBT | Revenue | 2023–2024 | -15% to -14% | TOTAL INTEREST INCOME | a lender |
 | OPHC | Revenue | 2016–2020, 2023–2025 | -36% to -21% | Total interest income | a lender |
 | ORRF | Revenue | 2023–2025 | -23% to -13% | Total interest income | a lender |
 | OVBC | Revenue | 2024–2025 | -22% to -18% | Total interest and dividend income | a lender |
+| PAR | Revenue | 2021 | -26% | Revenue | a recast |
 | PB | Revenue | 2023–2025 | -27% to -20% | Total interest income | a lender |
 | PBA | Net income | 2017–2019 | -87% to -68% | Earnings attributable to shareholders | ours is the filing's ifrs-full:ProfitLossAttributableToOwnersOfParent, not the readers' headline |
 | PBFS | Revenue | 2025 | -12% | Total interest and dividend income | a lender |
@@ -796,18 +751,22 @@ By design (834): the gap is one of our own decisions about how the figure is sho
 | PKBK | Revenue | 2017–2020, 2023–2025 | -50% to -14% | Total interest income | a lender |
 | PNBK | Revenue | 2017–2020 | -36% to -17% | Total interest and dividend income | a lender |
 | PNFP | Revenue | 2023–2025 | -36% to -26% | Total interest income | a lender |
+| PPLI | Revenue | 2022 | -36% | Revenue | a recast |
 | PROV | Revenue | 2023–2026 | -31% to -11% | Total interest income | a lender |
 | QCRH | Revenue | 2017–2020, 2022–2023 | -35% to -10% | Revenue | a lender |
+| QETA | Net income | 2024–2025 | -141% to -103% | Net income | a recast |
 | QNBC | Revenue | 2023–2025 | -41% to -35% | Total interest income | a lender |
 | QNTO | Revenue | 2023–2025 | -44% to -38% | Total Interest and Dividend Income | a lender |
 | RBB | Revenue | 2018–2020, 2022–2025 | -47% to -11% | Total interest income | a lender |
 | RBCAA | Revenue | 2024 | -11% | Total interest income | ours is the filing's us-gaap:Revenues, not the readers' headline |
 | RC | Revenue | 2021–2025 | -89% to -20% | Interest income | a lender |
+| RDNW | Revenue | 2021 | -51% | Total revenue | a recast |
 | RJF | Revenue | 2023–2025 | -14% to -11% | Total revenues | ours is the filing's us-gaap:RevenuesNetOfInterestExpense, not the readers' headline |
 | RMBI | Revenue | 2019, 2022–2025 | -46% to -10% | Total interest income | a lender |
 | RRBI | Revenue | 2024–2025 | -20% to -16% | Total Interest and Dividend Income | a lender |
 | RVSB | Revenue | 2024–2026 | -31% to -14% | Total interest and dividend income | a lender |
 | RWT | Revenue | 2014–2016, 2018–2019, 2023 | -77% to -12% | Total interest income | a lender |
+| RYN | Revenue | 2022 | -37% | SALES (NOTE 3) | a recast |
 | SBCF | Revenue | 2023–2025 | -29% to -18% | Total Interest Income | a lender |
 | SBDS | Net income | 2023–2025 | -43% to -30% | Net income (loss) | ours is the filing's us-gaap:NetIncomeLoss, not the readers' headline |
 | SBSI | Revenue | 2019, 2023–2025 | -41% to -12% | Total interest income | a lender |
@@ -815,7 +774,9 @@ By design (834): the gap is one of our own decisions about how the figure is sho
 | SFBS | Revenue | 2018–2019, 2023–2025 | -49% to -14% | Total interest income | a lender |
 | SFDL | Revenue | 2023–2025 | -33% to -25% | Total Interest Income | a lender |
 | SFNC | Revenue | 2023–2025 | -92% to -33% | TOTAL INTEREST INCOME | a lender |
+| SGST | Net income | 2023–2025 | -36% to -22% | Net loss attributable to Strategic Storage Trust V1, Inc. common stockholders | a recast |
 | SIM | Net income | 2020 | -200% | Controlling interest | ours is the filing's ifrs-full:ProfitLossAttributableToOwnersOfParent, not the readers' headline |
+| SKIL | Revenue | 2019 | -29% | Total revenues | a recast |
 | SLBK | Revenue | 2024–2025 | -13% to -12% | Total Interest and Dividend Income | a lender |
 | SLM | Revenue | 2016–2020, 2022–2025 | -30% to -10% | Total interest income | a lender |
 | SMBC | Revenue | 2019–2020, 2023–2026 | -34% to -11% | TOTAL INTEREST INCOME | a lender |
@@ -837,6 +798,7 @@ By design (834): the gap is one of our own decisions about how the figure is sho
 | THC | Net income | 2018, 2020–2025 | -78% to -21% | Net income | ours is the filing's us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic, not the readers' headline |
 | THFF | Revenue | 2024–2025 | -18% to -14% | TOTAL INTEREST INCOME | a lender |
 | TKO | Net income | 2022 | -100% | us-gaap:ProfitLoss | the readers' line is the group's profit including minority holders; the site shows the shareholders' share (decided 2026-11-28) |
+| TLPH | Revenue | 2021 | -87% | Revenue | a recast |
 | TMP | Revenue | 2023–2024 | -26% to -14% | Total Interest and Dividend Income | a lender |
 | TONX | Revenue | 2022 | -15% | Total revenue | a lender |
 | TRMK | Revenue | 2023–2025 | -42% to -16% | Total Interest Income | a lender |
@@ -859,10 +821,12 @@ By design (834): the gap is one of our own decisions about how the figure is sho
 | WAFD | Revenue | 2017 | -12% | Total Income | a lender |
 | WAL | Revenue | 2023 | -35% | Total interest income | a lender |
 | WBHC | Revenue | 2023–2025 | -34% to -25% | Total interest income | a lender |
+| WHR | Net income | 2018 | -19% | Net earnings (loss) available to Whirlpool | a recast |
 | WNEB | Revenue | 2016, 2018–2020, 2023–2025 | -34% to -11% | Total interest and dividend income | a lender |
 | WPM | Net income | 2020 | -71% | Net earnings | the readers' line is the group's profit including minority holders; the site shows the shareholders' share (decided 2026-11-28) |
 | WSBK | Revenue | 2024–2026 | -55% to -48% | Total interest and dividend income | a lender |
 | WTBA | Revenue | 2018–2019, 2022–2025 | -58% to -17% | Total interest income | a lender |
+| ZBH | Revenue | 2019 | -13% | Net Sales | a recast |
 | ZION | Revenue | 2023–2025 | -27% to -19% | Total interest income | ours is the filing's us-gaap:RevenuesNetOfInterestExpense, not the readers' headline |
 
 ## Missing (562)
@@ -1438,12 +1402,12 @@ Two or more readers agree on a figure for a year we don't publish.
 
 We publish a year inside the archived years that no reading supports.
 
-Causes the rules recognised: revenue below net income (5); ours comes from 0000950170-24-104428, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (2); ours comes from 0001140361-20-014075, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (2); ours comes from 0001410578-25-000279, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (2); ours comes from 0001493152-26-035630, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0001193125-23-301206, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0001628280-26-057508, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0001493152-26-052967, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0001193125-24-002445, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1).
+Causes the rules recognised: revenue below net income (5); ours comes from 0000950170-24-104428, a filing that is no annual report, and a later annual report gives the year again: for review (2); ours comes from 0001140361-20-014075, a filing that is no annual report, and a later annual report gives the year again: for review (2); ours comes from 0001410578-25-000279, a filing that is no annual report, and a later annual report gives the year again: for review (2); ours comes from 0001493152-26-035630, a filing that is no annual report, and a later annual report gives the year again: for review (1); ours comes from 0001193125-23-301206, a filing that is no annual report, and a later annual report gives the year again: for review (1); ours comes from 0001628280-26-057508, a filing that is no annual report, and a later annual report gives the year again: for review (1); ours comes from 0001493152-26-052967, a filing that is no annual report, and a later annual report gives the year again: for review (1); ours comes from 0001193125-24-002445, a filing that is no annual report, and a later annual report gives the year again: for review (1).
 
 | Company | Measure | Year | Ours | Filing | Gap | Readers | Line | Filing | Cause |
 |---|---|---:|---:|---:|---:|---|---|---|---|
-| AKTX | Revenue | 2022 | 607,681 |  |  |  |  |  | ours comes from 0000950170-24-104428, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| AKTX | Revenue | 2023 | 367,877 |  |  |  |  |  | ours comes from 0000950170-24-104428, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
+| AKTX | Revenue | 2022 | 607,681 |  |  |  |  |  | ours comes from 0000950170-24-104428, a filing that is no annual report, and a later annual report gives the year again: for review |
+| AKTX | Revenue | 2023 | 367,877 |  |  |  |  |  | ours comes from 0000950170-24-104428, a filing that is no annual report, and a later annual report gives the year again: for review |
 | ATHE | Revenue | 2019 | 5.1M |  |  |  |  |  | revenue below net income |
 | ATHE | Revenue | 2020 | 139,846 |  |  |  |  |  | revenue below net income |
 | ATHE | Revenue | 2021 | 4.5M |  |  |  |  |  | revenue below net income |
@@ -1451,10 +1415,10 @@ Causes the rules recognised: revenue below net income (5); ours comes from 00009
 | ATHE | Revenue | 2023 | 3.9M |  |  |  |  |  | revenue below net income |
 | ATHE | Revenue | 2024 | 4.3M |  |  |  |  |  |  |
 | ATHE | Revenue | 2025 | 8.1M |  |  |  |  |  |  |
-| CAPN | Revenue | 2025 | 4.9M |  |  |  |  |  | ours comes from 0001493152-26-035630, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| DNTH | Revenue | 2021 | 1.5M |  |  |  |  |  | ours comes from 0001193125-23-301206, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| DSGX | Revenue | 2022 | 486.0M |  |  |  |  |  | ours comes from 0001410578-25-000279, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| DSGX | Net income | 2022 | 102.2M |  |  |  |  |  | ours comes from 0001410578-25-000279, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
+| CAPN | Revenue | 2025 | 4.9M |  |  |  |  |  | ours comes from 0001493152-26-035630, a filing that is no annual report, and a later annual report gives the year again: for review |
+| DNTH | Revenue | 2021 | 1.5M |  |  |  |  |  | ours comes from 0001193125-23-301206, a filing that is no annual report, and a later annual report gives the year again: for review |
+| DSGX | Revenue | 2022 | 486.0M |  |  |  |  |  | ours comes from 0001410578-25-000279, a filing that is no annual report, and a later annual report gives the year again: for review |
+| DSGX | Net income | 2022 | 102.2M |  |  |  |  |  | ours comes from 0001410578-25-000279, a filing that is no annual report, and a later annual report gives the year again: for review |
 | EFC | Revenue | 2019 | 93.3M |  |  |  |  |  |  |
 | EFC | Revenue | 2020 | 46.7M |  |  |  |  |  |  |
 | EFC | Revenue | 2021 | 151.0M |  |  |  |  |  |  |
@@ -1462,18 +1426,18 @@ Causes the rules recognised: revenue below net income (5); ours comes from 00009
 | EFC | Revenue | 2023 | 276.9M |  |  |  |  |  |  |
 | EFC | Revenue | 2024 | 305.6M |  |  |  |  |  |  |
 | EFC | Revenue | 2025 | 336.4M |  |  |  |  |  |  |
-| INFQ | Revenue | 2025 | 31.1M |  |  |  |  |  | ours comes from 0001628280-26-057508, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
+| INFQ | Revenue | 2025 | 31.1M |  |  |  |  |  | ours comes from 0001628280-26-057508, a filing that is no annual report, and a later annual report gives the year again: for review |
 | LHX | Revenue | 2025 | 21.9bn |  |  |  |  |  |  |
-| QETA | Revenue | 2025 | 5.0M |  |  |  |  |  | ours comes from 0001493152-26-052967, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| SPWR | Revenue | 2021 | 68.8M |  |  |  |  |  | ours comes from 0001193125-24-002445, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| VTOL | Revenue | 2020 | 200.9M |  |  |  |  |  | ours comes from 0001140361-20-014075, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| VTOL | Net income | 2020 | -152.5M |  |  |  |  |  | ours comes from 0001140361-20-014075, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
+| QETA | Revenue | 2025 | 5.0M |  |  |  |  |  | ours comes from 0001493152-26-052967, a filing that is no annual report, and a later annual report gives the year again: for review |
+| SPWR | Revenue | 2021 | 68.8M |  |  |  |  |  | ours comes from 0001193125-24-002445, a filing that is no annual report, and a later annual report gives the year again: for review |
+| VTOL | Revenue | 2020 | 200.9M |  |  |  |  |  | ours comes from 0001140361-20-014075, a filing that is no annual report, and a later annual report gives the year again: for review |
+| VTOL | Net income | 2020 | -152.5M |  |  |  |  |  | ours comes from 0001140361-20-014075, a filing that is no annual report, and a later annual report gives the year again: for review |
 
 ## Disputed (106)
 
 The readers disagree with each other and none of them backs ours.
 
-Causes the rules recognised: a lender (82); ours comes from 0001599298-20-000039, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (2).
+Causes the rules recognised: a lender (82); ours comes from 0001599298-20-000039, a filing that is no annual report, and a later annual report gives the year again: for review (2).
 
 | Company | Measure | Year | Ours | Filing | Gap | Readers | Line | Filing | Cause |
 |---|---|---:|---:|---:|---:|---|---|---|---|
@@ -1495,9 +1459,9 @@ Causes the rules recognised: a lender (82); ours comes from 0001599298-20-000039
 | QUBT | Revenue | 2018 | 0 | 520,327 | -100.0% | C | Cost of Revenue | [10-K/A 2019-06-07](https://www.sec.gov/Archives/edgar/data/1758009/000121390019010269/) |  |
 | QUBT | Revenue | 2019 | 0 | 495,143 | -100.0% | C | Cost of Revenue | [10-K 2020-03-27](https://www.sec.gov/Archives/edgar/data/1758009/000121390020007719/) |  |
 | QUBT | Revenue | 2020 | 0 | 642,676 | -100.0% | C | Cost of Revenue | [10-K 2021-03-18](https://www.sec.gov/Archives/edgar/data/1758009/000121390021016296/) |  |
-| SMMT | Net income | 2017 | -26.4M | 7.5M | -451.8% | C |  | [20-F 2020-04-30](https://www.sec.gov/Archives/edgar/data/1599298/000159929820000005/) | ours comes from 0001599298-20-000039, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
+| SMMT | Net income | 2017 | -26.4M | 7.5M | -451.8% | C |  | [20-F 2020-04-30](https://www.sec.gov/Archives/edgar/data/1599298/000159929820000005/) | ours comes from 0001599298-20-000039, a filing that is no annual report, and a later annual report gives the year again: for review |
 | INN | Net income | 2025 | -5.1M | -23.6M | -78.5% | B | Net (loss) income attributable to common stockholders | [10-K 2026-02-25](https://www.sec.gov/Archives/edgar/data/1497645/000149764526000015/) |  |
-| SMMT | Revenue | 2017 | 16.1M | 43.0M | -62.6% | C |  | [20-F 2020-04-30](https://www.sec.gov/Archives/edgar/data/1599298/000159929820000005/) | ours comes from 0001599298-20-000039, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
+| SMMT | Revenue | 2017 | 16.1M | 43.0M | -62.6% | C |  | [20-F 2020-04-30](https://www.sec.gov/Archives/edgar/data/1599298/000159929820000005/) | ours comes from 0001599298-20-000039, a filing that is no annual report, and a later annual report gives the year again: for review |
 | INN | Net income | 2024 | 43.6M | 25.1M | +73.6% | B | Net income (loss) attributable to common stockholders | [10-K 2025-02-24](https://www.sec.gov/Archives/edgar/data/1497645/000149764525000013/) |  |
 | DDC | Net income | 2023 | -23.4M | -38.3M | -38.9% | B | Net loss attributable to ordinary shareholders | [20-F 2025-01-28](https://www.sec.gov/Archives/edgar/data/1808110/000121390025007160/) |  |
 | DDC | Net income | 2025 | -51.0M | -48.3M | +5.5% | B | Net loss attributable to ordinary shareholders | [20-F 2026-04-21](https://www.sec.gov/Archives/edgar/data/1808110/000121390026045881/) |  |
@@ -1529,101 +1493,39 @@ By design (82): the gap is one of our own decisions about how the figure is show
 | USB | Revenue | 2020 | +1636% | Credit and debit card revenue | a lender |
 | WTFC | Revenue | 2023–2025 | -30% to -21% | Total interest income | a lender |
 
-## Differs by 0.5–10% (938)
+## Differs by 0.5–10% (887)
 
 Ours is close to the filing's figure but not equal to it.
 
-Causes the rules recognised: a lender (643); the readers' line is the group's profit including minority holders; the site shows the shareholders' share (decided 2026-11-28) (142); ours is the filing's us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic, not the readers' headline (104); between the group's profit and the common shareholders' line (68); ours is the filing's us-gaap:NetIncomeLoss, not the readers' headline (27); ours is the filing's us-gaap:Revenues, not the readers' headline (23); ours is the filing's us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax, not the readers' headline (12); ours is the filing's us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax, not the readers' headline (9); ours is the filing's us-gaap:RevenuesNetOfInterestExpense, not the readers' headline (8); ours is the filing's ifrs-full:ProfitLossAttributableToOwnersOfParent, not the readers' headline (5); ours is the filing's us-gaap:SalesRevenueNet, not the readers' headline (5); another line of the filing (4); ours is the filing's us-gaap:SalesRevenueGoodsNet, not the readers' headline (3); ours is the filing's us-gaap:ProfitLoss, not the readers' headline (3); ours comes from 0001140361-20-027099, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (2); ours comes from 0001104659-26-130675, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (2); ours comes from 0000713676-20-000117, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (2); ours comes from 0000899051-19-000031, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0001734342-19-000034, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours is the filing's ifrs-full:RevenueFromContractsWithCustomers, not the readers' headline (1); ours comes from 0001213900-21-034209, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0000790051-21-000226, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours is the filing's us-gaap:OperatingLeasesIncomeStatementLeaseRevenue, not the readers' headline (1); ours comes from 0001475260-21-000038, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0001140361-26-002378, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0000895126-19-000146, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours is the filing's us-gaap:SalesRevenueServicesNet, not the readers' headline (1); ours comes from 0000891103-21-000033, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0000356309-21-000059, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0001800227-21-000014, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0000093751-19-000390, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours comes from 0001423902-19-000046, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1).
+Causes the rules recognised: a lender (643); the readers' line is the group's profit including minority holders; the site shows the shareholders' share (decided 2026-11-28) (142); ours is the filing's us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic, not the readers' headline (102); between the group's profit and the common shareholders' line (68); ours is the filing's us-gaap:NetIncomeLoss, not the readers' headline (27); a recast (18); ours is the filing's us-gaap:RevenuesNetOfInterestExpense, not the readers' headline (8); ours is the filing's us-gaap:Revenues, not the readers' headline (6); ours is the filing's ifrs-full:ProfitLossAttributableToOwnersOfParent, not the readers' headline (5); ours is the filing's us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax, not the readers' headline (5); another line of the filing (4); ours is the filing's us-gaap:ProfitLoss, not the readers' headline (3); ours is the filing's us-gaap:SalesRevenueGoodsNet, not the readers' headline (1).
 
 | Company | Measure | Year | Ours | Filing | Gap | Readers | Line | Filing | Cause |
 |---|---|---:|---:|---:|---:|---|---|---|---|
 | JEF | Net income | 2024 | 740.4M | 669.3M | +10.6% | AB | Net earnings attributable to common shareholders | [10-K 2025-01-28](https://www.sec.gov/Archives/edgar/data/96223/000162828025002833/) |  |
-| NTWK | Revenue | 2025 | 73.1M | 66.1M | +10.6% | BCD | Total net revenues | [10-K 2025-09-29](https://www.sec.gov/Archives/edgar/data/1039280/000149315225015950/) | ours is the filing's us-gaap:Revenues, not the readers' headline |
-| EXE | Revenue | 2016 | 8.7bn | 7.9bn | +10.6% | ABCD | Total Revenues | [10-K 2017-03-03](https://www.sec.gov/Archives/edgar/data/895126/000089512617000068/) | ours comes from 0000895126-19-000146, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
 | MYND | Net income | 2018 | -1.6M | -1.8M | -9.4% | AB | Net income (loss) attributable to ordinary shareholders of RYB Education, Inc. | [20-F 2019-04-26](https://www.sec.gov/Archives/edgar/data/1708441/000110465919023854/) |  |
-| CLF | Revenue | 2016 | 1.9bn | 2.1bn | -9.3% | ABCD | TOTAL REVENUES | [10-K 2017-02-09](https://www.sec.gov/Archives/edgar/data/764065/000076406517000021/) | ours is the filing's us-gaap:SalesRevenueGoodsNet, not the readers' headline |
-| NEE | Revenue | 2021 | 18.8bn | 17.1bn | +10.1% | BD | OPERATING REVENUES | [10-K 2022-02-18](https://www.sec.gov/Archives/edgar/data/753308/000075330822000014/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax, not the readers' headline |
-| NEE | Revenue | 2022 | 23.0bn | 21.0bn | +9.8% | BD | OPERATING REVENUES | [10-K 2023-02-17](https://www.sec.gov/Archives/edgar/data/753308/000075330823000019/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax, not the readers' headline |
-| CNNE | Revenue | 2018 | 1.3bn | 1.2bn | +9.6% | BCD | Total operating revenues | [10-K 2019-03-18](https://www.sec.gov/Archives/edgar/data/1704720/000170472019000012/) | ours is the filing's us-gaap:Revenues, not the readers' headline |
-| ACB | Revenue | 2019 | 271.1M | 247.9M | +9.3% | ACD | ifrs-full:Revenue | [40-F 2019-09-11](https://www.sec.gov/Archives/edgar/data/1683541/000168354119000008/) |  |
-| CVE | Net income | 2018 | -2.9bn | -2.7bn | +9.3% | ABCD | Net Earnings (Loss) | [40-F 2019-02-13](https://www.sec.gov/Archives/edgar/data/1475260/000156459019002871/) | ours comes from 0001475260-21-000038, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| CSL | Revenue | 2018 | 4.1bn | 4.5bn | -8.3% | ABCD | Revenues | [10-K 2019-02-14](https://www.sec.gov/Archives/edgar/data/790051/000079005119000070/) | ours comes from 0000790051-21-000226, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| ACB | Revenue | 2025 | 343.3M | 374.2M | -8.3% | BCD | Revenue | [40-F 2025-06-18](https://www.sec.gov/Archives/edgar/data/1683541/000168354125000008/) | ours is the filing's ifrs-full:RevenueFromContractsWithCustomers, not the readers' headline |
 | DDC | Net income | 2024 | -23.3M | -21.5M | +8.4% | BD | Net loss attributable to ordinary shareholders | [20-F 2025-05-15](https://www.sec.gov/Archives/edgar/data/1808110/000121390025043916/) |  |
-| CNTM | Revenue | 2025 | 33.1M | 35.8M | -7.7% | ABCD | Revenues | [10-K 2026-04-16](https://www.sec.gov/Archives/edgar/data/1895249/000110465926044467/) | ours comes from 0001104659-26-130675, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| HE | Revenue | 2022 | 3.5bn | 3.7bn | -7.4% | ABCD | Total revenues | [10-K 2023-02-27](https://www.sec.gov/Archives/edgar/data/354707/000035470723000032/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax, not the readers' headline |
-| GE | Revenue | 2017 | 113.2bn | 122.1bn | -7.3% | ABCD | Total revenues and other income | [10-K 2018-02-23](https://www.sec.gov/Archives/edgar/data/40545/000004054518000014/) | ours is the filing's us-gaap:SalesRevenueNet, not the readers' headline |
 | IDR | Revenue | 2019 | 5.7M | 6.1M | -7.3% | ABD | Revenue-gold sales | [10-K 2020-03-23](https://www.sec.gov/Archives/edgar/data/1030192/000105291820000059/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax, not the readers' headline |
-| HBM | Revenue | 2017 | 1.5bn | 1.4bn | +7.8% | ABCD | Revenue | [40-F 2018-03-30](https://www.sec.gov/Archives/edgar/data/1322422/000106299318001423/) |  |
-| WES | Revenue | 2016 | 1.9bn | 1.8bn | +7.6% | ABCD | Total revenues and other | [10-K 2017-02-23](https://www.sec.gov/Archives/edgar/data/1423902/000142390217000012/) | ours comes from 0001423902-19-000046, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| CNTM | Revenue | 2024 | 21.1M | 22.7M | -6.9% | ABCD | Revenues | [10-K 2025-08-04](https://www.sec.gov/Archives/edgar/data/1895249/000155837025010044/) | ours comes from 0001104659-26-130675, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
 | SMA | Net income | 2019 | -23.1M | -24.8M | -6.7% | AB | Net loss attributable to SmartStop Self Storage REIT, Inc. common stockholders | [10-K 2020-03-27](https://www.sec.gov/Archives/edgar/data/1585389/000156459020013638/) |  |
-| MRKR | Revenue | 2020 | 500,000 | 466,785 | +7.1% | ABCD | Total revenues | [10-K 2021-03-09](https://www.sec.gov/Archives/edgar/data/1094038/000110465921033855/) | ours is the filing's us-gaap:Revenues, not the readers' headline |
-| GE | Revenue | 2018 | 113.5bn | 121.6bn | -6.6% | ABCD | Total revenues (Note 9) | [10-K 2019-02-26](https://www.sec.gov/Archives/edgar/data/40545/000004054519000014/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax, not the readers' headline |
-| VOYA | Revenue | 2017 | 8.0bn | 8.6bn | -6.6% | ABCD | Total revenues | [10-K 2018-02-23](https://www.sec.gov/Archives/edgar/data/1535929/000153592918000006/) | ours is the filing's us-gaap:SalesRevenueNet, not the readers' headline |
-| RSRV | Revenue | 2023 | 12.5M | 13.4M | -6.6% | BD | Total Operating Revenues | [10-K 2024-03-28](https://www.sec.gov/Archives/edgar/data/83350/000008335024000005/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax, not the readers' headline |
-| PPLI | Revenue | 2018 | 2.4bn | 2.5bn | -6.3% | ABCD | Revenue | [10-K 2021-02-17](https://www.sec.gov/Archives/edgar/data/1800227/000180022721000004/) | ours comes from 0001800227-21-000014, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| FCUV | Revenue | 2023 | 986,655 | 1.1M | -6.2% | ABCD | Total Revenue | [10-K 2024-04-01](https://www.sec.gov/Archives/edgar/data/1590418/000168316824001995/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax, not the readers' headline |
-| CDR-PB | Revenue | 2020 | 127.2M | 135.5M | -6.2% | ABCD | Total revenues | [10-K 2021-02-11](https://www.sec.gov/Archives/edgar/data/761648/000156459021005533/) | ours is the filing's us-gaap:OperatingLeasesIncomeStatementLeaseRevenue, not the readers' headline |
-| MUR | Revenue | 2017 | 2.1bn | 2.2bn | -5.7% | ABCD | Total revenues | [10-K 2018-02-26](https://www.sec.gov/Archives/edgar/data/717423/000071742318000011/) | ours is the filing's us-gaap:SalesRevenueNet, not the readers' headline |
 | MYND | Net income | 2019 | -2.6M | -2.4M | +5.9% | AB | Net income (loss) attributable to ordinary shareholders of RYB Education, Inc. | [20-F 2020-04-30](https://www.sec.gov/Archives/edgar/data/1708441/000110465920053868/) |  |
-| JEF | Net income | 2023 | 277.7M | 262.4M | +5.8% | BCD | Net earnings | [10-K 2024-01-26](https://www.sec.gov/Archives/edgar/data/96223/000009622324000006/) |  |
-| RSRV | Revenue | 2024 | 15.1M | 16.0M | -5.4% | BD | Total Operating Revenues | [10-K 2025-03-31](https://www.sec.gov/Archives/edgar/data/83350/000008335025000004/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax, not the readers' headline |
 | STSR | Net income | 2017 | -5.9M | -6.2M | -4.9% | AB | Net loss attributable to Strategic Student & Senior Housing Trust, Inc. common stockholders | [10-K 2020-03-20](https://www.sec.gov/Archives/edgar/data/1698538/000156459020012027/) |  |
-| NTWK | Revenue | 2024 | 64.5M | 61.4M | +5.0% | ABCD | Total net revenues | [10-K 2024-09-30](https://www.sec.gov/Archives/edgar/data/1039280/000149315224038751/) | ours is the filing's us-gaap:Revenues, not the readers' headline |
-| STCB | Revenue | 2016 | 426,154 | 445,965 | -4.4% | BCD | Revenues | [10-K 2017-03-31](https://www.sec.gov/Archives/edgar/data/1539850/000109181817000059/) | ours is the filing's us-gaap:SalesRevenueGoodsNet, not the readers' headline |
-| IHT | Revenue | 2021 | 6.7M | 6.4M | +4.5% | ABCD | TOTAL REVENUE | [10-K 2022-05-27](https://www.sec.gov/Archives/edgar/data/82473/000149315222015364/) | ours is the filing's us-gaap:Revenues, not the readers' headline |
-| SO | Net income | 2021 | 2.4bn | 2.3bn | +4.3% | BCD | Net Income (Loss) | [10-K 2022-02-17](https://www.sec.gov/Archives/edgar/data/92122/000009212222000003/) |  |
-| PLXS | Revenue | 2019 | 3.3bn | 3.2bn | +4.2% | BCD | Net sales | [10-K 2019-11-15](https://www.sec.gov/Archives/edgar/data/785786/000078578619000059/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax, not the readers' headline |
 | BGC | Net income | 2020 | 50.9M | 48.9M | +4.1% | ABCD | Net income (loss) available to common stockholders | [10-K 2021-03-01](https://www.sec.gov/Archives/edgar/data/1094831/000156459021009638/) | ours is the filing's us-gaap:NetIncomeLoss, not the readers' headline |
-| SHO | Net income | 2021 | 34.3M | 33.0M | +3.9% | BCD | NET INCOME (LOSS) | [10-K 2022-02-23](https://www.sec.gov/Archives/edgar/data/1295810/000155837022001708/) |  |
-| ALL | Net income | 2016 | 1.8bn | 1.9bn | -3.7% | ABCD | Net income | [10-K 2017-02-17](https://www.sec.gov/Archives/edgar/data/899051/000089905117000005/) | ours comes from 0000899051-19-000031, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| MAMA | Revenue | 2021 | 48.8M | 47.1M | +3.6% | ABCD | Sales-net of slotting fees and discounts | [10-K 2022-05-27](https://www.sec.gov/Archives/edgar/data/1520358/000149315222015305/) | ours is the filing's us-gaap:Revenues, not the readers' headline |
-| PLXS | Revenue | 2021 | 3.5bn | 3.4bn | +3.3% | BCD | Net sales | [10-K 2021-11-19](https://www.sec.gov/Archives/edgar/data/785786/000078578621000082/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax, not the readers' headline |
-| PLXS | Revenue | 2020 | 3.5bn | 3.4bn | +3.3% | BCD | Net sales | [10-K 2020-11-20](https://www.sec.gov/Archives/edgar/data/785786/000078578620000102/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax, not the readers' headline |
-| SO | Net income | 2022 | 3.5bn | 3.4bn | +3.1% | BCD | Net Income | [10-K 2023-02-16](https://www.sec.gov/Archives/edgar/data/92122/000009212223000012/) | ours is the filing's us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic, not the readers' headline |
-| PLXS | Revenue | 2022 | 3.9bn | 3.8bn | +3.1% | BCD | Net sales | [10-K 2022-11-18](https://www.sec.gov/Archives/edgar/data/785786/000078578622000085/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax, not the readers' headline |
-| SON | Revenue | 2017 | 5.2bn | 5.0bn | +3.0% | BCD | Net Sales | [10-K 2018-02-28](https://www.sec.gov/Archives/edgar/data/91767/000119312518063468/) | ours is the filing's us-gaap:Revenues, not the readers' headline |
 | BHM | Net income | 2023 | -4.4M | -4.5M | -2.9% | AB | Net loss attributable to common stockholders | [10-K 2024-03-12](https://www.sec.gov/Archives/edgar/data/1903382/000141057824000183/) |  |
-| AAMI | Revenue | 2020 | 697.9M | 718.5M | -2.9% | ABCD | Total revenue | [10-K 2021-03-01](https://www.sec.gov/Archives/edgar/data/1748824/000174882421000012/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax, not the readers' headline |
-| SXT | Revenue | 2016 | 1.4bn | 1.4bn | +2.7% | ABCD | Revenue | [10-K 2017-02-23](https://www.sec.gov/Archives/edgar/data/310142/000114036117008738/) | ours is the filing's us-gaap:Revenues, not the readers' headline |
 | EXC | Net income | 2017 | 3.9bn | 3.8bn | +2.6% | AB | Net income attributable to common shareholders | [10-K 2018-02-09](https://www.sec.gov/Archives/edgar/data/1109357/000162828018001324/) | ours is the filing's us-gaap:ProfitLoss, not the readers' headline |
-| SON | Revenue | 2018 | 5.5bn | 5.4bn | +2.6% | BCD | Net sales | [10-K 2019-02-28](https://www.sec.gov/Archives/edgar/data/91767/000009176719000015/) | ours is the filing's us-gaap:Revenues, not the readers' headline |
 | HE | Net income | 2025 | 126.3M | 123.1M | +2.6% | BCD | Net income (loss) for common stock | [10-K 2026-02-27](https://www.sec.gov/Archives/edgar/data/354707/000035470726000008/) | ours is the filing's us-gaap:NetIncomeLoss, not the readers' headline |
-| PLUS | Revenue | 2023 | 2.0bn | 2.1bn | -2.5% | ABCD | Total | [10-K 2023-05-25](https://www.sec.gov/Archives/edgar/data/1022408/000114036123026454/) | ours comes from 0001140361-26-002378, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
 | POWW | Net income | 2025 | -130.8M | -133.9M | -2.3% | BD | Net loss attributable to common stock shareholders | [10-K 2025-06-16](https://www.sec.gov/Archives/edgar/data/1015383/000095017025086893/) | ours is the filing's us-gaap:NetIncomeLoss, not the readers' headline |
-| SON | Revenue | 2019 | 5.5bn | 5.4bn | +2.4% | BCD | Net sales | [10-K 2020-02-28](https://www.sec.gov/Archives/edgar/data/91767/000009176720000033/) | ours is the filing's us-gaap:Revenues, not the readers' headline |
-| SON | Revenue | 2021 | 5.7bn | 5.6bn | +2.3% | BCD | Net sales | [10-K 2022-02-28](https://www.sec.gov/Archives/edgar/data/91767/000009176722000014/) | ours is the filing's us-gaap:Revenues, not the readers' headline |
-| SON | Revenue | 2016 | 4.9bn | 4.8bn | +2.3% | BCD | Net Sales | [10-K 2017-03-01](https://www.sec.gov/Archives/edgar/data/91767/000119312517064495/) | ours is the filing's us-gaap:Revenues, not the readers' headline |
-| ASTC | Revenue | 2024 | 1.7M | 1.7M | +2.2% | BCD | Revenue | [10-K 2024-09-20](https://www.sec.gov/Archives/edgar/data/1001907/000143774924029650/) | ours is the filing's us-gaap:Revenues, not the readers' headline |
-| SON | Revenue | 2020 | 5.3bn | 5.2bn | +2.1% | BCD | Net sales | [10-K 2021-02-26](https://www.sec.gov/Archives/edgar/data/91767/000009176721000011/) | ours is the filing's us-gaap:Revenues, not the readers' headline |
 | ACR | Net income | 2022 | 10.6M | 10.4M | +1.9% | ABCD | NET INCOME (LOSS) | [10-K 2023-03-07](https://www.sec.gov/Archives/edgar/data/1332551/000095017023006479/) |  |
-| HUN | Revenue | 2017 | 8.2bn | 8.4bn | -1.8% | ABCD | Total revenues | [10-K 2018-02-23](https://www.sec.gov/Archives/edgar/data/1307954/000155837018001028/) | ours is the filing's us-gaap:SalesRevenueNet, not the readers' headline |
 | UFPI | Revenue | 2016 | 3.3bn | 3.2bn | +1.8% | ABCD | NET SALES | [10-K 2017-03-01](https://www.sec.gov/Archives/edgar/data/912767/000091276717000007/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax, not the readers' headline |
 | UFPI | Revenue | 2017 | 4.0bn | 3.9bn | +1.6% | ABCD | NET SALES | [10-K 2018-02-28](https://www.sec.gov/Archives/edgar/data/912767/000155837018001251/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax, not the readers' headline |
-| AAMI | Revenue | 2019 | 807.0M | 819.5M | -1.5% | ABCD | Total revenue | [10-K 2020-03-02](https://www.sec.gov/Archives/edgar/data/1748824/000174882420000008/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax, not the readers' headline |
-| EP | Revenue | 2021 | 27.5M | 27.9M | -1.4% | ABCD | Total Revenue | [10-K 2022-03-31](https://www.sec.gov/Archives/edgar/data/887396/000175392622000383/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax, not the readers' headline |
-| FNF | Revenue | 2016 | 9.4bn | 9.6bn | -1.3% | ABCD | Total revenues | [10-K 2017-02-27](https://www.sec.gov/Archives/edgar/data/1331875/000133187517000031/) | ours is the filing's us-gaap:SalesRevenueServicesNet, not the readers' headline |
 | MKZR | Net income | 2022 | 4.6M | 4.5M | +1.3% | AB | Net income attributable to common stockholders | [10-K 2022-09-28](https://www.sec.gov/Archives/edgar/data/1550913/000114036122034979/) |  |
-| NJR | Net income | 2018 | 231.0M | 233.4M | -1.0% | ABCD | NET INCOME | [10-K 2018-11-20](https://www.sec.gov/Archives/edgar/data/356309/000035630918000139/) | ours comes from 0000356309-21-000059, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| SO | Net income | 2020 | 3.1bn | 3.1bn | +1.0% | BCD | Net Income | [10-K 2021-02-18](https://www.sec.gov/Archives/edgar/data/92122/000009212221000006/) | ours is the filing's us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic, not the readers' headline |
 | AGEN | Net income | 2021 | -23.9M | -24.1M | -0.9% | AB | Net loss attributable to Agenus Inc. common stockholders | [10-K 2022-03-01](https://www.sec.gov/Archives/edgar/data/1098972/000156459022007867/) |  |
 | ETR | Net income | 2025 | 1.8bn | 1.8bn | +0.9% | AB | Net Income (Loss) Available to Common Stockholders, Basic, Total | [10-K 2026-02-19](https://www.sec.gov/Archives/edgar/data/65984/000006598426000174/) | ours is the filing's us-gaap:ProfitLoss, not the readers' headline |
 | LITS | Net income | 2022 | -54.0M | -54.5M | -0.8% | ABCD | Net loss | [10-K 2022-09-08](https://www.sec.gov/Archives/edgar/data/1262104/000095017022018236/) | ours is the filing's us-gaap:NetIncomeLoss, not the readers' headline |
 | LITS | Net income | 2021 | -41.0M | -41.3M | -0.8% | ABCD | Net loss | [10-K/A 2022-05-23](https://www.sec.gov/Archives/edgar/data/1262104/000095017022010487/) | ours is the filing's us-gaap:NetIncomeLoss, not the readers' headline |
-| TRMB | Revenue | 2018 | 3.1bn | 3.1bn | +0.8% | ABCD | Revenue | [10-K 2019-02-22](https://www.sec.gov/Archives/edgar/data/864749/000086474919000006/) | ours is the filing's us-gaap:Revenues, not the readers' headline |
 | AERA | Net income | 2021 | -3.6M | -3.6M | -0.7% | ABCD | NET LOSS | [10-K 2022-01-12](https://www.sec.gov/Archives/edgar/data/1605331/000166357722000024/) | ours is the filing's us-gaap:NetIncomeLoss, not the readers' headline |
-| VAI | Revenue | 2020 | 15.8M | 15.7M | +0.7% | BCD | Revenues | [10-K 2020-07-09](https://www.sec.gov/Archives/edgar/data/1711012/000110465920082265/) | ours is the filing's us-gaap:Revenues, not the readers' headline |
-| KOS | Revenue | 2022 | 2.3bn | 2.2bn | +0.6% | ACD | us-gaap:Revenues | [10-K 2023-02-28](https://www.sec.gov/Archives/edgar/data/1509991/000150999123000021/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax, not the readers' headline |
-| VFC | Revenue | 2017 | 11.7bn | 11.8bn | -0.6% | ABCD | Total revenues | [10-K 2018-02-28](https://www.sec.gov/Archives/edgar/data/103379/000010337918000003/) | ours is the filing's us-gaap:SalesRevenueNet, not the readers' headline |
-| CHMI | Revenue | 2017 | 57.1M | 56.8M | +0.6% | ABCD | Total Income (Loss) | [10-K 2020-02-27](https://www.sec.gov/Archives/edgar/data/1571776/000114036120004262/) | ours comes from 0001140361-20-027099, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| OTTR | Revenue | 2022 | 1.5bn | 1.5bn | +0.6% | BCD | Total Operating Revenues | [10-K 2023-02-15](https://www.sec.gov/Archives/edgar/data/1466593/000146659323000053/) | ours is the filing's us-gaap:Revenues, not the readers' headline |
-| EIX | Net income | 2016 | 1.4bn | 1.4bn | +0.6% | BCD | Net income | [10-K 2017-02-21](https://www.sec.gov/Archives/edgar/data/827052/000082705217000033/) |  |
-| MUR | Revenue | 2016 | 1.9bn | 1.9bn | -0.6% | ABCD | Total revenues | [10-K 2017-02-24](https://www.sec.gov/Archives/edgar/data/717423/000071742317000005/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax, not the readers' headline |
 | ETR | Net income | 2024 | 1.1bn | 1.1bn | +0.5% | AB | Net Income (Loss) Available to Common Stockholders, Basic, Total | [10-K 2025-02-18](https://www.sec.gov/Archives/edgar/data/65984/000006598425000012/) | ours is the filing's us-gaap:ProfitLoss, not the readers' headline |
 | CLPR | Net income | 2016 | -3.7M | -3.8M | -0.5% | AB | Net loss attributable to common stockholders | [10-K 2019-03-07](https://www.sec.gov/Archives/edgar/data/1649096/000143774919004331/) |  |
 
-By design (853): the gap is one of our own decisions about how the figure is shown. One line per company.
+By design (864): the gap is one of our own decisions about how the figure is shown. One line per company.
 
 | Company | Measure | Years | Gap | Line | Cause |
 |---|---|---|---|---|---|
@@ -1634,6 +1536,7 @@ By design (853): the gap is one of our own decisions about how the figure is sho
 | AEP | Net income | 2016–2017, 2025 | -3% to -1% | NET INCOME (LOSS) | ours is the filing's us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic, not the readers' headline |
 | AIV | Net income | 2023–2025 | -8% to +8% | Net income (loss) | ours is the filing's us-gaap:NetIncomeLoss, not the readers' headline |
 | AKR | Net income | 2017 | -4% | Net income | ours is the filing's us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic, not the readers' headline |
+| ALL | Net income | 2016 | -4% | Net income | a recast |
 | ALRS | Revenue | 2023 | +2% | Total interest income | a lender |
 | AM | Net income | 2018 | -8% | Net income and comprehensive income | ours is the filing's us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic, not the readers' headline |
 | AMAL | Revenue | 2018–2019, 2022 | +2% to +9% | Total interest and dividend income | a lender |
@@ -1682,6 +1585,7 @@ By design (853): the gap is one of our own decisions about how the figure is sho
 | CCNE | Revenue | 2016–2022 | -9% to +8% | Total interest and dividend income | a lender |
 | CFBK | Revenue | 2019, 2021 | -5% to +3% | Total interest and dividend income | a lender |
 | CHGA | Revenue | 2023 | +8% | RENTAL REVENUE | ours is the filing's us-gaap:RevenuesNetOfInterestExpense, not the readers' headline |
+| CHMI | Revenue | 2017 | +1% | Total Income (Loss) | a recast |
 | CHMI | Net income | 2017, 2020–2025 | -5% to -2% | Net Income (Loss) | the readers' line is the group's profit including minority holders; the site shows the shareholders' share (decided 2026-11-28) |
 | CI | Net income | 2016, 2021–2022 | -1% to +1% | Net income | ours is the filing's us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic, not the readers' headline |
 | CIVB | Revenue | 2019 | +10% | Total interest and dividend income | a lender |
@@ -1691,14 +1595,17 @@ By design (853): the gap is one of our own decisions about how the figure is sho
 | CMTG | Net income | 2019–2021 | -6% to -5% | Net income | ours is the filing's us-gaap:NetIncomeLoss, not the readers' headline |
 | CMTV | Revenue | 2017–2022 | -1% to +10% | Total interest income | a lender |
 | CNOB | Revenue | 2021 | -8% | Total interest income | a lender |
+| CNTM | Revenue | 2024–2025 | -8% to -7% | Revenues | a recast |
 | COFS | Revenue | 2022 | +8% | Total interest income | a lender |
 | CPBI | Revenue | 2023 | -3% | Total interest and dividend income | a lender |
 | CPF | Revenue | 2023, 2025 | -9% to -7% | Total interest income | a lender |
 | CSBB | Revenue | 2017–2019, 2023 | -7% to +9% | Total interest and dividend income | a lender |
+| CSL | Revenue | 2018 | -8% | Revenues | a recast |
 | CTXR | Net income | 2024–2025 | -6% to -1% | Net Loss | the readers' line is the group's profit including minority holders; the site shows the shareholders' share (decided 2026-11-28) |
 | CUBI | Revenue | 2016 | -5% | us-gaap:InterestAndDividendIncomeOperating | a lender |
 | CUZ | Net income | 2017–2019 | -2% to -1% | Net income | ours is the filing's us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic, not the readers' headline |
 | CVBF | Revenue | 2016, 2018–2023 | -10% to +10% | Total interest income | a lender |
+| CVE | Net income | 2018 | +9% | Net Earnings (Loss) | a recast |
 | CWBC | Revenue | 2021–2022 | +2% to +10% | Total interest income | a lender |
 | CZFS | Revenue | 2016–2017, 2021–2022 | -2% to +7% | TOTAL INTEREST AND DIVIDEND INCOME | a lender |
 | CZWI | Revenue | 2016–2022 | -4% to +9% | Total interest and dividend income | a lender |
@@ -1715,6 +1622,7 @@ By design (853): the gap is one of our own decisions about how the figure is sho
 | ESRT | Net income | 2016–2019 | +1% to +4% | Net income attributable to common stockholders | between the group's profit and the common shareholders' line |
 | ESS | Net income | 2019–2025 | -9% to -5% | Net income | ours is the filing's us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic, not the readers' headline |
 | EWBC | Revenue | 2016–2018, 2020, 2022 | -3% to +9% | Total interest and dividend income | a lender |
+| EXE | Revenue | 2016 | +11% | Total Revenues | a recast |
 | FBIZ | Revenue | 2016–2020, 2022 | -9% to +10% | Total interest income | a lender |
 | FBK | Revenue | 2022 | +9% | Total interest income | a lender |
 | FBNC | Revenue | 2019 | +10% | Total interest income | a lender |
@@ -1812,6 +1720,7 @@ By design (853): the gap is one of our own decisions about how the figure is sho
 | NFE | Net income | 2024 | -7% | Net (loss) income attributable to Class A common stock | between the group's profit and the common shareholders' line |
 | NIC | Revenue | 2022 | +9% | Total interest income | a lender |
 | NICE | Net income | 2023–2024 | -1% to -1% | Net income | ours is the filing's us-gaap:NetIncomeLoss, not the readers' headline |
+| NJR | Net income | 2018 | -1% | NET INCOME | a recast |
 | NLCP | Net income | 2021 | +1% | NET INCOME (LOSS) ATTRIBUTABLE TO COMMON STOCKHOLDERS | between the group's profit and the common shareholders' line |
 | NRIM | Revenue | 2023 | -2% | us-gaap:InterestAndDividendIncomeOperating | ours is the filing's us-gaap:RevenuesNetOfInterestExpense, not the readers' headline |
 | NWBI | Revenue | 2019, 2023 | -7% to +10% | Total interest income | a lender |
@@ -1836,9 +1745,11 @@ By design (853): the gap is one of our own decisions about how the figure is sho
 | PFS | Revenue | 2016–2017, 2019–2020, 2022 | -3% to +8% | Total interest income | a lender |
 | PFSB | Revenue | 2022 | -3% | us-gaap:InterestAndDividendIncomeOperating | a lender |
 | PKBK | Revenue | 2016, 2021–2022 | -7% to +8% | Total interest income | a lender |
+| PLUS | Revenue | 2023 | -2% | Total | a recast |
 | PNBK | Revenue | 2016 | -6% | Total interest and dividend income | a lender |
 | PNC | Revenue | 2017 | -7% | Total revenue | a lender |
 | PNC | Net income | 2016–2025 | -2% to +5% | Net income attributable to common shareholders | the readers' line is the group's profit including minority holders; the site shows the shareholders' share (decided 2026-11-28) |
+| PPLI | Revenue | 2018 | -6% | Revenue | a recast |
 | PRK | Revenue | 2019, 2023, 2025 | -1% to +10% | Interest and Dividend Income, Operating, Total | a lender |
 | PROV | Revenue | 2020, 2022 | -4% to +5% | Total interest income | a lender |
 | Q | Net income | 2023–2025 | -5% to -4% | Net income | ours is the filing's us-gaap:NetIncomeLossAvailableToCommonStockholdersBasic, not the readers' headline |
@@ -1908,6 +1819,7 @@ By design (853): the gap is one of our own decisions about how the figure is sho
 | WAL | Revenue | 2017–2020, 2022 | -10% to -2% | Total interest income | a lender |
 | WBHC | Revenue | 2018–2020, 2022 | +5% to +11% | Total interest income | a lender |
 | WELL | Net income | 2018 | +6% | Net income attributable to common stockholders | between the group's profit and the common shareholders' line |
+| WES | Revenue | 2016 | +8% | Total revenues and other | a recast |
 | WNEB | Revenue | 2017, 2021–2022 | -8% to +8% | Total interest and dividend income | a lender |
 | WSFS | Revenue | 2023–2025 | -2% to +5% | Total interest income | a lender |
 | WTBA | Revenue | 2017, 2020–2021 | -8% to -2% | Total interest income | a lender |
@@ -1918,7 +1830,7 @@ By design (853): the gap is one of our own decisions about how the figure is sho
 
 Ours is in the filing, on another line than the readers' headline; usually a rule of ours (the cause says which).
 
-Causes the rules recognised: ours is the filing's us-gaap:Revenues, not the readers' headline (63); ours is the filing's us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax, not the readers' headline (41); ours is the filing's us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax, not the readers' headline (27); another line of the filing (20); ours is the filing's ifrs-full:Revenue, not the readers' headline (15); ours is the filing's us-gaap:NetIncomeLoss, not the readers' headline (10); ours is the filing's , not the readers' headline (5); ours is the filing's ifrs-full:ProfitLoss, not the readers' headline (2); ours comes from 0001062993-26-004648, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (2); ours comes from 0001193125-23-301206, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); ours is the filing's us-gaap:ProfitLoss, not the readers' headline (1); ours comes from 0001493152-26-055321, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1); revenue below net income (1); ours comes from 0001493152-26-039114, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review (1).
+Causes the rules recognised: ours is the filing's us-gaap:Revenues, not the readers' headline (63); ours is the filing's us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax, not the readers' headline (41); ours is the filing's us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax, not the readers' headline (27); another line of the filing (20); ours is the filing's ifrs-full:Revenue, not the readers' headline (15); ours is the filing's us-gaap:NetIncomeLoss, not the readers' headline (10); ours is the filing's , not the readers' headline (5); ours is the filing's ifrs-full:ProfitLoss, not the readers' headline (2); ours comes from 0001062993-26-004648, a filing that is no annual report, and a later annual report gives the year again: for review (2); ours comes from 0001193125-23-301206, a filing that is no annual report, and a later annual report gives the year again: for review (1); ours is the filing's us-gaap:ProfitLoss, not the readers' headline (1); ours comes from 0001493152-26-055321, a filing that is no annual report, and a later annual report gives the year again: for review (1); revenue below net income (1); ours comes from 0001493152-26-039114, a filing that is no annual report, and a later annual report gives the year again: for review (1).
 
 | Company | Measure | Year | Ours | Filing | Gap | Readers | Line | Filing | Cause |
 |---|---|---:|---:|---:|---:|---|---|---|---|
@@ -1950,8 +1862,8 @@ Causes the rules recognised: ours is the filing's us-gaap:Revenues, not the read
 | EPRX | Revenue | 2023 | 0 | 0 |  | A | us-gaap:Revenues | [40-F 2024-04-01](https://www.sec.gov/Archives/edgar/data/1581178/000119312524083584/) | ours is the filing's us-gaap:Revenues, not the readers' headline |
 | EPRX | Revenue | 2024 | 0 | 0 |  | A | us-gaap:Revenues | [40-F 2025-03-20](https://www.sec.gov/Archives/edgar/data/1581178/000119312525059352/) | ours is the filing's us-gaap:Revenues, not the readers' headline |
 | EPRX | Revenue | 2025 | 0 | 0 |  | A | us-gaap:Revenues | [40-F 2026-03-13](https://www.sec.gov/Archives/edgar/data/1581178/000119312526104765/) | ours is the filing's us-gaap:Revenues, not the readers' headline |
-| FJET | Revenue | 2024 | 0 | 0 |  | A | us-gaap:Revenues | [10-K/A 2026-07-21](https://www.sec.gov/Archives/edgar/data/1947016/000106299326003746/) | ours is the filing's us-gaap:Revenues, not the readers' headline; ours comes from 0001062993-26-004648, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
-| FJET | Revenue | 2025 | 0 | 0 |  | A | us-gaap:Revenues | [10-K/A 2026-07-21](https://www.sec.gov/Archives/edgar/data/1947016/000106299326003746/) | ours is the filing's us-gaap:Revenues, not the readers' headline; ours comes from 0001062993-26-004648, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
+| FJET | Revenue | 2024 | 0 | 0 |  | A | us-gaap:Revenues | [10-K/A 2026-07-21](https://www.sec.gov/Archives/edgar/data/1947016/000106299326003746/) | ours is the filing's us-gaap:Revenues, not the readers' headline; ours comes from 0001062993-26-004648, a filing that is no annual report, and a later annual report gives the year again: for review |
+| FJET | Revenue | 2025 | 0 | 0 |  | A | us-gaap:Revenues | [10-K/A 2026-07-21](https://www.sec.gov/Archives/edgar/data/1947016/000106299326003746/) | ours is the filing's us-gaap:Revenues, not the readers' headline; ours comes from 0001062993-26-004648, a filing that is no annual report, and a later annual report gives the year again: for review |
 | FULC | Revenue | 2019 | 0 | 0 |  | C | Collaboration revenue | [10-K 2020-03-05](https://www.sec.gov/Archives/edgar/data/1680581/000156459020008951/) | ours is the filing's line "Collaboration revenue" (us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax), not the readers' headline |
 | HURA | Revenue | 2023 | 0 | 0 |  | A | us-gaap:Revenues | [10-K 2025-03-31](https://www.sec.gov/Archives/edgar/data/1498382/000095017025047921/) | ours is the filing's us-gaap:Revenues, not the readers' headline |
 | HURA | Revenue | 2024 | 0 | 0 |  | A | us-gaap:Revenues | [10-K 2025-03-31](https://www.sec.gov/Archives/edgar/data/1498382/000095017025047921/) | ours is the filing's us-gaap:Revenues, not the readers' headline |
@@ -2006,7 +1918,7 @@ Causes the rules recognised: ours is the filing's us-gaap:Revenues, not the read
 | RYTM | Revenue | 2018 | 0 | 0 |  | A | us-gaap:Revenues | [10-K 2019-03-08](https://www.sec.gov/Archives/edgar/data/1649904/000155837019001698/) | ours is the filing's us-gaap:Revenues, not the readers' headline |
 | RYTM | Revenue | 2019 | 0 | 0 |  | A | us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax | [10-K 2020-03-02](https://www.sec.gov/Archives/edgar/data/1649904/000155837020001896/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax, not the readers' headline |
 | RYTM | Revenue | 2020 | 0 | 0 |  | A | us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax | [10-K 2021-03-01](https://www.sec.gov/Archives/edgar/data/1649904/000155837021002121/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax, not the readers' headline |
-| SAFX | Revenue | 2024 | 0 | 0 |  | A | us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax | [10-K 2026-03-31](https://www.sec.gov/Archives/edgar/data/2019793/000149315226014280/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax, not the readers' headline; ours comes from 0001493152-26-039114, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
+| SAFX | Revenue | 2024 | 0 | 0 |  | A | us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax | [10-K 2026-03-31](https://www.sec.gov/Archives/edgar/data/2019793/000149315226014280/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax, not the readers' headline; ours comes from 0001493152-26-039114, a filing that is no annual report, and a later annual report gives the year again: for review |
 | SRRK | Revenue | 2025 | 0 | 0 |  | A | us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax | [10-K 2026-03-03](https://www.sec.gov/Archives/edgar/data/1727196/000110465926022551/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax, not the readers' headline |
 | SVRA | Revenue | 2019 | 0 | 0 |  | A | us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax | [10-K 2020-03-12](https://www.sec.gov/Archives/edgar/data/1160308/000156459020010465/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax, not the readers' headline |
 | SVRA | Revenue | 2021 | 0 | 0 |  | C | Milestone revenue | [10-K 2022-03-30](https://www.sec.gov/Archives/edgar/data/1160308/000095017022005045/) | ours is the filing's line "Milestone revenue" (us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax), not the readers' headline |
@@ -2063,7 +1975,7 @@ Causes the rules recognised: ours is the filing's us-gaap:Revenues, not the read
 | CTXR | Revenue | 2020 | 90,000 | 90,000 | +0.0% | A | us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax | [10-K 2020-12-16](https://www.sec.gov/Archives/edgar/data/1506251/000121390020043004/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax, not the readers' headline |
 | CTXR | Revenue | 2021 | 90,000 | 90,000 | +0.0% | A | us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax | [10-K 2021-12-15](https://www.sec.gov/Archives/edgar/data/1506251/000121390021065464/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax, not the readers' headline |
 | CTXR | Revenue | 2022 | 90,000 | 90,000 | +0.0% | A | us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax | [10-K 2022-12-22](https://www.sec.gov/Archives/edgar/data/1506251/000121390022082217/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax, not the readers' headline |
-| DNTH | Revenue | 2022 | 6.4M | 6.4M | +0.0% | C |  | [10-K 2024-03-21](https://www.sec.gov/Archives/edgar/data/1690585/000095017024034681/) | ours is the filing's , not the readers' headline; ours comes from 0001193125-23-301206, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
+| DNTH | Revenue | 2022 | 6.4M | 6.4M | +0.0% | C |  | [10-K 2024-03-21](https://www.sec.gov/Archives/edgar/data/1690585/000095017024034681/) | ours is the filing's , not the readers' headline; ours comes from 0001193125-23-301206, a filing that is no annual report, and a later annual report gives the year again: for review |
 | FCNCA | Revenue | 2024 | 9.8bn | 9.8bn | +0.0% | A | us-gaap:Revenues | [10-K 2025-02-21](https://www.sec.gov/Archives/edgar/data/798941/000079894125000010/) | ours is the filing's us-gaap:Revenues, not the readers' headline |
 | FCNCA | Revenue | 2025 | 9.5bn | 9.5bn | +0.0% | A | us-gaap:Revenues | [10-K 2026-02-24](https://www.sec.gov/Archives/edgar/data/798941/000079894126000015/) | ours is the filing's us-gaap:Revenues, not the readers' headline |
 | GERN | Revenue | 2024 | 77.0M | 77.0M | +0.0% | C |  | [10-K 2025-02-27](https://www.sec.gov/Archives/edgar/data/886744/000095017025027982/) | ours is the filing's , not the readers' headline |
@@ -2095,7 +2007,7 @@ Causes the rules recognised: ours is the filing's us-gaap:Revenues, not the read
 | TRON | Net income | 2025 | -16.8M | -16.8M | +0.0% | A | us-gaap:NetIncomeLoss | [10-K 2026-03-25](https://www.sec.gov/Archives/edgar/data/1956744/000149315226012723/) | ours is the filing's us-gaap:NetIncomeLoss, not the readers' headline |
 | TRX | Net income | 2026 | 4.7M | 4.7M | +0.0% | C | Net income and comprehensive income | [40-F 2026-11-30](https://www.sec.gov/Archives/edgar/data/1173643/000117184326007750/) | ours is the filing's line "Net income and comprehensive income" (ifrs-full:ProfitLoss), not the readers' headline |
 | UPXI | Net income | 2023 | -17.5M | -17.5M | +0.0% | A | us-gaap:NetIncomeLoss | [10-K 2023-10-03](https://www.sec.gov/Archives/edgar/data/1775194/000147793223007307/) | ours is the filing's us-gaap:NetIncomeLoss, not the readers' headline |
-| UROY | Revenue | 2025 | 11.2M | 11.2M | +0.0% | A | us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax | [10-K 2026-07-28](https://www.sec.gov/Archives/edgar/data/2143673/000119312526321135/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax, not the readers' headline; ours comes from 0001493152-26-055321, a later filing that is no annual report (a recast after a sale or spin-off?): kept, for review |
+| UROY | Revenue | 2025 | 11.2M | 11.2M | +0.0% | A | us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax | [10-K 2026-07-28](https://www.sec.gov/Archives/edgar/data/2143673/000119312526321135/) | ours is the filing's us-gaap:RevenueFromContractWithCustomerIncludingAssessedTax, not the readers' headline; ours comes from 0001493152-26-055321, a filing that is no annual report, and a later annual report gives the year again: for review |
 | WEBNF | Revenue | 2016 | 37.7bn | 37.7bn | +0.0% | A | ifrs-full:Revenue | [20-F/A 2018-12-06](https://www.sec.gov/Archives/edgar/data/719245/000110465918071533/) | ours is the filing's ifrs-full:Revenue, not the readers' headline |
 | WEBNF | Revenue | 2017 | 37.4bn | 37.4bn | +0.0% | A | ifrs-full:Revenue | [20-F 2019-11-06](https://www.sec.gov/Archives/edgar/data/719245/000110465919060224/) | ours is the filing's ifrs-full:Revenue, not the readers' headline |
 | WEBNF | Revenue | 2018 | 38.1bn | 38.1bn | +0.0% | A | ifrs-full:Revenue | [20-F/A 2018-12-06](https://www.sec.gov/Archives/edgar/data/719245/000110465918071533/) | ours is the filing's ifrs-full:Revenue, not the readers' headline |
