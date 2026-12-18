@@ -66,8 +66,9 @@ button,input,select{font:inherit;color:inherit}
 .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}
 
-/* ---------- aurora ---------- */
+/* ---------- aurora & falling banknote backdrop ---------- */
 .aurora{position:fixed;inset:-20%;pointer-events:none;z-index:0}
+.paisa-backdrop{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .aurora i{position:absolute;border-radius:50%;filter:blur(70px);opacity:var(--aurora-op);animation:drift 40s ease-in-out infinite alternate;transition:background .6s}
 .aurora i:nth-child(1){width:48vmax;height:48vmax;left:6%;top:4%;background:var(--a1)}
 .aurora i:nth-child(2){width:42vmax;height:42vmax;right:4%;top:12%;background:var(--a2);animation-duration:48s;animation-delay:-12s}

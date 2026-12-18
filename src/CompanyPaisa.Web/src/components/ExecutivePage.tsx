@@ -13,17 +13,20 @@ interface Props {
   personId: string;
   from: Nearby | null;
   onLoaded: (about: string) => void;
+  onBackdrop?: (ctx: { currency?: string | null; scaleAmount?: number | null }) => void;
 }
 
 // One colour per company in a person's career (the most recent company gets the accent).
 const COMPANY_COLORS = ['var(--s1)', 'var(--s3)', 'var(--flat)', 'var(--s2)', 'var(--up)', 'var(--down)'];
 
 /** One person's page (/executive/dylan-field-2073586): pay history across every company they were a named executive at. */
-export function ExecutivePage({ personId, from, onLoaded }: Props) {
+export function ExecutivePage({ personId, from, onLoaded, onBackdrop }: Props) {
   const [data, setData] = useState<ExecutiveDetail | null>(null);
   const [error, setError] = useState<{ notFound: boolean; message: string } | null>(null);
   const loadedFor = useRef(onLoaded);
   loadedFor.current = onLoaded;
+  const backdropFor = useRef(onBackdrop);
+  backdropFor.current = onBackdrop;
 
   useEffect(() => {
     let cancelled = false;
@@ -34,6 +37,8 @@ export function ExecutivePage({ personId, from, onLoaded }: Props) {
         setData(p);
         document.title = titled(`${p.name} (${p.currentCompany.name}): pay history`);
         loadedFor.current(`${p.name} (executive)`);
+        const latestPay = p.history[0]?.total ?? p.totalPay;
+        backdropFor.current?.({ currency: p.currentCompany.currency, scaleAmount: latestPay || null });
       })
       .catch(e => {
         if (cancelled) return;

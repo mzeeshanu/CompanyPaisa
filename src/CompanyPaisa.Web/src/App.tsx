@@ -6,6 +6,7 @@ import { ConsentBanner } from './components/ConsentBanner';
 import { ExecutivesView } from './components/ExecutivesView';
 import { ListView } from './components/ListView';
 import { LocationGate, type Origin } from './components/LocationGate';
+import { PaisaBackdrop, type BackdropContext } from './components/PaisaBackdrop';
 import type { Nearby } from './components/PageShell';
 import { PrivacyNotice } from './components/PrivacyNotice';
 import { ReportProblem } from './components/ReportProblem';
@@ -91,6 +92,7 @@ export default function App() {
   // The company or person the visitor last opened: highlighted in the list when they come back to it.
   const [lastOpened, setLastOpened] = useState<string | null>(null);
   const [pageAbout, setPageAbout] = useState('');
+  const [pageBackdrop, setPageBackdrop] = useState<{ currency?: string | null; scaleAmount?: number | null } | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
   const [tip, setTip] = useState<Tip | null>(null);
   // A search address (/near/84043?radius=25) is being turned into a search: the location screen waits until it's known.
@@ -142,7 +144,7 @@ export default function App() {
     }, ms));
     const done = setTimeout(() => { root.style.overflowAnchor = ''; }, 1000);
     // The same title the server writes for the home page (search engines read the page after the app has run).
-    if (onHome) document.title = HOME_TITLE;
+    if (onHome) { document.title = HOME_TITLE; setPageBackdrop(null); }
     else { setTip(null); setPageAbout(''); }
     return () => { timers.forEach(clearTimeout); clearTimeout(done); root.style.overflowAnchor = ''; };
   }, [route, onHome]);
@@ -333,6 +335,22 @@ export default function App() {
   const features = config?.features ?? FALLBACK_CONFIG.features;
   const placeName = origin?.label.split(',')[0] ?? '';
 
+  const backdropContext: BackdropContext = useMemo(() => {
+    const coverageCountries = config?.coverage?.map(c => c.country ?? 'US');
+    if (!onHome && pageBackdrop) {
+      return { currency: pageBackdrop.currency, scaleAmount: pageBackdrop.scaleAmount, coverageCountries };
+    }
+    if (onHome && origin) {
+      if (mode === 'executives' && execData) {
+        return { currency: execData.summary.currency, scaleAmount: execData.summary.combinedLatestPay, coverageCountries };
+      }
+      if (mode === 'companies' && data) {
+        return { currency: data.summary.currency, scaleAmount: data.summary.combinedTtmRevenue, coverageCountries };
+      }
+    }
+    return { currency: null, scaleAmount: null, coverageCountries };
+  }, [onHome, pageBackdrop, origin, mode, data, execData, config]);
+
   if (bootError) return <div className="wrap"><p className="banner-error pane">{bootError}</p></div>;
   if (!config) return <div className="aurora" aria-hidden="true"><i /><i /><i /><i /></div>;
 
@@ -371,6 +389,7 @@ export default function App() {
   return (
     <>
       <div className="aurora" aria-hidden="true"><i /><i /><i /><i /></div>
+      <PaisaBackdrop context={backdropContext} />
       <div className="app">
         {onHome ? (
           <TopBar
@@ -390,7 +409,7 @@ export default function App() {
             <Suspense fallback={pageLoading}>
               {route.salaries
                 ? <SalariesPage ticker={route.ticker} from={nearby} onLoaded={setPageAbout} />
-                : <CompanyPage ticker={route.ticker} from={nearby} showExecutives={showExecutives} onExplore={explore} onLoaded={setPageAbout} />}
+                : <CompanyPage ticker={route.ticker} from={nearby} showExecutives={showExecutives} onExplore={explore} onLoaded={setPageAbout} onBackdrop={setPageBackdrop} />}
             </Suspense>
             {footer}
           </>
@@ -398,7 +417,7 @@ export default function App() {
 
         {route.kind === 'executive' && (
           <>
-            <Suspense fallback={pageLoading}><ExecutivePage personId={route.personId} from={nearby} onLoaded={setPageAbout} /></Suspense>
+            <Suspense fallback={pageLoading}><ExecutivePage personId={route.personId} from={nearby} onLoaded={setPageAbout} onBackdrop={setPageBackdrop} /></Suspense>
             {footer}
           </>
         )}
