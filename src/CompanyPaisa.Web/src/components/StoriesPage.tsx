@@ -256,7 +256,7 @@ export function StoriesPage({ onLoaded }: { onLoaded: (about: string) => void })
             <div className="human-live">
               <span className="human-live-tag">Live ({Math.floor(elapsedSec)}s elapsed)</span>
               <span className="num">Selected income: <b>${(elapsedSec * (salary / SECONDS_PER_YEAR)).toFixed(4)}</b></span>
-              <span className="num">{topExecs[0].name}: <b>${(elapsedSec * (topExecs[0].totalPayUsd / SECONDS_PER_YEAR)).toFixed(2)}</b></span>
+              <span className="num">{topExecs[0].name}: <b>${(elapsedSec * (topExecs[0].totalPayUsd / SECONDS_PER_YEAR)).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b></span>
               <span className="num">{topCo.ticker} revenue: <b className="up">${Math.round(elapsedSec * (topCo.revenueUsd / SECONDS_PER_YEAR)).toLocaleString()}</b></span>
             </div>
           )}
@@ -297,53 +297,65 @@ function MoneyFlowSvg({
   net: number;
   sectors: { sector: string; revenueUsd: number }[] | null;
 }) {
-  const H = 200;
-  const Y0 = 36;
-  const spendShare = totalRev > 0 ? Math.max(0.05, Math.min(0.95, spent / totalRev)) : 0.9;
-  const keepShare = 1 - spendShare;
-  const hSpend = Math.max(22, spendShare * H);
-  const hKeep = Math.max(22, keepShare * H);
-  const midS = Y0 + hSpend / 2;
-  const midK = Y0 + hSpend + hKeep / 2;
-
   const ins = sectors && sectors.length > 0
     ? sectors.map((s, i) => ({ label: s.sector, val: s.revenueUsd, share: totalRev > 0 ? s.revenueUsd / totalRev : 1 / sectors.length, color: SECTOR_COLORS[i % SECTOR_COLORS.length] }))
     : [{ label: title, val: totalRev, share: 1, color: 'var(--s1)' }];
 
-  let yL = Y0;
-  let yM = Y0;
+  const multi = ins.length > 1;
+  const H = multi ? 240 : 196;
+  const Y0 = 38;
+  const spendShare = totalRev > 0 ? Math.max(0.05, Math.min(0.95, spent / totalRev)) : 0.9;
+  const keepShare = 1 - spendShare;
+  const hSpend = Math.max(24, spendShare * H);
+  const hKeep = Math.max(24, keepShare * H);
+
+  // Left-side sector nodes get generous minimum height + vertical gap so 2-line labels never collide.
+  const leftGap = multi ? 10 : 0;
+  const leftHeights = ins.map(item => (multi ? Math.max(30, item.share * H) : H));
+  const totalLeftH = leftHeights.reduce((a, b) => a + b, 0) + leftGap * Math.max(0, ins.length - 1);
+  const blockH = Math.max(H, totalLeftH);
+  const midY0 = Y0 + (blockH - H) / 2;
+  const leftY0 = Y0 + (blockH - totalLeftH) / 2;
+  const svgH = Math.ceil(Y0 + blockH + 28);
+
+  const midS = midY0 + hSpend / 2;
+  const midK = midY0 + hSpend + hKeep / 2;
+
+  let yL = leftY0;
+  let yM = midY0;
 
   return (
-    <svg viewBox="0 0 980 264" className="sankey-svg" role="img" aria-label={`Money flow for ${title}`}>
+    <svg viewBox={`0 0 980 ${svgH}`} className="sankey-svg" role="img" aria-label={`Money flow for ${title}`}>
       <text x="490" y="20" textAnchor="middle" className="sk-title">{title} · {money(totalRev, 'USD')}</text>
-      <rect x="478" y={Y0} width="24" height={H} rx="7" fill="var(--accent)" />
+      <rect x="478" y={midY0} width="24" height={H} rx="7" fill="var(--accent)" />
 
-      {ins.map(item => {
-        const h = Math.max(14, item.share * H);
-        const midL = yL + h / 2;
-        const midM = yM + h / 2;
+      {ins.map((item, idx) => {
+        const hL = leftHeights[idx];
+        const hM = Math.max(8, item.share * H);
+        const midL = yL + hL / 2;
+        const midM = yM + hM / 2;
         const node = (
           <g key={item.label}>
-            <path d={`M 218 ${midL} C 345 ${midL}, 355 ${midM}, 478 ${midM}`} stroke={item.color} strokeWidth={Math.max(4, h - 4)} fill="none" opacity="0.34" />
-            <rect x="204" y={yL} width="14" height={Math.max(8, h - 2)} rx="4" fill={item.color} />
+            <path d={`M 218 ${midL} C 345 ${midL}, 355 ${midM}, 478 ${midM}`} stroke={item.color} strokeWidth={Math.max(4, hM - 3)} fill="none" opacity="0.34" />
+            <rect x="204" y={yL} width="14" height={Math.max(10, hL - 2)} rx="4" fill={item.color} />
             <text x="194" y={midL - 2} textAnchor="end" className="sk-lbl">{item.label}</text>
             <text x="194" y={midL + 13} textAnchor="end" className="sk-val">{money(item.val, 'USD')}</text>
           </g>
         );
-        yL += h + 2;
-        yM += h;
+        yL += hL + leftGap;
+        yM += hM;
         return node;
       })}
 
       {/* Spent */}
       <path d={`M 502 ${midS} C 635 ${midS}, 645 ${midS - 6}, 762 ${midS - 6}`} stroke="var(--s2)" strokeWidth={Math.max(8, hSpend - 6)} fill="none" opacity="0.4" />
-      <rect x="762" y={Y0 - 6} width="14" height={hSpend} rx="4" fill="var(--s2)" />
+      <rect x="762" y={midY0 - 6} width="14" height={hSpend} rx="4" fill="var(--s2)" />
       <text x="786" y={midS - 8} className="sk-lbl">Spent (Costs, Payroll, Taxes)</text>
       <text x="786" y={midS + 8} className="sk-val">{money(spent, 'USD')} · {(spendShare * 100).toFixed(1)}%</text>
 
       {/* Net Profit Kept */}
       <path d={`M 502 ${midK} C 635 ${midK}, 645 ${midK + 8}, 762 ${midK + 8}`} stroke="var(--up)" strokeWidth={Math.max(8, hKeep - 6)} fill="none" opacity="0.48" />
-      <rect x="762" y={Y0 + hSpend + 8} width="14" height={hKeep} rx="4" fill="var(--up)" />
+      <rect x="762" y={midY0 + hSpend + 8} width="14" height={hKeep} rx="4" fill="var(--up)" />
       <text x="786" y={midK + 6} className="sk-lbl">Kept (Net Profit)</text>
       <text x="786" y={midK + 22} className="sk-val up">{money(net, 'USD')} · {(keepShare * 100).toFixed(1)}%</text>
     </svg>
