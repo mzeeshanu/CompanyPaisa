@@ -36,6 +36,13 @@ public static partial class SitePages
                     http, await pages.HomeAsync(Origin(hosting.CurrentValue, http), ct)))
             .ExcludeFromDescription();
 
+        app.MapGet("/stories", (IndexHtml index, IOptionsMonitor<HostingOptions> hosting, HttpContext http) =>
+                Page(index, hosting.CurrentValue, new PageMeta(
+                    Titled("Money flows, macro comparisons & fun facts"),
+                    "Follow corporate revenue vs. spending, compare US states, cities and companies against national GDPs, and see executive pay next to a typical US worker.",
+                    "/stories"), http))
+            .ExcludeFromDescription();
+
         app.MapGet("/company/{ticker}", async (string ticker, ICompanyRepository repository, PageRenderer pages, IndexHtml index, IOptionsMonitor<HostingOptions> hosting, HttpContext http, CancellationToken ct) =>
             {
                 var company = await repository.GetCompanyAsync(ticker, ct);

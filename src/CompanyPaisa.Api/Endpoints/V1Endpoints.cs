@@ -5,6 +5,7 @@ using CompanyPaisa.Core;
 using CompanyPaisa.Core.Features.Companies;
 using CompanyPaisa.Core.Features.Executives;
 using CompanyPaisa.Core.Features.Reference;
+using CompanyPaisa.Core.Features.Reports;
 using CompanyPaisa.Core.Features.Search;
 using CompanyPaisa.Core.Messaging;
 using CompanyPaisa.Core.Options;
@@ -77,6 +78,13 @@ public static class V1Endpoints
             .WithName("GetCompanyInsights")
             .WithSummary("Facts worked out from the company's figures (ranks, streaks, records, CEO pay vs results, margin vs sector) and similar companies nearby.")
             .Produces<CompanyInsightsResponse>();
+
+        // ----- Macro Reports & Money Stories -----
+        v1.MapGet("/reports/overview", async (IServiceRequestor requestor, CancellationToken ct) =>
+                Results.Ok(await requestor.SendAsync(new GetReportsOverviewQuery(), ct)))
+            .WithName("GetReportsOverview")
+            .WithSummary("Macro money flows (revenue vs implied spending vs net profit), state/city/company vs country GDP comparisons, and executive vs worker benchmarks.")
+            .Produces<ReportsOverviewResponse>();
 
         // ----- Executives (people) -----
         v1.MapGet("/executives/near", async (
