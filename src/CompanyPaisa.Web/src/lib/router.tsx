@@ -8,7 +8,10 @@ import { useEffect, useState, type AnchorHTMLAttributes, type MouseEvent } from 
 export type Route =
   | { kind: 'home'; search: { place: string; executives: boolean } | null }
   | { kind: 'company'; ticker: string; salaries: boolean }
-  | { kind: 'executive'; personId: string };
+  | { kind: 'executive'; personId: string }
+  | { kind: 'stories' };
+
+export const storiesPath = '/stories';
 
 export const companyPath = (ticker: string) => `/company/${encodeURIComponent(ticker.toUpperCase())}`;
 export const personPath = (personId: string) => `/executive/${encodeURIComponent(personId)}`;
@@ -31,6 +34,7 @@ export const searchPath = (place: string, executives: boolean) =>
   `/near/${encodeURIComponent(place)}${executives ? '/executives' : ''}`;
 
 export function parseRoute(path: string): Route {
+  if (/^\/stories\/?$/i.test(path)) return { kind: 'stories' };
   const near = /^\/near\/([^/]+)(\/executives)?\/?$/.exec(path);
   if (near) return { kind: 'home', search: { place: decodeURIComponent(near[1]), executives: !!near[2] } };
   const m = /^\/(company|executive)\/([^/]+)(\/salaries)?\/?$/.exec(path);
