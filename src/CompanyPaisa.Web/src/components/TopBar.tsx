@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Mode, Theme } from '../lib/prefs';
-import { Link, searchPath } from '../lib/router';
+import { Link, searchPath, storiesPath } from '../lib/router';
 import { NameSearch } from './NameSearch';
 
 interface Props {
@@ -50,6 +50,7 @@ export function PageBar(p: { theme: Theme; onTheme: (t: Theme) => void; isSample
             <nav className="bar-nav" aria-label="Primary">
               <Link to={searchPath('us', false)}>Explore</Link>
               {p.showExecutives && <Link to={searchPath('us', true)}>Executives</Link>}
+              <Link to={storiesPath}>Money Flows</Link>
               <a href="/swagger" target="_blank" rel="noreferrer">API</a>
             </nav>
             <NameSearch showExecutives={p.showExecutives} />
@@ -87,6 +88,7 @@ export function TopBar(p: Props) {
             {p.isSample && <SampleBadge />}
             <span className="spacer" />
             <nav className="bar-nav" aria-label="Secondary">
+              <Link to={storiesPath}>Money Flows</Link>
               <a href="/swagger" target="_blank" rel="noreferrer">API</a>
             </nav>
             <ThemeButton theme={p.theme} onTheme={p.onTheme} />

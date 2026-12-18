@@ -41,6 +41,7 @@ function updatedOn(meta: { asOfDate: string | null; markets: { market: string; a
 const CompanyPage = lazy(() => import('./components/CompanyPage').then(m => ({ default: m.CompanyPage })));
 const SalariesPage = lazy(() => import('./components/WorkforcePay').then(m => ({ default: m.SalariesPage })));
 const ExecutivePage = lazy(() => import('./components/ExecutivePage').then(m => ({ default: m.ExecutivePage })));
+const StoriesPage = lazy(() => import('./components/StoriesPage').then(m => ({ default: m.StoriesPage })));
 const pageLoading = <main className="wrap page"><p className="fine page-loading">Loading…</p></main>;
 
 const FALLBACK_CONFIG: ClientConfig = {
@@ -439,6 +440,13 @@ export default function App() {
         {route.kind === 'executive' && (
           <>
             <Suspense fallback={pageLoading}><ExecutivePage personId={route.personId} from={nearby} onLoaded={setPageAbout} onBackdrop={setPageBackdrop} /></Suspense>
+            {footer}
+          </>
+        )}
+
+        {route.kind === 'stories' && (
+          <>
+            <Suspense fallback={pageLoading}><StoriesPage onLoaded={setPageAbout} /></Suspense>
             {footer}
           </>
         )}

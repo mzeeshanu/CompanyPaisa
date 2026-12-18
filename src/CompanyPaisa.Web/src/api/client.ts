@@ -1,6 +1,7 @@
 import type {
   ClientConfig, CompanyDetail, CompanyInsights, RoleFilter, CompanySort, DataMeta, ExecutiveDetail, ExecutiveSort, ExecutivesNearResponse,
   ExecutivesResponse, FinancialsResponse, GeoLookup, JobSalariesResponse, NameSearchResponse, NearbyResponse, PeriodType, ProblemDetails,
+  ReportsOverview,
 } from './types';
 
 /** Error carrying the API's problem details; `message` is safe to show to users. */
@@ -94,6 +95,7 @@ export const api = {
       headquarteredOnly: q.headquarteredOnly || undefined, includeFormer: q.includeFormer || undefined, search: q.search, role: q.role, sort: q.sort, years: q.years, page: q.page, pageSize: q.pageSize ?? EXECUTIVES_PAGE,
     }, signal),
   executive: (personId: string) => get<ExecutiveDetail>(`/executives/${encodeURIComponent(personId)}`),
+  reportsOverview: () => get<ReportsOverview>('/reports/overview'),
 };
 
 export interface ExecutivesNearQuery {

@@ -238,3 +238,19 @@ export interface NameSearchResponse { query: string; companies: NameSearchCompan
 export interface NameSearchPlace { label: string; place: string; region: Region | null }
 
 export interface ProblemDetails { title?: string; detail?: string; status?: number; errors?: Record<string, string[]> }
+
+// ---------- macro reports (/stories) ----------
+
+export interface SectorFlow { sector: string; companyCount: number; revenueUsd: number; netIncomeUsd: number; spentUsd: number }
+export interface CompanyFlow { ticker: string; name: string; sector: string; city: string | null; state: string | null; revenueUsd: number; netIncomeUsd: number; spentUsd: number; employees: number | null }
+export interface MacroComparison { kind: string; label: string; subtitle: string; revenueUsd: number; countryName: string; countryGdpUsd: number; ticker?: string | null; placeSlug?: string | null }
+export interface ExecutiveBenchmark { personId: string; name: string; title: string; ticker: string; companyName: string; year: number; totalPayUsd: number }
+export interface MedianWorkerBenchmark { description: string; annualPayUsd: number; period: string; source: string; sourceUrl: string }
+export interface FunFact { category: string; headline: string; detail: string; ticker?: string | null }
+export interface ReportsOverview {
+  totalCompanies: number; totalRevenueUsd: number; totalNetIncomeUsd: number; totalSpentUsd: number;
+  sectors: SectorFlow[]; topCompanies: CompanyFlow[];
+  stateVsCountry: MacroComparison[]; cityVsCountry: MacroComparison[]; companyVsCountry: MacroComparison[];
+  topExecutives: ExecutiveBenchmark[]; usMedianWorker: MedianWorkerBenchmark; funFacts: FunFact[];
+  gdpSource: string;
+}

@@ -4,7 +4,7 @@ import type { Country, DataMeta } from '../api/types';
 import { track } from '../lib/analytics';
 import { DISCLAIMER } from '../lib/disclaimer';
 import type { Theme } from '../lib/prefs';
-import { navigate, searchPath } from '../lib/router';
+import { Link, navigate, searchPath, storiesPath } from '../lib/router';
 import type { Origin } from './LocationGate';
 import { NameSearch } from './NameSearch';
 import { ThemeButton } from './TopBar';
@@ -96,6 +96,7 @@ export function LandingPage({
             {showExecutives && (
               <button className="landing-link" onClick={() => quickLookup('us', true)}>Executives</button>
             )}
+            <Link className="landing-link" to={storiesPath}>Money Flows</Link>
             <a className="landing-link" href="/swagger" target="_blank" rel="noreferrer">API</a>
             <ThemeButton theme={theme} onTheme={onTheme} />
           </nav>
