@@ -52,8 +52,9 @@ data/cache/
 # Importer staging file (written, verified, then swapped in)
 *.new.xlsx
 *.db.new
-# Local analytics (development)
+# Local analytics and ops control plane state (development)
 data/analytics/
+data/ops/
 # Personal settings (e.g. the SEC contact email)
 appsettings.Local.json
 

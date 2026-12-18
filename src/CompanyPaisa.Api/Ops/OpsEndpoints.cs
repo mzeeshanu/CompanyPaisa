@@ -1,0 +1,341 @@
+using System.Diagnostics;
+using System.Text.Json;
+using CompanyPaisa.Core.Abstractions;
+using Microsoft.Extensions.Options;
+
+namespace CompanyPaisa.Api.Ops;
+
+/// <summary>
+/// Private Control Plane endpoints under <c>/ops/*</c>.
+/// - Host-gated: returns 404 on any host other than <c>Ops:Host</c> (e.g. <c>admin.companypaisa.com</c>).
+/// - Console routes require Cloudflare Access JWT (dev localhost bypass in Development).
+/// - Agent routes require HMAC-SHA256 signed requests with timestamp + nonce replay protection.
+/// </summary>
+public static class OpsEndpoints
+{
+    private static readonly DateTimeOffset ProcessStartedUtc = DateTimeOffset.UtcNow;
+    private static readonly JsonSerializerOptions JsonOpts = new(JsonSerializerDefaults.Web);
+    private static readonly (string Key, string Label)[] MarketOrder =
+    [
+        ("sec", "US & Canada (SEC)"),
+        ("uk", "United Kingdom"),
+        ("eu", "Europe (ESEF)"),
+        ("anz", "Australia & NZ"),
+        ("pk", "Pakistan (PSX)"),
+    ];
+    private static readonly HashSet<string> AllowedCommandKinds = new(StringComparer.Ordinal)
+    {
+        "run_job", "cancel_run", "pause_schedule", "resume_schedule",
+    };
+
+    private sealed class OpsHostGateFilter(OpsSecurity security) : IEndpointFilter
+    {
+        public async ValueTask<object?> InvokeAsync(EndpointFilterInvocationContext ctx, EndpointFilterDelegate next)
+        {
+            if (!security.IsAllowedHost(ctx.HttpContext))
+                return Results.NotFound();
+            ctx.HttpContext.Response.Headers.CacheControl = "no-store";
+            ctx.HttpContext.Response.Headers["X-Robots-Tag"] = "noindex, nofollow";
+            return await next(ctx);
+        }
+    }
+
+    public static void MapCompanyPaisaOps(this WebApplication app)
+    {
+        var group = app.MapGroup("/ops")
+            .ExcludeFromDescription()
+            .AddEndpointFilter<OpsHostGateFilter>();
+
+        // ---------- Console endpoints (human operator) ----------
+
+        group.MapGet("/overview", async (
+            HttpContext http,
+            OpsSecurity security,
+            OpsStore store,
+            ICompanyRepository repository,
+            IOptionsMonitor<OpsOptions> opts,
+            CancellationToken ct) =>
+        {
+            var auth = await security.AuthenticateHumanAsync(http, ct);
+            if (!auth.Ok) return Results.Problem(detail: auth.Reason, statusCode: auth.StatusCode);
+
+            var agents = store.ListAgents();
+            var recentRuns = store.ListRuns(limit: 40);
+            var activeRuns = recentRuns.Where(r => r.Status is "running" or "queued").ToList();
+            var pendingCommands = store.ListPendingCommands();
+            var audit = store.ListAudit(limit: 40);
+            var dataHealth = await BuildDataHealthAsync(repository, opts.CurrentValue.StaleMarketAlertDays, ct);
+            var alerts = BuildAlerts(agents, recentRuns, dataHealth);
+
+            var overall = alerts.Any(a => a.Severity == "error")
+                ? "degraded"
+                : agents.Count == 0 || agents.All(a => a.Status == "offline")
+                    ? "offline"
+                    : alerts.Any(a => a.Severity == "warn")
+                        ? "degraded"
+                        : "healthy";
+
+            return Results.Ok(new OpsOverviewResponse(
+                OverallHealth: overall,
+                GeneratedUtc: DateTimeOffset.UtcNow,
+                ActorEmail: auth.Actor ?? "operator",
+                Agents: agents,
+                ActiveRuns: activeRuns,
+                RecentRuns: recentRuns,
+                PendingCommands: pendingCommands,
+                DataHealth: dataHealth,
+                Alerts: alerts,
+                RecentAudit: audit));
+        });
+
+        group.MapGet("/runs/{runId}", async (
+            string runId,
+            HttpContext http,
+            OpsSecurity security,
+            OpsStore store,
+            CancellationToken ct) =>
+        {
+            var auth = await security.AuthenticateHumanAsync(http, ct);
+            if (!auth.Ok) return Results.Problem(detail: auth.Reason, statusCode: auth.StatusCode);
+
+            var run = store.GetRun(runId);
+            return run is null ? Results.NotFound() : Results.Ok(run);
+        });
+
+        group.MapGet("/audit", async (
+            int? limit,
+            HttpContext http,
+            OpsSecurity security,
+            OpsStore store,
+            CancellationToken ct) =>
+        {
+            var auth = await security.AuthenticateHumanAsync(http, ct);
+            if (!auth.Ok) return Results.Problem(detail: auth.Reason, statusCode: auth.StatusCode);
+
+            return Results.Ok(store.ListAudit(limit ?? 100));
+        });
+
+        group.MapPost("/commands", async (
+            QueueCommandRequest req,
+            HttpContext http,
+            OpsSecurity security,
+            OpsStore store,
+            IOptionsMonitor<OpsOptions> opts,
+            CancellationToken ct) =>
+        {
+            var auth = await security.AuthenticateHumanAsync(http, ct);
+            if (!auth.Ok) return Results.Problem(detail: auth.Reason, statusCode: auth.StatusCode);
+
+            var actor = auth.Actor ?? "operator";
+            var ip = OpsSecurity.ClientIp(http);
+
+            if (store.CountCommandsInLastHour() >= opts.CurrentValue.MaxCommandsPerHour)
+            {
+                store.AppendAudit(actor, "human", ip, "queue_command", req.JobId ?? req.TargetRunId ?? req.AgentId, "Hourly command cap reached", "denied");
+                return Results.Problem(detail: "Hourly command limit reached. Try again later.", statusCode: StatusCodes.Status429TooManyRequests);
+            }
+
+            if (!AllowedCommandKinds.Contains(req.Kind))
+            {
+                store.AppendAudit(actor, "human", ip, "queue_command", req.Kind, "Unknown command kind", "denied");
+                return Results.BadRequest(new { error = $"Unknown command kind '{req.Kind}'." });
+            }
+
+            var agent = store.GetAgent(req.AgentId);
+            if (agent is null)
+            {
+                store.AppendAudit(actor, "human", ip, "queue_command", req.AgentId, "Unknown agent", "denied");
+                return Results.BadRequest(new { error = $"Unknown agent '{req.AgentId}'." });
+            }
+
+            // Catalog allow-list validation: no free-form commands or unapproved option values.
+            if (req.Kind is "run_job" or "pause_schedule" or "resume_schedule")
+            {
+                var job = agent.Jobs.FirstOrDefault(j => string.Equals(j.Id, req.JobId, StringComparison.Ordinal));
+                if (job is null)
+                {
+                    store.AppendAudit(actor, "human", ip, "queue_command", req.JobId ?? "(missing)", "Job not in agent catalog", "denied");
+                    return Results.BadRequest(new { error = $"Job '{req.JobId}' is not declared in agent '{agent.AgentId}' catalog." });
+                }
+
+                if (req.Kind == "run_job" && req.Options is { Count: > 0 })
+                {
+                    foreach (var (optName, optVal) in req.Options)
+                    {
+                        var spec = job.AllowedOptions.FirstOrDefault(o => string.Equals(o.Name, optName, StringComparison.Ordinal));
+                        if (spec is null || !spec.AllowedValues.Contains(optVal, StringComparer.Ordinal))
+                        {
+                            store.AppendAudit(actor, "human", ip, "queue_command", job.Id, $"Disallowed option {optName}={optVal}", "denied");
+                            return Results.BadRequest(new { error = $"Option '{optName}={optVal}' is not allowed for job '{job.Id}'." });
+                        }
+                    }
+                }
+            }
+            else if (req.Kind == "cancel_run" && string.IsNullOrWhiteSpace(req.TargetRunId))
+            {
+                return Results.BadRequest(new { error = "targetRunId is required for cancel_run." });
+            }
+
+            var queued = store.QueueCommand(req, actor);
+            store.AppendAudit(actor, "human", ip, $"command:{req.Kind}", req.JobId ?? req.TargetRunId ?? req.AgentId,
+                req.Options is { Count: > 0 } ? JsonSerializer.Serialize(req.Options, JsonOpts) : null, "ok");
+
+            return Results.Created($"/ops/commands/{queued.CommandId}", queued);
+        });
+
+        group.MapPost("/agents/{agentId}/keys/rotate", async (
+            string agentId,
+            HttpContext http,
+            OpsSecurity security,
+            OpsStore store,
+            CancellationToken ct) =>
+        {
+            var auth = await security.AuthenticateHumanAsync(http, ct);
+            if (!auth.Ok) return Results.Problem(detail: auth.Reason, statusCode: auth.StatusCode);
+
+            if (string.IsNullOrWhiteSpace(agentId) || agentId.Length > 64)
+                return Results.BadRequest(new { error = "Invalid agentId." });
+
+            var rotated = store.RotateAgentKey(agentId.Trim());
+            store.AppendAudit(auth.Actor ?? "operator", "human", OpsSecurity.ClientIp(http), "rotate_agent_key", rotated.AgentId, null, "ok");
+            return Results.Ok(rotated);
+        });
+
+        // ---------- Agent endpoints (HMAC-SHA256 authenticated) ----------
+
+        group.MapPost("/agent/heartbeat", async (
+            HttpContext http,
+            OpsSecurity security,
+            OpsStore store,
+            CancellationToken ct) =>
+        {
+            var (auth, body) = await security.AuthenticateAgentAsync(http, ct);
+            if (!auth.Ok) return Results.Problem(detail: auth.Reason, statusCode: auth.StatusCode);
+
+            var req = JsonSerializer.Deserialize<AgentHeartbeatRequest>(body, JsonOpts);
+            if (req is null || !string.Equals(req.AgentId, auth.Actor, StringComparison.Ordinal))
+                return Results.BadRequest(new { error = "AgentId mismatch." });
+
+            var pending = store.RecordHeartbeat(req);
+            return Results.Ok(new AgentHeartbeatResponse(DateTimeOffset.UtcNow, pending));
+        });
+
+        group.MapPost("/agent/runs", async (
+            HttpContext http,
+            OpsSecurity security,
+            OpsStore store,
+            CancellationToken ct) =>
+        {
+            var (auth, body) = await security.AuthenticateAgentAsync(http, ct);
+            if (!auth.Ok) return Results.Problem(detail: auth.Reason, statusCode: auth.StatusCode);
+
+            var req = JsonSerializer.Deserialize<AgentRunReportRequest>(body, JsonOpts);
+            if (req is null || !string.Equals(req.AgentId, auth.Actor, StringComparison.Ordinal))
+                return Results.BadRequest(new { error = "AgentId mismatch." });
+
+            store.UpsertRun(req);
+            if (req.Status is "succeeded" or "failed" or "cancelled")
+            {
+                store.AppendAudit(req.AgentId, "agent", OpsSecurity.ClientIp(http), $"run:{req.Status}", $"{req.JobId} ({req.RunId})", req.Summary, req.Status == "failed" ? "denied" : "ok");
+            }
+            return Results.NoContent();
+        });
+
+        group.MapPost("/agent/commands/{commandId}/ack", async (
+            string commandId,
+            HttpContext http,
+            OpsSecurity security,
+            OpsStore store,
+            CancellationToken ct) =>
+        {
+            var (auth, body) = await security.AuthenticateAgentAsync(http, ct);
+            if (!auth.Ok) return Results.Problem(detail: auth.Reason, statusCode: auth.StatusCode);
+
+            var req = JsonSerializer.Deserialize<AgentCommandAckRequest>(body, JsonOpts);
+            if (req is null || req.Status is not ("acked" or "completed" or "rejected"))
+                return Results.BadRequest(new { error = "Invalid ack status." });
+
+            var ok = store.AckCommand(auth.Actor!, commandId, req.Status, req.ResultMessage);
+            if (!ok) return Results.NotFound();
+
+            store.AppendAudit(auth.Actor!, "agent", OpsSecurity.ClientIp(http), $"command:{req.Status}", commandId, req.ResultMessage, req.Status == "rejected" ? "denied" : "ok");
+            return Results.NoContent();
+        });
+    }
+
+    private static async Task<OpsDataHealth> BuildDataHealthAsync(
+        ICompanyRepository repository,
+        int staleDays,
+        CancellationToken ct)
+    {
+        var meta = await repository.GetMetadataAsync(ct);
+        var (companyCount, locationCount) = await repository.GetCountsAsync(ct);
+        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        var marketRows = new List<OpsMarketHealth>();
+
+        foreach (var (key, label) in MarketOrder)
+        {
+            DateOnly? d = null;
+            if (meta.MarketDates is not null && meta.MarketDates.TryGetValue(key, out var found))
+                d = found;
+            int? age = d is { } date ? Math.Max(0, today.DayNumber - date.DayNumber) : null;
+            // Pakistan stays on its snapshot (documented in CP-63), so don't flag it stale.
+            var isStale = key != "pk" && age is { } a && a > staleDays;
+            marketRows.Add(new OpsMarketHealth(key, label, d?.ToString("yyyy-MM-dd"), age, isStale));
+        }
+
+        using var proc = Process.GetCurrentProcess();
+        var workingSetMb = Math.Round(proc.WorkingSet64 / (1024.0 * 1024.0), 1);
+        var managedMb = Math.Round(GC.GetTotalMemory(false) / (1024.0 * 1024.0), 1);
+        var uptimeSec = Math.Max(0L, (long)(DateTimeOffset.UtcNow - ProcessStartedUtc).TotalSeconds);
+
+        return new OpsDataHealth(
+            Companies: companyCount,
+            Locations: locationCount,
+            Executives: 0,
+            AsOfDate: meta.AsOfDate?.ToString("yyyy-MM-dd"),
+            IsSampleData: meta.IsSampleData,
+            WorkingSetMb: workingSetMb,
+            ManagedHeapMb: managedMb,
+            UptimeSeconds: uptimeSec,
+            Markets: marketRows);
+    }
+
+    private static IReadOnlyList<OpsAlert> BuildAlerts(
+        IReadOnlyList<OpsAgentRecord> agents,
+        IReadOnlyList<OpsRunRecord> recentRuns,
+        OpsDataHealth data)
+    {
+        var alerts = new List<OpsAlert>();
+        if (agents.Count == 0)
+        {
+            alerts.Add(new OpsAlert("warn", "agent_offline", "No jobs agent connected yet",
+                "Rotate/create an agent key below and start CompanyPaisa.Agent on your PC to begin reporting jobs.", null));
+        }
+        else
+        {
+            foreach (var a in agents.Where(x => x.Status == "offline"))
+            {
+                alerts.Add(new OpsAlert("warn", "agent_offline", $"Agent '{a.Name}' is offline",
+                    $"Last heartbeat was at {a.LastHeartbeatUtc:u}. Queued commands will run when it reconnects.", a.AgentId));
+            }
+        }
+
+        var latestByJob = recentRuns
+            .GroupBy(r => (r.AgentId, r.JobId))
+            .Select(g => g.OrderByDescending(r => r.StartedUtc).First());
+        foreach (var run in latestByJob.Where(r => r.Status == "failed"))
+        {
+            alerts.Add(new OpsAlert("error", "run_failed", $"Job '{run.JobName}' failed",
+                run.Summary ?? $"Exit code {run.ExitCode}. Open run {run.RunId} for the log tail.", run.RunId));
+        }
+
+        foreach (var m in data.Markets.Where(x => x.IsStale))
+        {
+            alerts.Add(new OpsAlert("warn", "stale_market", $"{m.Label} data is {m.AgeDays} days old",
+                $"Last updated {m.AsOfDate}. Consider queueing a refresh job.", m.Market));
+        }
+
+        return alerts;
+    }
+}
