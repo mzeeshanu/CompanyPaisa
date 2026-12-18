@@ -1,4 +1,10 @@
 import { useEffect, useRef } from 'react';
+import aud100Url from '../assets/bills/aud100.jpg';
+import cad100Url from '../assets/bills/cad100.jpg';
+import eur100Url from '../assets/bills/eur100.jpg';
+import gbp50Url from '../assets/bills/gbp50.jpg';
+import pkr5000Url from '../assets/bills/pkr5000.jpg';
+import usd100Url from '../assets/bills/usd100.jpg';
 
 export type BillId = 'USD' | 'EUR' | 'GBP' | 'CAD' | 'PKR' | 'AUD';
 
@@ -47,19 +53,27 @@ interface SettledBill {
 }
 
 const BILL_ASSETS: Record<BillId, string> = {
-  USD: '/bills/usd100.jpg',
-  EUR: '/bills/eur100.jpg',
-  GBP: '/bills/gbp50.jpg',
-  CAD: '/bills/cad100.jpg',
-  PKR: '/bills/pkr5000.jpg',
-  AUD: '/bills/aud100.jpg',
+  USD: usd100Url,
+  EUR: eur100Url,
+  GBP: gbp50Url,
+  CAD: cad100Url,
+  PKR: pkr5000Url,
+  AUD: aud100Url,
 };
 
 const ALL_BILLS: BillId[] = ['USD', 'EUR', 'GBP', 'CAD', 'PKR', 'AUD'];
 const DEFAULT_WEIGHTS: Record<BillId, number> = { USD: 52, EUR: 16, GBP: 10, CAD: 8, PKR: 7, AUD: 7 };
-const BASE_OPACITY = 0.16;
+const DARK_OPACITY = 0.17;
+const LIGHT_OPACITY = 0.26;
 const COL_W = 10;
 const MAX_SETTLED = 520;
+
+function activeOpacity(): number {
+  const explicit = document.documentElement.getAttribute('data-mode');
+  if (explicit === 'dark') return DARK_OPACITY;
+  if (explicit === 'light') return LIGHT_OPACITY;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? DARK_OPACITY : LIGHT_OPACITY;
+}
 
 /** Maps any ISO currency code to one of our 6 illustrated banknote sprites (null = world mix). */
 function currencyToBill(currency?: string | null): BillId | null {
@@ -134,8 +148,8 @@ export function PaisaBackdrop({ context }: { context: BackdropContext }) {
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const sprites: Partial<Record<BillId, BillSprite>> = {};
-    let loadedCount = 0;
     let alive = true;
+    let started = false;
     let rafId = 0;
 
     let W = window.innerWidth;
@@ -235,8 +249,9 @@ export function PaisaBackdrop({ context }: { context: BackdropContext }) {
     };
 
     const syncFlow = () => {
+      if (!started) return;
       const desired = targetCount();
-      while (items.length < desired) items.push(spawnNote(items.length === 0));
+      while (items.length < desired) items.push(spawnNote(false));
       if (items.length > desired) items.length = desired;
       // Smoothly transition upper-screen notes to the new context's currency while keeping settled pile intact.
       for (const it of items) {
@@ -244,6 +259,12 @@ export function PaisaBackdrop({ context }: { context: BackdropContext }) {
       }
     };
     syncFlowRef.current = syncFlow;
+
+    const applyOpacity = () => {
+      const op = String(activeOpacity());
+      fallCanvas.style.opacity = op;
+      pileCanvas.style.opacity = op;
+    };
 
     const resize = () => {
       const oldW = W || window.innerWidth;
@@ -260,8 +281,7 @@ export function PaisaBackdrop({ context }: { context: BackdropContext }) {
       pileCanvas.height = Math.floor(H * dpr);
       pileCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      fallCanvas.style.opacity = String(BASE_OPACITY);
-      pileCanvas.style.opacity = String(BASE_OPACITY);
+      applyOpacity();
 
       if (items.length && oldW > 0) {
         const rx = W / oldW;
@@ -339,25 +359,23 @@ export function PaisaBackdrop({ context }: { context: BackdropContext }) {
       if (!reduced) rafId = requestAnimationFrame(frame);
     };
 
-    const start = () => {
-      if (!alive) return;
-      resize();
-      frame();
-      window.addEventListener('resize', resize);
-    };
+    // Start immediately (don't wait for all 6 images — each bill draws as soon as its asset loads).
+    started = true;
+    resize();
+    frame();
+    window.addEventListener('resize', resize);
+
+    const themeObs = new MutationObserver(applyOpacity);
+    themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-mode'] });
+    const darkMq = window.matchMedia('(prefers-color-scheme: dark)');
+    darkMq.addEventListener('change', applyOpacity);
 
     for (const id of ALL_BILLS) {
       const img = new Image();
       img.onload = () => {
         if (!alive) return;
         sprites[id] = { id, img, w: img.naturalWidth || 260, h: img.naturalHeight || 115 };
-        loadedCount++;
-        if (loadedCount === ALL_BILLS.length) start();
-      };
-      img.onerror = () => {
-        if (!alive) return;
-        loadedCount++;
-        if (loadedCount === ALL_BILLS.length) start();
+        if (reduced) frame();
       };
       img.src = BILL_ASSETS[id];
     }
@@ -367,6 +385,8 @@ export function PaisaBackdrop({ context }: { context: BackdropContext }) {
       syncFlowRef.current = null;
       if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
+      themeObs.disconnect();
+      darkMq.removeEventListener('change', applyOpacity);
     };
   }, []);
 
