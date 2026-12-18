@@ -190,13 +190,13 @@ const FILL = 0.8;
 /** A wide box: aim for about this width to height, so a handful of companies stays together instead of scattering. */
 const ASPECT = 5;
 /** The box width bubbles are sized for, and the smallest a bubble gets when they shrink. */
-const FULL_WIDTH = 1000;
+const FULL_WIDTH = 1520;
 const MIN_R = 10;
 /** When the box is fitted to its height, the smallest companies are dots this big (still hoverable / tappable). */
 const MIN_DOT = 3.5;
 
-/** How tall the box may get before bubbles shrink to fit: wide and short on a desktop, about square on a phone. */
-const maxHeight = (width: number) => width < 600 ? Math.max(300, width * 1.05) : Math.min(560, Math.max(340, width * 0.45));
+/** How tall the box may get before bubbles shrink to fit: wide and airy on widescreen, about square on a phone. */
+const maxHeight = (width: number) => width < 600 ? Math.max(300, width * 1.05) : Math.min(620, Math.max(360, width * 0.38));
 
 /**
  * Lays the bubbles out in an oval as wide as the box (or narrower when there are only a few), biggest first in the

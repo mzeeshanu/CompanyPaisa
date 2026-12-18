@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Mode, Theme } from '../lib/prefs';
-import { Link } from '../lib/router';
+import { Link, searchPath } from '../lib/router';
 import { NameSearch } from './NameSearch';
 
 interface Props {
@@ -38,7 +38,7 @@ export function ThemeButton({ theme, onTheme }: { theme: Theme; onTheme: (t: The
 const Wordmark = () => <Link className="wordmark" to="/">Company<span>Paisa</span></Link>;
 const SampleBadge = () => <span className="sample-badge" title="Figures are synthetic sample data">Sample</span>;
 
-/** The header on a company or executive page: the name (back to the search), the search box and the theme. */
+/** The header on a company or executive page: the name (back to landing), persistent nav, search box and theme. */
 export function PageBar(p: { theme: Theme; onTheme: (t: Theme) => void; isSample: boolean; showExecutives: boolean }) {
   return (
     <header className="top">
@@ -47,6 +47,11 @@ export function PageBar(p: { theme: Theme; onTheme: (t: Theme) => void; isSample
           <div className="bar-row bar-page">
             <Wordmark />
             {p.isSample && <SampleBadge />}
+            <nav className="bar-nav" aria-label="Primary">
+              <Link to={searchPath('us', false)}>Explore</Link>
+              {p.showExecutives && <Link to={searchPath('us', true)}>Executives</Link>}
+              <a href="/swagger" target="_blank" rel="noreferrer">API</a>
+            </nav>
             <NameSearch showExecutives={p.showExecutives} />
             <ThemeButton theme={p.theme} onTheme={p.onTheme} />
           </div>
@@ -81,6 +86,9 @@ export function TopBar(p: Props) {
             </button>
             {p.isSample && <SampleBadge />}
             <span className="spacer" />
+            <nav className="bar-nav" aria-label="Secondary">
+              <a href="/swagger" target="_blank" rel="noreferrer">API</a>
+            </nav>
             <ThemeButton theme={p.theme} onTheme={p.onTheme} />
           </div>
           <div className="bar-row bar-find">

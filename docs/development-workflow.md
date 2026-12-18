@@ -41,4 +41,4 @@ Before pushing an Epic branch to GitHub:
   2. Open **one Pull Request** into `main` summarizing the Epic, listing every child ticket (`CP-...`), and recording local verification results.
   3. Link the PR URL to the Epic and all child tickets in Lauhati and move them to **Review**.
   4. Wait for **GitHub Actions CI** (`.github/workflows/ci.yml`) to pass (when GitHub Actions budget permits).
-  5. **Only after self-review and all CI checks are green**, merge to `main` (which triggers Railway deployment) and move the Epic + child tickets to **Done**.
+  5. **Only after self-review and all CI checks are green**, merge to `main` **without squashing the PR** (`gh pr merge --merge --delete-branch`) so every ticket's individual commit stays preserved in `main`'s git history (only squash multiple fixup commits belonging to the *same* ticket before pushing). Merging triggers Railway deployment; then move the Epic + child tickets to **Done**.
