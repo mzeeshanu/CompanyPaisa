@@ -1,6 +1,7 @@
 using CompanyPaisa.Api.Analytics;
 using CompanyPaisa.Api.Composition;
 using CompanyPaisa.Api.Endpoints;
+using CompanyPaisa.Api.Ops;
 using CompanyPaisa.Api.Options;
 using CompanyPaisa.Api.Security;
 using Microsoft.AspNetCore.HttpOverrides;
@@ -77,6 +78,7 @@ if (api.EnableOpenApi)
 }
 
 app.MapCompanyPaisaApiV1();
+app.MapCompanyPaisaOps();           // /ops/*: private control plane, only on Ops:Host (404 on public hosts)
 app.MapCompanyPaisaAnalytics();
 app.MapCompanyPaisaPages();         // /, /company/{ticker}, /executive/{personId}, /near/…: the app's HTML with the page's title and content
 app.MapSiteSession();               // /api/session: the website's pass to the API (pages carry no cookie, so they can be cached)
@@ -84,7 +86,7 @@ app.MapHealthChecks("/health");
 app.MapMemoryReport();              // /health/memory: what the process is holding, behind the dashboard key
 
 // Client-side routes of the React app (anything that isn't an API, docs, health or a real file).
-app.MapFallbackToFile("{*path:regex(^(?!api/|openapi/|swagger|health|assets/).*$)}", "index.html");
+app.MapFallbackToFile("{*path:regex(^(?!api/|ops/|openapi/|swagger|health|assets/).*$)}", "index.html");
 
 app.Run();
 

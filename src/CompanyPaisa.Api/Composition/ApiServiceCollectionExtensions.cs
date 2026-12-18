@@ -6,6 +6,7 @@ using CompanyPaisa.Analytics.Sqlite;
 using CompanyPaisa.Api.Analytics;
 using CompanyPaisa.Api.Endpoints;
 using CompanyPaisa.Api.Errors;
+using CompanyPaisa.Api.Ops;
 using CompanyPaisa.Api.Options;
 using CompanyPaisa.Api.Security;
 using CompanyPaisa.Core;
@@ -37,6 +38,10 @@ public static class ApiServiceCollectionExtensions
         services.AddCompanyPaisaApi(configuration);
         services.AddCompanyPaisaWebAnalytics(configuration);
         services.AddCompanyPaisaEdgeCache(configuration, AddEdgeCacheAdapters);   // EdgeCache: empty the CDN's copy of the pages after each deploy
+        services.Configure<OpsOptions>(configuration.GetSection(OpsOptions.SectionName));
+        services.AddHttpClient("ops-jwks", c => c.Timeout = TimeSpan.FromSeconds(10));
+        services.AddSingleton<OpsStore>();
+        services.AddSingleton<OpsSecurity>();
         services.AddSingleton<IndexHtml>();
         services.AddScoped<PageRenderer>();
         return services;

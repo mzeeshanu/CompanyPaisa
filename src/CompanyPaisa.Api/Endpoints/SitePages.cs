@@ -3,6 +3,7 @@ using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.RegularExpressions;
 using System.Xml;
+using CompanyPaisa.Api.Ops;
 using CompanyPaisa.Api.Options;
 using CompanyPaisa.Core.Abstractions;
 using CompanyPaisa.Core.Domain;
@@ -30,10 +31,18 @@ public static partial class SitePages
     public static IEndpointRouteBuilder MapCompanyPaisaPages(this IEndpointRouteBuilder app)
     {
         // The home page (served here rather than as a static file, so it carries its content too).
-        app.MapGet("/", async (PageRenderer pages, IndexHtml index, IOptionsMonitor<HostingOptions> hosting, HttpContext http, CancellationToken ct) =>
-                Page(index, hosting.CurrentValue, new PageMeta(HomeTitle,
+        app.MapGet("/", async (PageRenderer pages, IndexHtml index, IOptionsMonitor<HostingOptions> hosting, IOptionsMonitor<OpsOptions> ops, IHostEnvironment env, HttpContext http, CancellationToken ct) =>
+            {
+                if (ops.CurrentValue.Enabled && ops.CurrentValue.IsOpsHost(http.Request.Host.Value, isDevelopment: false))
+                {
+                    http.Response.Headers.CacheControl = "no-store";
+                    http.Response.Headers["X-Robots-Tag"] = "noindex, nofollow";
+                    return Page(index, hosting.CurrentValue, new PageMeta("Ops Console · CompanyPaisa", "Private operations console.", "/", Index: false), http);
+                }
+                return Page(index, hosting.CurrentValue, new PageMeta(HomeTitle,
                     "See the public companies near you, how big they are, where they're heading, what their executives are paid and what their jobs pay.", "/"),
-                    http, await pages.HomeAsync(Origin(hosting.CurrentValue, http), ct)))
+                    http, await pages.HomeAsync(Origin(hosting.CurrentValue, http), ct));
+            })
             .ExcludeFromDescription();
 
         app.MapGet("/stories", (IndexHtml index, IOptionsMonitor<HostingOptions> hosting, HttpContext http) =>
@@ -349,13 +358,14 @@ public static partial class SitePages
     /// </summary>
     public static IApplicationBuilder UsePublicHost(this IApplicationBuilder app) => app.UseMiddleware<PublicHostMiddleware>();
 
-    private sealed class PublicHostMiddleware(RequestDelegate next, IOptionsMonitor<HostingOptions> options)
+    private sealed class PublicHostMiddleware(RequestDelegate next, IOptionsMonitor<HostingOptions> options, IOptionsMonitor<OpsOptions> opsOptions)
     {
         public async Task InvokeAsync(HttpContext context)
         {
             var hosting = options.CurrentValue;
             var request = context.Request;
             if (hosting.PublicHost is { } host && !string.Equals(request.Host.Value, host, StringComparison.OrdinalIgnoreCase) &&
+                !opsOptions.CurrentValue.IsOpsHost(request.Host.Value, isDevelopment: false) &&
                 !request.Path.StartsWithSegments("/health") && (HttpMethods.IsGet(request.Method) || HttpMethods.IsHead(request.Method)))
             {
                 context.Response.StatusCode = StatusCodes.Status301MovedPermanently;
