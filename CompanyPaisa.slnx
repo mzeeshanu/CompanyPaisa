@@ -25,6 +25,7 @@
     <Project Path="tests/CompanyPaisa.Extraction.Tests/CompanyPaisa.Extraction.Tests.csproj" />
   </Folder>
   <Folder Name="/tools/">
+    <Project Path="tools/CompanyPaisa.Agent/CompanyPaisa.Agent.csproj" />
     <Project Path="tools/CompanyPaisa.Archiver/CompanyPaisa.Archiver.csproj" />
     <Project Path="tools/CompanyPaisa.Auditor/CompanyPaisa.Auditor.csproj" />
     <Project Path="tools/CompanyPaisa.Extractor/CompanyPaisa.Extractor.csproj" />
