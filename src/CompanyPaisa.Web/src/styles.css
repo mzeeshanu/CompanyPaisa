@@ -66,8 +66,9 @@ button,input,select{font:inherit;color:inherit}
 .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}
 
-/* ---------- aurora ---------- */
+/* ---------- aurora & falling banknote backdrop ---------- */
 .aurora{position:fixed;inset:-20%;pointer-events:none;z-index:0}
+.paisa-backdrop{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .aurora i{position:absolute;border-radius:50%;filter:blur(70px);opacity:var(--aurora-op);animation:drift 40s ease-in-out infinite alternate;transition:background .6s}
 .aurora i:nth-child(1){width:48vmax;height:48vmax;left:6%;top:4%;background:var(--a1)}
 .aurora i:nth-child(2){width:42vmax;height:42vmax;right:4%;top:12%;background:var(--a2);animation-duration:48s;animation-delay:-12s}
@@ -268,7 +269,8 @@ select option{background:var(--ground);color:var(--ink)}
 .modal-card .close{position:absolute;top:14px;right:14px}
 /* Scrolls when the card is taller than the screen (phones, "+34 more"); the auto margins centre it when it fits. */
 .gate{position:fixed;inset:0;display:flex;flex-direction:column;padding:16px 0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;z-index:20;background:color-mix(in srgb,var(--ground) 25%,transparent);transition:opacity .6s}
-.card{margin:auto;flex:none;width:min(420px,calc(100vw - 32px));padding:34px 32px 26px;border-radius:28px;background:var(--glass-strong)}
+.card{position:relative;margin:auto;flex:none;width:min(420px,calc(100vw - 32px));padding:34px 32px 26px;border-radius:28px;background:var(--glass-strong)}
+.card .close{position:absolute;top:16px;right:16px}
 .mark{width:52px;height:52px;margin-bottom:18px;display:block}
 .eyebrow{font:600 11px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
 .card h1{font:600 27px/1.18 var(--display);letter-spacing:-.03em;margin:0 0 10px;text-wrap:balance}
@@ -687,3 +689,49 @@ a.peer-name:hover b{text-decoration:underline;text-underline-offset:3px}
 .job-sources small{margin-left:6px;color:var(--faint)}
 .job-ad{display:inline-block;margin:0 14px 12px}
 .salaries-link b{margin:0 2px}
+
+/* ---------- minimalistic full-width landing page (/) ---------- */
+.landing{min-height:100vh;display:flex;flex-direction:column}
+.landing-wide{width:100%;max-width:1680px;margin:0 auto;padding:0 clamp(18px,4vw,64px)}
+.landing-top{padding:20px 0}
+.landing-nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.landing-links{display:flex;align-items:center;gap:20px}
+.landing-link{background:none;border:0;padding:0;color:var(--dim);font:600 13.5px var(--body);text-decoration:none;cursor:pointer;transition:color .15s}
+.landing-link:hover{color:var(--ink)}
+.landing-main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px 0 40px}
+.landing-hero{max-width:780px;margin:0 auto;text-align:center}
+.landing-hero h1{font:600 clamp(34px,5vw,56px)/1.08 var(--display);letter-spacing:-.035em;margin:0 0 14px;text-wrap:balance}
+.landing-sub{margin:0 auto 28px;max-width:58ch;color:var(--dim);font-size:clamp(15px,1.4vw,17px);line-height:1.55}
+.landing-core{text-align:left;display:flex;flex-direction:column;gap:14px}
+.landing-search{border-radius:999px;padding:6px 6px 6px 8px;display:flex;align-items:center;gap:8px;position:relative;z-index:10}
+.landing-search .namesearch.hero{flex:1;min-width:0}
+.landing-search .namesearch.hero input{height:44px;border:0;background:transparent;padding:0 12px 0 40px;font-size:15px;box-shadow:none}
+.landing-search .namesearch.hero input:focus{box-shadow:none;border-color:transparent}
+.landing-search .namesearch.hero .ns-ico{left:14px;top:14px;width:16px;height:16px;color:var(--dim)}
+.landing-search .namesearch.hero .ns-list{left:-8px;right:auto;width:min(680px,calc(100vw - 36px))}
+.landing-near{flex:none;height:42px;padding:0 18px;border-radius:999px;border:0;background:var(--accent);color:var(--accent-ink);font:600 13.5px var(--display);cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:filter .15s}
+.landing-near:hover{filter:brightness(1.08)}
+.landing-near:disabled{opacity:.65;cursor:progress}
+.landing-near svg{width:15px;height:15px}
+.landing-err{margin:0 8px;color:var(--down);font-size:13px;font-weight:600}
+.landing-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.landing-card{border-radius:18px;padding:16px 18px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:border-color .18s,transform .18s}
+.landing-card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.landing-card-k{font:700 11.5px var(--body);color:var(--accent)}
+.landing-card b{font:700 14.5px var(--display);color:var(--ink)}
+.landing-card p{margin:2px 0 0;font-size:12.5px;line-height:1.45;color:var(--dim)}
+.landing-foot{margin-top:auto;padding:18px 0 18px}
+.landing-foot-inner{display:flex;flex-direction:column;gap:10px}
+.landing-stats{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;font-size:12.5px;color:var(--dim);padding:0 4px}
+.landing-stats b{color:var(--ink);font-weight:600}
+.landing-sources{margin-left:auto;color:var(--faint)}
+.landing-disclaimer{border-radius:14px;padding:11px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;font-size:12px;color:var(--dim);line-height:1.5}
+.landing-disclaimer p{margin:0;flex:1 1 520px}
+.landing-disclaimer b{color:var(--ink)}
+.landing-foot-links{flex:none;white-space:nowrap}
+@media (max-width:720px){
+  .landing-links{gap:14px}
+  .landing-cards{grid-template-columns:1fr}
+  .landing-near{padding:0 14px;font-size:12.5px}
+  .landing-sources{margin-left:0}
+}

@@ -19,6 +19,8 @@ interface Props {
   showExecutives: boolean;
   /** Shown when the card opens, e.g. when a search address couldn't be found. */
   notice?: string;
+  /** Closes the location picker without changing the current page. */
+  onClose?: () => void;
 }
 
 const SHOWN_METROS = 6;
@@ -85,7 +87,7 @@ function browserCountry(available: Country[]): Country {
 }
 
 /** First screen: blurred page behind a small card asking for location or a ZIP / postcode (US, Canada, UK, Europe, Australia, NZ, Pakistan). */
-export function LocationGate({ coverageMiles, coverage, onLocated, showExecutives, notice }: Props) {
+export function LocationGate({ coverageMiles, coverage, onLocated, showExecutives, notice, onClose }: Props) {
   const [zip, setZip] = useState('');
   const [error, setError] = useState(notice ?? '');
   const [busy, setBusy] = useState<'geo' | 'zip' | null>(null);
@@ -175,9 +177,18 @@ export function LocationGate({ coverageMiles, coverage, onLocated, showExecutive
       { timeout: 9000, maximumAge: 600000 });
   }
 
+  useEffect(() => {
+    if (!onClose) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
   return (
-    <div className="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div className="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle"
+      onClick={e => { if (onClose && e.target === e.currentTarget) onClose(); }}>
       <div className="card pane">
+        {onClose && <button type="button" className="iconbtn close" aria-label="Close" onClick={onClose}>✕</button>}
         <svg className="mark" viewBox="0 0 52 52" aria-hidden="true">
           <defs>
             <radialGradient id="mg1" cx="34%" cy="28%" r="80%"><stop offset="0" stopColor="#fff" /><stop offset=".35" stopColor="#C9BBFF" /><stop offset="1" stopColor="#3F48E0" /></radialGradient>

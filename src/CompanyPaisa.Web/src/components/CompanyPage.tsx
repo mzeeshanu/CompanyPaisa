@@ -19,6 +19,7 @@ interface Props {
   /** Starts a search around one of the company's locations (`place` is its postcode as it appears in the address). */
   onExplore: (point: GeoPoint, label: string, place: string) => void;
   onLoaded: (about: string) => void;
+  onBackdrop?: (ctx: { currency?: string | null; scaleAmount?: number | null }) => void;
 }
 
 interface Loaded {
@@ -34,13 +35,15 @@ interface Loaded {
 const SHOWN_LOCATIONS = 6;
 
 /** One company's page (/company/AAPL): profile, earnings, executives and locations. */
-export function CompanyPage({ ticker, from, showExecutives, onExplore, onLoaded }: Props) {
+export function CompanyPage({ ticker, from, showExecutives, onExplore, onLoaded, onBackdrop }: Props) {
   const [data, setData] = useState<Loaded | null>(null);
   const [error, setError] = useState<{ notFound: boolean; message: string } | null>(null);
   const [period, setPeriod] = useState<PeriodType>('Quarterly');
   const [allLocations, setAllLocations] = useState(false);
   const loadedFor = useRef(onLoaded);
   loadedFor.current = onLoaded;
+  const backdropFor = useRef(onBackdrop);
+  backdropFor.current = onBackdrop;
 
   useEffect(() => {
     let cancelled = false;
@@ -58,6 +61,7 @@ export function CompanyPage({ ticker, from, showExecutives, onExplore, onLoaded 
       setData({ detail, quarterly: q.periods.slice(-12), annual: a.periods, executives: ex.executives, insights });
       document.title = titled(`${detail.name} (${detail.ticker}): revenue, profit and executive pay`);
       loadedFor.current(`${detail.name} (${detail.ticker})`);
+      backdropFor.current?.({ currency: detail.currency, scaleAmount: detail.indicators.ttmRevenue || null });
     }).catch(e => {
       if (cancelled) return;
       const notFound = e instanceof ApiError && e.status === 404;

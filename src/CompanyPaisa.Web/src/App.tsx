@@ -4,8 +4,10 @@ import type { ClientConfig, CompanyBubble, CompanySort, DataMeta, ExecutiveSort,
 import { AboutData } from './components/AboutData';
 import { ConsentBanner } from './components/ConsentBanner';
 import { ExecutivesView } from './components/ExecutivesView';
+import { LandingPage } from './components/LandingPage';
 import { ListView } from './components/ListView';
 import { LocationGate, type Origin } from './components/LocationGate';
+import { PaisaBackdrop, type BackdropContext } from './components/PaisaBackdrop';
 import type { Nearby } from './components/PageShell';
 import { PrivacyNotice } from './components/PrivacyNotice';
 import { ReportProblem } from './components/ReportProblem';
@@ -62,7 +64,7 @@ export default function App() {
   const [bootError, setBootError] = useState('');
 
   const [origin, setOrigin] = useState<Origin | null>(null);
-  const [gateOpen, setGateOpen] = useState(true);
+  const [gateOpen, setGateOpen] = useState(false);
   const [radius, setRadius] = useState(25);
   const [sector, setSector] = useState('');
   // Companies headquartered in the area, unless the visitor switches it off (then the address says hq=0).
@@ -91,6 +93,7 @@ export default function App() {
   // The company or person the visitor last opened: highlighted in the list when they come back to it.
   const [lastOpened, setLastOpened] = useState<string | null>(null);
   const [pageAbout, setPageAbout] = useState('');
+  const [pageBackdrop, setPageBackdrop] = useState<{ currency?: string | null; scaleAmount?: number | null } | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
   const [tip, setTip] = useState<Tip | null>(null);
   // A search address (/near/84043?radius=25) is being turned into a search: the location screen waits until it's known.
@@ -142,7 +145,7 @@ export default function App() {
     }, ms));
     const done = setTimeout(() => { root.style.overflowAnchor = ''; }, 1000);
     // The same title the server writes for the home page (search engines read the page after the app has run).
-    if (onHome) document.title = HOME_TITLE;
+    if (onHome) { document.title = HOME_TITLE; setPageBackdrop(null); }
     else { setTip(null); setPageAbout(''); }
     return () => { timers.forEach(clearTimeout); clearTimeout(done); root.style.overflowAnchor = ''; };
   }, [route, onHome]);
@@ -230,7 +233,8 @@ export default function App() {
   // ---- a search address opened directly (shared link, bookmark, reload) ----
   useEffect(() => {
     if (!config) return;
-    if (route.kind !== 'home' || !route.search) { setResolving(false); return; }
+    if (route.kind !== 'home') { setResolving(false); return; }
+    if (!route.search) { setOrigin(null); setGateOpen(false); setResolving(false); return; }
     const { place, executives } = route.search;
     if (originNow.current?.place === place) { setResolving(false); return; }   // already showing it (came back from a page)
 
@@ -333,6 +337,22 @@ export default function App() {
   const features = config?.features ?? FALLBACK_CONFIG.features;
   const placeName = origin?.label.split(',')[0] ?? '';
 
+  const backdropContext: BackdropContext = useMemo(() => {
+    const coverageCountries = config?.coverage?.map(c => c.country ?? 'US');
+    if (!onHome && pageBackdrop) {
+      return { currency: pageBackdrop.currency, scaleAmount: pageBackdrop.scaleAmount, coverageCountries };
+    }
+    if (onHome && origin) {
+      if (mode === 'executives' && execData) {
+        return { currency: execData.summary.currency, scaleAmount: execData.summary.combinedLatestPay, coverageCountries };
+      }
+      if (mode === 'companies' && data) {
+        return { currency: data.summary.currency, scaleAmount: data.summary.combinedTtmRevenue, coverageCountries };
+      }
+    }
+    return { currency: null, scaleAmount: null, coverageCountries };
+  }, [onHome, pageBackdrop, origin, mode, data, execData, config]);
+
   if (bootError) return <div className="wrap"><p className="banner-error pane">{bootError}</p></div>;
   if (!config) return <div className="aurora" aria-hidden="true"><i /><i /><i /><i /></div>;
 
@@ -365,14 +385,33 @@ export default function App() {
     </div>
   );
 
+  const showLanding = onHome && !origin && !resolving;
   const gateShown = gateOpen && onHome && !resolving;
   const showExecutives = features.Executives !== false;
+  const countries = useMemo(
+    () => [...new Set((config?.coverage ?? []).map(a => a.country ?? 'US'))],
+    [config],
+  );
 
   return (
     <>
       <div className="aurora" aria-hidden="true"><i /><i /><i /><i /></div>
+      <PaisaBackdrop context={backdropContext} />
       <div className="app">
-        {onHome ? (
+        {showLanding ? (
+          <LandingPage
+            meta={meta}
+            countries={countries}
+            showExecutives={showExecutives}
+            theme={theme}
+            onTheme={setTheme}
+            onLocated={o => { setCompanyFind(''); onLocated(o); }}
+            onOpenAreas={() => setGateOpen(true)}
+            onOpenAbout={openAbout}
+            onOpenPrivacy={() => { track('privacy_open'); setShowPrivacy(true); }}
+            notice={gateNotice}
+          />
+        ) : onHome ? (
           <TopBar
             placeLabel={origin?.label ?? 'Lehi, UT 84043'} onChangeLocation={() => setGateOpen(true)}
             mode={mode} onMode={m => { track(m === 'executives' ? 'mode_executives' : 'mode_companies'); setMode(m); }} showExecutives={showExecutives}
@@ -390,7 +429,7 @@ export default function App() {
             <Suspense fallback={pageLoading}>
               {route.salaries
                 ? <SalariesPage ticker={route.ticker} from={nearby} onLoaded={setPageAbout} />
-                : <CompanyPage ticker={route.ticker} from={nearby} showExecutives={showExecutives} onExplore={explore} onLoaded={setPageAbout} />}
+                : <CompanyPage ticker={route.ticker} from={nearby} showExecutives={showExecutives} onExplore={explore} onLoaded={setPageAbout} onBackdrop={setPageBackdrop} />}
             </Suspense>
             {footer}
           </>
@@ -398,7 +437,7 @@ export default function App() {
 
         {route.kind === 'executive' && (
           <>
-            <Suspense fallback={pageLoading}><ExecutivePage personId={route.personId} from={nearby} onLoaded={setPageAbout} /></Suspense>
+            <Suspense fallback={pageLoading}><ExecutivePage personId={route.personId} from={nearby} onLoaded={setPageAbout} onBackdrop={setPageBackdrop} /></Suspense>
             {footer}
           </>
         )}
@@ -433,7 +472,7 @@ export default function App() {
       )}
 
       {gateShown && <LocationGate coverageMiles={COVERAGE_MILES} coverage={(config ?? FALLBACK_CONFIG).coverage ?? []} onLocated={o => { setCompanyFind(''); onLocated(o); }}
-        showExecutives={showExecutives} notice={gateNotice} />}
+        showExecutives={showExecutives} notice={gateNotice} onClose={() => setGateOpen(false)} />}
 
       <PrivacyNotice open={showPrivacy} contact={config.privacyContact} onClose={() => setShowPrivacy(false)} />
       <AboutData open={showAbout} contact={config.privacyContact} onClose={() => setShowAbout(false)} />
