@@ -27,15 +27,27 @@ public class FilingFigureSelectionTests
     }
 
     [Fact]
-    public void Never_a_year_a_later_annual_report_restates()
+    public void A_year_a_later_annual_report_restates_shows_the_latest_version()
     {
-        // Sphere 2021: $180.4m as filed (2021); the 2022 10-K's comparative gives $814.2m after the MSG Networks merger.
+        // Sphere 2021: $180.4m as filed (2021); the 2023 10-K's comparative gives $647.5m after the spin-off. Ours $789.9m.
         var asFiled = E("B", 180.4m, filedYear: 2021);
-        var gap = Finding(Measure.Revenue, Verdict.Shrunk, 789.9m, 180.4m, asFiled) with { Support = ["A", "B", "C", "D"] };
-        Assert.True(FilingFigureSelection.Publishable(gap with { Evidence = [asFiled, E("B", 180.4m, own: false, filedYear: 2022)] }));
-        var restated = gap with { Evidence = [asFiled, E("B", 814.2m, own: false, accession: "0000000001-22-000002", filedYear: 2022)] };
+        var gap = Finding(Measure.Revenue, Verdict.Ballooned, 789.9m, 180.4m, asFiled) with { Support = ["A", "B", "C", "D"] };
+        Assert.Equal(180.4m, FilingFigureSelection.Choose(gap with { Evidence = [asFiled, E("B", 180.4m, own: false, filedYear: 2022)] })!.Value);
+
+        const string later = "0000000001-23-000002";
+        var restated = gap with { Evidence = [asFiled, E("B", 647.5m, own: false, accession: later, filedYear: 2023),
+            E("C", 647.5m, own: false, accession: later, filedYear: 2023)] };
         Assert.True(FilingFigureSelection.Restated(restated));
-        Assert.False(FilingFigureSelection.Publishable(restated));
+        var choice = FilingFigureSelection.Choose(restated)!;
+        Assert.Equal((647.5m, later), (choice.Value, choice.Source.Accession));
+        Assert.Equal(["B", "C"], choice.Support);
+        Assert.Contains("the latest version (restated)", FilingFigureSelection.Figures([restated]).Single().Note);
+
+        // Only one reader in the newest report: nothing agreed there, so ours stays.
+        Assert.Null(FilingFigureSelection.Choose(gap with { Evidence = [asFiled, E("B", 647.5m, own: false, accession: later, filedYear: 2023)] }));
+        // Ours is the latest version already, or it is with the newest report's line missing its scale: nothing to publish.
+        Assert.Null(FilingFigureSelection.Choose(restated with { Ours = 647.5m }));
+        Assert.Null(FilingFigureSelection.Choose(restated with { Ours = 647_500m }));
     }
 
     [Fact]
