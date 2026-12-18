@@ -4,6 +4,7 @@ import type { ClientConfig, CompanyBubble, CompanySort, DataMeta, ExecutiveSort,
 import { AboutData } from './components/AboutData';
 import { ConsentBanner } from './components/ConsentBanner';
 import { ExecutivesView } from './components/ExecutivesView';
+import { LandingPage } from './components/LandingPage';
 import { ListView } from './components/ListView';
 import { LocationGate, type Origin } from './components/LocationGate';
 import { PaisaBackdrop, type BackdropContext } from './components/PaisaBackdrop';
@@ -63,7 +64,7 @@ export default function App() {
   const [bootError, setBootError] = useState('');
 
   const [origin, setOrigin] = useState<Origin | null>(null);
-  const [gateOpen, setGateOpen] = useState(true);
+  const [gateOpen, setGateOpen] = useState(false);
   const [radius, setRadius] = useState(25);
   const [sector, setSector] = useState('');
   // Companies headquartered in the area, unless the visitor switches it off (then the address says hq=0).
@@ -232,7 +233,8 @@ export default function App() {
   // ---- a search address opened directly (shared link, bookmark, reload) ----
   useEffect(() => {
     if (!config) return;
-    if (route.kind !== 'home' || !route.search) { setResolving(false); return; }
+    if (route.kind !== 'home') { setResolving(false); return; }
+    if (!route.search) { setOrigin(null); setGateOpen(false); setResolving(false); return; }
     const { place, executives } = route.search;
     if (originNow.current?.place === place) { setResolving(false); return; }   // already showing it (came back from a page)
 
@@ -383,15 +385,33 @@ export default function App() {
     </div>
   );
 
+  const showLanding = onHome && !origin && !resolving;
   const gateShown = gateOpen && onHome && !resolving;
   const showExecutives = features.Executives !== false;
+  const countries = useMemo(
+    () => [...new Set((config?.coverage ?? []).map(a => a.country ?? 'US'))],
+    [config],
+  );
 
   return (
     <>
       <div className="aurora" aria-hidden="true"><i /><i /><i /><i /></div>
       <PaisaBackdrop context={backdropContext} />
       <div className="app">
-        {onHome ? (
+        {showLanding ? (
+          <LandingPage
+            meta={meta}
+            countries={countries}
+            showExecutives={showExecutives}
+            theme={theme}
+            onTheme={setTheme}
+            onLocated={o => { setCompanyFind(''); onLocated(o); }}
+            onOpenAreas={() => setGateOpen(true)}
+            onOpenAbout={openAbout}
+            onOpenPrivacy={() => { track('privacy_open'); setShowPrivacy(true); }}
+            notice={gateNotice}
+          />
+        ) : onHome ? (
           <TopBar
             placeLabel={origin?.label ?? 'Lehi, UT 84043'} onChangeLocation={() => setGateOpen(true)}
             mode={mode} onMode={m => { track(m === 'executives' ? 'mode_executives' : 'mode_companies'); setMode(m); }} showExecutives={showExecutives}
@@ -452,7 +472,7 @@ export default function App() {
       )}
 
       {gateShown && <LocationGate coverageMiles={COVERAGE_MILES} coverage={(config ?? FALLBACK_CONFIG).coverage ?? []} onLocated={o => { setCompanyFind(''); onLocated(o); }}
-        showExecutives={showExecutives} notice={gateNotice} />}
+        showExecutives={showExecutives} notice={gateNotice} onClose={() => setGateOpen(false)} />}
 
       <PrivacyNotice open={showPrivacy} contact={config.privacyContact} onClose={() => setShowPrivacy(false)} />
       <AboutData open={showAbout} contact={config.privacyContact} onClose={() => setShowAbout(false)} />

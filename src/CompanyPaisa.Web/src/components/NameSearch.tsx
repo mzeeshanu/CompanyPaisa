@@ -7,8 +7,10 @@ import { companyPath, Link, navigate, personPath, salariesPath, searchPath } fro
 
 interface Props {
   showExecutives: boolean;
-  /** "inline": results push the content below down (inside the location card) instead of floating over the page. */
-  variant?: 'bar' | 'inline';
+  /** "inline": results push the content below down (inside the location card); "hero": frameless inside the landing search pill. */
+  variant?: 'bar' | 'inline' | 'hero';
+  /** Called when the user presses Enter on text that has no dropdown match (e.g. a bare ZIP/postcode on the landing page). */
+  onSubmitPlace?: (query: string) => void;
 }
 
 interface Option { key: string; path: string }
@@ -21,7 +23,7 @@ const ALL_PAY_WORDS = new RegExp(PAY_WORDS.source, 'gi');
  * Find any company (name or ticker) or executive (name) and open their page, wherever they are — or a place ("Utah",
  * "USA", "Dallas"), which opens the search there (every company in a country or state; around a city).
  */
-export function NameSearch({ showExecutives, variant = 'bar' }: Props) {
+export function NameSearch({ showExecutives, variant = 'bar', onSubmitPlace }: Props) {
   const [text, setText] = useState('');
   const [result, setResult] = useState<NameSearchResponse | null>(null);
   const [open, setOpen] = useState(false);
@@ -65,6 +67,13 @@ export function NameSearch({ showExecutives, variant = 'bar' }: Props) {
 
   const onKey = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Escape') { setOpen(false); return; }
+    if (e.key === 'Enter' && !options.length && onSubmitPlace && text.trim().length >= 2) {
+      e.preventDefault();
+      const q = text.trim();
+      setOpen(false);
+      onSubmitPlace(q);
+      return;
+    }
     if (!options.length) return;
     if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); setActive(a => (a + 1) % options.length); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(a => (a - 1 + options.length) % options.length); }
