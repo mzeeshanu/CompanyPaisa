@@ -83,33 +83,39 @@ export function ExecutivePage({ personId, from, onLoaded, onBackdrop }: Props) {
       <PageBack from={from} />
 
       <section className="pane page-card page-head">
-        <div className="p-chips">
-          <span className="chip tk">{d.currentCompany.ticker}</span>
-          <span className="chip">{d.currentCompany.sector}</span>
-          {d.secCik && <span className="chip">SEC CIK {d.secCik}</span>}
-        </div>
-        <div className="person-head">
-          <span className="avatar big" aria-hidden="true">{initials(d.name)}</span>
-          <div>
-            <h1>{d.name}</h1>
-            <p className="p-loc">{d.currentTitle} · <Link className="linkbtn" to={companyPath(d.currentCompany.ticker)}>{d.currentCompany.name}</Link></p>
+        <div className="page-head-wide">
+          <div className="page-head-id">
+            <div className="p-chips">
+              <span className="chip tk">{d.currentCompany.ticker}</span>
+              <span className="chip">{d.currentCompany.sector}</span>
+              {d.secCik && <span className="chip">SEC CIK {d.secCik}</span>}
+            </div>
+            <div className="person-head">
+              <span className="avatar big" aria-hidden="true">{initials(d.name)}</span>
+              <div>
+                <h1>{d.name}</h1>
+                <p className="p-loc">{d.currentTitle} · <Link className="linkbtn" to={companyPath(d.currentCompany.ticker)}>{d.currentCompany.name}</Link></p>
+              </div>
+            </div>
+          </div>
+
+          <div className="page-head-kpis">
+            <div className="kpis page-kpis">
+              <Kpi k="Latest pay" s={`${latest.year} total`} v={money(latestYearTotal, cur)} />
+              <Kpi k="Change" s={`vs ${latest.year - 1}`} v={pct(change)} cls={tone(change)} />
+              <Kpi k="Total earned" s={`${d.firstYear}–${d.latestYear}`} v={money(d.totalPay, cur)} />
+              <Kpi k="Career" s={uk ? 'as an executive director' : pakistan ? 'as chief executive' : 'as a named executive'} v={`${companies} ${companies === 1 ? 'company' : 'companies'}`} />
+            </div>
+            <p className="note page-note">{uk
+              ? "Each year's \"single total figure\" from the company's directors' remuneration report (salary, bonus, long-term share awards as they vest, benefits and pension)."
+              : pakistan
+              ? "The chief executive's total from the remuneration note in the company's annual report (salary, bonus, retirement benefits, housing and other allowances)."
+              : "Reported compensation (salary, bonus, stock awards at grant value, other) from each company's proxy filings."}</p>
           </div>
         </div>
-
-        <div className="kpis page-kpis">
-          <Kpi k="Latest pay" s={`${latest.year} total`} v={money(latestYearTotal, cur)} />
-          <Kpi k="Change" s={`vs ${latest.year - 1}`} v={pct(change)} cls={tone(change)} />
-          <Kpi k="Total earned" s={`${d.firstYear}–${d.latestYear}`} v={money(d.totalPay, cur)} />
-          <Kpi k="Career" s={uk ? 'as an executive director' : pakistan ? 'as chief executive' : 'as a named executive'} v={`${companies} ${companies === 1 ? 'company' : 'companies'}`} />
-        </div>
-        <p className="note page-note">{uk
-          ? "Each year's \"single total figure\" from the company's directors' remuneration report (salary, bonus, long-term share awards as they vest, benefits and pension)."
-          : pakistan
-          ? "The chief executive's total from the remuneration note in the company's annual report (salary, bonus, retirement benefits, housing and other allowances)."
-          : "Reported compensation (salary, bonus, stock awards at grant value, other) from each company's proxy filings."}</p>
       </section>
 
-      <div className="page-grid">
+      <div className="page-grid page-grid-exec">
         <section className="pane page-card" aria-labelledby="pay-h">
           <h2 className="subh" id="pay-h">Pay by year</h2>
           <div className="keys">
@@ -120,22 +126,42 @@ export function ExecutivePage({ personId, from, onLoaded, onBackdrop }: Props) {
           <PayByYearChart detail={d} colorOf={colorOf} currency={cur} />
         </section>
 
-        <section className="pane page-card" aria-labelledby="career-h">
-          <h2 className="subh" id="career-h">Career</h2>
-          <ol className="career">
-            {d.roles.map(r => (
-              <li key={`${r.company.ticker}-${r.fromYear}`}>
-                <i style={{ background: colorOf(r.company.ticker) }} />
-                <div>
-                  <b>{r.title}</b>
-                  <Link className="linkbtn" to={companyPath(r.company.ticker)}>{r.company.name} ({r.company.ticker})</Link>
-                  <small>{r.fromYear === r.toYear ? r.fromYear : `${r.fromYear}–${r.toYear}`}</small>
-                </div>
-                <span className="num">{money(r.totalPay, r.company.currency)}</span>
-              </li>
-            ))}
-          </ol>
-        </section>
+        <div className="page-col">
+          {latest.total > 0 && (
+            <section className="pane page-card" aria-label={`${latest.year} pay mix`}>
+              <h2 className="subh">{latest.year} pay mix</h2>
+              <div className="stack" aria-hidden="true">
+                {latest.salary > 0 && <i style={{ width: `${(latest.salary / latest.total) * 100}%`, background: 'var(--s3)' }} title="Salary" />}
+                {latest.bonus > 0 && <i style={{ width: `${(latest.bonus / latest.total) * 100}%`, background: 'var(--s2)' }} title="Bonus" />}
+                {latest.stockAwards > 0 && <i style={{ width: `${(latest.stockAwards / latest.total) * 100}%`, background: 'var(--s1)' }} title="Stock awards" />}
+                {latest.other > 0 && <i style={{ width: `${(latest.other / latest.total) * 100}%`, background: 'var(--s4)' }} title="Other" />}
+              </div>
+              <div className="mix-grid">
+                <div><span>Stock awards</span><b className="num">{money(latest.stockAwards, cur)} ({Math.round((latest.stockAwards / latest.total) * 100)}%)</b></div>
+                <div><span>Bonus</span><b className="num">{money(latest.bonus, cur)} ({Math.round((latest.bonus / latest.total) * 100)}%)</b></div>
+                <div><span>Salary</span><b className="num">{money(latest.salary, cur)} ({Math.round((latest.salary / latest.total) * 100)}%)</b></div>
+                <div><span>Other</span><b className="num">{money(latest.other, cur)} ({Math.round((latest.other / latest.total) * 100)}%)</b></div>
+              </div>
+            </section>
+          )}
+
+          <section className="pane page-card" aria-labelledby="career-h">
+            <h2 className="subh" id="career-h">Career</h2>
+            <ol className="career">
+              {d.roles.map(r => (
+                <li key={`${r.company.ticker}-${r.fromYear}`}>
+                  <i style={{ background: colorOf(r.company.ticker) }} />
+                  <div>
+                    <b>{r.title}</b>
+                    <Link className="linkbtn" to={companyPath(r.company.ticker)}>{r.company.name} ({r.company.ticker})</Link>
+                    <small>{r.fromYear === r.toYear ? r.fromYear : `${r.fromYear}–${r.toYear}`}</small>
+                  </div>
+                  <span className="num">{money(r.totalPay, r.company.currency)}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </div>
       </div>
 
       <section className="pane page-card" aria-labelledby="years-h">

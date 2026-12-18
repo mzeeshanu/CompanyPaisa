@@ -113,54 +113,60 @@ export function CompanyPage({ ticker, from, showExecutives, onExplore, onLoaded,
       <PageBack from={from} />
 
       <section className="pane page-card page-head">
-        <div className="p-chips">
-          <span className="chip tk">{d.detail.ticker}</span><span className="chip">{d.detail.exchange}</span><span className="chip">{d.detail.sector}</span>
-          {d.detail.industry && d.detail.industry !== d.detail.sector && <span className="chip">{d.detail.industry}</span>}
-        </div>
-        <h1>{d.detail.name}</h1>
-        <p className="p-loc">
-          <i className={`dot ${trendClass(ind.trend)}`} />
-          {hq && <>Headquarters: {hq.city}, {hq.state}</>}
-          {nearest && near && <> · nearest location <b className="num">{distance(nearest)!.toFixed(1)} mi</b> from {near.label}</>}
-        </p>
-        {d.detail.classification && <ClassificationLine k={d.detail.classification} />}
-        {(website || d.detail.employees || d.detail.careersUrl) && (
-          <p className="page-facts">
-            {d.detail.employees ? <span><b className="num">{d.detail.employees.toLocaleString()}</b> employees</span> : null}
-            {website && <a className="linkbtn" href={d.detail.website!} target="_blank" rel="noreferrer">{website} ↗</a>}
-            {d.detail.careersUrl && <a className="linkbtn" href={d.detail.careersUrl} target="_blank" rel="noreferrer">Careers ↗</a>}
-            {/* Straight to what the company pays: the first thing a job seeker is after. */}
-            {d.detail.salaryTitles ? (
-              <Link className="linkbtn salaries-link" to={salariesPath(d.detail.ticker)}>
-                Salaries <b className="num">{d.detail.salaryTitles.toLocaleString()}</b> jobs →
-              </Link>
-            ) : null}
-          </p>
-        )}
-        {d.detail.description && !d.detail.description.toLowerCase().includes('synthetic') && <p className="page-about">{d.detail.description}</p>}
+        <div className="page-head-wide">
+          <div className="page-head-id">
+            <div className="p-chips">
+              <span className="chip tk">{d.detail.ticker}</span><span className="chip">{d.detail.exchange}</span><span className="chip">{d.detail.sector}</span>
+              {d.detail.industry && d.detail.industry !== d.detail.sector && <span className="chip">{d.detail.industry}</span>}
+            </div>
+            <h1>{d.detail.name}</h1>
+            <p className="p-loc">
+              <i className={`dot ${trendClass(ind.trend)}`} />
+              {hq && <>Headquarters: {hq.city}, {hq.state}</>}
+              {nearest && near && <> · nearest location <b className="num">{distance(nearest)!.toFixed(1)} mi</b> from {near.label}</>}
+            </p>
+            {d.detail.classification && <ClassificationLine k={d.detail.classification} />}
+            {(website || d.detail.employees || d.detail.careersUrl || d.detail.salaryTitles) && (
+              <p className="page-facts">
+                {d.detail.employees ? <span><b className="num">{d.detail.employees.toLocaleString()}</b> employees</span> : null}
+                {website && <a className="linkbtn" href={d.detail.website!} target="_blank" rel="noreferrer">{website} ↗</a>}
+                {d.detail.careersUrl && <a className="linkbtn" href={d.detail.careersUrl} target="_blank" rel="noreferrer">Careers ↗</a>}
+                {/* Straight to what the company pays: the first thing a job seeker is after. */}
+                {d.detail.salaryTitles ? (
+                  <Link className="linkbtn salaries-link" to={salariesPath(d.detail.ticker)}>
+                    Salaries <b className="num">{d.detail.salaryTitles.toLocaleString()}</b> jobs →
+                  </Link>
+                ) : null}
+              </p>
+            )}
+            {d.detail.description && !d.detail.description.toLowerCase().includes('synthetic') && <p className="page-about">{d.detail.description}</p>}
+          </div>
 
-        <div className="kpis page-kpis">
-          {(noQuarters || ind.totalsYear) && lastYear ? (
-            <>
-              <Kpi k="Revenue" s={`Fiscal year ${lastYear.fiscalYear}`} v={money(lastYear.revenue, cur)} />
-              <Kpi k="Net income" s={`Fiscal year ${lastYear.fiscalYear}`} v={money(lastYear.netIncome, cur)} cls={lastYear.netIncome < 0 ? 'down' : ''} />
-            </>
-          ) : (
-            <>
-              <Kpi k="Revenue" s={ind.latestQuarterLabel ?? 'Latest quarter'} v={money(ind.latestQuarterRevenue, cur)} />
-              <Kpi k="Net income" s={ind.latestQuarterLabel ?? 'Latest quarter'} v={money(ind.latestQuarterNetIncome, cur)} cls={(ind.latestQuarterNetIncome ?? 0) < 0 ? 'down' : ''} />
-            </>
-          )}
-          <Kpi k="Revenue growth" s={!ind.hasTotals ? 'Missing quarters' : ind.totalsYear ? `FY ${ind.totalsYear} vs prior` : 'Last 12 mo vs prior'} v={pct(ind.revenueGrowthYoY)} cls={tone(ind.revenueGrowthYoY)} />
-          <Kpi k={`${ind.cagrYears}-year CAGR`} s="Annual revenue" v={pct(ind.revenueCagr)} cls={tone(ind.revenueCagr)} />
+          <div className="page-head-kpis">
+            <div className="kpis page-kpis">
+              {(noQuarters || ind.totalsYear) && lastYear ? (
+                <>
+                  <Kpi k="Revenue" s={`Fiscal year ${lastYear.fiscalYear}`} v={money(lastYear.revenue, cur)} />
+                  <Kpi k="Net income" s={`Fiscal year ${lastYear.fiscalYear}`} v={money(lastYear.netIncome, cur)} cls={lastYear.netIncome < 0 ? 'down' : ''} />
+                </>
+              ) : (
+                <>
+                  <Kpi k="Revenue" s={ind.latestQuarterLabel ?? 'Latest quarter'} v={money(ind.latestQuarterRevenue, cur)} />
+                  <Kpi k="Net income" s={ind.latestQuarterLabel ?? 'Latest quarter'} v={money(ind.latestQuarterNetIncome, cur)} cls={(ind.latestQuarterNetIncome ?? 0) < 0 ? 'down' : ''} />
+                </>
+              )}
+              <Kpi k="Revenue growth" s={!ind.hasTotals ? 'Missing quarters' : ind.totalsYear ? `FY ${ind.totalsYear} vs prior` : 'Last 12 mo vs prior'} v={pct(ind.revenueGrowthYoY)} cls={tone(ind.revenueGrowthYoY)} />
+              <Kpi k={`${ind.cagrYears}-year CAGR`} s="Annual revenue" v={pct(ind.revenueCagr)} cls={tone(ind.revenueCagr)} />
+            </div>
+            <p className="note page-note">Company-wide figures, not just one location.</p>
+          </div>
         </div>
-        <p className="note page-note">Company-wide figures, not just one location.</p>
       </section>
 
       {d.insights?.newExecutives?.length ? <NewLeadership people={d.insights.newExecutives} /> : null}
 
-      {/* Left: the numbers (earnings, then executive pay). Right: the share price, then what they mean (facts, peers, neighbours, locations). */}
-      <div className="page-grid">
+      {/* 3-column bento on widescreen (>=1360px): Earnings + Dollar Split | Executive & Worker Pay | Market, Insights & Locations. */}
+      <div className="page-grid page-grid-3">
         <div className="page-col">
           <section className="pane page-card page-earnings" aria-labelledby="earnings-h">
             <div className="seg">
@@ -188,6 +194,13 @@ export function CompanyPage({ ticker, from, showExecutives, onExplore, onLoaded,
             </table>
             <p className="fine">Tap a period to open the filing it comes from.</p>
           </section>
+
+          {ind.hasTotals && ind.ttmRevenue > 0 && (
+            <DollarSplitCard revenue={ind.ttmRevenue} netIncome={ind.ttmNetIncome} currency={cur} />
+          )}
+        </div>
+
+        <div className="page-col">
           {showExecutives && (
             <section className="pane page-card page-execs" aria-labelledby="execs-h">
               <h2 className="subh" id="execs-h">Executive pay</h2>
@@ -197,6 +210,7 @@ export function CompanyPage({ ticker, from, showExecutives, onExplore, onLoaded,
           {d.detail.workerPay?.length ? <PayRatioCard pay={d.detail.workerPay} /> : null}
           {d.detail.salaryTitles ? <JobSalaries ticker={d.detail.ticker} name={d.detail.name} from={from} /> : null}
         </div>
+
         <div className="page-col">
           {d.detail.priceSymbol && <SharePrice symbol={d.detail.priceSymbol} name={d.detail.name} exchange={d.detail.exchange} />}
           {d.insights && <AtAGlance insights={d.insights} name={d.detail.name} />}
@@ -259,6 +273,32 @@ const SCHEME_NAMES: Record<string, string> = {
   SIC: 'Standard Industrial Classification',
   PSX: 'Pakistan Stock Exchange sector',
 };
+
+/** Simple, honest visual of how much of each revenue dollar goes to implied costs vs. net profit kept. */
+function DollarSplitCard({ revenue, netIncome, currency }: { revenue: number; netIncome: number; currency: string }) {
+  const spent = revenue - netIncome;
+  const keepPct = Math.max(0, Math.min(100, (netIncome / revenue) * 100));
+  const spendPct = Math.max(0, 100 - keepPct);
+  const losing = netIncome < 0;
+  return (
+    <section className="pane page-card dollar-split" aria-label="Where revenue goes">
+      <div className="seg">
+        <h2 className="subh">Where each dollar goes</h2>
+        <span className={`num dollar-split-tag ${losing ? 'down' : 'up'}`}>
+          {losing ? `Lost ${Math.abs((netIncome / revenue) * 100).toFixed(1)}%` : `${keepPct.toFixed(1)}% kept as profit`}
+        </span>
+      </div>
+      <div className="dollar-bar" aria-hidden="true">
+        <i className="spend" style={{ width: `${losing ? 100 : spendPct}%` }} />
+        {!losing && <i className="keep" style={{ width: `${keepPct}%` }} />}
+      </div>
+      <div className="dollar-meta">
+        <span>Implied spending (costs, payroll, taxes): <b className="num">{money(spent, currency)}</b></span>
+        <span>Net profit: <b className={`num ${losing ? 'down' : 'up'}`}>{money(netIncome, currency)}</b></span>
+      </div>
+    </section>
+  );
+}
 
 /** The category the company goes by, with the scheme, code and who publishes it. */
 function ClassificationLine({ k }: { k: IndustryClassification }) {

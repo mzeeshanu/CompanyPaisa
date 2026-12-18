@@ -342,6 +342,26 @@ a.row,a.bub,a.wordmark{color:inherit;text-decoration:none}
 .kpis.page-kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:4px}
 .note.page-note{margin:-6px 0 0}
 .page-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+.page-grid.page-grid-exec{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.page-grid.page-grid-3{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.9fr)}
+@media (max-width:1359px){.page-grid.page-grid-3{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.page-head-wide{display:flex;flex-direction:column;gap:14px}
+.page-head-id,.page-head-kpis{display:flex;flex-direction:column;gap:10px;min-width:0}
+@media (min-width:1200px){
+  .page-head-wide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center}
+  .page-head-kpis .kpis.page-kpis{margin-top:0}
+  .page-head-kpis .note.page-note{margin:2px 0 0}
+}
+.dollar-split-tag{font-size:12px;font-weight:700}
+.dollar-split-tag.up{color:var(--up)} .dollar-split-tag.down{color:var(--down)}
+.dollar-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--track)}
+.dollar-bar i.spend{background:var(--s2)}
+.dollar-bar i.keep{background:var(--up)}
+.dollar-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--dim)}
+.dollar-meta b{color:var(--ink)} .dollar-meta b.up{color:var(--up)} .dollar-meta b.down{color:var(--down)}
+.mix-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mix-grid>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:9px 12px;border-radius:12px;background:var(--field);border:1px solid var(--hair);font-size:12.5px}
+.mix-grid span{color:var(--dim)} .mix-grid b{color:var(--ink)}
 .page-grid.single{grid-template-columns:minmax(0,1fr)}
 .page-col{display:flex;flex-direction:column;gap:16px;min-width:0}
 .glance-list{list-style:none;margin:-2px 0 0;padding:0;display:flex;flex-direction:column}
