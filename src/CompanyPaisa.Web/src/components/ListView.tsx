@@ -1,11 +1,11 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import * as d3 from '../lib/d3';
-import type { CompanyBubble, CompanySort, NearbyResponse, Region } from '../api/types';
+import type { CompanyBubble, CompanySort, CompanySummary, NearbyResponse, Region } from '../api/types';
 import { bubbleRadius, money, pct, tone, total, trendClass } from '../lib/format';
 import { hasStates, stateName } from '../lib/regions';
 import { packWide } from '../lib/widePack';
 import { companyPath, Link } from '../lib/router';
-import { QuickFact } from './QuickFact';
+import { QuickFact, exact, perUnitOfTime } from './QuickFact';
 import { SortHeader } from './SortHeader';
 
 /** What a row's totals cover. */
@@ -49,6 +49,13 @@ export function ListView({ data, placeName, sort, onSort, reverse, onReverse, on
   const shownSort: CompanySort = region && sort === 'Distance' ? 'Revenue' : sort;
   // Every company in the area, a few fields each (the list below is only the page loaded so far).
   const bubbles = data.bubbles ?? [];
+  const [peek, setPeek] = useState<CompanySummary | null>(null);
+  useEffect(() => {
+    if (!peek) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setPeek(null); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [peek]);
   return (
     <main className={`wrap${loading ? ' loading' : ''}`}>
       <section className="summary" aria-live="polite">
@@ -85,8 +92,10 @@ export function ListView({ data, placeName, sort, onSort, reverse, onReverse, on
             value={find} onChange={e => onFind(e.target.value)} />
         </div>
         <RankedRows data={data} region={!!region} sort={shownSort} onSort={onSort} reverse={reverse} onReverse={onReverse} onMore={onMore} loadingMore={loadingMore}
-          highlight={highlight} onHover={onHover} onOpened={onOpened} find={find} onFind={onFind} />
+          highlight={highlight} onHover={onHover} onOpened={onOpened} onPeek={setPeek} find={find} onFind={onFind} />
       </section>
+
+      {peek && <QuickPeekDrawer company={peek} onClose={() => setPeek(null)} onOpened={onOpened} />}
     </main>
   );
 }
@@ -263,10 +272,10 @@ function displayName(cities: string[]): string {
  * The ranked list as the API sends it: sorted, reversed and searched there, a page at a time ("Show more" adds the next).
  * Tapping a column header sorts by it; tapping the active one again reverses the order.
  */
-function RankedRows({ data, region, sort, onSort, reverse, onReverse, onMore, loadingMore, highlight, onHover, onOpened, find, onFind }:
+function RankedRows({ data, region, sort, onSort, reverse, onReverse, onMore, loadingMore, highlight, onHover, onOpened, onPeek, find, onFind }:
   {
     data: NearbyResponse; region: boolean; sort: CompanySort; onSort: (s: CompanySort) => void; reverse: boolean; onReverse: () => void;
-    onMore: () => void; loadingMore: boolean; highlight: Highlight; find: string; onFind: (s: string) => void;
+    onMore: () => void; loadingMore: boolean; highlight: Highlight; onPeek: (c: CompanySummary) => void; find: string; onFind: (s: string) => void;
   } & ListEvents) {
   const items = data.items;
   const searching = find.trim() !== '';
@@ -285,6 +294,8 @@ function RankedRows({ data, region, sort, onSort, reverse, onReverse, onMore, lo
         <SortHeader k="Growth" {...head} className="r">Growth</SortHeader>
         <span className="r c-spark">History</span>
         <SortHeader k="Profit" {...head} className="r c-net">Net income</SortHeader>
+        <span className="r c-margin">Margin</span>
+        <span className="r c-peek" />
       </div>
       {items.map((c, i) => (
         <Link key={c.ticker} to={companyPath(c.ticker)}
@@ -298,6 +309,15 @@ function RankedRows({ data, region, sort, onSort, reverse, onReverse, onMore, lo
           <span className="r"><span className={`pill ${tone(c.indicators.revenueGrowthYoY)}`}>{pct(c.indicators.revenueGrowthYoY)}</span></span>
           <span className="r c-spark spark"><Sparkline points={c.indicators.revenueHistory.map(p => p.revenue)} /></span>
           <span className={`val c-net${c.indicators.ttmNetIncome < 0 ? ' neg' : ''}`}>{money(c.indicators.hasTotals ? c.indicators.ttmNetIncome : null, c.currency)}<small>{totalsSpan(c.indicators)}</small></span>
+          <span className={`val c-margin${(c.indicators.netMargin ?? 0) < 0 ? ' neg' : ''}`}>
+            {c.indicators.hasTotals && c.indicators.netMargin != null ? `${(c.indicators.netMargin * 100).toFixed(1)}%` : '—'}
+          </span>
+          <span className="r c-peek">
+            <button type="button" className="peek-btn" aria-label={`Quick peek ${c.name}`}
+              onClick={e => { e.preventDefault(); e.stopPropagation(); onPeek(c); }}>
+              Peek
+            </button>
+          </span>
         </Link>
       ))}
       {(searching || left > 0) && (
@@ -329,5 +349,101 @@ function Sparkline({ points, w = 92, h = 28 }: { points: number[]; w?: number; h
       <path d={line} style={{ fill: 'none', stroke: col, strokeWidth: 1.5 }} />
       <circle cx={x(points.length - 1)} cy={y(points[points.length - 1])} r={2.6} style={{ fill: col }} />
     </svg>
+  );
+}
+
+/** On-demand slide-over glass preview drawer so visitors can inspect companies without losing their place in the list. */
+function QuickPeekDrawer({ company: c, onClose, onOpened }: { company: CompanySummary; onClose: () => void; onOpened: (ticker: string) => void }) {
+  const ind = c.indicators;
+  const hasRev = ind.hasTotals && ind.ttmRevenue > 0;
+  const rate = hasRev ? perUnitOfTime(ind.ttmRevenue) : null;
+  const keepPct = hasRev ? Math.max(0, Math.min(100, (ind.ttmNetIncome / ind.ttmRevenue) * 100)) : 0;
+  const losing = ind.ttmNetIncome < 0;
+
+  return (
+    <div className="peek-backdrop" role="dialog" aria-modal="true" aria-label={`Quick peek: ${c.name}`}
+      onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
+      <aside className="peek-drawer pane">
+        <div className="peek-body">
+          <div className="peek-head">
+            <div>
+              <div className="p-chips">
+                <span className="chip tk">{c.ticker}</span>
+                <span className="chip">{c.exchange}</span>
+                <span className="chip">{c.sector}</span>
+              </div>
+              <h2>{c.name}</h2>
+              <p className="peek-loc">
+                <i className={`dot ${trendClass(ind.trend)}`} />
+                {c.nearestLocation.city}, {c.nearestLocation.state}
+              </p>
+            </div>
+            <button type="button" className="iconbtn close" aria-label="Close" onClick={onClose}>✕</button>
+          </div>
+
+          <div className="kpis">
+            <div className="kpi">
+              <span className="k">Revenue</span>
+              <span className="s">{totalsSpan(ind) || 'Latest'}</span>
+              <span className="v">{money(ind.hasTotals ? ind.ttmRevenue : null, c.currency)}</span>
+            </div>
+            <div className="kpi">
+              <span className="k">Net income</span>
+              <span className="s">{totalsSpan(ind) || 'Latest'}</span>
+              <span className={`v ${losing ? 'down' : ''}`}>{money(ind.hasTotals ? ind.ttmNetIncome : null, c.currency)}</span>
+            </div>
+            <div className="kpi">
+              <span className="k">YoY growth</span>
+              <span className="s">Revenue</span>
+              <span className={`v ${tone(ind.revenueGrowthYoY)}`}>{pct(ind.revenueGrowthYoY)}</span>
+            </div>
+            <div className="kpi">
+              <span className="k">Net margin</span>
+              <span className="s">Profit share</span>
+              <span className={`v ${losing ? 'down' : ''}`}>
+                {ind.hasTotals && ind.netMargin != null ? `${(ind.netMargin * 100).toFixed(1)}%` : '—'}
+              </span>
+            </div>
+          </div>
+
+          {hasRev && (
+            <div className="peek-block">
+              <div className="seg">
+                <span className="subh">Where each dollar goes</span>
+                <span className={`num dollar-split-tag ${losing ? 'down' : 'up'}`}>
+                  {losing ? `Lost ${Math.abs((ind.ttmNetIncome / ind.ttmRevenue) * 100).toFixed(1)}%` : `${keepPct.toFixed(1)}% kept`}
+                </span>
+              </div>
+              <div className="dollar-bar" aria-hidden="true">
+                <i className="spend" style={{ width: `${losing ? 100 : 100 - keepPct}%` }} />
+                {!losing && <i className="keep" style={{ width: `${keepPct}%` }} />}
+              </div>
+            </div>
+          )}
+
+          {rate && (
+            <p className="peek-fact">
+              ⚡ Brings in <b className="num">{exact(rate.amount, c.currency)}</b> every {rate.unit} in worldwide sales.
+            </p>
+          )}
+
+          {ind.revenueHistory.length >= 2 && (
+            <div className="peek-block">
+              <span className="subh">Revenue trend ({ind.revenueHistory[0].fiscalYear}–{ind.revenueHistory[ind.revenueHistory.length - 1].fiscalYear})</span>
+              <div className="peek-spark">
+                <Sparkline points={ind.revenueHistory.map(p => p.revenue)} w={340} h={64} />
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div className="peek-foot">
+          <button type="button" className="linkbtn" onClick={onClose}>Close</button>
+          <Link className="primary peek-go" to={companyPath(c.ticker)} onClick={() => { onOpened(c.ticker); onClose(); }}>
+            Open full profile →
+          </Link>
+        </div>
+      </aside>
+    </div>
   );
 }
