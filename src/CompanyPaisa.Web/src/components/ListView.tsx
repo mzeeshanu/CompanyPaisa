@@ -5,6 +5,7 @@ import { bubbleRadius, money, pct, tone, total, trendClass } from '../lib/format
 import { hasStates, stateName } from '../lib/regions';
 import { packWide } from '../lib/widePack';
 import { companyPath, Link } from '../lib/router';
+import { BubbleCanvas } from './BubbleCanvas';
 import { QuickFact, exact, perUnitOfTime } from './QuickFact';
 import { SortHeader } from './SortHeader';
 
@@ -77,7 +78,7 @@ export function ListView({ data, placeName, sort, onSort, reverse, onReverse, on
 
       {bubbles.length > 0 && (
         <>
-          <BubbleField items={bubbles} region={region} highlight={highlight} onHover={onHover} onOpened={onOpened} />
+          <BubbleField items={bubbles} region={region} highlight={highlight} onOpened={onOpened} />
           <QuickFact summary={s} showExecutives={showExecutives} onOpened={onOpened} />
         </>
       )}
@@ -104,7 +105,7 @@ export function ListView({ data, placeName, sort, onSort, reverse, onReverse, on
  * Every company's bubble in one wide box, spread left to right so it takes the page's width rather than its height.
  * The dropdown narrows the box to one city (nearest first) without splitting it into separate cards.
  */
-function BubbleField({ items, region, highlight, onHover, onOpened }: { items: CompanyBubble[]; region: Region | null; highlight: Highlight } & ListEvents) {
+function BubbleField({ items, region, highlight, onOpened }: { items: CompanyBubble[]; region: Region | null; highlight: Highlight; onOpened: (ticker: string) => void }) {
   // A radius search groups by city, nearest first; a whole US or Canadian search by state or province, biggest first;
   // other countries and states by city, biggest first.
   const byState = region?.kind === 'Country' && hasStates(region.country);
@@ -124,27 +125,29 @@ function BubbleField({ items, region, highlight, onHover, onOpened }: { items: C
   useEffect(() => {
     const el = box.current;
     if (!el) return;
-    const measure = () => setWidth(el.clientWidth);
-    measure();
-    const ro = new ResizeObserver(measure);
+    setWidth(el.clientWidth);
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const ro = new ResizeObserver(() => {
+      clearTimeout(timer);
+      timer = setTimeout(() => { if (box.current) setWidth(box.current.clientWidth); }, 120);
+    });
     ro.observe(el);
-    return () => ro.disconnect();
+    return () => { clearTimeout(timer); ro.disconnect(); };
   }, []);
   // A big area (300+ companies) fits the box by making every bubble smaller, small companies becoming dots: the box
   // stays wide and short but still shows how many there are and how they compare. "Enlarge" lets it grow instead.
   const [enlarged, setEnlarged] = useState(false);
   const field = useMemo(() => width > 0 ? spread(shown, width, enlarged ? Infinity : maxHeight(width)) : null, [shown, width, enlarged]);
 
-  // New results pop in, biggest first. Only once per search: not when coming back from a company page (same
-  // results), switching city or resizing. Runs before the first paint so the bubbles never flash in first.
+  // New results animate in once per search (not when coming back from a company page, switching city or resizing).
   const [pop, setPop] = useState(false);
   useLayoutEffect(() => {
     if (!field || poppedFor === items) return;
     poppedFor = items;
     setPop(true);
-    setTimeout(() => setPop(false), popSpread(field.nodes.length) + POP_MS + 100);
+    const t = setTimeout(() => setPop(false), 1100);
+    return () => clearTimeout(t);
   }, [items, field]);
-  const popDelay = (i: number, n: number) => pop ? { animationDelay: `${Math.round(i / Math.max(1, n - 1) * popSpread(n))}ms` } : undefined;
 
   return (
     <section className="field pane" aria-label="Companies by revenue">
@@ -167,19 +170,18 @@ function BubbleField({ items, region, highlight, onHover, onOpened }: { items: C
           </button>
         )}
       </div>
-      <div className={`field-box${pop ? ' pop' : ''}`} ref={box} style={{ height: field?.height ?? 160 }}>
-        {field?.nodes.map((n, i, all) => (
-          <Link key={n.c.ticker} to={companyPath(n.c.ticker)}
-            className={`bub t-${trendClass(n.c.trend)}${n.r < 8 ? ' dot-sm' : ''}${highlight.hovered === n.c.ticker ? ' hl' : ''}${highlight.selected === n.c.ticker ? ' sel' : ''}`}
-            style={{ left: n.x - n.r, top: n.y - n.r, width: n.r * 2, height: n.r * 2, ...popDelay(i, all.length) }}
-            aria-label={`${n.c.name}, ${money(n.c.ttmRevenue || null, n.c.currency)} revenue`}
-            onMouseEnter={e => onHover(n.c.ticker, e.currentTarget)} onMouseLeave={() => onHover(null)}
-            onFocus={e => onHover(n.c.ticker, e.currentTarget)} onBlur={() => onHover(null)}
-            onClick={() => onOpened(n.c.ticker)}>
-            <span className="glass" />
-            {n.r >= 12 && <span className="tk" style={{ fontSize: Math.max(8, Math.min(16, n.r * 0.38)) }}>{n.c.ticker}</span>}
-          </Link>
-        ))}
+      <div className="field-box" ref={box} style={{ height: field?.height ?? 160 }}>
+        {field && width > 0 && (
+          <BubbleCanvas
+            nodes={field.nodes}
+            width={width}
+            height={field.height}
+            region={!!region}
+            highlight={highlight}
+            animatePop={pop}
+            onOpened={onOpened}
+          />
+        )}
       </div>
     </section>
   );
@@ -189,9 +191,6 @@ interface Placed { c: CompanyBubble; r: number; x: number; y: number }
 
 /** The results the pop-in last played for (kept outside the component, which unmounts while a company page is open). */
 let poppedFor: CompanyBubble[] | null = null;
-/** One bubble's pop (matches .field-box.pop in styles.css), and how long the last one waits: longer for a crowd. */
-const POP_MS = 520;
-const popSpread = (n: number) => Math.min(650, 200 + n * 6);
 
 /** Space between bubbles, and how much of a box circles fill when they're packed. */
 const BUBBLE_GAP = 3;

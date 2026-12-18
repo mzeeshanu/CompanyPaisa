@@ -177,6 +177,7 @@ select option{background:var(--ground);color:var(--ink)}
 /* Dots for the smallest companies: a lighter shadow so hundreds of them don't turn into a haze. */
 .bub.dot-sm .glass{box-shadow:inset 0 -2px 4px var(--tint-soft),0 2px 5px var(--tint-shadow)}
 .field-box{position:relative;margin-top:6px;transition:height .35s cubic-bezier(.2,.8,.2,1)}
+.bubble-canvas{display:block;width:100%;height:100%}
 .field-box .bub{transition:left .45s cubic-bezier(.2,.8,.2,1),top .45s cubic-bezier(.2,.8,.2,1),width .45s,height .45s}
 /* New results: each bubble grows from nothing with a small overshoot, biggest first (delays set in ListView). */
 .field-box.pop .bub{animation:bub-pop 520ms cubic-bezier(.2,1.5,.35,1) both}
@@ -755,7 +756,7 @@ a.peer-name:hover b{text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- on-demand slide-over quick-peek drawer ---------- */
 .peek-backdrop{position:fixed;inset:0;z-index:35;background:color-mix(in srgb,var(--ground) 45%,transparent);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;justify-content:flex-end;padding:12px}
-.peek-drawer{width:min(420px,calc(100vw - 24px));height:100%;border-radius:24px;padding:22px 24px;background:var(--glass-strong);display:flex;flex-direction:column;justify-content:space-between;gap:16px;overflow-y:auto;animation:peek-in .22s cubic-bezier(.2,.8,.2,1)}
+.peek-drawer{width:min(420px,calc(100vw - 24px));height:100%;border-radius:24px;padding:22px 24px;background:color-mix(in srgb,var(--ground) 96%,transparent);display:flex;flex-direction:column;justify-content:space-between;gap:16px;overflow-y:auto;animation:peek-in .22s cubic-bezier(.2,.8,.2,1)}
 @keyframes peek-in{from{transform:translateX(28px);opacity:0}to{transform:none;opacity:1}}
 .peek-body{display:flex;flex-direction:column;gap:16px}
 .peek-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
