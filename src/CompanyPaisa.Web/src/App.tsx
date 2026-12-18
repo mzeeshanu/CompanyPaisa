@@ -353,6 +353,11 @@ export default function App() {
     return { currency: null, scaleAmount: null, coverageCountries };
   }, [onHome, pageBackdrop, origin, mode, data, execData, config]);
 
+  const countries = useMemo(
+    () => [...new Set((config?.coverage ?? []).map(a => a.country ?? 'US'))],
+    [config],
+  );
+
   if (bootError) return <div className="wrap"><p className="banner-error pane">{bootError}</p></div>;
   if (!config) return <div className="aurora" aria-hidden="true"><i /><i /><i /><i /></div>;
 
@@ -388,10 +393,6 @@ export default function App() {
   const showLanding = onHome && !origin && !resolving;
   const gateShown = gateOpen && onHome && !resolving;
   const showExecutives = features.Executives !== false;
-  const countries = useMemo(
-    () => [...new Set((config?.coverage ?? []).map(a => a.country ?? 'US'))],
-    [config],
-  );
 
   return (
     <>
