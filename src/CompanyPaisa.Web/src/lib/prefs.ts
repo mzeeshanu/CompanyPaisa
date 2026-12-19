@@ -1,6 +1,6 @@
 // Visitor preferences (theme, companies or executives). Saved to a first-party cookie ONLY after consent.
 
-export type Mode = 'companies' | 'executives';
+export type Mode = 'companies' | 'executives' | 'salaries';
 export type Theme = 'auto' | 'light' | 'dark';
 export type Consent = 'yes' | 'no' | null;
 

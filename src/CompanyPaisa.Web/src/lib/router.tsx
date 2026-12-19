@@ -6,7 +6,7 @@ import { useEffect, useState, type AnchorHTMLAttributes, type MouseEvent } from 
  * for all of them.
  */
 export type Route =
-  | { kind: 'home'; search: { place: string; executives: boolean } | null }
+  | { kind: 'home'; search: { place: string; executives: boolean; salaries?: boolean } | null }
   | { kind: 'company'; ticker: string; salaries: boolean }
   | { kind: 'executive'; personId: string }
   | { kind: 'stories' };
@@ -30,13 +30,28 @@ export function placeToken(postcode: string, country?: string | null): string {
   return country && PREFIXED.includes(country) ? `${country}-${code}` : code;
 }
 
-export const searchPath = (place: string, executives: boolean) =>
-  `/near/${encodeURIComponent(place)}${executives ? '/executives' : ''}`;
+export const searchPath = (place: string, modeOrExec: boolean | 'companies' | 'executives' | 'salaries') => {
+  const suffix = modeOrExec === true || modeOrExec === 'executives'
+    ? '/executives'
+    : modeOrExec === 'salaries'
+      ? '/salaries'
+      : '';
+  return `/near/${encodeURIComponent(place)}${suffix}`;
+};
 
 export function parseRoute(path: string): Route {
   if (/^\/stories\/?$/i.test(path)) return { kind: 'stories' };
-  const near = /^\/near\/([^/]+)(\/executives)?\/?$/.exec(path);
-  if (near) return { kind: 'home', search: { place: decodeURIComponent(near[1]), executives: !!near[2] } };
+  const near = /^\/near\/([^/]+)(\/executives|\/salaries)?\/?$/.exec(path);
+  if (near) {
+    return {
+      kind: 'home',
+      search: {
+        place: decodeURIComponent(near[1]),
+        executives: near[2] === '/executives',
+        salaries: near[2] === '/salaries',
+      },
+    };
+  }
   const m = /^\/(company|executive)\/([^/]+)(\/salaries)?\/?$/.exec(path);
   if (!m) return { kind: 'home', search: null };
   const id = decodeURIComponent(m[2]);

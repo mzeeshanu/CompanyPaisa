@@ -254,3 +254,42 @@ export interface ReportsOverview {
   topExecutives: ExecutiveBenchmark[]; usMedianWorker: MedianWorkerBenchmark; funFacts: FunFact[];
   gdpSource: string;
 }
+
+// ---------- cross-company salary search (/salaries/near) ----------
+
+export type SalarySort = 'filings' | 'median' | 'distance';
+export type SalarySourceFilter = 'all' | 'postings' | 'h1b';
+
+export interface SalaryNearItem {
+  ticker: string;
+  companyName: string;
+  sector: string;
+  title: string;
+  occupation: string | null;
+  source: 'postings' | 'h1b' | string;
+  url: string | null;
+  city: string | null;
+  state: string | null;
+  distanceMiles: number | null;
+  filings: number;
+  low: number;
+  median: number;
+  high: number;
+  min: number;
+  max: number;
+  currency: string;
+}
+
+export interface SalariesNearResponse {
+  totalMatches: number;
+  totalCompanies: number;
+  totalFilings: number;
+  overallMedianUsd: number | null;
+  overallLowUsd: number | null;
+  overallHighUsd: number | null;
+  page: number;
+  pageSize: number;
+  hasMore: boolean;
+  topTitles: string[];
+  items: SalaryNearItem[];
+}
