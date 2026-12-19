@@ -45,6 +45,16 @@ const ExecutivePage = lazy(() => import('./components/ExecutivePage').then(m => 
 const StoriesPage = lazy(() => import('./components/StoriesPage').then(m => ({ default: m.StoriesPage })));
 const pageLoading = <main className="wrap page"><p className="fine page-loading">Loading…</p></main>;
 
+function isUsOrigin(o: Origin | null): boolean {
+  if (!o) return false;
+  if (o.region) return o.region.code === 'US' || o.region.code.startsWith('US-');
+  const { latitude: lat, longitude: lon } = o;
+  const inLower48 = lat >= 24.3 && lat <= 49.5 && lon >= -125.0 && lon <= -66.8;
+  const inAlaska = lat >= 51.0 && lat <= 71.5 && lon >= -170.0 && lon <= -129.9;
+  const inHawaii = lat >= 18.8 && lat <= 22.4 && lon >= -160.5 && lon <= -154.7;
+  return inLower48 || inAlaska || inHawaii;
+}
+
 const FALLBACK_CONFIG: ClientConfig = {
   defaultTheme: 'Auto', defaultRadiusMiles: 25, allowedRadiiMiles: [5, 10, 25, 50], defaultSort: 'Revenue',
   consentCookieName: 'cp_prefs', consentCookieDays: 365, features: { Executives: true },
@@ -404,6 +414,11 @@ export default function App() {
     () => [...new Set((config?.coverage ?? []).map(a => a.country ?? 'US'))],
     [config],
   );
+  const showSalaries = isUsOrigin(origin);
+
+  useEffect(() => {
+    if (mode === 'salaries' && origin && !showSalaries) setMode('companies');
+  }, [mode, origin, showSalaries]);
 
   if (bootError) return <div className="wrap"><p className="banner-error pane">{bootError}</p></div>;
   if (!config) return <div className="aurora" aria-hidden="true"><i /><i /><i /><i /></div>;
@@ -462,7 +477,7 @@ export default function App() {
         ) : onHome ? (
           <TopBar
             placeLabel={origin?.label ?? 'Lehi, UT 84043'} onChangeLocation={() => setGateOpen(true)}
-            mode={mode} onMode={m => { track(m === 'executives' ? 'mode_executives' : 'mode_companies'); setMode(m); }} showExecutives={showExecutives}
+            mode={mode} onMode={m => { track(m === 'executives' ? 'mode_executives' : 'mode_companies'); setMode(m); }} showExecutives={showExecutives} showSalaries={showSalaries}
             theme={theme} onTheme={setTheme}
             radii={config.allowedRadiiMiles} radius={radius} onRadius={setRadius} region={origin?.region?.inSentence}
             sectors={sectors} sector={sector} onSector={setSector}
