@@ -96,6 +96,7 @@ export function LandingPage({
             {showExecutives && (
               <button className="landing-link" onClick={() => quickLookup('us', true)}>Executives</button>
             )}
+            <Link className="landing-link" to={searchPath('us', 'salaries')}>Salaries</Link>
             <Link className="landing-link" to={storiesPath}>Money Flows</Link>
             <a className="landing-link" href="/swagger" target="_blank" rel="noreferrer">API</a>
             <ThemeButton theme={theme} onTheme={onTheme} />

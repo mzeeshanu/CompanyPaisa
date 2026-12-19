@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { api, ApiError } from './api/client';
-import type { ClientConfig, CompanyBubble, CompanySort, DataMeta, ExecutiveSort, ExecutivesNearResponse, NearbyResponse, RoleFilter } from './api/types';
+import type { ClientConfig, CompanyBubble, CompanySort, DataMeta, ExecutiveSort, ExecutivesNearResponse, NearbyResponse, RoleFilter, SalariesNearResponse, SalarySort, SalarySourceFilter } from './api/types';
 import { AboutData } from './components/AboutData';
 import { ConsentBanner } from './components/ConsentBanner';
 import { ExecutivesView } from './components/ExecutivesView';
@@ -11,6 +11,7 @@ import { PaisaBackdrop, type BackdropContext } from './components/PaisaBackdrop'
 import type { Nearby } from './components/PageShell';
 import { PrivacyNotice } from './components/PrivacyNotice';
 import { ReportProblem } from './components/ReportProblem';
+import { SalariesView } from './components/SalariesView';
 import { PageBar, TopBar } from './components/TopBar';
 import { track } from './lib/analytics';
 import { DISCLAIMER } from './lib/disclaimer';
@@ -89,6 +90,12 @@ export default function App() {
 
   const [data, setData] = useState<NearbyResponse | null>(null);
   const [execData, setExecData] = useState<ExecutivesNearResponse | null>(null);
+  const [salData, setSalData] = useState<SalariesNearResponse | null>(null);
+  const [salQuery, setSalQuery] = useState('');
+  const [salDebounced, setSalDebounced] = useState('');
+  const [salSource, setSalSource] = useState<SalarySourceFilter>('all');
+  const [salSort, setSalSort] = useState<SalarySort>('filings');
+  const [loadingMoreSal, setLoadingMoreSal] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   // The company or person the visitor last opened: highlighted in the list when they come back to it.
@@ -117,7 +124,7 @@ export default function App() {
         setSectors(secs);
         setRadius(cfg.defaultRadiusMiles);
         setSort(cfg.defaultSort);
-        setMode(saved?.mode === 'executives' && cfg.features.Executives !== false ? 'executives' : 'companies');
+        setMode(saved?.mode === 'salaries' ? 'salaries' : saved?.mode === 'executives' && cfg.features.Executives !== false ? 'executives' : 'companies');
         setTheme(saved?.theme ?? (cfg.defaultTheme.toLowerCase() as Theme));
         setConsent(saved ? 'yes' : readSessionConsent());
       })
@@ -159,6 +166,7 @@ export default function App() {
   // The list's name search, asked for a moment after typing stops.
   const [findQuery, setFindQuery] = useState('');
   useEffect(() => { const t = setTimeout(() => setFindQuery(companyFind.trim()), 250); return () => clearTimeout(t); }, [companyFind]);
+  useEffect(() => { const t = setTimeout(() => setSalDebounced(salQuery.trim()), 250); return () => clearTimeout(t); }, [salQuery]);
   const bubblesFor = useRef('');
   const companyQuery = (o: Origin) => ({
     latitude: o.latitude, longitude: o.longitude, radiusMiles: radius, region: o.region?.code, sector: sector || undefined, headquarteredOnly: hqOnly,
@@ -226,6 +234,35 @@ export default function App() {
       .finally(() => setLoadingMore(false));
   }, [origin, execData, loadingMore, radius, sector, includeFormer, execSearch, execRole, execSort]);
 
+  // ---- cross-company salary search ----
+  useEffect(() => {
+    if (!origin || mode !== 'salaries') return;
+    const ctrl = new AbortController();
+    setLoading(true); setError('');
+    api.salariesNear({
+      latitude: origin.latitude, longitude: origin.longitude, radiusMiles: radius, region: origin.region?.code,
+      q: salDebounced || undefined, source: salSource, sector: sector || undefined,
+      sort: origin.region && salSort === 'distance' ? 'filings' : salSort,
+    }, ctrl.signal)
+      .then(setSalData)
+      .catch(e => { if (e.name !== 'AbortError') setError(e instanceof ApiError ? e.message : 'Could not load salaries. Please try again.'); })
+      .finally(() => { if (!ctrl.signal.aborted) setLoading(false); });
+    return () => ctrl.abort();
+  }, [origin, radius, sector, salDebounced, salSource, salSort, mode]);
+
+  const loadMoreSalaries = useCallback(() => {
+    if (!origin || !salData || loadingMoreSal) return;
+    setLoadingMoreSal(true);
+    api.salariesNear({
+      latitude: origin.latitude, longitude: origin.longitude, radiusMiles: radius, region: origin.region?.code,
+      q: salDebounced || undefined, source: salSource, sector: sector || undefined,
+      sort: origin.region && salSort === 'distance' ? 'filings' : salSort, page: salData.page + 1,
+    })
+      .then(next => setSalData(prev => prev && prev.page + 1 === next.page ? { ...next, items: [...prev.items, ...next.items] } : prev))
+      .catch(e => setError(e instanceof ApiError ? e.message : 'Could not load more salaries. Please try again.'))
+      .finally(() => setLoadingMoreSal(false));
+  }, [origin, salData, loadingMoreSal, radius, sector, salDebounced, salSource, salSort]);
+
   const onLocated = useCallback((o: Origin) => {
     setOrigin(o); setGateOpen(false); setLastOpened(null); setGateNotice(undefined);
     if (consentNow.current === null) setTimeout(() => setShowConsent(true), 900);
@@ -236,7 +273,7 @@ export default function App() {
     if (!config) return;
     if (route.kind !== 'home') { setResolving(false); return; }
     if (!route.search) { setOrigin(null); setGateOpen(false); setResolving(false); return; }
-    const { place, executives } = route.search;
+    const { place, executives, salaries } = route.search;
     if (originNow.current?.place === place) { setResolving(false); return; }   // already showing it (came back from a page)
 
     const p = new URLSearchParams(location.search);
@@ -246,8 +283,13 @@ export default function App() {
     setHqOnly(p.get('hq') !== '0');
     const s = p.get('sort')?.toLowerCase();
     const peopleMode = executives && config.features.Executives !== false;
-    setMode(peopleMode ? 'executives' : 'companies');
-    if (peopleMode) {
+    setMode(salaries ? 'salaries' : peopleMode ? 'executives' : 'companies');
+    if (salaries) {
+      setSalQuery(p.get('q') ?? '');
+      const src = p.get('source')?.toLowerCase();
+      setSalSource(src === 'postings' || src === 'h1b' ? src : 'all');
+      setSalSort(s === 'median' || s === 'distance' ? s : 'filings');
+    } else if (peopleMode) {
       setExecSort(EXEC_SORTS.find(k => k.toLowerCase() === s) ?? 'Pay');
       setExecSearch(p.get('q') ?? '');
       setExecRole(EXEC_ROLES.find(k => k.toLowerCase() === p.get('role')?.toLowerCase()) ?? '');
@@ -296,6 +338,10 @@ export default function App() {
       if (!hqOnly) q.set('hq', '0');
       if (sort !== config.defaultSort) q.set('sort', sort);
       if (companyFind.trim()) q.set('q', companyFind.trim());
+    } else if (mode === 'salaries') {
+      if (salSort !== 'filings') q.set('sort', salSort);
+      if (salSource !== 'all') q.set('source', salSource);
+      if (salQuery.trim()) q.set('q', salQuery.trim());
     } else {
       if (execSort !== 'Pay') q.set('sort', execSort);
       if (execSearch.trim()) q.set('q', execSearch.trim());
@@ -303,8 +349,8 @@ export default function App() {
       if (includeFormer) q.set('former', '1');
     }
     const qs = q.toString();
-    replaceAddress(searchPath(origin.place, mode === 'executives') + (qs ? `?${qs}` : ''));
-  }, [route, config, onHome, origin, resolving, radius, sector, hqOnly, sort, mode, execSort, execSearch, execRole, includeFormer, companyFind]);
+    replaceAddress(searchPath(origin.place, mode) + (qs ? `?${qs}` : ''));
+  }, [route, config, onHome, origin, resolving, radius, sector, hqOnly, sort, mode, execSort, execSearch, execRole, includeFormer, companyFind, salSort, salSource, salQuery]);
 
   const onHover = useCallback((ticker: string | null, el?: HTMLElement) => {
     setHovered(ticker);
@@ -468,6 +514,15 @@ export default function App() {
             <ExecutivesView data={execData} placeName={placeName} sort={execSort} onSort={setExecSort}
               search={execSearch} onSearch={setExecSearch} role={execRole} onRole={setExecRole} includeFormer={includeFormer} onIncludeFormer={setIncludeFormer}
               selected={lastOpened} loading={loading} onOpened={noteOpened} onMore={loadMoreExecutives} loadingMore={loadingMore} />
+            {footer}
+          </>
+        )}
+
+        {onHome && mode === 'salaries' && salData && (
+          <>
+            <SalariesView data={salData} placeName={placeName} isRegion={!!origin?.region} query={salQuery} onQuery={setSalQuery}
+              source={salSource} onSource={setSalSource} sort={salSort} onSort={setSalSort}
+              loading={loading} onMore={loadMoreSalaries} loadingMore={loadingMoreSal} />
             {footer}
           </>
         )}

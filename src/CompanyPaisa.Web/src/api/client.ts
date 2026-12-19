@@ -1,7 +1,7 @@
 import type {
   ClientConfig, CompanyDetail, CompanyInsights, RoleFilter, CompanySort, DataMeta, ExecutiveDetail, ExecutiveSort, ExecutivesNearResponse,
   ExecutivesResponse, FinancialsResponse, GeoLookup, JobSalariesResponse, NameSearchResponse, NearbyResponse, PeriodType, ProblemDetails,
-  ReportsOverview,
+  ReportsOverview, SalariesNearResponse, SalarySort, SalarySourceFilter,
 } from './types';
 
 /** Error carrying the API's problem details; `message` is safe to show to users. */
@@ -95,8 +95,19 @@ export const api = {
       headquarteredOnly: q.headquarteredOnly || undefined, includeFormer: q.includeFormer || undefined, search: q.search, role: q.role, sort: q.sort, years: q.years, page: q.page, pageSize: q.pageSize ?? EXECUTIVES_PAGE,
     }, signal),
   executive: (personId: string) => get<ExecutiveDetail>(`/executives/${encodeURIComponent(personId)}`),
+  salariesNear: (q: SalariesNearQuery, signal?: AbortSignal) =>
+    get<SalariesNearResponse>('/salaries/near', {
+      latitude: q.latitude, longitude: q.longitude, radiusMiles: q.radiusMiles, region: q.region,
+      q: q.q || undefined, source: q.source && q.source !== 'all' ? q.source : undefined,
+      sector: q.sector || undefined, sort: q.sort, page: q.page, pageSize: q.pageSize ?? 60,
+    }, signal),
   reportsOverview: () => get<ReportsOverview>('/reports/overview'),
 };
+
+export interface SalariesNearQuery {
+  latitude: number; longitude: number; radiusMiles: number; region?: string;
+  q?: string; source?: SalarySourceFilter; sector?: string; sort?: SalarySort; page?: number; pageSize?: number;
+}
 
 export interface ExecutivesNearQuery {
   latitude: number; longitude: number; radiusMiles: number; region?: string;
