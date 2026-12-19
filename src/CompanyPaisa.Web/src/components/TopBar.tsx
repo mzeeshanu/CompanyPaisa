@@ -6,7 +6,7 @@ import { NameSearch } from './NameSearch';
 interface Props {
   placeLabel: string;
   onChangeLocation: () => void;
-  mode: Mode; onMode: (m: Mode) => void; showExecutives: boolean;
+  mode: Mode; onMode: (m: Mode) => void; showExecutives: boolean; showSalaries: boolean;
   theme: Theme; onTheme: (t: Theme) => void;
   radii: number[]; radius: number; onRadius: (r: number) => void;
   /** A whole country or state is being shown ("Texas"): no radius to pick. */
@@ -50,7 +50,6 @@ export function PageBar(p: { theme: Theme; onTheme: (t: Theme) => void; isSample
             <nav className="bar-nav" aria-label="Primary">
               <Link to={searchPath('us', 'companies')}>Explore</Link>
               {p.showExecutives && <Link to={searchPath('us', 'executives')}>Executives</Link>}
-              <Link to={searchPath('us', 'salaries')}>Salaries</Link>
               <Link to={storiesPath} aria-current={location.pathname.startsWith('/stories') ? 'page' : undefined}>Money Flows</Link>
               <a href="/swagger" target="_blank" rel="noreferrer">API</a>
             </nav>
@@ -97,13 +96,17 @@ export function TopBar(p: Props) {
           <div className="bar-row bar-find">
             <NameSearch showExecutives={p.showExecutives} />
             <div className="bar-opts">
-              <div className="chips" role="group" aria-label="Look up">
-                <button aria-pressed={p.mode === 'companies'} onClick={() => p.onMode('companies')}>Companies</button>
-                {p.showExecutives && (
-                  <button aria-pressed={p.mode === 'executives'} onClick={() => p.onMode('executives')}>Executives</button>
-                )}
-                <button aria-pressed={p.mode === 'salaries'} onClick={() => p.onMode('salaries')}>Salaries</button>
-              </div>
+              {(p.showExecutives || p.showSalaries) && (
+                <div className="chips" role="group" aria-label="Look up">
+                  <button aria-pressed={p.mode === 'companies'} onClick={() => p.onMode('companies')}>Companies</button>
+                  {p.showExecutives && (
+                    <button aria-pressed={p.mode === 'executives'} onClick={() => p.onMode('executives')}>Executives</button>
+                  )}
+                  {p.showSalaries && (
+                    <button aria-pressed={p.mode === 'salaries'} onClick={() => p.onMode('salaries')}>Salaries</button>
+                  )}
+                </div>
+              )}
               <button className="filters-btn" aria-expanded={filtersOpen} aria-controls="bar-filters" onClick={() => setFiltersOpen(o => !o)}>
                 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M4.5 8h7M7 12h2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
                 {p.region ? 'Filters' : `${p.radius} mi`}{extra > 0 && <span className="filters-count">+{extra}</span>}
