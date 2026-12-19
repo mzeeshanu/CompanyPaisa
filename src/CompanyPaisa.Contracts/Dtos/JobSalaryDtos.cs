@@ -21,3 +21,37 @@ public sealed record JobSalaryDto(string Title, string? Occupation, int Filings,
 
 /// <summary>The same job title at one work place (only places with enough filings of their own).</summary>
 public sealed record JobSalaryPlaceDto(string City, string State, int Filings, decimal Low, decimal Median, decimal High, double? Latitude, double? Longitude);
+
+/// <summary>One matching job title at one company (and work place, when scoped to a place) from cross-company salary search.</summary>
+public sealed record SalaryNearItemDto(
+    string Ticker,
+    string CompanyName,
+    string Sector,
+    string Title,
+    string? Occupation,
+    string Source,
+    string? Url,
+    string? City,
+    string? State,
+    double? DistanceMiles,
+    int Filings,
+    decimal Low,
+    decimal Median,
+    decimal High,
+    decimal Min,
+    decimal Max,
+    string Currency);
+
+/// <summary>Cross-company job salary search result for a place or region (e.g. "software engineer near 84043").</summary>
+public sealed record SalariesNearResponse(
+    int TotalMatches,
+    int TotalCompanies,
+    int TotalFilings,
+    decimal? OverallMedianUsd,
+    decimal? OverallLowUsd,
+    decimal? OverallHighUsd,
+    int Page,
+    int PageSize,
+    bool HasMore,
+    IReadOnlyList<string> TopTitles,
+    IReadOnlyList<SalaryNearItemDto> Items);

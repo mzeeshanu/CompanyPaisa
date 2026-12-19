@@ -6,6 +6,7 @@ using CompanyPaisa.Core.Features.Companies;
 using CompanyPaisa.Core.Features.Executives;
 using CompanyPaisa.Core.Features.Reference;
 using CompanyPaisa.Core.Features.Reports;
+using CompanyPaisa.Core.Features.Salaries;
 using CompanyPaisa.Core.Features.Search;
 using CompanyPaisa.Core.Messaging;
 using CompanyPaisa.Core.Options;
@@ -46,6 +47,17 @@ public static class V1Endpoints
             .WithSummary("Public companies with a location within a radius of a ZIP code, city or coordinates, or in a whole country or state.")
             .WithDescription("Examples: ?near=84043  ·  ?near=Lehi, UT&radiusMiles=25  ·  ?latitude=40.39&longitude=-111.85&sort=growth  ·  ?region=US-TX  ·  ?near=United Kingdom")
             .Produces<NearbyCompaniesResponse>();
+
+        // ----- Salaries across companies -----
+        v1.MapGet("/salaries/near", async (
+                double? latitude, double? longitude, double? radiusMiles, string? region,
+                string? q, string? source, string? sector, string? sort, int? page, int? pageSize,
+                IServiceRequestor requestor, CancellationToken ct) =>
+                Results.Ok(await requestor.SendAsync(
+                    new GetSalariesNearQuery(latitude, longitude, radiusMiles, region, q, source, sector, sort, page, pageSize), ct)))
+            .WithName("GetSalariesNear")
+            .WithSummary("Search job salaries (H-1B filings and job ads) across companies near a place or region.")
+            .Produces<SalariesNearResponse>();
 
         // ----- Companies -----
         v1.MapGet("/companies/{ticker}", async (string ticker, IServiceRequestor requestor, CancellationToken ct) =>

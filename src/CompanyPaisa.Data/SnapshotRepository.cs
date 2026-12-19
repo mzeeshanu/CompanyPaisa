@@ -156,6 +156,13 @@ public abstract class SnapshotRepository : ICompanyRepository, IDataRowCounts, I
     public Task<IReadOnlyList<JobSalary>> GetJobSalariesAsync(string companyId, CancellationToken ct = default) =>
         Task.FromResult(Data.JobSalariesByCompany[companyId]);
 
+    public Task<IReadOnlyList<JobSalary>> GetAllJobSalariesAsync(CancellationToken ct = default)
+    {
+        var data = Data;
+        IReadOnlyList<JobSalary> all = data.Companies.SelectMany(c => data.JobSalariesByCompany[c.CompanyId]).ToList();
+        return Task.FromResult(all);
+    }
+
     public Task<IReadOnlyList<JobSalarySource>> GetJobSalarySourcesAsync(CancellationToken ct = default) => Task.FromResult(Data.SalarySources);
 
     public Task<IReadOnlyList<string>> GetSectorsAsync(CancellationToken ct = default) => Task.FromResult(Data.Sectors);
