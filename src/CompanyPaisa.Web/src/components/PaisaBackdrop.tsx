@@ -65,8 +65,10 @@ const ALL_BILLS: BillId[] = ['USD', 'EUR', 'GBP', 'CAD', 'PKR', 'AUD'];
 const DEFAULT_WEIGHTS: Record<BillId, number> = { USD: 52, EUR: 16, GBP: 10, CAD: 8, PKR: 7, AUD: 7 };
 const DARK_OPACITY = 0.17;
 const LIGHT_OPACITY = 0.26;
-const COL_W = 10;
-const MAX_SETTLED = 520;
+const COL_W = 8;
+const MAX_SETTLED = 2600;
+/** Maximum height difference (px) between adjacent columns — creates natural rolling mounds with zero vertical canyons. */
+const MAX_SLOPE_STEP = 5.5;
 
 function activeOpacity(): number {
   const explicit = document.documentElement.getAttribute('data-mode');
@@ -186,33 +188,83 @@ export function PaisaBackdrop({ context }: { context: BackdropContext }) {
       return pileCols[idx] || 0;
     };
 
+    /** Smooths steep cliffs into organic rolling slopes (angle of repose) so vertical gaps never form. */
+    const relaxAround = (center: number) => {
+      const lo = Math.max(1, center - 14);
+      const hi = Math.min(pileCols.length - 2, center + 14);
+      for (let pass = 0; pass < 3; pass++) {
+        for (let c = lo; c <= hi; c++) {
+          const cur = pileCols[c];
+          const left = pileCols[c - 1];
+          const right = pileCols[c + 1];
+          if (cur - left > MAX_SLOPE_STEP) {
+            const move = (cur - left - MAX_SLOPE_STEP) * 0.45;
+            pileCols[c] -= move;
+            pileCols[c - 1] += move;
+          }
+          if (cur - right > MAX_SLOPE_STEP) {
+            const move = (cur - right - MAX_SLOPE_STEP) * 0.45;
+            pileCols[c] -= move;
+            pileCols[c + 1] += move;
+          }
+        }
+      }
+    };
+
     const stampAndRaise = (bill: SettledBill) => {
       const sp = sprites[bill.id];
       if (!sp) return;
-      const x = Math.max(12, Math.min(W - 12, bill.nx * W));
-      const halfE = bill.posture === 'stand' ? sp.w * bill.scale * 0.32 : sp.h * bill.scale * 0.35;
-      const y = H - pileHeightAt(x) - halfE;
+      let x = Math.max(10, Math.min(W - 10, bill.nx * W));
+      let center = Math.max(0, Math.min(pileCols.length - 1, Math.floor(x / COL_W)));
+
+      // Slide slightly downhill into any nearby dip/valley so gaps underneath get filled naturally.
+      let bestCol = center;
+      let bestH = pileCols[center];
+      const searchR = 3;
+      for (let c = Math.max(0, center - searchR); c <= Math.min(pileCols.length - 1, center + searchR); c++) {
+        if (pileCols[c] + 3 < bestH) {
+          bestH = pileCols[c];
+          bestCol = c;
+        }
+      }
+      if (bestCol !== center) {
+        center = bestCol;
+        x = Math.max(10, Math.min(W - 10, (bestCol + 0.5) * COL_W));
+      }
+
+      // Anchor on the lowest supporting column under the bill so it never hovers over a dark gap.
+      const leftH = pileCols[Math.max(0, center - 1)];
+      const rightH = pileCols[Math.min(pileCols.length - 1, center + 1)];
+      const supportH = Math.min(pileCols[center], leftH, rightH);
+      const slopeAngle = Math.atan2(leftH - rightH, COL_W * 2) * 0.65;
+
+      // Bills sit nestled slightly into the pile surface (0.24 instead of 0.35) for dense, gap-free layering.
+      const halfE = bill.posture === 'stand' ? sp.w * bill.scale * 0.24 : sp.h * bill.scale * 0.26;
+      const y = Math.max(14, H - supportH - halfE);
 
       pileCtx.save();
       pileCtx.translate(x, y);
-      pileCtx.rotate(bill.restAngle);
+      pileCtx.rotate(bill.restAngle + slopeAngle);
       pileCtx.scale(bill.scale, bill.scale);
-      pileCtx.shadowColor = 'rgba(0,0,0,0.20)';
+      pileCtx.shadowColor = 'rgba(0,0,0,0.22)';
       pileCtx.shadowBlur = 2.5;
       pileCtx.shadowOffsetY = 1;
       pileCtx.drawImage(sp.img, -sp.w / 2, -sp.h / 2, sp.w, sp.h);
       pileCtx.restore();
 
-      const maxH = H * 0.32;
-      const center = Math.floor(x / COL_W);
-      const footprint = bill.posture === 'stand' ? sp.h * bill.scale * 0.65 : sp.w * bill.scale * 0.50;
+      // Allow the pile to keep rising all the way up the viewport with a soft wavy ceiling near the top edge.
+      const organicMaxH = H * (0.94 - 0.04 * Math.sin(center * 0.17) - 0.03 * Math.cos(center * 0.09));
+      const footprint = bill.posture === 'stand' ? sp.h * bill.scale * 0.55 : sp.w * bill.scale * 0.46;
       const halfSpan = Math.max(2, Math.round(footprint / COL_W));
       for (let c = center - halfSpan; c <= center + halfSpan; c++) {
         if (c < 0 || c >= pileCols.length) continue;
         const dist = Math.abs(c - center) / (halfSpan + 0.5);
         const wgt = Math.cos(dist * Math.PI * 0.5);
-        pileCols[c] = Math.min(maxH, pileCols[c] + bill.lift * wgt);
+        // Only raise from supportH so a tall neighbor never pulls an uncovered valley up prematurely.
+        const targetH = Math.max(pileCols[c], supportH) + bill.lift * wgt;
+        pileCols[c] = Math.min(organicMaxH, targetH);
       }
+      relaxAround(center);
     };
 
     const reflowPile = () => {
@@ -340,7 +392,7 @@ export function PaisaBackdrop({ context }: { context: BackdropContext }) {
             restAngle,
             scale: it.scale,
             posture: it.posture,
-            lift: (it.posture === 'stand' ? 3.0 : 2.0 + Math.random() * 1.1) * (it.scale / 0.22),
+            lift: (it.posture === 'stand' ? 2.1 : 1.5 + Math.random() * 0.8) * (it.scale / 0.22),
           };
           if (settled.length >= MAX_SETTLED) settled.shift();
           settled.push(bill);
