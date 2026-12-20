@@ -40,8 +40,11 @@ public static class ApiServiceCollectionExtensions
         services.AddCompanyPaisaEdgeCache(configuration, AddEdgeCacheAdapters);   // EdgeCache: empty the CDN's copy of the pages after each deploy
         services.Configure<OpsOptions>(configuration.GetSection(OpsOptions.SectionName));
         services.AddHttpClient("ops-jwks", c => c.Timeout = TimeSpan.FromSeconds(10));
+        services.AddHttpClient("ops-alerts", c => c.Timeout = TimeSpan.FromSeconds(10));
         services.AddSingleton<OpsStore>();
         services.AddSingleton<OpsSecurity>();
+        services.AddSingleton<IOpsAlertNotifier, OpsAlertNotifier>();
+        services.AddSingleton<OpsDataConfidenceService>();
         services.AddSingleton<IndexHtml>();
         services.AddScoped<PageRenderer>();
         return services;

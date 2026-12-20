@@ -155,6 +155,16 @@ public sealed class OpsControlPlaneTests
         Assert.Single(overview.RecentRuns);
         Assert.Equal("run_test_001", overview.RecentRuns[0].RunId);
         Assert.True(overview.RecentAudit.Count >= 3);
+
+        // 7. Data Confidence endpoint + worklist decision + alert acknowledge work cleanly
+        var conf = await client.GetFromJsonAsync<OpsDataConfidenceResponse>("/ops/confidence", JsonOpts);
+        Assert.NotNull(conf);
+        var decRes = await client.PostAsJsonAsync("/ops/confidence/worklist/decide",
+            new WorklistDecisionRequest("test-item-1", "verified_real", "Checked 10-K"));
+        Assert.Equal(HttpStatusCode.OK, decRes.StatusCode);
+
+        var ackRes = await client.PostAsync("/ops/alerts/agent_none/ack", null);
+        Assert.Equal(HttpStatusCode.NoContent, ackRes.StatusCode);
     }
 
     private static Task<HttpResponseMessage> SendSignedAsync(

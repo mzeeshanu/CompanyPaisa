@@ -125,6 +125,21 @@ public sealed class OpsStore : IDisposable
                 nonce TEXT PRIMARY KEY,
                 expires_utc TEXT NOT NULL
             );
+
+            CREATE TABLE IF NOT EXISTS ops_alert_state (
+                alert_key TEXT PRIMARY KEY,
+                notified_utc TEXT NULL,
+                acknowledged_utc TEXT NULL,
+                acknowledged_by TEXT NULL
+            );
+
+            CREATE TABLE IF NOT EXISTS ops_worklist_decisions (
+                item_key TEXT PRIMARY KEY,
+                verdict TEXT NOT NULL,
+                note TEXT NULL,
+                decided_by TEXT NOT NULL,
+                decided_utc TEXT NOT NULL
+            );
             """;
         cmd.ExecuteNonQuery();
     }
@@ -556,6 +571,142 @@ public sealed class OpsStore : IDisposable
         CountsBefore: r.IsDBNull(11) ? null : JsonSerializer.Deserialize<OpsRunCounts>(r.GetString(11), JsonOpts),
         CountsAfter: r.IsDBNull(12) ? null : JsonSerializer.Deserialize<OpsRunCounts>(r.GetString(12), JsonOpts),
         LogTail: JsonSerializer.Deserialize<List<string>>(r.GetString(13), JsonOpts) ?? []);
+
+    public (bool Notified, DateTimeOffset? AckUtc, string? AckBy) GetAlertState(string alertKey)
+    {
+        lock (_gate)
+        {
+            using var conn = Open();
+            using var cmd = conn.CreateCommand();
+            cmd.CommandText = "SELECT notified_utc, acknowledged_utc, acknowledged_by FROM ops_alert_state WHERE alert_key = $k";
+            cmd.Parameters.AddWithValue("$k", alertKey);
+            using var r = cmd.ExecuteReader();
+            if (!r.Read()) return (false, null, null);
+            return (
+                !r.IsDBNull(0),
+                r.IsDBNull(1) ? null : DateTimeOffset.Parse(r.GetString(1)),
+                r.IsDBNull(2) ? null : r.GetString(2));
+        }
+    }
+
+    public bool TryMarkAlertNotified(string alertKey)
+    {
+        lock (_gate)
+        {
+            using var conn = Open();
+            using var check = conn.CreateCommand();
+            check.CommandText = "SELECT notified_utc FROM ops_alert_state WHERE alert_key = $k";
+            check.Parameters.AddWithValue("$k", alertKey);
+            var existing = check.ExecuteScalar();
+            if (existing is string s && !string.IsNullOrEmpty(s)) return false;
+
+            using var up = conn.CreateCommand();
+            up.CommandText = """
+                INSERT INTO ops_alert_state(alert_key, notified_utc, acknowledged_utc, acknowledged_by)
+                VALUES ($k, $now, NULL, NULL)
+                ON CONFLICT(alert_key) DO UPDATE SET notified_utc = excluded.notified_utc
+                """;
+            up.Parameters.AddWithValue("$k", alertKey);
+            up.Parameters.AddWithValue("$now", DateTimeOffset.UtcNow.ToString("O"));
+            up.ExecuteNonQuery();
+            return true;
+        }
+    }
+
+    public void AcknowledgeAlert(string alertKey, string actor)
+    {
+        lock (_gate)
+        {
+            using var conn = Open();
+            using var up = conn.CreateCommand();
+            up.CommandText = """
+                INSERT INTO ops_alert_state(alert_key, notified_utc, acknowledged_utc, acknowledged_by)
+                VALUES ($k, NULL, $now, $by)
+                ON CONFLICT(alert_key) DO UPDATE SET
+                    acknowledged_utc = excluded.acknowledged_utc,
+                    acknowledged_by = excluded.acknowledged_by
+                """;
+            up.Parameters.AddWithValue("$k", alertKey);
+            up.Parameters.AddWithValue("$now", DateTimeOffset.UtcNow.ToString("O"));
+            up.Parameters.AddWithValue("$by", actor);
+            up.ExecuteNonQuery();
+        }
+    }
+
+    public void ClearResolvedAlerts(IReadOnlySet<string> activeKeys)
+    {
+        lock (_gate)
+        {
+            using var conn = Open();
+            using var sel = conn.CreateCommand();
+            sel.CommandText = "SELECT alert_key FROM ops_alert_state";
+            var stale = new List<string>();
+            using (var r = sel.ExecuteReader())
+            {
+                while (r.Read())
+                {
+                    var key = r.GetString(0);
+                    if (!activeKeys.Contains(key)) stale.Add(key);
+                }
+            }
+            foreach (var k in stale)
+            {
+                using var del = conn.CreateCommand();
+                del.CommandText = "DELETE FROM ops_alert_state WHERE alert_key = $k";
+                del.Parameters.AddWithValue("$k", k);
+                del.ExecuteNonQuery();
+            }
+        }
+    }
+
+    public Dictionary<string, OpsWorklistDecision> ListWorklistDecisions()
+    {
+        var map = new Dictionary<string, OpsWorklistDecision>(StringComparer.Ordinal);
+        lock (_gate)
+        {
+            using var conn = Open();
+            using var cmd = conn.CreateCommand();
+            cmd.CommandText = "SELECT item_key, verdict, note, decided_by, decided_utc FROM ops_worklist_decisions";
+            using var r = cmd.ExecuteReader();
+            while (r.Read())
+            {
+                var d = new OpsWorklistDecision(
+                    ItemKey: r.GetString(0),
+                    Verdict: r.GetString(1),
+                    Note: r.IsDBNull(2) ? null : r.GetString(2),
+                    DecidedBy: r.GetString(3),
+                    DecidedUtc: DateTimeOffset.Parse(r.GetString(4)));
+                map[d.ItemKey] = d;
+            }
+        }
+        return map;
+    }
+
+    public OpsWorklistDecision SaveWorklistDecision(string itemKey, string verdict, string? note, string actor)
+    {
+        var decision = new OpsWorklistDecision(itemKey, verdict, note, actor, DateTimeOffset.UtcNow);
+        lock (_gate)
+        {
+            using var conn = Open();
+            using var cmd = conn.CreateCommand();
+            cmd.CommandText = """
+                INSERT INTO ops_worklist_decisions(item_key, verdict, note, decided_by, decided_utc)
+                VALUES ($k, $v, $n, $by, $at)
+                ON CONFLICT(item_key) DO UPDATE SET
+                    verdict = excluded.verdict,
+                    note = excluded.note,
+                    decided_by = excluded.decided_by,
+                    decided_utc = excluded.decided_utc
+                """;
+            cmd.Parameters.AddWithValue("$k", decision.ItemKey);
+            cmd.Parameters.AddWithValue("$v", decision.Verdict);
+            cmd.Parameters.AddWithValue("$n", (object?)decision.Note ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("$by", decision.DecidedBy);
+            cmd.Parameters.AddWithValue("$at", decision.DecidedUtc.ToString("O"));
+            cmd.ExecuteNonQuery();
+        }
+        return decision;
+    }
 
     public static string Sha256Hex(string input) =>
         Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(input)));
