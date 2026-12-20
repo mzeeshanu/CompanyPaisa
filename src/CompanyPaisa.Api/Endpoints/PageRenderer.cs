@@ -182,9 +182,32 @@ public sealed class PageRenderer(
         h.Open("p").Text("Figures are from the company's own job ads and filings. ").Link("/", "Find public companies near you").Close("p");
 
         var titleCount = rows.Count(r => r.City is null);
-        var data = used.Count == 0 ? null : new Dictionary<string, object?>
+        var topOccupations = rows
+            .Where(r => r.City is null)
+            .OrderByDescending(r => r.Filings)
+            .Take(10)
+            .Select(t => new Dictionary<string, object?>
+            {
+                ["@type"] = "Occupation",
+                ["name"] = t.Title,
+                ["occupationalCategory"] = NullIfEmpty(t.Occupation),
+                ["occupationLocation"] = new Dictionary<string, object?> { ["@type"] = "Country", ["name"] = "United States" },
+                ["estimatedSalary"] = new Dictionary<string, object?>
+                {
+                    ["@type"] = "MonetaryAmountDistribution",
+                    ["name"] = $"{t.Title} at {c.Name}",
+                    ["currency"] = "USD",
+                    ["duration"] = "P1Y",
+                    ["percentile25"] = Math.Round(t.Low, 0),
+                    ["median"] = Math.Round(t.Median, 0),
+                    ["percentile75"] = Math.Round(t.High, 0),
+                },
+            })
+            .ToArray();
+
+        var dataset = new Dictionary<string, object?>
         {
-            ["@context"] = "https://schema.org", ["@type"] = "Dataset",
+            ["@type"] = "Dataset",
             ["name"] = $"{c.Name} ({c.Ticker}) salaries by job title",
             ["description"] = $"Yearly salaries {c.Name} offers for {titleCount:N0} US job titles: the number of " +
                               string.Join(" and ", used.Select(s => s.Kind == JobSalary.JobAds ? "job ads" : "work-visa (H-1B) wage filings")) +
@@ -197,6 +220,12 @@ public sealed class PageRenderer(
             ["temporalCoverage"] = $"{used.Min(s => s.From):yyyy-MM}/{used.Max(s => s.To):yyyy-MM}",
             ["variableMeasured"] = new[] { "Job title", "Number of job ads or filings", "Median yearly salary (USD)", "Salary range (USD)", "City" },
             ["isBasedOn"] = used.Select(s => s.Source).Where(s => s.Length > 0).Distinct().ToArray(),
+        };
+
+        var data = used.Count == 0 ? null : new Dictionary<string, object?>
+        {
+            ["@context"] = "https://schema.org",
+            ["@graph"] = new object[] { dataset }.Concat(topOccupations).ToArray(),
         };
         return new PageContent(h.ToString(), data);
     }
