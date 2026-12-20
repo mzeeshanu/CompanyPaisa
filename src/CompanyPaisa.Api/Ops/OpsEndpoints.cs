@@ -65,13 +65,14 @@ public static class OpsEndpoints
             var pendingCommands = store.ListPendingCommands();
             var audit = store.ListAudit(limit: 40);
             var dataHealth = await BuildDataHealthAsync(repository, opts.CurrentValue.StaleMarketAlertDays, ct);
-            var alerts = BuildAlerts(agents, recentRuns, dataHealth);
+            var alerts = BuildAlerts(agents, recentRuns, dataHealth, store);
 
-            var overall = alerts.Any(a => a.Severity == "error")
+            var activeAlerts = alerts.Where(a => !a.Acknowledged).ToList();
+            var overall = activeAlerts.Any(a => a.Severity == "error")
                 ? "degraded"
                 : agents.Count == 0 || agents.All(a => a.Status == "offline")
                     ? "offline"
-                    : alerts.Any(a => a.Severity == "warn")
+                    : activeAlerts.Any(a => a.Severity == "warn")
                         ? "degraded"
                         : "healthy";
 
@@ -201,6 +202,80 @@ public static class OpsEndpoints
             return Results.Ok(rotated);
         });
 
+        // ---------- Alerts (CP-73) ----------
+
+        group.MapPost("/alerts/{alertKey}/ack", async (
+            string alertKey,
+            HttpContext http,
+            OpsSecurity security,
+            OpsStore store,
+            CancellationToken ct) =>
+        {
+            var auth = await security.AuthenticateHumanAsync(http, ct);
+            if (!auth.Ok) return Results.Problem(detail: auth.Reason, statusCode: auth.StatusCode);
+
+            var actor = auth.Actor ?? "operator";
+            store.AcknowledgeAlert(alertKey, actor);
+            store.AppendAudit(actor, "human", OpsSecurity.ClientIp(http), "alert:acknowledge", alertKey, null, "ok");
+            return Results.NoContent();
+        });
+
+        group.MapPost("/alerts/test", async (
+            HttpContext http,
+            OpsSecurity security,
+            OpsStore store,
+            IOpsAlertNotifier notifier,
+            CancellationToken ct) =>
+        {
+            var auth = await security.AuthenticateHumanAsync(http, ct);
+            if (!auth.Ok) return Results.Problem(detail: auth.Reason, statusCode: auth.StatusCode);
+
+            var actor = auth.Actor ?? "operator";
+            var testAlert = new OpsAlert(
+                AlertKey: $"test:{DateTimeOffset.UtcNow.ToUnixTimeSeconds()}",
+                Severity: "info",
+                Kind: "test",
+                Title: "CompanyPaisa Ops test alert",
+                Detail: $"Triggered manually by {actor} from admin.companypaisa.com.",
+                TargetId: null);
+            var delivered = await notifier.NotifyAsync(testAlert, ct);
+            store.AppendAudit(actor, "human", OpsSecurity.ClientIp(http), "alert:test", "notifier", delivered ? "Delivered" : "Delivery failed", delivered ? "ok" : "denied");
+            return Results.Ok(new { delivered });
+        });
+
+        // ---------- Data Confidence & Audit Worklist (CP-123) ----------
+
+        group.MapGet("/confidence", async (
+            HttpContext http,
+            OpsSecurity security,
+            OpsDataConfidenceService confidence,
+            CancellationToken ct) =>
+        {
+            var auth = await security.AuthenticateHumanAsync(http, ct);
+            if (!auth.Ok) return Results.Problem(detail: auth.Reason, statusCode: auth.StatusCode);
+
+            return Results.Ok(confidence.ReadSnapshot());
+        });
+
+        group.MapPost("/confidence/worklist/decide", async (
+            WorklistDecisionRequest req,
+            HttpContext http,
+            OpsSecurity security,
+            OpsStore store,
+            CancellationToken ct) =>
+        {
+            var auth = await security.AuthenticateHumanAsync(http, ct);
+            if (!auth.Ok) return Results.Problem(detail: auth.Reason, statusCode: auth.StatusCode);
+
+            if (string.IsNullOrWhiteSpace(req.ItemKey) || req.Verdict is not ("verified_real" or "needs_fix" or "ignored"))
+                return Results.BadRequest(new { error = "Invalid worklist verdict." });
+
+            var actor = auth.Actor ?? "operator";
+            var saved = store.SaveWorklistDecision(req.ItemKey.Trim(), req.Verdict, req.Note?.Trim(), actor);
+            store.AppendAudit(actor, "human", OpsSecurity.ClientIp(http), "worklist:decide", req.ItemKey, $"{req.Verdict}{(string.IsNullOrWhiteSpace(req.Note) ? "" : $" ({req.Note})")}", "ok");
+            return Results.Ok(saved);
+        });
+
         // ---------- Agent endpoints (HMAC-SHA256 authenticated) ----------
 
         group.MapPost("/agent/heartbeat", async (
@@ -224,6 +299,7 @@ public static class OpsEndpoints
             HttpContext http,
             OpsSecurity security,
             OpsStore store,
+            IOpsAlertNotifier notifier,
             CancellationToken ct) =>
         {
             var (auth, body) = await security.AuthenticateAgentAsync(http, ct);
@@ -237,6 +313,16 @@ public static class OpsEndpoints
             if (req.Status is "succeeded" or "failed" or "cancelled")
             {
                 store.AppendAudit(req.AgentId, "agent", OpsSecurity.ClientIp(http), $"run:{req.Status}", $"{req.JobId} ({req.RunId})", req.Summary, req.Status == "failed" ? "denied" : "ok");
+                if (req.Status == "failed")
+                {
+                    var key = $"run_failed:{req.RunId}";
+                    if (store.TryMarkAlertNotified(key))
+                    {
+                        await notifier.NotifyAsync(new OpsAlert(
+                            key, "error", "run_failed", $"Job '{req.JobName}' failed on {req.AgentId}",
+                            req.Summary ?? $"Exit code {req.ExitCode}.", req.RunId), ct);
+                    }
+                }
             }
             return Results.NoContent();
         });
@@ -304,19 +390,20 @@ public static class OpsEndpoints
     private static IReadOnlyList<OpsAlert> BuildAlerts(
         IReadOnlyList<OpsAgentRecord> agents,
         IReadOnlyList<OpsRunRecord> recentRuns,
-        OpsDataHealth data)
+        OpsDataHealth data,
+        OpsStore store)
     {
-        var alerts = new List<OpsAlert>();
+        var raw = new List<OpsAlert>();
         if (agents.Count == 0)
         {
-            alerts.Add(new OpsAlert("warn", "agent_offline", "No jobs agent connected yet",
+            raw.Add(new OpsAlert("agent_none", "warn", "agent_offline", "No jobs agent connected yet",
                 "Rotate/create an agent key below and start CompanyPaisa.Agent on your PC to begin reporting jobs.", null));
         }
         else
         {
             foreach (var a in agents.Where(x => x.Status == "offline"))
             {
-                alerts.Add(new OpsAlert("warn", "agent_offline", $"Agent '{a.Name}' is offline",
+                raw.Add(new OpsAlert($"agent_offline:{a.AgentId}", "warn", "agent_offline", $"Agent '{a.Name}' is offline",
                     $"Last heartbeat was at {a.LastHeartbeatUtc:u}. Queued commands will run when it reconnects.", a.AgentId));
             }
         }
@@ -326,16 +413,23 @@ public static class OpsEndpoints
             .Select(g => g.OrderByDescending(r => r.StartedUtc).First());
         foreach (var run in latestByJob.Where(r => r.Status == "failed"))
         {
-            alerts.Add(new OpsAlert("error", "run_failed", $"Job '{run.JobName}' failed",
+            raw.Add(new OpsAlert($"run_failed:{run.RunId}", "error", "run_failed", $"Job '{run.JobName}' failed",
                 run.Summary ?? $"Exit code {run.ExitCode}. Open run {run.RunId} for the log tail.", run.RunId));
         }
 
         foreach (var m in data.Markets.Where(x => x.IsStale))
         {
-            alerts.Add(new OpsAlert("warn", "stale_market", $"{m.Label} data is {m.AgeDays} days old",
+            raw.Add(new OpsAlert($"stale_market:{m.Market}:{m.AsOfDate}", "warn", "stale_market", $"{m.Label} data is {m.AgeDays} days old",
                 $"Last updated {m.AsOfDate}. Consider queueing a refresh job.", m.Market));
         }
 
-        return alerts;
+        var activeKeys = raw.Select(a => a.AlertKey).ToHashSet(StringComparer.Ordinal);
+        store.ClearResolvedAlerts(activeKeys);
+
+        return raw.Select(a =>
+        {
+            var (_, ackUtc, ackBy) = store.GetAlertState(a.AlertKey);
+            return a with { Acknowledged = ackUtc.HasValue, AcknowledgedUtc = ackUtc, AcknowledgedBy = ackBy };
+        }).ToList();
     }
 }

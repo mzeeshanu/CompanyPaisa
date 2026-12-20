@@ -41,6 +41,12 @@ public sealed class OpsOptions
     /// <summary>Days since a market's last data update before a stale-market alert is raised.</summary>
     public int StaleMarketAlertDays { get; set; } = 45;
 
+    /// <summary>Outbound alert delivery settings (CP-73).</summary>
+    public OpsAlertOptions Alerts { get; set; } = new();
+
+    /// <summary>Directory containing data reports (validation-report.md, edgar-crosscheck.md, audit-worklist.csv).</summary>
+    public string DataDirectory { get; set; } = "../../data";
+
     /// <summary>Cloudflare Access JWT verification settings for human console requests.</summary>
     public CloudflareAccessOptions CloudflareAccess { get; set; } = new();
 
@@ -94,4 +100,19 @@ public sealed class CloudflareAccessOptions
 
     /// <summary>How long to cache Cloudflare's JWKS signing keys in memory.</summary>
     public int JwksCacheMinutes { get; set; } = 60;
+}
+
+public sealed class OpsAlertOptions
+{
+    /// <summary>Adapter name: <c>Log</c> (default) or <c>Webhook</c> (Slack/Discord/ntfy/Cloudflare email worker).</summary>
+    public string Provider { get; set; } = "Log";
+
+    /// <summary>Optional webhook endpoint URL when <see cref="Provider"/> is <c>Webhook</c>.</summary>
+    public string WebhookUrl { get; set; } = "";
+
+    /// <summary>Optional bearer token / Authorization header for the webhook.</summary>
+    public string WebhookAuthHeader { get; set; } = "";
+
+    /// <summary>Hours an agent must be offline before an outbound notification is sent (default 24h).</summary>
+    public int OfflineNotifyHours { get; set; } = 24;
 }

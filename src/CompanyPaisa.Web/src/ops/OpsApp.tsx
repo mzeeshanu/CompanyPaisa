@@ -102,11 +102,75 @@ interface DataHealth {
 }
 
 interface OpsAlert {
+  alertKey: string;
   severity: 'error' | 'warn' | 'info';
   kind: string;
   title: string;
   detail: string;
   targetId?: string | null;
+  acknowledged?: boolean;
+  acknowledgedUtc?: string | null;
+  acknowledgedBy?: string | null;
+}
+
+interface ValidationCheck {
+  area: string;
+  check: string;
+  level: string;
+  openCount: number;
+  reviewedCount: number;
+}
+
+interface AgreementRow {
+  measure: string;
+  compared: number;
+  within1Pct: number;
+  oneToTenPct: number;
+  over10Pct: number;
+  agreementPct: number;
+}
+
+interface DiscrepancyItem {
+  company: string;
+  fiscalYear: string;
+  ours: string;
+  annualReport: string;
+  gap: string;
+  currency: string;
+}
+
+interface WorklistDecision {
+  itemKey: string;
+  verdict: 'verified_real' | 'needs_fix' | 'ignored';
+  note?: string | null;
+  decidedBy: string;
+  decidedUtc: string;
+}
+
+interface WorklistItem {
+  itemKey: string;
+  area: string;
+  check: string;
+  level: string;
+  companyId: string;
+  finding: string;
+  decision?: WorklistDecision | null;
+}
+
+interface DataConfidence {
+  validationReportUtc?: string | null;
+  errorsCount: number;
+  openWarningsCount: number;
+  reviewedCount: number;
+  checks: ValidationCheck[];
+  crossCheckUtc?: string | null;
+  companiesRead: number;
+  companiesOk: number;
+  companiesNoReport: number;
+  companiesNoFigures: number;
+  agreementMatrix: AgreementRow[];
+  topDiscrepancies: DiscrepancyItem[];
+  worklist: WorklistItem[];
 }
 
 interface OpsOverview {
@@ -122,7 +186,7 @@ interface OpsOverview {
   recentAudit: AuditEntry[];
 }
 
-type Tab = 'jobs' | 'runs' | 'health' | 'audit';
+type Tab = 'jobs' | 'runs' | 'health' | 'confidence' | 'audit';
 
 function fmtAgo(iso?: string | null): string {
   if (!iso) return '—';
@@ -169,6 +233,8 @@ export default function OpsApp() {
   const [toast, setToast] = useState('');
   const [newAgentId, setNewAgentId] = useState('zee-pc');
   const [rotatedKey, setRotatedKey] = useState<{ agentId: string; plaintextKey: string } | null>(null);
+  const [confidence, setConfidence] = useState<DataConfidence | null>(null);
+  const [wlFilter, setWlFilter] = useState<'pending' | 'decided' | 'all'>('pending');
 
   useEffect(() => {
     document.title = 'Ops Console · CompanyPaisa';
@@ -264,6 +330,68 @@ export default function OpsApp() {
     }
   };
 
+  const fetchConfidence = useCallback(async () => {
+    try {
+      const res = await fetch('/ops/confidence', { credentials: 'same-origin' });
+      if (res.ok) setConfidence(await res.json());
+    } catch { /* non-fatal */ }
+  }, []);
+
+  useEffect(() => {
+    if (tab === 'confidence' && !confidence) void fetchConfidence();
+  }, [tab, confidence, fetchConfidence]);
+
+  const ackAlert = async (alertKey: string) => {
+    setBusy(true);
+    try {
+      const res = await fetch(`/ops/alerts/${encodeURIComponent(alertKey)}/ack`, { method: 'POST', credentials: 'same-origin' });
+      if (res.ok) { showToast('Alert acknowledged.'); await fetchOverview(); }
+    } finally { setBusy(false); }
+  };
+
+  const sendTestAlert = async () => {
+    setBusy(true);
+    try {
+      const res = await fetch('/ops/alerts/test', { method: 'POST', credentials: 'same-origin' });
+      if (res.ok) {
+        const j = await res.json();
+        showToast(j.delivered ? 'Test alert dispatched.' : 'Test alert logged (webhook delivery failed).');
+        await fetchOverview();
+      }
+    } finally { setBusy(false); }
+  };
+
+  const decideWorklist = async (itemKey: string, verdict: 'verified_real' | 'needs_fix' | 'ignored') => {
+    setBusy(true);
+    try {
+      const res = await fetch('/ops/confidence/worklist/decide', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ itemKey, verdict }),
+      });
+      if (res.ok) {
+        showToast(`Marked item as ${verdict.replace('_', ' ')}.`);
+        await fetchConfidence();
+      }
+    } finally { setBusy(false); }
+  };
+
+  const exportDecisionsCsv = () => {
+    if (!confidence) return;
+    const rows = confidence.worklist.filter(w => w.decision);
+    const csv = ['company_id,area,check,verdict,decided_by,decided_utc,finding']
+      .concat(rows.map(w => [
+        w.companyId, w.area, w.check, w.decision!.verdict, w.decision!.decidedBy, w.decision!.decidedUtc, w.finding,
+      ].map(s => `"${String(s).replace(/"/g, '""')}"`).join(',')))
+      .join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `audit-decisions-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+  };
+
   const openRunModal = (agentId: string, job: JobDefinition) => {
     const defaults: Record<string, string> = {};
     for (const o of job.allowedOptions) {
@@ -291,6 +419,9 @@ export default function OpsApp() {
                   </button>
                   <button className={`ops-tab${tab === 'health' ? ' active' : ''}`} onClick={() => setTab('health')}>
                     Data Health
+                  </button>
+                  <button className={`ops-tab${tab === 'confidence' ? ' active' : ''}`} onClick={() => setTab('confidence')}>
+                    Data Confidence
                   </button>
                   <button className={`ops-tab${tab === 'audit' ? ' active' : ''}`} onClick={() => setTab('audit')}>
                     Audit &amp; Keys
@@ -335,20 +466,23 @@ export default function OpsApp() {
               </section>
 
               {/* ALERTS STRIP */}
-              {data.alerts.length > 0 && (
+              {data.alerts.filter(a => !a.acknowledged).length > 0 && (
                 <section className="ops-alerts">
-                  {data.alerts.map((a, i) => (
-                    <div key={`${a.kind}-${i}`} className={`pane ops-alert sev-${a.severity}`}>
+                  {data.alerts.filter(a => !a.acknowledged).map((a, i) => (
+                    <div key={`${a.alertKey}-${i}`} className={`pane ops-alert sev-${a.severity}`}>
                       <div>
                         <b>{a.title}</b>
                         <p>{a.detail}</p>
                       </div>
-                      {a.kind === 'run_failed' && a.targetId && (
-                        <button className="linkbtn" onClick={() => {
-                          const found = data.recentRuns.find(r => r.runId === a.targetId);
-                          if (found) { setSelectedRun(found); setTab('runs'); }
-                        }}>Inspect log →</button>
-                      )}
+                      <div className="ops-actions">
+                        {a.kind === 'run_failed' && a.targetId && (
+                          <button className="linkbtn" onClick={() => {
+                            const found = data.recentRuns.find(r => r.runId === a.targetId);
+                            if (found) { setSelectedRun(found); setTab('runs'); }
+                          }}>Inspect log →</button>
+                        )}
+                        <button className="ops-btn" disabled={busy} onClick={() => void ackAlert(a.alertKey)}>Acknowledge</button>
+                      </div>
                     </div>
                   ))}
                 </section>
@@ -553,14 +687,139 @@ export default function OpsApp() {
                 </section>
               )}
 
-              {/* TAB 4: AUDIT & AGENT KEYS */}
+              {/* TAB 4: DATA CONFIDENCE & AUDIT WORKLIST (CP-123) */}
+              {tab === 'confidence' && (
+                <section className="ops-stack">
+                  {!confidence ? (
+                    <div className="pane page-card"><p className="ops-sub">Loading validation &amp; cross-check reports…</p></div>
+                  ) : (
+                    <>
+                      <div className="ops-kpis">
+                        {confidence.agreementMatrix.map(row => (
+                          <div key={row.measure} className="pane ops-kpi health-healthy">
+                            <span className="ops-k">{row.measure} Agreement</span>
+                            <b className="num ops-v">{row.agreementPct.toFixed(1)}%</b>
+                            <small>{row.within1Pct.toLocaleString()} / {row.compared.toLocaleString()} within 1% (10-K/20-F)</small>
+                          </div>
+                        ))}
+                        <div className={`pane ops-kpi ${confidence.errorsCount === 0 ? 'health-healthy' : 'health-degraded'}`}>
+                          <span className="ops-k">Validation Errors</span>
+                          <b className="num ops-v">{confidence.errorsCount}</b>
+                          <small>{confidence.reviewedCount.toLocaleString()} findings reviewed · {confidence.validationReportUtc ?? '—'}</small>
+                        </div>
+                        <div className="pane ops-kpi">
+                          <span className="ops-k">Human Worklist</span>
+                          <b className="num ops-v">{confidence.worklist.filter(w => !w.decision).length}</b>
+                          <small>{confidence.worklist.filter(w => w.decision).length} triaged · {confidence.companiesRead.toLocaleString()} companies checked</small>
+                        </div>
+                      </div>
+
+                      {confidence.agreementMatrix.length > 0 && (
+                        <div className="pane page-card">
+                          <div className="ops-agent-head">
+                            <div>
+                              <h3>Reader Agreement Matrix (SEC EDGAR vs. EdgarTools)</h3>
+                              <p className="ops-sub">
+                                Companies read: <b>{confidence.companiesRead.toLocaleString()}</b> (ok {confidence.companiesOk.toLocaleString()}, no report {confidence.companiesNoReport}, no figures {confidence.companiesNoFigures}) · {confidence.crossCheckUtc ?? '—'}
+                              </p>
+                            </div>
+                          </div>
+                          <div className="ops-table-wrap">
+                            <table className="ops-table">
+                              <thead>
+                                <tr><th>Measure</th><th className="r">Compared</th><th className="r">Within 1%</th><th className="r">1–10%</th><th className="r">&gt;10%</th><th>Distribution</th></tr>
+                              </thead>
+                              <tbody>
+                                {confidence.agreementMatrix.map(r => {
+                                  const tot = Math.max(1, r.compared);
+                                  return (
+                                    <tr key={r.measure}>
+                                      <td><b>{r.measure}</b></td>
+                                      <td className="r num">{r.compared.toLocaleString()}</td>
+                                      <td className="r num">{r.within1Pct.toLocaleString()} ({r.agreementPct.toFixed(1)}%)</td>
+                                      <td className="r num">{r.oneToTenPct.toLocaleString()}</td>
+                                      <td className="r num">{r.over10Pct.toLocaleString()}</td>
+                                      <td style={{ minWidth: 160 }}>
+                                        <div className="ops-agree-bar">
+                                          <i className="ok" style={{ width: `${(r.within1Pct / tot) * 100}%` }} />
+                                          <i className="mid" style={{ width: `${(r.oneToTenPct / tot) * 100}%` }} />
+                                          <i className="bad" style={{ width: `${(r.over10Pct / tot) * 100}%` }} />
+                                        </div>
+                                      </td>
+                                    </tr>
+                                  );
+                                })}
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      )}
+
+                      <div className="pane page-card">
+                        <div className="ops-agent-head">
+                          <div>
+                            <h3>Human Audit Worklist ({confidence.worklist.length})</h3>
+                            <p className="ops-sub">Open findings from <code>data/audit-worklist.csv</code>. Decisions are saved to <code>ops.db</code> and can be exported as CSV.</p>
+                          </div>
+                          <div className="ops-actions">
+                            <div className="chips" role="group" aria-label="Filter worklist">
+                              <button aria-pressed={wlFilter === 'pending'} onClick={() => setWlFilter('pending')}>Pending ({confidence.worklist.filter(w => !w.decision).length})</button>
+                              <button aria-pressed={wlFilter === 'decided'} onClick={() => setWlFilter('decided')}>Decided ({confidence.worklist.filter(w => w.decision).length})</button>
+                              <button aria-pressed={wlFilter === 'all'} onClick={() => setWlFilter('all')}>All</button>
+                            </div>
+                            <button className="ops-btn" onClick={exportDecisionsCsv} disabled={!confidence.worklist.some(w => w.decision)}>Export CSV</button>
+                          </div>
+                        </div>
+                        <div className="ops-table-wrap">
+                          <table className="ops-table">
+                            <thead>
+                              <tr><th>Company</th><th>Check</th><th>Finding</th><th className="r">Decision</th></tr>
+                            </thead>
+                            <tbody>
+                              {confidence.worklist
+                                .filter(w => wlFilter === 'all' ? true : wlFilter === 'pending' ? !w.decision : !!w.decision)
+                                .map(w => (
+                                  <tr key={w.itemKey}>
+                                    <td>
+                                      <a className="linkbtn" href={`https://companypaisa.com/company/${encodeURIComponent(w.companyId)}`} target="_blank" rel="noreferrer"><b>{w.companyId}</b> ↗</a>
+                                      <div className="ops-cell-sub">{w.area}</div>
+                                    </td>
+                                    <td>{w.check}</td>
+                                    <td className="ops-cell-sub">{w.finding}</td>
+                                    <td className="r ops-actions">
+                                      {w.decision ? (
+                                        <span className={`ops-badge ${w.decision.verdict === 'verified_real' ? 'st-succeeded' : w.decision.verdict === 'needs_fix' ? 'st-failed' : 'st-cancelled'}`}>
+                                          {w.decision.verdict.replace('_', ' ')}
+                                        </span>
+                                      ) : null}
+                                      <button className="ops-btn" disabled={busy} onClick={() => void decideWorklist(w.itemKey, 'verified_real')}>Real</button>
+                                      <button className="ops-btn danger" disabled={busy} onClick={() => void decideWorklist(w.itemKey, 'needs_fix')}>Fix</button>
+                                      <button className="ops-btn" disabled={busy} onClick={() => void decideWorklist(w.itemKey, 'ignored')}>Ignore</button>
+                                    </td>
+                                  </tr>
+                                ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </>
+                  )}
+                </section>
+              )}
+
+              {/* TAB 5: AUDIT & AGENT KEYS */}
               {tab === 'audit' && (
                 <section className="ops-stack">
                   <div className="pane page-card">
-                    <h3>Provision or Rotate Agent Key</h3>
-                    <p className="ops-sub">
-                      Generates a fresh 256-bit HMAC signing key for an agent. Store it in the agent's local config (Windows DPAPI).
-                    </p>
+                    <div className="ops-agent-head">
+                      <div>
+                        <h3>Provision or Rotate Agent Key</h3>
+                        <p className="ops-sub">
+                          Generates a fresh 256-bit HMAC signing key for an agent. Store it in the agent's local config.
+                        </p>
+                      </div>
+                      <button className="ops-btn" disabled={busy} onClick={() => void sendTestAlert()}>Send Test Alert</button>
+                    </div>
                     <div className="ops-key-form">
                       <input value={newAgentId} onChange={e => setNewAgentId(e.target.value)} placeholder="Agent ID (e.g. zee-pc)" />
                       <button className="ops-btn primary-sm" disabled={busy || !newAgentId.trim()} onClick={() => void rotateKey(newAgentId)}>

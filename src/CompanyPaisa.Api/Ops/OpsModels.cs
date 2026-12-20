@@ -93,11 +93,76 @@ public sealed record OpsDataHealth(
     IReadOnlyList<OpsMarketHealth> Markets);
 
 public sealed record OpsAlert(
+    string AlertKey,
     string Severity,
     string Kind,
     string Title,
     string Detail,
-    string? TargetId);
+    string? TargetId,
+    bool Acknowledged = false,
+    DateTimeOffset? AcknowledgedUtc = null,
+    string? AcknowledgedBy = null);
+
+// ---------- Data Confidence & Audit Worklist (CP-123) ----------
+
+public sealed record OpsValidationCheck(
+    string Area,
+    string Check,
+    string Level,
+    int OpenCount,
+    int ReviewedCount);
+
+public sealed record OpsAgreementRow(
+    string Measure,
+    int Compared,
+    int Within1Pct,
+    int OneToTenPct,
+    int Over10Pct,
+    double AgreementPct);
+
+public sealed record OpsDiscrepancyItem(
+    string Company,
+    string FiscalYear,
+    string Ours,
+    string AnnualReport,
+    string Gap,
+    string Currency);
+
+public sealed record OpsWorklistDecision(
+    string ItemKey,
+    string Verdict,
+    string? Note,
+    string DecidedBy,
+    DateTimeOffset DecidedUtc);
+
+public sealed record OpsWorklistItem(
+    string ItemKey,
+    string Area,
+    string Check,
+    string Level,
+    string CompanyId,
+    string Finding,
+    OpsWorklistDecision? Decision);
+
+public sealed record OpsDataConfidenceResponse(
+    string? ValidationReportUtc,
+    int ErrorsCount,
+    int OpenWarningsCount,
+    int ReviewedCount,
+    IReadOnlyList<OpsValidationCheck> Checks,
+    string? CrossCheckUtc,
+    int CompaniesRead,
+    int CompaniesOk,
+    int CompaniesNoReport,
+    int CompaniesNoFigures,
+    IReadOnlyList<OpsAgreementRow> AgreementMatrix,
+    IReadOnlyList<OpsDiscrepancyItem> TopDiscrepancies,
+    IReadOnlyList<OpsWorklistItem> Worklist);
+
+public sealed record WorklistDecisionRequest(
+    string ItemKey,
+    string Verdict,
+    string? Note);
 
 public sealed record OpsOverviewResponse(
     string OverallHealth,
