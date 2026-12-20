@@ -65,7 +65,7 @@ public static partial class SitePages
                     var hq = (await repository.GetLocationsAsync(company.CompanyId, ct)).FirstOrDefault(l => l.IsHeadquarters);
                     var where = hq is null ? "" : $", headquartered in {hq.City}, {hq.State}";
                     meta = new PageMeta(
-                        Titled($"{company.Name} ({company.Ticker}): revenue, profit and executive pay"),
+                        Titled($"{company.Name} ({company.Ticker}): revenue, profit & pay"),
                         $"{company.Name} ({company.Ticker}), {company.Sector}{where}: revenue, net income and executive pay over the years, from the company's filings.",
                         CompanyPath(company.Ticker), [(company.Name, CompanyPath(company.Ticker))]);
                 }
@@ -119,13 +119,14 @@ public static partial class SitePages
             })
             .ExcludeFromDescription();
 
-        // A search: /near/84043, /near/SW1A1AA, /near/FR-75008, /near/me (the visitor's own location), + /executives.
-        app.MapGet("/near/{place}/{mode:regex(^executives$)?}", async (string place, string? mode, IGeoLocator geo, PageRenderer pages, IndexHtml index,
+        // A search: /near/84043, /near/SW1A1AA, /near/FR-75008, /near/me (the visitor's own location), + /executives or /salaries.
+        app.MapGet("/near/{place}/{mode:regex(^(executives|salaries)$)?}", async (string place, string? mode, IGeoLocator geo, PageRenderer pages, IndexHtml index,
                 IOptionsMonitor<HostingOptions> hosting, HttpContext http, CancellationToken ct) =>
             {
-                var executives = mode is not null;
-                var what = executives ? "Executives and their pay" : "Public companies";
-                string PathFor(string p) => $"/near/{Uri.EscapeDataString(p)}{(executives ? "/executives" : "")}";
+                var executives = string.Equals(mode, "executives", StringComparison.OrdinalIgnoreCase);
+                var salaries = string.Equals(mode, "salaries", StringComparison.OrdinalIgnoreCase);
+                var what = executives ? "Executives and their pay" : salaries ? "Job salaries" : "Public companies";
+                string PathFor(string p) => $"/near/{Uri.EscapeDataString(p)}{(executives ? "/executives" : salaries ? "/salaries" : "")}";
                 // One address per place: /near/Texas, /near/US-TX and /near/tx all move (301) to /near/texas, and
                 // /near/sw1a%201aa to /near/SW1A1AA, so search engines don't see the same page under several addresses.
                 IResult MovedTo(string p) => Results.Redirect(PathFor(p) + http.Request.QueryString, permanent: true);
@@ -469,7 +470,7 @@ public static partial class SitePages
     public static string Titled(string words) => words.Length + Brand.Length <= MaxTitleLength ? words + Brand : words;
 
     private const string Brand = " · CompanyPaisa";
-    public const int MaxTitleLength = 65;
+    public const int MaxTitleLength = 60;
 
     /// <summary>The picture link previews show (1200×630, in the website's public folder).</summary>
     public const string ShareImage = "/og-image.png";

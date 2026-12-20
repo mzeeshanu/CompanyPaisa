@@ -19,5 +19,13 @@ export default defineConfig({
   build: {
     outDir: '../CompanyPaisa.Api/wwwroot',
     emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'react-vendor': ['react', 'react-dom'],
+          'd3-vendor': ['d3-array', 'd3-scale', 'd3-shape'],
+        },
+      },
+    },
   },
 });
