@@ -67,8 +67,8 @@ public static partial class ExecutiveTitles
     /// </summary>
     [GeneratedRegex(@"\s+(?:\p{Lu}\p{Ll}+\s+\p{Lu}\.\s+\p{Lu}[\p{Ll}'’-]+|\p{Lu}\.\s+\p{Lu}\p{Ll}+\s+(?!" + CompanyWords + @")\p{Lu}[\p{Ll}'’-]+)\b(?:\s+(?:Jr\.|Sr\.|II|III|IV)\b)?")]
     private static partial Regex NameWithInitial();
-    /// <summary>A name or a year before the title: "James L. Dolan ", "B. Kevin Turner ", "2021 ".</summary>
-    [GeneratedRegex(@"^(?:(?:19|20)\d{2}\s+)?(?:\p{Lu}\p{Ll}+\s+\p{Lu}\.\s+\p{Lu}[\p{Ll}'’-]+|\p{Lu}\.\s+\p{Lu}\p{Ll}+\s+(?!" + CompanyWords + @")\p{Lu}[\p{Ll}'’-]+)(?:\s+(?:Jr\.|Sr\.|II|III|IV))?\s+(?=\p{Lu})")]
+    /// <summary>A name (with optional age) or a year before the title: "James L. Dolan ", "Kenza B. Nelson 46, ", "2021 ".</summary>
+    [GeneratedRegex(@"^(?:(?:19|20)\d{2}\s+)?(?:\p{Lu}\p{Ll}+\s+\p{Lu}\.\s+\p{Lu}[\p{Ll}'’-]+|\p{Lu}\.\s+\p{Lu}\p{Ll}+\s+(?!" + CompanyWords + @")\p{Lu}[\p{Ll}'’-]+)(?:\s+(?:Jr\.|Sr\.|II|III|IV))?(?:\s*,?\s*(?:[2-9]\d)\s*,?)?\s+(?=\p{Lu})")]
     private static partial Regex LeadingName();
     private const string CompanyWords = @"(?:Company|Corporation|Corp|Bank|Group|Holdings|Inc|Industries|Partners|Division)\b";
     /// <summary>
@@ -76,8 +76,8 @@ public static partial class ExecutiveTitles
     /// footnote number left at the end ("Former Chief Revenue Officer 1").
     /// </summary>
     [GeneratedRegex(@"\s*\.{4,}|\s+\.{2,}$|\s+(?:\(?\d{1,3}(?:,\d{3})+\)?(?!\w)|[—–](?=\s*(?:[—–]|\d|$))|\d{1,2}$|\$\s?[\d—–-])")] private static partial Regex Amounts();
-    /// <summary>". ", ", ", "-" or the age column ("age 59", "age ") before the title.</summary>
-    [GeneratedRegex(@"^(?:[.,;:\-–—]+\s*|age\s+(?:\d{2}\b\s*)?|(?:Ph\.?\s?D\.?|M\.?\s?D\.?|J\.?\s?D\.?|CPA|Esq\.?)(?:,\s*|\s+)(?=\p{Lu}))+", RegexOptions.IgnoreCase)] private static partial Regex LeadingDebris();
+    /// <summary>". ", ", ", "-" or the age column ("age 59", "72, ", "58 ") before the title.</summary>
+    [GeneratedRegex(@"^(?:[.,;:\-–—]+\s*|age\s+(?:\d{2}\b\s*)?|(?:[2-9]\d)\s*,\s*|(?:[2-9]\d)\s+(?=\p{Lu})|(?:Ph\.?\s?D\.?|M\.?\s?D\.?|J\.?\s?D\.?|CPA|Esq\.?)(?:,\s*|\s+)(?=\p{Lu}))+", RegexOptions.IgnoreCase)] private static partial Regex LeadingDebris();
     /// <summary>A table's section heading left at the end: "… Former Officers", "… Former Employees:".</summary>
     [GeneratedRegex(@"\s+(?:Former|Current|Other)\s+(?:Officers|Employees|Executives|Executive\s+Officers|NEOs)\s*$")] private static partial Regex SectionLabel();
     /// <summary>Any run of spaces, including the non-breaking, thin and zero-width ones filings use for layout.</summary>
