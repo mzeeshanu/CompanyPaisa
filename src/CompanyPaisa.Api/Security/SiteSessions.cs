@@ -101,7 +101,7 @@ public static class SiteSessionExtensions
                     return Results.Problem(statusCode: StatusCodes.Status403Forbidden, title: "Not available",
                         detail: "Apps and scripts need an API key: send it in the 'X-Api-Key' header.");
                 sessions.Issue(context);
-                context.Response.Headers.CacheControl = "no-store";
+                context.Response.Headers.CacheControl = HttpCachePolicy.NoStore;
                 return Results.NoContent();
             })
             .RequireRateLimiting(Endpoints.V1Endpoints.RateLimitPolicy)
