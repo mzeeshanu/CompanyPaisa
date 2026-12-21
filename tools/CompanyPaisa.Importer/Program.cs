@@ -25,6 +25,7 @@ builder.Services.AddSingleton<IFinancialsExtractor, XbrlFinancialsExtractor>();
 builder.Services.AddSingleton<ICompensationParser, SummaryCompensationTableParser>();
 builder.Services.AddSingleton<IZipGeocoder, ZipGeocoder>();
 builder.Services.AddSingleton<NewHireReader>();
+builder.Services.AddSingleton<DailySecFeed>();
 builder.Services.AddSingleton<ImportPipeline>();
 builder.Services.AddSingleton<CompanyPaisa.Importer.Uk.UkImportPipeline>();
 builder.Services.AddSingleton<CompanyPaisa.Importer.Eu.EuImportPipeline>();
@@ -219,6 +220,15 @@ if (args.Contains("--corrections"))
 {
     host.Services.GetRequiredService<CompanyPaisa.Importer.Publishing.DataPublisher>().PublishCorrections();
     return 0;
+}
+// Daily incremental SEC refresh from EDGAR's daily master index: -- --daily-sec [--days 3] [--dry-run]
+if (args.Contains("--daily-sec"))
+{
+    var daysIdx = Array.IndexOf(args, "--days");
+    var days = daysIdx >= 0 && daysIdx + 1 < args.Length && int.TryParse(args[daysIdx + 1], out var d) ? d : 3;
+    using var dailyCts = new CancellationTokenSource();
+    Console.CancelKeyPress += (_, e) => { e.Cancel = true; dailyCts.Cancel(); };
+    return await host.Services.GetRequiredService<DailySecFeed>().RunAsync(days, args.Contains("--dry-run"), dailyCts.Token);
 }
 // Data-quality checks over the published database: -- --validate [--strict]  (report: data/validation-report.md)
 if (args.Contains("--validate"))
