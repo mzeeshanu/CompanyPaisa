@@ -35,13 +35,14 @@ public sealed partial class SummaryCompensationTableParser : ICompensationParser
 
     public CompParseResult Parse(string html)
     {
+        var surnames = ExtractNamedExecutivesBySurname(html);
         CompParseResult? best = null;
         var bestScore = 0m;
         foreach (Match t in TablePattern().Matches(html))
         {
             // Cheap pre-check before building the grid.
             if (!t.Value.Contains("alary", StringComparison.OrdinalIgnoreCase) || !t.Value.Contains("otal", StringComparison.OrdinalIgnoreCase)) continue;
-            var (result, standard) = ParseTable(HtmlTableGrid.Build(t.Value));
+            var (result, standard) = ParseTable(HtmlTableGrid.Build(t.Value), surnames);
             if (result is null) continue;
             // The larger table wins, with a head start for one that has the Summary Compensation Table's own "All Other
             // Compensation" column: JPMorgan's proxy first prints its own "performance year" table (salary, cash, RSUs,
@@ -146,7 +147,7 @@ public sealed partial class SummaryCompensationTableParser : ICompensationParser
         }
     }
 
-    private static (CompParseResult? Result, bool Standard) ParseTable(List<List<GridCell>> grid)
+    private static (CompParseResult? Result, bool Standard) ParseTable(List<List<GridCell>> grid, IReadOnlyDictionary<string, string> surnames)
     {
         var firstData = grid.FindIndex(IsDataRow);
         if (firstData <= 0) return (null, false);
@@ -190,10 +191,10 @@ public sealed partial class SummaryCompensationTableParser : ICompensationParser
 
         // "All Other Compensation": a column only Item 402's table has (JPMorgan's own table and pay-ratio tables don't).
         var standard = amounts.Any(a => a.Kind == Col.Other);
-        return (ParseRows(grid.Skip(dataStart).ToList(), year, amounts), standard);
+        return (ParseRows(grid.Skip(dataStart).ToList(), year, amounts, surnames), standard);
     }
 
-    private static CompParseResult ParseRows(List<List<GridCell>> rows, Span year, List<Span> amounts)
+    private static CompParseResult ParseRows(List<List<GridCell>> rows, Span year, List<Span> amounts, IReadOnlyDictionary<string, string> surnames)
     {
         var warnings = new List<string>();
         var output = new List<CompRow>();
@@ -224,8 +225,9 @@ public sealed partial class SummaryCompensationTableParser : ICompensationParser
             if (yearCell is null)
             {
                 if (text.Length == 0) continue;
+                var resolved = ResolveHonorificSurname(text, surnames);
                 // A name on its own line starts a new person; anything else continues the current title.
-                var (candidate, rest) = SplitNameAndTitle(text);
+                var (candidate, rest) = SplitNameAndTitle(resolved);
                 if (IsPlausibleName(candidate) && (name is null || personRows.Count > 0))
                 {
                     var claimsPending = name is null && personRows.Count > 0;   // name printed below its first row
@@ -243,14 +245,17 @@ public sealed partial class SummaryCompensationTableParser : ICompensationParser
             // older than the previous one starts a nameless block that the next name will claim.
             if (text.Length == 0 && name is not null && y >= lastYear && !justStarted) Flush();
 
-            var startsNewPerson = text.Length > 0 && !justStarted && (name is null || y >= lastYear);
+            var rowResolved = text.Length > 0 ? ResolveHonorificSurname(text, surnames) : "";
+            var (rowCandidate, rowRest) = text.Length > 0 ? SplitNameAndTitle(rowResolved) : ("", "");
+            var isDifferentPerson = name is not null && IsPlausibleName(rowCandidate) &&
+                                    !rowCandidate.Equals(name, StringComparison.OrdinalIgnoreCase);
+            var startsNewPerson = text.Length > 0 && !justStarted && (name is null || y >= lastYear || isDifferentPerson);
             if (startsNewPerson)
             {
-                var (candidate, rest) = SplitNameAndTitle(text);
-                if (IsPlausibleName(candidate))
+                if (IsPlausibleName(rowCandidate))
                 {
                     if (name is not null) Flush();
-                    name = candidate; title = rest;      // keeps any nameless rows collected just before
+                    name = rowCandidate; title = rowRest;      // keeps any nameless rows collected just before
                 }
                 else if (name is not null) title += " " + text;
             }
@@ -337,7 +342,12 @@ public sealed partial class SummaryCompensationTableParser : ICompensationParser
             var suffix = SuffixStart().Match(rest);
             if (suffix.Success) { candidate += ", " + suffix.Groups[1].Value; rest = rest[suffix.Length..].TrimStart(',', ' '); }
             var inName = TitleKeyword().Match(candidate);
-            if (!inName.Success) return (TrailingNumber().Replace(candidate, "").Trim(), rest);
+            if (!inName.Success)
+            {
+                // Strip trailing age attached to the name ("Dwight O. Seegmiller 72, President..." → "Dwight O. Seegmiller", "President...").
+                var cleanCand = TrailingNumber().Replace(candidate, "").Trim();
+                return (cleanCand, rest);
+            }
         }
         var m = TitleKeyword().Match(text);
         if (!m.Success || m.Index == 0) return (text, "");
@@ -424,6 +434,62 @@ public sealed partial class SummaryCompensationTableParser : ICompensationParser
     [GeneratedRegex(@"\(\s*[a-z]{1,2}\s*\)", RegexOptions.IgnoreCase)] private static partial Regex LetterFootnote();
     [GeneratedRegex(@"\(\s*[“""][^)]*\)?\s*$")] private static partial Regex DefinedTermSuffix();
     [GeneratedRegex(@"\s+")] private static partial Regex Spaces();
+    /// <summary>
+    /// Resolves proxy tables that name rows "Mr. Harris" / "Ms. Hooper" (CP-51, Jack in the Box)
+    /// against unambiguous full executive names extracted from the same proxy statement.
+    /// </summary>
+    internal static string ResolveHonorificSurname(string raw, IReadOnlyDictionary<string, string> surnames)
+    {
+        if (surnames.Count == 0) return raw;
+        var m = HonorificSurnameStart().Match(raw.Trim());
+        if (!m.Success) return raw;
+        var surname = m.Groups[1].Value;
+        var after = raw.Trim()[m.Length..];
+        // Only treat as surname-only when the token after the honorific is NOT already followed by a second name word
+        // (i.e. "Mr. Darin Harris" is already a full name; "Mr. Harris, CEO" or "Mr. Harris Chief Executive Officer" is surname-only).
+        var nextWord = Regex.Match(after, @"^\s+([A-Z][a-z'\-]+)\b");
+        if (nextWord.Success && !TitleKeyword().IsMatch(nextWord.Groups[1].Value))
+            return raw;
+        return surnames.TryGetValue(surname, out var fullName) ? fullName + after : raw;
+    }
+
+    /// <summary>
+    /// Scans the proxy HTML for full executive names (e.g. "Darin Harris, Chief Executive Officer" or
+    /// "Named Executive Officers: Darin Harris, Lenny Comma...") and returns an unambiguous Surname → Full Name map.
+    /// </summary>
+    internal static Dictionary<string, string> ExtractNamedExecutivesBySurname(string html)
+    {
+        var result = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        if (!HonorificMention().IsMatch(html)) return result;
+
+        var text = System.Net.WebUtility.HtmlDecode(Regex.Replace(html, "<[^>]+>", " "));
+        text = Spaces().Replace(text, " ");
+
+        var candidatesBySurname = new Dictionary<string, HashSet<string>>(StringComparer.OrdinalIgnoreCase);
+        foreach (Match m in FullNameBeforeRole().Matches(text))
+        {
+            var full = Spaces().Replace(m.Groups[1].Value, " ").Trim();
+            if (!IsPlausibleName(full)) continue;
+            var parts = full.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            var surname = parts[^1].TrimEnd(',');
+            if (surname.Length < 2) continue;
+            if (!candidatesBySurname.TryGetValue(surname, out var set))
+                candidatesBySurname[surname] = set = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            set.Add(full);
+        }
+
+        foreach (var (surname, names) in candidatesBySurname)
+        {
+            // Only resolve when unambiguous (a single person with that surname in the proxy's executive roles).
+            if (names.Count == 1) result[surname] = names.First();
+        }
+        return result;
+    }
+
+    [GeneratedRegex(@"^(?:Mr|Mrs|Ms|Dr)\.?\s+([A-Z][A-Za-z'\-]+)\b", RegexOptions.IgnoreCase)] private static partial Regex HonorificSurnameStart();
+    [GeneratedRegex(@"\b(?:Mr|Mrs|Ms|Dr)\.\s+[A-Z][a-z'\-]+")] private static partial Regex HonorificMention();
+    [GeneratedRegex(@"\b([A-Z][a-z]+(?:\s+[A-Z]\.)?\s+[A-Z][A-Za-z'\-]+)\s*(?:,\s*(?:age\s+\d{2}\s*,\s*)?|\(\d{2}\)\s*,?\s*|\s+is\s+(?:our\s+)?|\s*[-–—]\s*)(?:Chief|President|Vice\s+President|Executive\s+Vice|Senior\s+Vice|Former|Interim|Acting|Chairman|CEO|CFO|COO|General\s+Counsel|Treasurer|Secretary|Principal\s+Executive|Principal\s+Financial)\b")]
+    private static partial Regex FullNameBeforeRole();
     [GeneratedRegex(@"^(?:Mr|Mrs|Ms|Dr)\.?\s+", RegexOptions.IgnoreCase)] private static partial Regex HonorificPrefix();
     [GeneratedRegex(@"^(Jr\.|Sr\.|Jr|Sr|II|III|IV)(?=[\s,]|$)", RegexOptions.IgnoreCase)] private static partial Regex SuffixStart();
     [GeneratedRegex(@"salary|bonus|stock|option|total|\byear\b|name|position|\(\s*\$\s*\)|compensation", RegexOptions.IgnoreCase)] private static partial Regex HeaderWord();
