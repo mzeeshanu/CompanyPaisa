@@ -35,9 +35,8 @@ public static partial class SitePages
             {
                 if (ops.CurrentValue.Enabled && ops.CurrentValue.IsOpsHost(http.Request.Host.Value, isDevelopment: false))
                 {
-                    http.Response.Headers.CacheControl = "no-store";
                     http.Response.Headers["X-Robots-Tag"] = "noindex, nofollow";
-                    return Page(index, hosting.CurrentValue, new PageMeta("Ops Console · CompanyPaisa", "Private operations console.", "/", Index: false), http);
+                    return Page(index, hosting.CurrentValue, new PageMeta("Ops Console · CompanyPaisa", "Private operations console.", "/", Index: false), http, cacheControl: HttpCachePolicy.NoStore);
                 }
                 return Page(index, hosting.CurrentValue, new PageMeta(HomeTitle,
                     "See the public companies near you, how big they are, where they're heading, what their executives are paid and what their jobs pay.", "/"),
@@ -183,7 +182,7 @@ public static partial class SitePages
                 var paths = await CachedSitemapPathsAsync(cache, repository, ui.CurrentValue, features.CurrentValue.IsEnabled("Executives"), ct);
                 var lastModified = (await repository.GetMetadataAsync(ct)).AsOfDate;
                 var files = (paths.Count + SitemapFileSize - 1) / SitemapFileSize;
-                http.Response.Headers.CacheControl = "public, max-age=86400";
+                http.Response.Headers.CacheControl = HttpCachePolicy.Sitemap;
                 return Results.Text(SitemapIndexXml(Origin(hosting.CurrentValue, http), files, lastModified), "application/xml; charset=utf-8");
             })
             .ExcludeFromDescription();
@@ -196,7 +195,7 @@ public static partial class SitePages
                 var page = paths.Skip((file - 1) * SitemapFileSize).Take(SitemapFileSize).ToList();
                 if (page.Count == 0) return Results.NotFound();
                 var dated = await SitemapDatesAsync(repository, page, ct);
-                http.Response.Headers.CacheControl = "public, max-age=86400";
+                http.Response.Headers.CacheControl = HttpCachePolicy.Sitemap;
                 return Results.Text(SitemapXml(Origin(hosting.CurrentValue, http), dated), "application/xml; charset=utf-8");
             })
             .ExcludeFromDescription();
@@ -386,26 +385,14 @@ public static partial class SitePages
     /// The app's HTML with this page's details and content; an unknown company or person still gets the app (it says so)
     /// with a 404.
     /// </summary>
-    private static IResult Page(IndexHtml index, HostingOptions hosting, PageMeta? meta, HttpContext http, PageContent? content = null)
+    private static IResult Page(IndexHtml index, HostingOptions hosting, PageMeta? meta, HttpContext http, PageContent? content = null, string? cacheControl = null)
     {
         var html = index.Read();
         if (html is null) return Results.NotFound();   // no built website (development runs it on the Vite dev server)
-        http.Response.Headers.CacheControl = PageCacheControl(hosting, found: meta is not null);
+        http.Response.Headers.CacheControl = cacheControl ?? HttpCachePolicy.Page(hosting, found: meta is not null);
         html = meta is null ? InHead(html, NoIndex) : WithMeta(html, meta, Origin(hosting, http));
         if (content is not null) html = WithContent(html, content);
         return Results.Content(html, "text/html; charset=utf-8", statusCode: meta is null ? StatusCodes.Status404NotFound : StatusCodes.Status200OK);
-    }
-
-    /// <summary>
-    /// Pages are the same for every visitor and set no cookie (the site's API pass comes from /api/session), so Cloudflare
-    /// may keep them (Hosting:PageEdgeCacheSeconds) and browsers briefly. A missing page is kept at most an hour, in case
-    /// it appears with the next data refresh.
-    /// </summary>
-    private static string PageCacheControl(HostingOptions hosting, bool found)
-    {
-        var edge = found ? hosting.PageEdgeCacheSeconds : Math.Min(hosting.PageEdgeCacheSeconds, 3600);
-        var browser = Math.Min(hosting.PageBrowserCacheSeconds, found ? edge : Math.Min(edge, 60));
-        return edge == 0 ? "no-cache" : $"public, max-age={browser}, s-maxage={edge}";
     }
 
     /// <summary>

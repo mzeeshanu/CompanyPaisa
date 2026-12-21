@@ -57,7 +57,7 @@ app.UseStaticFiles(new StaticFileOptions
     OnPrepareResponse = context =>
     {
         if (context.Context.Request.Path.StartsWithSegments("/assets"))
-            context.Context.Response.Headers.CacheControl = "public, max-age=31536000, immutable";
+            context.Context.Response.Headers.CacheControl = CompanyPaisa.Api.HttpCachePolicy.ImmutableAsset;
     }
 });
 

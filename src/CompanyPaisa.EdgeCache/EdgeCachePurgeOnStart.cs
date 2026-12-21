@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using CompanyPaisa.Core.Services;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
@@ -61,26 +62,17 @@ public sealed class EdgeCachePurgeOnStart(IEdgeCache? cache, EdgeCacheStatus sta
     public async Task PurgeAsync(CancellationToken ct)
     {
         if (cache is null) return;
-        for (var attempt = 0; ; attempt++)
-        {
-            try
+        await Retry.RunAsync(
+            async token =>
             {
-                await cache.PurgeAllAsync(ct);
+                await cache.PurgeAllAsync(token);
                 Purged = true;
                 logger.LogInformation("Purged the {Cache} cache, so pages show this deploy's data", cache.Name);
-                return;
-            }
-            catch (Exception ex) when (ex is not OperationCanceledException)
-            {
-                if (attempt >= _retries.Count)
-                {
-                    logger.LogError(ex, "Couldn't purge the {Cache} cache; pages may show the previous data until they expire. "
-                                        + "Check the EdgeCache settings, or purge from the provider's dashboard.", cache.Name);
-                    return;
-                }
-                logger.LogWarning(ex, "Purging the {Cache} cache failed; retrying", cache.Name);
-                await Task.Delay(_retries[attempt], ct);
-            }
-        }
+            },
+            _retries,
+            ex => logger.LogWarning(ex, "Purging the {Cache} cache failed; retrying", cache.Name),
+            ex => logger.LogError(ex, "Couldn't purge the {Cache} cache; pages may show the previous data until they expire. "
+                                      + "Check the EdgeCache settings, or purge from the provider's dashboard.", cache.Name),
+            ct);
     }
 }

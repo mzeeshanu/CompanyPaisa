@@ -1,3 +1,4 @@
+using CompanyPaisa.Core.Services;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 
@@ -42,30 +43,21 @@ public sealed class AnalyticsImport(IServiceProvider services, ILogger<Analytics
             return;
         }
 
-        for (var attempt = 0; ; attempt++)
-        {
-            try
+        await Retry.RunAsync(
+            async token =>
             {
-                var events = await ReadAllAsync(ct);
-                await target.WriteAsync(events, ct);
+                var events = await ReadAllAsync(token);
+                await target.WriteAsync(events, token);
                 Copied = events.Count;
                 logger.LogInformation("Copied {Count} analytics events from {Source} into {Target}. Remove the ImportFrom settings now.",
                     events.Count, name, target.Provider);
-                return;
-            }
-            catch (Exception ex) when (ex is not OperationCanceledException)
-            {
-                if (attempt >= _retries.Count)
-                {
-                    logger.LogError(ex, "Couldn't copy analytics events from {Source}; nothing was copied, and {Target} now records "
-                                        + "without the history, which is still in the source. To try again: fix the ImportFrom settings, "
-                                        + "empty the current store (for Sqlite, delete the file) and restart.", name, target.Provider);
-                    return;
-                }
-                logger.LogWarning(ex, "Reading analytics events from {Source} failed; retrying", name);
-                await Task.Delay(_retries[attempt], ct);
-            }
-        }
+            },
+            _retries,
+            ex => logger.LogWarning(ex, "Reading analytics events from {Source} failed; retrying", name),
+            ex => logger.LogError(ex, "Couldn't copy analytics events from {Source}; nothing was copied, and {Target} now records "
+                                      + "without the history, which is still in the source. To try again: fix the ImportFrom settings, "
+                                      + "empty the current store (for Sqlite, delete the file) and restart.", name, target.Provider),
+            ct);
     }
 
     private async Task<List<AnalyticsEvent>> ReadAllAsync(CancellationToken ct)

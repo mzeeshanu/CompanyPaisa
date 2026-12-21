@@ -34,7 +34,7 @@ public static class OpsEndpoints
         {
             if (!security.IsAllowedHost(ctx.HttpContext))
                 return Results.NotFound();
-            ctx.HttpContext.Response.Headers.CacheControl = "no-store";
+            ctx.HttpContext.Response.Headers.CacheControl = HttpCachePolicy.NoStore;
             ctx.HttpContext.Response.Headers["X-Robots-Tag"] = "noindex, nofollow";
             return await next(ctx);
         }
