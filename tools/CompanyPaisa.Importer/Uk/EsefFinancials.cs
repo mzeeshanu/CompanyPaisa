@@ -197,6 +197,120 @@ public static partial class EsefFinancials
     [System.Text.RegularExpressions.GeneratedRegex(@":(ResultsForThe(Year|Period)|Statutory|StatutoryResults|Reported|ReportedResults|Total|TotalResults|IFRS)Member$", System.Text.RegularExpressions.RegexOptions.IgnoreCase)]
     private static partial System.Text.RegularExpressions.Regex StatutoryMember();
 
+    [System.Text.RegularExpressions.GeneratedRegex(@"Revenue|Turnover|Sales", System.Text.RegularExpressions.RegexOptions.IgnoreCase)]
+    private static partial System.Text.RegularExpressions.Regex ExtensionRevenueName();
+
+    [System.Text.RegularExpressions.GeneratedRegex(@"Deferred|Receivable|Cost|Expense|Tax|Allowance|Discount|Gain|Loss|Asset|Liabilit|Equity|ProForma|Unearned|Unbilled|Contract|Share|Stock|Rate|Percent|Growth|OtherComprehensive|Intersegment|Eliminat", System.Text.RegularExpressions.RegexOptions.IgnoreCase)]
+    private static partial System.Text.RegularExpressions.Regex NotExtensionRevenueName();
+
+    internal static bool IsExtensionRevenueConcept(string concept)
+    {
+        var colon = concept.IndexOf(':');
+        if (colon <= 0 || concept.StartsWith("ifrs-full:", StringComparison.Ordinal)) return false;
+        var local = concept[(colon + 1)..];
+        return ExtensionRevenueName().IsMatch(local) && !NotExtensionRevenueName().IsMatch(local);
+    }
+
+    /// <summary>
+    /// Reads a report that tags revenue under the company's own extension concept (Fluxys Belgium:
+    /// <c>flux1:OperatingRevenue</c> in 2024, <c>flux:OperatingRevenue</c> in 2025) by anchoring it to an already-known
+    /// comparative year: accepted only when the same extension concept's comparative-year figure matches the known
+    /// revenue for that year and currency within 0.5%, and all matching extension concepts agree on the reported year.
+    /// </summary>
+    internal static List<EsefYear> ExtractWithExtensionRevenue(
+        string json,
+        DateOnly reportPeriodEnd,
+        IReadOnlyDictionary<(int FiscalYear, string Currency), (decimal Revenue, string Concept)> knownRevenue,
+        bool kronerTaggedAsEuros = false)
+    {
+        if (knownRevenue.Count == 0) return [];
+        using var doc = JsonDocument.Parse(json);
+        if (doc.RootElement.ValueKind != JsonValueKind.Object || !doc.RootElement.TryGetProperty("facts", out var allFacts) || allFacts.ValueKind != JsonValueKind.Object) return [];
+
+        var facts = new List<Fact>();
+        foreach (var f in allFacts.EnumerateObject().Select(p => p.Value))
+        {
+            if (!f.TryGetProperty("dimensions", out var dims) || !dims.TryGetProperty("concept", out _)) continue;
+            var extra = dims.EnumerateObject().Where(d => d.Name is not ("concept" or "entity" or "period" or "unit" or "language")).ToList();
+            var statutory = extra.Count == 1 && !extra[0].Name.StartsWith("ifrs-full:", StringComparison.Ordinal) &&
+                            StatutoryMember().IsMatch(extra[0].Value.GetString() ?? "");
+            if (extra.Count > 0 && !statutory) continue;
+            var concept = dims.GetProperty("concept").GetString() ?? "";
+            if (!IsExtensionRevenueConcept(concept) && !NetIncomeConcepts.Contains(concept) && concept != OperatingConcept && concept != EpsConcept) continue;
+            if (!dims.TryGetProperty("period", out var p) || p.GetString() is not { } period || !period.Contains('/')) continue;
+            var parts = period.Split('/');
+            if (!DateTime.TryParse(parts[0], CultureInfo.InvariantCulture, DateTimeStyles.None, out var start) ||
+                !DateTime.TryParse(parts[1], CultureInfo.InvariantCulture, DateTimeStyles.None, out var endExclusive)) continue;
+            if (!f.TryGetProperty("value", out var v) ||
+                !decimal.TryParse(v.ValueKind == JsonValueKind.String ? v.GetString() : v.GetRawText(), NumberStyles.Float, CultureInfo.InvariantCulture, out var value)) continue;
+            facts.Add(new Fact(concept, DateOnly.FromDateTime(start), DateOnly.FromDateTime(endExclusive).AddDays(-1),
+                dims.TryGetProperty("unit", out var u) ? u.GetString() ?? "" : "", value, statutory));
+        }
+
+        var yearStarts = facts.Where(f => (f.End.DayNumber - f.Start.DayNumber) is >= 340 and <= 380)
+            .GroupBy(f => f.End).ToDictionary(g => g.Key, g => g.Min(f => f.Start));
+        foreach (var day in facts.Where(f => f.Start == f.End).Select(f => f.End).Distinct())
+            if (!yearStarts.ContainsKey(day) && new[] { reportPeriodEnd, reportPeriodEnd.AddYears(-1) }.Any(e => Math.Abs(e.DayNumber - day.DayNumber) <= 10))
+                yearStarts[day] = day.AddYears(-1).AddDays(1);
+        facts = facts.Select(f => f.Start == f.End && yearStarts.TryGetValue(f.End, out var s) ? f with { Start = s } : f).ToList();
+
+        var plain = facts.Where(f => !f.Statutory).Select(f => (f.Concept, f.Start, f.End, f.Unit)).ToHashSet();
+        facts = facts.Where(f => !f.Statutory || !plain.Contains((f.Concept, f.Start, f.End, f.Unit))).ToList();
+
+        var anchor = facts.Where(f => (f.End.DayNumber - f.Start.DayNumber) is >= 340 and <= 380 && f.End <= reportPeriodEnd.AddDays(10))
+            .Select(f => f.End).DefaultIfEmpty(reportPeriodEnd).Max();
+        anchor = FiscalYearEnd(facts, anchor);
+
+        List<Fact> FactsInYear(int yearsBack)
+        {
+            var target = anchor.AddYears(-yearsBack);
+            return facts.Where(f => Math.Abs(f.End.DayNumber - target.DayNumber) <= 10 && (f.End.DayNumber - f.Start.DayNumber) is >= 340 and <= 380).ToList();
+        }
+
+        var currentYearFacts = FactsInYear(0);
+        var compYearFacts = FactsInYear(1);
+        if (currentYearFacts.Count == 0 || compYearFacts.Count == 0) return [];
+
+        string CurrencyOf(string unit)
+        {
+            var c = unit["iso4217:".Length..];
+            return kronerTaggedAsEuros && c == "EUR" ? "DKK" : c;
+        }
+
+        var currentExt = currentYearFacts.Where(f => IsExtensionRevenueConcept(f.Concept) && f.Unit.StartsWith("iso4217:", StringComparison.Ordinal) && f.Value > 0).ToList();
+        var compExt = compYearFacts.Where(f => IsExtensionRevenueConcept(f.Concept) && f.Unit.StartsWith("iso4217:", StringComparison.Ordinal) && f.Value > 0).ToList();
+
+        var matches = new List<(Fact Current, Fact Comp, string AnchorConcept)>();
+        foreach (var comp in compExt)
+        {
+            var compFy = FiscalYearOf(comp.End);
+            var cur = CurrencyOf(comp.Unit);
+            if (!knownRevenue.TryGetValue((compFy, cur), out var known) || known.Revenue <= 0) continue;
+            if (Math.Abs(comp.Value - known.Revenue) > 0.005m * Math.Abs(known.Revenue)) continue;
+            var current = currentExt.FirstOrDefault(f => f.Concept == comp.Concept && f.Unit == comp.Unit);
+            if (current is null) continue;
+            matches.Add((current, comp, known.Concept));
+        }
+
+        if (matches.Count == 0) return [];
+        var firstVal = matches[0].Current.Value;
+        if (matches.Any(m => Math.Abs(m.Current.Value - firstVal) > 0.005m * Math.Abs(firstVal))) return [];
+
+        var best = matches[0];
+        var years = new List<EsefYear>();
+        foreach (var (rev, inYear) in new[] { (best.Current, currentYearFacts), (best.Comp, compYearFacts) })
+        {
+            var net = NetIncomeConcepts.Select(c => inYear.FirstOrDefault(f => f.Concept == c && f.Unit == rev.Unit)).FirstOrDefault(f => f is not null);
+            if (net is null) continue;
+            var candidates = new Dictionary<string, decimal> { [best.AnchorConcept] = rev.Value };
+            years.Add(new EsefYear(FiscalYearOf(rev.End), rev.End, rev.Value, net.Value,
+                inYear.FirstOrDefault(f => f.Concept == OperatingConcept && f.Unit == rev.Unit)?.Value,
+                inYear.FirstOrDefault(f => f.Concept == EpsConcept)?.Value,
+                CurrencyOf(rev.Unit), best.AnchorConcept, candidates));
+        }
+        return years;
+    }
+
     /// <summary>The LEI a report's file is named for, when it is another company's than the one it is listed under.</summary>
     internal static string? ForeignLei(string jsonUrl, string lei)
     {
@@ -226,6 +340,8 @@ public static partial class EsefFinancials
     {
         var years = new Dictionary<int, (EsefYear Year, string Source)>();
         var reports = new List<EsefReport>();
+        var unmatched = new List<(DateOnly PeriodEnd, string Source, string Json)>();
+        var kronerAsEuros = KronerTaggedAsEuros.Contains(entity.Lei);
         foreach (var filing in entity.Filings.OrderByDescending(f => f.PeriodEnd))
         {
             // A report named for another company's LEI, listed under this one (filings.xbrl.org has a September 2022
@@ -248,11 +364,35 @@ public static partial class EsefFinancials
             try
             {
                 var found = Extract(json, filing.PeriodEnd);
-                if (KronerTaggedAsEuros.Contains(entity.Lei)) found = found.Select(y => y.Currency == "EUR" ? y with { Currency = "DKK" } : y).ToList();
+                if (kronerAsEuros) found = found.Select(y => y.Currency == "EUR" ? y with { Currency = "DKK" } : y).ToList();
+                var source = filing.JsonUrl.Replace(".json", "");
                 if (found.Count > 0)
-                    reports.Add(new EsefReport(filing.PeriodEnd, filing.JsonUrl.Replace(".json", ""), found));
+                    reports.Add(new EsefReport(filing.PeriodEnd, source, found));
+                else
+                    unmatched.Add((filing.PeriodEnd, source, json));
             }
             catch (JsonException) { warnings.Add($"{label}: report data for {filing.PeriodEnd} is not valid JSON"); }
+        }
+        // Reports that tagged revenue under a company-specific extension concept (e.g. Fluxys Belgium:
+        // flux1:OperatingRevenue in 2024, flux:OperatingRevenue in 2025): bridge oldest-first so each year chains off
+        // the confirmed comparative revenue before it.
+        if (reports.Count > 0 && unmatched.Count > 0)
+        {
+            var known = new Dictionary<(int FiscalYear, string Currency), (decimal Revenue, string Concept)>();
+            foreach (var r in reports)
+                foreach (var y in r.Years.Where(y => y.Revenue > 0))
+                    known.TryAdd((y.FiscalYear, y.Currency), (y.Revenue, y.RevenueConcept));
+            var bridgedAny = false;
+            foreach (var u in unmatched.OrderBy(u => u.PeriodEnd))
+            {
+                var bridged = ExtractWithExtensionRevenue(u.Json, u.PeriodEnd, known, kronerAsEuros);
+                if (bridged.Count == 0) continue;
+                reports.Add(new EsefReport(u.PeriodEnd, u.Source, bridged));
+                foreach (var y in bridged.Where(y => y.Revenue > 0))
+                    known[(y.FiscalYear, y.Currency)] = (y.Revenue, y.RevenueConcept);
+                bridgedAny = true;
+            }
+            if (bridgedAny) reports.Sort((a, b) => b.PeriodEnd.CompareTo(a.PeriodEnd));
         }
         // Every report's version of every year, newest report first.
         var versions = new Dictionary<int, List<(EsefYear Year, string Source)>>();
