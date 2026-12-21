@@ -950,7 +950,7 @@ public sealed partial class XbrlFinancialsExtractor : IFinancialsExtractor
     internal static bool IsHeadline(string label) => HeadlineLabel().IsMatch(label.Trim());
 
     // Labels that mean the whole of revenue; a sub-line ("License and other revenue", "Resident fees") never matches.
-    [GeneratedRegex(@"^((total|net|operating|total net|total operating) )?(revenues?|sales)(,? net)?(,? net of (royalties|excise taxes|interest expense))?$|^revenue from tenants$", RegexOptions.IgnoreCase)]
+    [GeneratedRegex(@"^((total|net|operating|consolidated|total net|total operating|total consolidated) )?(revenues?|sales)(,? net)?(,? net of (royalties|excise taxes|interest expense))?$|^revenue from tenants$", RegexOptions.IgnoreCase)]
     private static partial Regex HeadlineLabel();
     [GeneratedRegex(@"^CY(\d{4})$")] private static partial Regex AnnualFrame();
     [GeneratedRegex(@"^CY(\d{4})Q([1-4])$")] private static partial Regex QuarterFrame();
