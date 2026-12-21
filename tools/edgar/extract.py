@@ -28,7 +28,7 @@ ANNUAL_FORMS = ("10-K", "10-KT", "20-F", "40-F")
 SCHEMA = 2  # raise when the JSON gains a field, so every company is read again
 TOTAL_LABEL = re.compile(r"^total\b.*\b(revenues?|sales)\b", re.I)
 NOT_A_TOTAL = re.compile(r"\b(cost|costs|expenses?)\b", re.I)
-FY_COLUMN = re.compile(r"^(\d{4}-\d{2}-\d{2}) \(FY\)$")
+FY_COLUMN = re.compile(r"^(\d{4}-\d{2}-\d{2})(?: \(FY\))?$")
 
 
 def sec_identity(settings: Path) -> str:
@@ -123,24 +123,36 @@ def top_line(lines, column, revenue) -> dict:
 
 def read_statement(filing) -> list[dict]:
     """Headline revenue and net income for each year the report's income statement shows (usually three)."""
-    from edgar.financials import Financials
+    from edgar.financials import Financials, _NON_PERIOD_COLUMNS, _order_period_columns, _parse_iso_date, _period_column_name
 
     financials = Financials.extract(filing)
     if financials is None:
         return []
-    statement = financials.income_statement()
-    if statement is None:
+    rendered, table = financials._render_statement_frame("income")
+    if table is None or table.empty:
         return []
-    table = statement.to_dataframe()
-    columns = [(m.group(1), c) for c in table.columns if (m := FY_COLUMN.match(str(c)))]
-    ends = [end for end, _ in columns]
+    # Match the exact recency-sorted column order Financials.get_revenue(offset) uses (GH #885):
+    # positional table.columns order is not guaranteed newest-first (WWW, NHC, LEVI), and a transition
+    # period column can sit between full fiscal years (GEF).
+    period_columns = _order_period_columns(rendered, [c for c in table.columns if c not in _NON_PERIOD_COLUMNS])
+    durations = {}
+    for p in getattr(rendered, "periods", None) or []:
+        s, e = _parse_iso_date(p.start_date), _parse_iso_date(p.end_date)
+        if s and e:
+            durations[_period_column_name(p)] = (e - s).days
     lines = [r for _, r in table.iterrows() if not (r.get("abstract") or r.get("dimension") or r.get("is_breakdown"))]
     periods = []
-    for offset, end in enumerate(ends):
+    for offset, col in enumerate(period_columns):
+        m = FY_COLUMN.match(str(col))
+        if not m:
+            continue
+        if col in durations and durations[col] < 300:
+            continue
+        end = m.group(1)
         revenue, net_income = financials.get_revenue(offset), financials.get_net_income(offset)
         if revenue is not None or net_income is not None:
             periods.append({"end": end,
-                            **top_line(lines, columns[offset][1], revenue),
+                            **top_line(lines, col, revenue),
                             "revenue": None if revenue is None else round(revenue),
                             "net_income": None if net_income is None else round(net_income)})
     return periods

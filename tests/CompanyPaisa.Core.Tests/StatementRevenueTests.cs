@@ -131,4 +131,21 @@ public class StatementRevenueTests
 
         Assert.Equal(43_066_000m, Revenue2025(json));
     }
+
+    [Fact]
+    public void Total_consolidated_revenues_counts_as_a_headline_label()
+    {
+        // NetSol Technologies (NTWK) 2025: 10-K prints "Total consolidated revenues" = $66.09M
+        // under RevenueFromContractWithCustomerExcludingAssessedTax beside a larger $73.09M Revenues fact.
+        var json = UsGaap(
+            ("Revenues", Fact("CY2025", 73_085_000m)),
+            ("RevenueFromContractWithCustomerExcludingAssessedTax", Fact("CY2025", 66_088_229m)),
+            ("NetIncomeLoss", Fact("CY2025", 2_920_000m)));
+
+        var stmt = new StatementReading("A-26-1", "2026-02-20",
+            [new StatementYear(new DateOnly(2025, 12, 31), 66_088_229m, 2_920_000m, "Total consolidated revenues",
+                "RevenueFromContractWithCustomerExcludingAssessedTax", 66_088_229m)]);
+
+        Assert.Equal(66_088_229m, Revenue2025(json, stmt));
+    }
 }
