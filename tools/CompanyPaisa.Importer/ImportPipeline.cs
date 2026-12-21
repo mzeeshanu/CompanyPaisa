@@ -271,13 +271,13 @@ public sealed partial class ImportPipeline(
     /// <summary>This importer's partition of the database: SEC filers (US, Canada, Australia, New Zealand).</summary>
     public const string Market = "sec";
 
-    private sealed record PayRow(string Name, string Title, int Year, decimal Salary, decimal Bonus, decimal StockAwards, decimal Other, decimal Total, string Source);
+    internal sealed record PayRow(string Name, string Title, int Year, decimal Salary, decimal Bonus, decimal StockAwards, decimal Other, decimal Total, string Source);
 
     /// <summary>Pay rows for one company, and how they fared against the CEO totals the proxies tag (pay versus performance).</summary>
-    private sealed record PayResult(List<PayRow> Rows, int Proxies, List<string> Warnings, int Verified, int Corrected, int Dropped, int Unmatched,
+    internal sealed record PayResult(List<PayRow> Rows, int Proxies, List<string> Warnings, int Verified, int Corrected, int Dropped, int Unmatched,
         List<(int Year, Compensation.PayRatio Ratio, string Source)> Ratios);
 
-    private async Task<PayResult> ReadExecutivePayAsync(SecCompany sec, string ticker, int fromYear, CancellationToken ct)
+    internal async Task<PayResult> ReadExecutivePayAsync(SecCompany sec, string ticker, int fromYear, CancellationToken ct)
     {
         var rows = new Dictionary<(string Person, int Year), PayRow>();
         var warnings = new List<string>();

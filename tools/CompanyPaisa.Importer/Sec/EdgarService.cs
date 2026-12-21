@@ -19,10 +19,10 @@ public interface IEdgarService
     Task<long?> FindCikByTickerAsync(string ticker, CancellationToken ct);
 
     /// <summary>Company record plus filings reaching back to <paramref name="filingsSince"/>.</summary>
-    Task<SecCompany?> GetCompanyAsync(long cik, DateOnly filingsSince, CancellationToken ct);
+    Task<SecCompany?> GetCompanyAsync(long cik, DateOnly filingsSince, CancellationToken ct, bool refresh = false);
 
     /// <summary>XBRL company facts JSON (revenue, net income…), or null if the company has none.</summary>
-    Task<string?> GetCompanyFactsAsync(long cik, CancellationToken ct);
+    Task<string?> GetCompanyFactsAsync(long cik, CancellationToken ct, bool refresh = false);
 
     Task<string?> GetDocumentAsync(string url, CancellationToken ct);
 }
@@ -130,9 +130,9 @@ public sealed class EdgarService(ISecClient client, IOptions<ImporterOptions> op
     private Dictionary<long, (string Ticker, string Exchange)>? _listings;
     private Dictionary<long, List<(string Ticker, string Exchange)>>? _tickersByCik;
 
-    public async Task<SecCompany?> GetCompanyAsync(long cik, DateOnly filingsSince, CancellationToken ct)
+    public async Task<SecCompany?> GetCompanyAsync(long cik, DateOnly filingsSince, CancellationToken ct, bool refresh = false)
     {
-        var json = await client.GetStringAsync($"https://data.sec.gov/submissions/CIK{cik:D10}.json", CachePolicy.Index, ct);
+        var json = await client.GetStringAsync($"https://data.sec.gov/submissions/CIK{cik:D10}.json", refresh ? CachePolicy.Refresh : CachePolicy.Index, ct);
         if (json is null) return null;
 
         var (company, olderPages) = SubmissionsParser.Parse(cik, json);
@@ -191,8 +191,9 @@ public sealed class EdgarService(ISecClient client, IOptions<ImporterOptions> op
             : new HashSet<string>(StringComparer.OrdinalIgnoreCase);
     }
 
-    public Task<string?> GetCompanyFactsAsync(long cik, CancellationToken ct) =>
-        client.GetStringAsync($"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik.ToString("D10", CultureInfo.InvariantCulture)}.json", CachePolicy.Index, ct);
+    public Task<string?> GetCompanyFactsAsync(long cik, CancellationToken ct, bool refresh = false) =>
+        client.GetStringAsync($"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik.ToString("D10", CultureInfo.InvariantCulture)}.json",
+            refresh ? CachePolicy.Refresh : CachePolicy.Index, ct);
 
     public Task<string?> GetDocumentAsync(string url, CancellationToken ct) => client.GetStringAsync(url, CachePolicy.Immutable, ct);
 }

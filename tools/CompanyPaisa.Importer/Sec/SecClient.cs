@@ -15,7 +15,9 @@ public enum CachePolicy
     /// <summary>Indexes and company records change — refresh after Sec:IndexCacheHours.</summary>
     Index,
     /// <summary>Don't read or write the cache — for huge documents we parse once and keep only the result (UK annual reports).</summary>
-    NoStore
+    NoStore,
+    /// <summary>Always fetch fresh from the network and update the local cache (daily incremental SEC refresh).</summary>
+    Refresh
 }
 
 /// <summary>Polite HTTP access to SEC / Census: identifies itself, stays under the rate limit, retries, and caches to disk.</summary>
@@ -65,7 +67,7 @@ public sealed class SecClient : ISecClient, IDisposable
     public async Task<byte[]?> GetBytesAsync(string url, CachePolicy policy, CancellationToken ct = default)
     {
         var file = Path.Combine(_cacheDir, Hash(url));
-        if (policy != CachePolicy.NoStore && File.Exists(file))
+        if (policy is not (CachePolicy.NoStore or CachePolicy.Refresh) && File.Exists(file))
         {
             var fresh = policy == CachePolicy.Immutable ||
                         DateTime.UtcNow - File.GetLastWriteTimeUtc(file) < TimeSpan.FromHours(_options.IndexCacheHours);

@@ -185,6 +185,138 @@ public static class SqliteDataStore
         """;
 
     /// <summary>
+    /// Maps each SEC CIK currently stored in <paramref name="market"/> to its <c>company_id</c> (derived from stored
+    /// filing URLs). Used by the daily SEC feed to intersect EDGAR's daily index with our published companies.
+    /// </summary>
+    public static Dictionary<long, string> ReadMarketCiks(string path, string market)
+    {
+        var map = new Dictionary<long, string>();
+        using var db = Open(path, readOnly: true);
+        var rows = new List<(string Id, string Url)>();
+        using (var cmd = db.CreateCommand())
+        {
+            cmd.CommandText = "SELECT DISTINCT x.company_id, f.url FROM financials x JOIN filings f ON f.id = x.filing_id WHERE x.market = $m";
+            cmd.Parameters.AddWithValue("$m", market);
+            using var r = cmd.ExecuteReader();
+            while (r.Read()) rows.Add((r.GetString(0), r.GetString(1)));
+        }
+        foreach (var (id, url) in rows)
+        {
+            long cik;
+            if (url.StartsWith("~sec/", StringComparison.Ordinal))
+            {
+                var seg = url.Split('/');
+                if (seg.Length >= 2 && long.TryParse(seg[1], CultureInfo.InvariantCulture, out cik)) map.TryAdd(cik, id);
+            }
+            else if (url.Contains("/edgar/data/", StringComparison.Ordinal))
+            {
+                var after = url[(url.IndexOf("/edgar/data/", StringComparison.Ordinal) + "/edgar/data/".Length)..];
+                var seg = after.Split('/');
+                if (seg.Length >= 1 && long.TryParse(seg[0], CultureInfo.InvariantCulture, out cik)) map.TryAdd(cik, id);
+            }
+        }
+        return map;
+    }
+
+    /// <summary>
+    /// Atomically updates only the specified companies within <paramref name="market"/> (financials, executive pay,
+    /// people, new executives, worker pay, and company date/currency metadata), leaving untouched companies, enriched
+    /// fields (websites, careers, locations, categories), and all other markets intact. Validated on a staging copy
+    /// with <see cref="DataRules.Check"/> before replacing the file.
+    /// </summary>
+    public static void UpdateMarketCompanies(
+        string path,
+        string market,
+        IReadOnlyList<Company> companies,
+        IReadOnlyList<FinancialPeriod> financials,
+        IReadOnlyList<ExecutiveCompensation> pay,
+        IReadOnlyList<Person> people,
+        IReadOnlyList<NewExecutive> appointments,
+        IReadOnlyList<WorkerPay> workerPays,
+        IReadOnlyDictionary<string, string>? metaUpdates = null)
+    {
+        if (companies.Count == 0) return;
+        var staging = path + ".new";
+        if (File.Exists(staging)) File.Delete(staging);
+        File.Copy(path, staging);
+        try
+        {
+            using (var db = Open(staging, readOnly: false))
+            {
+                Prepare(db, path);
+                using (var tx = db.BeginTransaction())
+                {
+                    var filings = FilingIds(db);
+                    object FilingId(string? url) => filings(url);
+
+                    foreach (var c in companies)
+                    {
+                        Execute(db, """
+                            UPDATE companies
+                            SET fiscal_year_end = COALESCE($fye, fiscal_year_end),
+                                currency = $cur,
+                                pay_currency = $pcur,
+                                as_of_date = $aod
+                            WHERE market = $m AND company_id = $id COLLATE NOCASE
+                            """,
+                            ("$fye", (object?)c.FiscalYearEnd ?? DBNull.Value),
+                            ("$cur", c.Currency),
+                            ("$pcur", (object?)c.PayCurrency ?? DBNull.Value),
+                            ("$aod", (object?)c.AsOfDate?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? DBNull.Value),
+                            ("$m", market),
+                            ("$id", c.CompanyId));
+
+                        foreach (var table in new[] { "financials", "executive_compensation", "new_executives", "worker_pay" })
+                            Execute(db, $"DELETE FROM {table} WHERE market = $m AND company_id = $id COLLATE NOCASE",
+                                ("$m", market), ("$id", c.CompanyId));
+                    }
+
+                    using (var cmd = Command(db, """
+                        INSERT INTO financials (company_id, market, period_type, fiscal_year, fiscal_quarter, revenue, net_income, operating_income, eps, filing_id)
+                        VALUES ($0, $market, $1, $2, $3, $4, $5, $6, $7, $8)
+                        """, market, 9))
+                        foreach (var f in financials)
+                            Run(cmd, f.CompanyId, f.PeriodType.ToString(), f.FiscalYear, f.FiscalQuarter, f.Revenue, f.NetIncome, f.OperatingIncome, f.Eps, FilingId(f.SourceFiling));
+
+                    using (var cmd = Command(db, """
+                        INSERT INTO executive_compensation (company_id, market, person_id, exec_name, title, year, salary, bonus, stock_awards, other, total, filing_id)
+                        VALUES ($0, $market, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+                        """, market, 11))
+                        foreach (var e in pay)
+                            Run(cmd, e.CompanyId, e.PersonId, e.ExecutiveName, e.Title, e.Year, e.Salary, e.Bonus, e.StockAwards, e.Other, e.Total, FilingId(e.SourceFiling));
+
+                    using (var cmd = Command(db, "INSERT OR REPLACE INTO people (person_id, market, name, sec_cik) VALUES ($0, $market, $1, $2)", market, 3))
+                        foreach (var p in people) Run(cmd, p.PersonId, p.Name, p.SecCik);
+
+                    InsertNewExecutives(db, market, appointments, filings);
+
+                    using (var cmd = Command(db, """
+                        INSERT INTO worker_pay (company_id, market, year, median_pay, ceo_pay, ratio, filing_id) VALUES ($0, $market, $1, $2, $3, $4, $5)
+                        """, market, 6))
+                        foreach (var w in workerPays)
+                            Run(cmd, w.CompanyId, w.Year, w.MedianEmployeePay, w.CeoPay, w.Ratio, FilingId(w.SourceFiling));
+
+                    if (metaUpdates is not null)
+                    {
+                        using var cmd = Command(db, "INSERT OR REPLACE INTO meta (market, key, value) VALUES ($market, $0, $1)", market, 2);
+                        foreach (var (k, v) in metaUpdates) Run(cmd, k, v);
+                    }
+
+                    Execute(db, UnusedFilings);
+                    tx.Commit();
+                }
+                Execute(db, "VACUUM");
+            }
+            DataRules.Check(Read(staging, DateTimeOffset.UtcNow), staging);
+            File.Move(staging, path, overwrite: true);
+        }
+        finally
+        {
+            if (File.Exists(staging)) File.Delete(staging);
+        }
+    }
+
+    /// <summary>
     /// Replaces one source's job salaries (visa filings or job ads; they come from national sources, not from a market's
     /// import), keeping only rows for companies in the file. Same safety as <see cref="ReplaceMarket"/>: written to a copy, checked, then swapped in.
     /// </summary>
