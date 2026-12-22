@@ -20,6 +20,10 @@ public sealed class PostingOptions
     public string BoardsPath { get; set; } = "data/reference/job-boards.csv";
     /// <summary>Every ad seen, kept on this computer between runs (not published).</summary>
     public string StorePath { get; set; } = "data/cache/postings/postings.db";
+    /// <summary>Where "feed" and "history" put their files (docs/openings-feed.md).</summary>
+    public string FeedPath { get; set; } = "data/cache/postings/feed";
+    /// <summary>Read only these hiring systems; empty reads all.</summary>
+    public List<string> Systems { get; set; } = [];
     public string ReportPath { get; set; } = "data/import-report-postings.md";
     /// <summary>Look for a board again after this many days when none was found.</summary>
     [Range(1, 3650)] public int RecheckDays { get; set; } = 90;
@@ -32,11 +36,12 @@ public sealed class PostingOptions
 }
 
 /// <summary>
-/// --postings [find] [fetch]: salaries by job title from the pay ranges US companies put in their job ads (required by
+/// --postings [find] [fetch] [feed] [history]: salaries by job title from the pay ranges US companies put in their job ads (required by
 /// pay-transparency laws in California, Colorado, New York, Washington, Illinois and more). (1) find: each US company's
 /// job board on Greenhouse, Lever, Ashby, SmartRecruiters or Workday — from its careers link, its careers page (robots.txt
 /// honoured) or, for the first three, its short name when the board's name matches. (2) fetch: the US ads on each board,
 /// their pay range read from the ad, remembered between runs; then summarised by job title and city into the database.
+/// Only when named: feed is a fetch that also writes the ads themselves for other systems; history writes every ad ever seen.
 /// </summary>
 public sealed class PostingRun(IOptions<ImporterOptions> options, RepoPaths paths, ILoggerFactory loggers)
 {
@@ -64,9 +69,20 @@ public sealed class PostingRun(IOptions<ImporterOptions> options, RepoPaths path
 
         using var store = new PostingStore(paths.Resolve(_o.StorePath));
         var fetched = new ConcurrentDictionary<string, (int Ads, int WithPay)>(StringComparer.OrdinalIgnoreCase);
-        if (Step("fetch"))
+        var feedFolder = paths.Resolve(_o.FeedPath);
+        var wantsFeed = steps.Contains("feed", StringComparer.OrdinalIgnoreCase);
+        if (steps.Contains("history", StringComparer.OrdinalIgnoreCase))
         {
-            var todo = boards.Values.Where(b => b.Board is not null && companies.Any(c => c.CompanyId.Equals(b.CompanyId, StringComparison.OrdinalIgnoreCase))).ToList();
+            OpeningsFeed.WriteHistory(feedFolder, store.All());
+            _log.LogInformation("Openings feed: history of {Ads:N0} ads written to {Folder}", store.Counts().All, feedFolder);
+            if (steps.Count == 1) return 0;
+        }
+        if (Step("fetch") || wantsFeed)
+        {
+            using var feed = wantsFeed ? OpeningsFeed.Start(feedFolder, DateTimeOffset.UtcNow) : null;
+            var byId = companies.ToDictionary(c => c.CompanyId, StringComparer.OrdinalIgnoreCase);
+            var todo = boards.Values.Where(b => b.Board is not null && byId.ContainsKey(b.CompanyId)
+                && (_o.Systems.Count == 0 || _o.Systems.Contains(b.Board.System, StringComparer.OrdinalIgnoreCase))).ToList();
             var done = 0;
             var storeGate = new Lock();
             await Parallel.ForEachAsync(todo, new ParallelOptions { MaxDegreeOfParallelism = _o.Parallelism, CancellationToken = ct }, async (row, token) =>
@@ -74,14 +90,24 @@ public sealed class PostingRun(IOptions<ImporterOptions> options, RepoPaths path
                 var board = row.Board!;
                 Dictionary<string, Posting> known;
                 lock (storeGate) known = store.Known(board);
-                List<Posting> open;
-                try { open = await reader.ReadAsync(board, id => known.GetValueOrDefault(id), token); }
-                catch (Exception ex) when (ex is not OperationCanceledException) { _log.LogWarning("{Company}: {Board} failed ({Message})", row.CompanyId, board.PublicUrl, ex.Message); return; }
+                BoardRead read;
+                var readAt = DateTimeOffset.UtcNow;
+                try { read = await reader.ReadAsync(board, id => known.GetValueOrDefault(id), token); }
+                catch (Exception ex) when (ex is not OperationCanceledException) { _log.LogWarning("{Company}: {Board} failed ({Message})", row.CompanyId, board.PublicUrl, ex.Message); read = BoardRead.Failed; }
+                feed?.Board(board, byId[row.CompanyId], readAt, read, known);
+                if (read is { Problem: BoardRead.Unreachable, Open.Count: 0 }) { _log.LogWarning("{Company}: {Board} can't be read", row.CompanyId, board.PublicUrl); return; }
+                var open = read.Open;
                 lock (storeGate) store.Save(board, row.CompanyId, open, today);
                 fetched[row.CompanyId] = (open.Count, open.Count(p => p.Pay is not null));
                 var n = Interlocked.Increment(ref done);
                 if (n % 25 == 0) _log.LogInformation("Job ads: {Done}/{Total} boards read", n, todo.Count);
             });
+            if (feed is not null)
+            {
+                feed.Finish(DateTimeOffset.UtcNow);
+                OpeningsFeed.WriteCompanies(feedFolder, data, companies);
+                _log.LogInformation("Openings feed: written to {Folder}", feedFolder);
+            }
         }
 
         // Salaries by job title from the ads of the last months, into the database.

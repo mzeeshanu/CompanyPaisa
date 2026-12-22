@@ -72,6 +72,19 @@ public sealed class PostingStore : IDisposable
         tx.Commit();
     }
 
+    /// <summary>Every ad ever seen, open or gone, read one at a time.</summary>
+    public IEnumerable<SeenPosting> All()
+    {
+        using var cmd = _db.CreateCommand();
+        cmd.CommandText = "SELECT system, board, company_id, id, title, location, url, pay_min, pay_max, first_seen, last_seen FROM postings ORDER BY system, board, id";
+        using var r = cmd.ExecuteReader();
+        while (r.Read())
+            yield return new SeenPosting(r.GetString(0), r.GetString(1), r.GetString(2),
+                new Posting(r.GetString(3), r.GetString(4), r.GetString(5), r.GetString(6),
+                    r.IsDBNull(7) || r.IsDBNull(8) ? null : new PayRange((decimal)r.GetDouble(7), (decimal)r.GetDouble(8))),
+                DateOnly.Parse(r.GetString(9), CultureInfo.InvariantCulture), DateOnly.Parse(r.GetString(10), CultureInfo.InvariantCulture));
+    }
+
     /// <summary>Ads with a stated pay range seen open on or after <paramref name="since"/>.</summary>
     public List<SeenPosting> WithPay(DateOnly since)
     {
