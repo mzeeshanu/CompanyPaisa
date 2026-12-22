@@ -20,7 +20,7 @@ To read only some hiring systems: `Importer__Postings__Systems__0=greenhouse`.
 |---|---|
 | `run` | `startedAt` |
 | `board` | `system`, `board`, `host` (Workday), `companyId`, `company`, `readAt`, `problem`, `listed`, `openings` |
-| `end` | `finishedAt`, `boards`, `incompleteBoards`, `openings` |
+| `end` | `finishedAt`, `boardCount`, `incompleteBoardCount`, `openingCount` |
 
 - **`problem`** is there when the read didn't get everything: `unreachable` or `cutShort`. Then a missing ad may well still be open.
   Only a board without a problem says which ads are gone.

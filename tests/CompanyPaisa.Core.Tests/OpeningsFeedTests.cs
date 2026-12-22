@@ -94,7 +94,7 @@ public sealed class OpeningsFeedTests : IDisposable
         Assert.Equal(("/job/1", "Do it", "ACME"), (ad.GetProperty("id").GetString(), ad.GetProperty("text").GetString(), lines[1].GetProperty("companyId").GetString()));
         Assert.False(lines[1].TryGetProperty("problem", out _));
         Assert.Equal("unreachable", lines[2].GetProperty("problem").GetString());
-        Assert.Equal((2, 1, 1), (lines[3].GetProperty("boards").GetInt32(), lines[3].GetProperty("incompleteBoards").GetInt32(), lines[3].GetProperty("openings").GetInt32()));
+        Assert.Equal((2, 1, 1), (lines[3].GetProperty("boardCount").GetInt32(), lines[3].GetProperty("incompleteBoardCount").GetInt32(), lines[3].GetProperty("openingCount").GetInt32()));
     }
 
     [Fact]

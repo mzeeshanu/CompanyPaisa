@@ -66,7 +66,7 @@ public sealed class OpeningsFeed : IDisposable
     /// <summary>Ends the file and puts it in place. A file without this last line was cut short.</summary>
     public void Finish(DateTimeOffset now)
     {
-        Line(new { Type = "end", FinishedAt = now, Boards = _boards, IncompleteBoards = _incomplete, Openings = _openings });
+        Line(new { Type = "end", FinishedAt = now, BoardCount = _boards, IncompleteBoardCount = _incomplete, OpeningCount = _openings });
         _writer.Dispose();
         File.Move(_path + ".part", _path, overwrite: true);
     }
