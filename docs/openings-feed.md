@@ -32,7 +32,7 @@ To read only some hiring systems: `Importer__Postings__Systems__0=greenhouse`.
 ## companies-v1.jsonl.gz
 
 A `company` line for each US-listed company: `companyId`, `name`, `ticker`, `exchange`, `website`, `careersUrl`, `sector`, `industry`,
-`employees`, `headquarters`, `currency`, `years` (revenue and net income), `medianEmployeePay` by year, and `salaries` by job title
+`employees`, `jobBoard` (`system`, `board`, `host`), `headquarters`, `currency`, `years` (revenue and net income), `medianEmployeePay` by year, and `salaries` by job title
 (`source` is `h1b` for visa filings, `postings` for job ads). Then `end`.
 
 ## history-v1.jsonl.gz

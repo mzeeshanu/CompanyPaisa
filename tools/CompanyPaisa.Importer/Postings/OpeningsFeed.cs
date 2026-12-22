@@ -72,7 +72,8 @@ public sealed class OpeningsFeed : IDisposable
     }
 
     /// <summary>What we know about each US-listed company: where it is, what it earns and what it pays.</summary>
-    public static void WriteCompanies(string folder, CompanyData data, IReadOnlyCollection<Company> companies)
+    /// <param name="boardOf">The company's job board, if one was found.</param>
+    public static void WriteCompanies(string folder, CompanyData data, IReadOnlyCollection<Company> companies, Func<string, JobBoard?> boardOf)
     {
         var headquarters = data.Locations.Where(l => l.Type == LocationType.Headquarters).DistinctBy(l => l.CompanyId).ToDictionary(l => l.CompanyId);
         var years = data.Financials.Where(f => f.PeriodType == PeriodType.Annual).ToLookup(f => f.CompanyId);
@@ -81,6 +82,7 @@ public sealed class OpeningsFeed : IDisposable
         WriteAll(Path.Combine(folder, CompaniesFile), companies.Select(c => (object)new
         {
             Type = "company", c.CompanyId, c.Name, c.Ticker, c.Exchange, c.Website, c.CareersUrl, c.Sector, c.Industry, c.Employees,
+            JobBoard = boardOf(c.CompanyId) is { } board ? new { board.System, board.Board, board.Host } : null,
             Headquarters = headquarters.TryGetValue(c.CompanyId, out var hq) ? new { hq.City, hq.State, hq.PostalCode } : null,
             c.Currency,
             Years = years[c.CompanyId].OrderByDescending(y => y.FiscalYear).Select(y => new { y.FiscalYear, y.Revenue, y.NetIncome }),

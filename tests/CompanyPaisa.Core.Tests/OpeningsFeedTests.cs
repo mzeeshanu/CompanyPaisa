@@ -3,6 +3,7 @@ using System.Net;
 using System.Text;
 using System.Text.Json;
 using CompanyPaisa.Core.Domain;
+using CompanyPaisa.Data;
 using CompanyPaisa.Importer.Postings;
 using Microsoft.Extensions.Logging.Abstractions;
 
@@ -118,6 +119,20 @@ public sealed class OpeningsFeedTests : IDisposable
         Assert.Equal(("2026-10-01", "2026-12-01", 90_000), (lines[0].GetProperty("firstSeen").GetString(), lines[0].GetProperty("lastSeen").GetString(), lines[0].GetProperty("payFrom").GetInt32()));
         Assert.Equal(["Lehi, UT", "Austin, TX"], lines[0].GetProperty("places").EnumerateArray().Select(x => x.GetString()));
         Assert.Equal(1, lines[^1].GetProperty("lines").GetInt32());
+    }
+
+    [Fact]
+    public void Companies_come_with_their_board_and_what_they_pay()
+    {
+        var other = Acme with { CompanyId = "NONE", Name = "No board" };
+        var pay = new WorkerPay { CompanyId = "ACME", Year = 2025, MedianEmployeePay = 81_000, CeoPay = 8_100_000, Ratio = 100 };
+        var data = new CompanyData([Acme, other], [], [], [], [], new DataSetMetadata("test", null, true, Now), WorkerPayRows: [pay]);
+        OpeningsFeed.WriteCompanies(_folder, data, data.Companies, id => id == "ACME" ? new JobBoard(JobBoard.Lever, "acme") : null);
+
+        var lines = Lines(OpeningsFeed.CompaniesFile);
+        Assert.Equal("lever", lines[0].GetProperty("jobBoard").GetProperty("system").GetString());
+        Assert.Equal(81_000, lines[0].GetProperty("medianEmployeePay")[0].GetProperty("amount").GetInt32());
+        Assert.False(lines[1].TryGetProperty("jobBoard", out _));
     }
 
     [Theory]

@@ -105,7 +105,7 @@ public sealed class PostingRun(IOptions<ImporterOptions> options, RepoPaths path
             if (feed is not null)
             {
                 feed.Finish(DateTimeOffset.UtcNow);
-                OpeningsFeed.WriteCompanies(feedFolder, data, companies);
+                OpeningsFeed.WriteCompanies(feedFolder, data, companies, id => boards.GetValueOrDefault(id)?.Board);
                 _log.LogInformation("Openings feed: written to {Folder}", feedFolder);
             }
         }
