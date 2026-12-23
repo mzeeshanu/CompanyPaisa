@@ -198,7 +198,7 @@ if (args is ["--enrich", .. var steps])
     Console.CancelKeyPress += (_, e) => { e.Cancel = true; enrichCts.Cancel(); };
     return await host.Services.GetRequiredService<CompanyPaisa.Importer.Enrichment.EnrichmentRun>().RunAsync(steps, enrichCts.Token);
 }
-// Salaries by job title from the pay ranges in companies' job ads: -- --postings [find] [fetch]
+// Salaries by job title from the pay ranges in companies' job ads: -- --postings [find] [fetch] [feed] [history]
 if (args is ["--postings", .. var postingSteps])
 {
     using var postingCts = new CancellationTokenSource();
