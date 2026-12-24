@@ -8,6 +8,7 @@ using CompanyPaisa.Data.Sqlite;
 using CompanyPaisa.Importer.Enrichment;
 using CompanyPaisa.Importer.Salaries;
 using CompanyPaisa.Importer.Sec;
+using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
@@ -20,6 +21,11 @@ public sealed class PostingOptions
     public string BoardsPath { get; set; } = "data/reference/job-boards.csv";
     /// <summary>Every ad seen, kept on this computer between runs (not published).</summary>
     public string StorePath { get; set; } = "data/cache/postings/postings.db";
+    /// <summary>Folders that get a dated copy of the store after each fetch, on another drive or synced elsewhere. Set in
+    /// appsettings.Local.json; empty makes none.</summary>
+    public List<string> BackupFolders { get; set; } = [];
+    /// <summary>Copies kept in each folder.</summary>
+    [Range(1, 100)] public int BackupsKept { get; set; } = 6;
     /// <summary>Where "feed" and "history" put their files (docs/openings-feed.md).</summary>
     public string FeedPath { get; set; } = "data/cache/postings/feed";
     /// <summary>Read only these hiring systems; empty reads all.</summary>
@@ -110,6 +116,8 @@ public sealed class PostingRun(IOptions<ImporterOptions> options, RepoPaths path
             }
         }
 
+        if (Step("fetch") || wantsFeed) BackUp(store, today);
+
         // Salaries by job title from the ads of the last months, into the database.
         var seen = store.WithPay(today.AddMonths(-_o.MonthsKept));
         var places = UsPlaces.Load(paths.Resolve(options.Value.Geo.ZipTableOutput));
@@ -125,6 +133,19 @@ public sealed class PostingRun(IOptions<ImporterOptions> options, RepoPaths path
         _log.LogInformation("Job ads: boards for {Boards} companies; {Titles:N0} job titles with pay at {Companies:N0} companies ({Places:N0} city rows)",
             boards.Values.Count(b => b.Board is not null), rows.Count(r => r.City is null), rows.Select(r => r.CompanyId).Distinct().Count(), rows.Count(r => r.City is not null));
         return 0;
+    }
+
+    /// <summary>A copy that can't be made is reported, not fatal: the ads just read are still worth publishing.</summary>
+    private void BackUp(PostingStore store, DateOnly today)
+    {
+        foreach (var folder in _o.BackupFolders)
+        {
+            try { _log.LogInformation("Job ads: history copied to {Path}", store.BackupTo(paths.Resolve(folder), today, _o.BackupsKept)); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or SqliteException or InvalidDataException)
+            {
+                _log.LogError(ex, "Job ads: the history could NOT be copied to {Folder}", folder);
+            }
+        }
     }
 
     // ---- Finding boards --------------------------------------------------------------------------------------------
