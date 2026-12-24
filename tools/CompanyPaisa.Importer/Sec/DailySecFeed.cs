@@ -13,7 +13,8 @@ namespace CompanyPaisa.Importer.Sec;
 /// <summary>
 /// Daily incremental SEC refresh (CP-81): reads EDGAR's daily master index for the last N days, re-fetches
 /// submissions/companyfacts/proxies only for our published companies that filed a watched form (10-K, 10-Q, 20-F,
-/// 40-F, DEF 14A), atomically updates only those companies in <c>companypaisa.db</c>, and runs strict validation.
+/// 40-F, DEF 14A) and updates only those companies. The update is made and strictly validated on a copy, which replaces
+/// <c>companypaisa.db</c> only when every check passes and something changed (CP-147).
 /// </summary>
 public sealed class DailySecFeed(
     ISecClient client,
@@ -29,7 +30,6 @@ public sealed class DailySecFeed(
 {
     public async Task<int> RunAsync(int lookbackDays, bool dryRun, CancellationToken ct)
     {
-        lookbackDays = Math.Clamp(lookbackDays, 1, 14);
         var o = options.Value;
         var database = publisher.DatabasePath;
         if (!File.Exists(database))
@@ -38,22 +38,43 @@ public sealed class DailySecFeed(
             return 1;
         }
 
+        // Nights the PC was off, or a run failed: go back to the last published day.
+        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        var publishedOn = SqliteDataStore.Markets(database).GetValueOrDefault(ImportPipeline.Market)?.GetValueOrDefault("as_of_date");
+        lookbackDays = DailyUpdate.Lookback(lookbackDays, publishedOn, today);
+
         // 1. Map every published SEC company's CIK -> CompanyId.
         var knownCiks = SqliteDataStore.ReadMarketCiks(database, ImportPipeline.Market);
         logger.LogInformation("Daily SEC feed: {Count} published SEC companies indexed; scanning last {Days} day(s) of EDGAR daily indexes",
             knownCiks.Count, lookbackDays);
 
-        // 2. Fetch master.YYYYMMDD.idx for each day in the lookback window (weekends/holidays return 404 and are skipped).
-        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        // 2. Fetch master.YYYYMMDD.idx for each day in the lookback window (weekends and holidays have none).
         var matchedByCik = new Dictionary<long, HashSet<string>>();
         var daysFound = 0;
+        var listed = new HashSet<DateOnly>();
+        foreach (var quarter in new[] { today, today.AddDays(1 - lookbackDays) }.DistinctBy(DailyIndexParser.ListingUrl))
+        {
+            var listing = await client.GetStringAsync(DailyIndexParser.ListingUrl(quarter), CachePolicy.NoStore, ct);
+            if (listing is not null) { listed.UnionWith(DailyIndexParser.ListedDays(listing)); continue; }
+            // A quarter has no folder until its first business day. Any other time the SEC is out of reach: say so, don't call it a quiet night.
+            var quarterStart = new DateOnly(quarter.Year, (quarter.Month - 1) / 3 * 3 + 1, 1);
+            if (today.DayNumber - quarterStart.DayNumber <= 4) continue;
+            logger.LogError("The SEC's list of daily indexes couldn't be read ({Url}); nothing was updated.", DailyIndexParser.ListingUrl(quarter));
+            return 1;
+        }
+
         for (var i = 0; i < lookbackDays; i++)
         {
             var day = today.AddDays(-i);
+            if (!listed.Contains(day)) continue;
             var url = DailyIndexParser.DailyIndexUrl(day);
             var policy = i <= 1 ? CachePolicy.NoStore : CachePolicy.Immutable;
             var content = await client.GetStringAsync(url, policy, ct);
-            if (content is null) continue;
+            if (content is null)
+            {
+                logger.LogError("The SEC's index for {Day} couldn't be read; nothing was updated.", day);
+                return 1;
+            }
             daysFound++;
             foreach (var entry in DailyIndexParser.Parse(content))
             {
@@ -82,8 +103,8 @@ public sealed class DailySecFeed(
         var before = SqliteDataStore.Read(database, DateTimeOffset.UtcNow);
         var existingCompanies = before.Companies.ToDictionary(c => c.CompanyId, StringComparer.OrdinalIgnoreCase);
         var publishedPeriods = before.Financials.ToLookup(p => p.CompanyId, StringComparer.OrdinalIgnoreCase);
-        var existingPayCounts = before.Pay.GroupBy(p => p.CompanyId, StringComparer.OrdinalIgnoreCase)
-            .ToDictionary(g => g.Key, g => g.Count(), StringComparer.OrdinalIgnoreCase);
+        var publishedPay = before.Pay.ToLookup(p => p.CompanyId, StringComparer.OrdinalIgnoreCase);
+        var publishedAppointments = before.Appointments.ToLookup(a => a.CompanyId, StringComparer.OrdinalIgnoreCase);
         var existingPeopleIds = before.People.Select(p => p.PersonId).ToHashSet(StringComparer.OrdinalIgnoreCase);
 
         var statements = EdgarCrossCheck.Load(paths.Resolve(ValidationRun.EdgarCacheDir))
@@ -145,6 +166,17 @@ public sealed class DailySecFeed(
                 }
             }
 
+            var companyAppointments = await newHires.ReadAsync(sec, ticker, ids, ct);
+            // Nobody looks at this run before it's published: a filing that couldn't be downloaded must not erase what we have.
+            if (DailyUpdate.WhatWouldBeLost(publishedPay[ticker].Select(p => p.Year).ToList(), payResult.Rows.Select(p => p.Year).ToList(), historyStart.Year + 1,
+                    payResult.ProxyFailed,
+                    publishedAppointments[ticker].Select(a => a.AnnouncedOn).ToList(), companyAppointments.Select(a => a.AnnouncedOn).ToList(), today) is { } lost)
+            {
+                logger.LogWarning("{Ticker}: the refresh would lose {Lost}; keeping previous data", ticker, lost);
+                skipped++;
+                continue;
+            }
+
             foreach (var row in payResult.Rows)
             {
                 var personId = ids[ImportPipeline.PersonId(row.Name)];
@@ -157,7 +189,6 @@ public sealed class DailySecFeed(
                 });
             }
 
-            var companyAppointments = await newHires.ReadAsync(sec, ticker, ids, ct);
             updatedAppointments.AddRange(companyAppointments);
             updatedWorkerPay.AddRange(payResult.Ratios.Select(r => new WorkerPay
             {
@@ -176,7 +207,7 @@ public sealed class DailySecFeed(
             updatedFinancials.AddRange(fin.Periods.Select(p => p with { CompanyId = ticker }));
 
             var oldPeriods = publishedPeriods[ticker].Count();
-            var oldPay = existingPayCounts.GetValueOrDefault(ticker);
+            var oldPay = publishedPay[ticker].Count();
             var summary = string.Create(CultureInfo.InvariantCulture,
                 $"{ticker} [{string.Join(", ", forms.Order(StringComparer.Ordinal))}]: periods {oldPeriods}->{fin.Periods.Count}, pay {oldPay}->{payResult.Rows.Count}, as_of {existing.AsOfDate:yyyy-MM-dd}->{refreshedCompany.AsOfDate:yyyy-MM-dd}");
             changes.Add(summary);
@@ -189,14 +220,7 @@ public sealed class DailySecFeed(
             return 0;
         }
 
-        if (dryRun)
-        {
-            logger.LogInformation("Dry-run complete: would update {Count} company(ies) ({Requests} network requests).",
-                updatedCompanies.Count, client.NetworkRequests);
-            return 0;
-        }
-
-        // 4. Atomic company-scoped publish + hand corrections + strict validation.
+        // 4. Company-scoped update + hand corrections + strict validation, then the swap.
         var allPeopleIds = existingPeopleIds.Union(updatedPeople.Keys, StringComparer.OrdinalIgnoreCase).ToList();
         var linkedAppointments = NewHireReader.LinkByUniqueName(updatedAppointments, allPeopleIds);
         var now = DateTime.UtcNow;
@@ -206,22 +230,46 @@ public sealed class DailySecFeed(
             ["as_of_date"] = now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)
         };
 
-        SqliteDataStore.UpdateMarketCompanies(
-            database,
-            ImportPipeline.Market,
-            updatedCompanies,
-            updatedFinancials,
-            updatedPay,
-            updatedPeople.Values.ToList(),
-            linkedAppointments,
-            updatedWorkerPay,
-            metaUpdates);
-        publisher.PublishCorrections();
+        // Everything happens on a copy; the published file isn't touched until the copy has passed.
+        var candidate = database + ".candidate";
+        try
+        {
+            File.Copy(database, candidate, overwrite: true);
+            SqliteDataStore.UpdateMarketCompanies(
+                candidate,
+                ImportPipeline.Market,
+                updatedCompanies,
+                updatedFinancials,
+                updatedPay,
+                updatedPeople.Values.ToList(),
+                linkedAppointments,
+                updatedWorkerPay,
+                metaUpdates);
+            publisher.PublishCorrections(candidate);
 
-        var validationExit = await validation.RunAsync(strict: true, ct);
-        logger.LogInformation(
-            "Daily SEC feed finished: {Updated} updated, {Skipped} skipped, {Requests} network requests, validation={Validation}",
-            updatedCompanies.Count, skipped, client.NetworkRequests, validationExit == 0 ? "PASS" : "FAIL");
-        return validationExit;
+            var changed = DailyUpdate.ChangedCompanies(before, SqliteDataStore.Read(candidate, DateTimeOffset.UtcNow));
+            if (changed.Count == 0)
+            {
+                logger.LogInformation("Daily SEC feed finished: {Read} companies read again, no figure changed ({Skipped} skipped, {Requests} network requests).",
+                    updatedCompanies.Count, skipped, client.NetworkRequests);
+                return 0;
+            }
+            logger.LogInformation("{Count} company(ies) changed: {Companies}", changed.Count, string.Join(", ", changed));
+
+            var validationExit = await validation.RunAsync(strict: true, ct, candidate);
+            if (validationExit != 0)
+            {
+                logger.LogError("The update failed validation, so the published data was left as it was ({Report}).", ValidationRun.ReportPath);
+                return validationExit;
+            }
+            if (!dryRun) File.Move(candidate, database, overwrite: true);
+            logger.LogInformation("Daily SEC feed finished{DryRun}: {Changed} changed of {Updated} read, {Skipped} skipped, {Requests} network requests, validation=PASS",
+                dryRun ? " (dry run, nothing written)" : "", changed.Count, updatedCompanies.Count, skipped, client.NetworkRequests);
+            return 0;
+        }
+        finally
+        {
+            if (File.Exists(candidate)) File.Delete(candidate);
+        }
     }
 }

@@ -275,7 +275,13 @@ public sealed partial class ImportPipeline(
 
     /// <summary>Pay rows for one company, and how they fared against the CEO totals the proxies tag (pay versus performance).</summary>
     internal sealed record PayResult(List<PayRow> Rows, int Proxies, List<string> Warnings, int Verified, int Corrected, int Dropped, int Unmatched,
-        List<(int Year, Compensation.PayRatio Ratio, string Source)> Ratios);
+        List<(int Year, Compensation.PayRatio Ratio, string Source)> Ratios)
+    {
+        /// <summary>A proxy couldn't be downloaded, so years may be missing.</summary>
+        public bool ProxyFailed => Warnings.Any(w => w.EndsWith(NotDownloaded, StringComparison.Ordinal));
+    }
+
+    private const string NotDownloaded = "could not be downloaded";
 
     internal async Task<PayResult> ReadExecutivePayAsync(SecCompany sec, string ticker, int fromYear, CancellationToken ct)
     {
@@ -297,7 +303,7 @@ public sealed partial class ImportPipeline(
 
             var html = await edgar.GetDocumentAsync(proxy.Url(sec.Cik), ct);
             read++;
-            if (html is null) { warnings.Add($"proxy {proxy.FilingDate} could not be downloaded"); continue; }
+            if (html is null) { warnings.Add($"proxy {proxy.FilingDate} {NotDownloaded}"); continue; }
             // The CEO totals the company tagged; the newest proxy wins for any year two proxies both cover.
             foreach (var f in PayVersusPerformance.Read(html)) pvp.TryAdd((f.PeriodEnd, f.Name), f);
             var result = compensation.Parse(html);

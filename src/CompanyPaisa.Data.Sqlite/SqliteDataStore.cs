@@ -310,7 +310,8 @@ public static class SqliteDataStore
                     Execute(db, UnusedFilings);
                     tx.Commit();
                 }
-                Execute(db, "VACUUM");
+                // No VACUUM: it moves nearly every page, and this file is committed nightly (2.9 MB a night in git with it,
+                // 0.06 MB without: CP-147). The monthly refresh compacts the file.
             }
             DataRules.Check(Read(staging, DateTimeOffset.UtcNow), staging);
             File.Move(staging, path, overwrite: true);
@@ -504,6 +505,11 @@ public static class SqliteDataStore
     /// </summary>
     public static void ReplaceCorrections(string path, IReadOnlyList<FinancialCorrection> corrections)
     {
+        // Already there: leave the file as it is, so a nightly commit holds only what changed (CP-147).
+        static IEnumerable<FinancialCorrection> Sorted(IEnumerable<FinancialCorrection> rows) =>
+            rows.OrderBy(c => c.CompanyId, StringComparer.Ordinal).ThenBy(c => c.FiscalYear);
+        if (Sorted(ReadCorrections(path)).SequenceEqual(Sorted(corrections))) return;
+
         var staging = path + ".new";
         if (File.Exists(staging)) File.Delete(staging);
         File.Copy(path, staging);

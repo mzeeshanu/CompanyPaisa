@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text.Json;
 
 namespace CompanyPaisa.Importer.Sec;
 
@@ -27,6 +28,24 @@ public static class DailyIndexParser
         var qtr = (date.Month - 1) / 3 + 1;
         return string.Create(CultureInfo.InvariantCulture,
             $"https://www.sec.gov/Archives/edgar/daily-index/{date.Year}/QTR{qtr}/master.{date:yyyyMMdd}.idx");
+    }
+
+    /// <summary>The SEC's own list of the index files in a date's quarter.</summary>
+    public static string ListingUrl(DateOnly date) =>
+        string.Create(CultureInfo.InvariantCulture, $"https://www.sec.gov/Archives/edgar/daily-index/{date.Year}/QTR{(date.Month - 1) / 3 + 1}/index.json");
+
+    /// <summary>
+    /// The days a listing has a master index for. Asking for a day without one (weekends, holidays, today) gets a 403, which
+    /// can't be told apart from being refused, so the listing is read first.
+    /// </summary>
+    public static HashSet<DateOnly> ListedDays(string listing)
+    {
+        var days = new HashSet<DateOnly>();
+        using var doc = JsonDocument.Parse(listing);
+        foreach (var item in doc.RootElement.GetProperty("directory").GetProperty("item").EnumerateArray())
+            if (DateOnly.TryParseExact(item.GetProperty("name").GetString(), "'master.'yyyyMMdd'.idx'", CultureInfo.InvariantCulture, DateTimeStyles.None, out var day))
+                days.Add(day);
+        return days;
     }
 
     /// <summary>

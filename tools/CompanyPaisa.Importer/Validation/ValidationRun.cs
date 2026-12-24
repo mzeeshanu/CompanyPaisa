@@ -20,9 +20,11 @@ public sealed class ValidationRun(IOptions<ImporterOptions> options, RepoPaths p
     public const string EdgarCacheDir = "data/cache/edgar";
     private const string ApiSettings = "src/CompanyPaisa.Api/appsettings.json";
 
-    public async Task<int> RunAsync(bool strict, CancellationToken ct)
+    /// <param name="candidate">A copy to check before it replaces the published database; the published one when null.</param>
+    public async Task<int> RunAsync(bool strict, CancellationToken ct, string? candidate = null)
     {
-        var database = paths.Resolve(options.Value.Output.DatabasePath);
+        var published = paths.Resolve(options.Value.Output.DatabasePath);
+        var database = candidate ?? published;
         var all = SqliteDataStore.Read(database, DateTimeOffset.UtcNow);
         var markets = SqliteDataStore.Markets(database).Select(m => $"{m.Key} ({m.Value.GetValueOrDefault("data_version")})").ToList();
 
@@ -50,7 +52,7 @@ public sealed class ValidationRun(IOptions<ImporterOptions> options, RepoPaths p
                                                                    f.CompanyId.Equals(c.CompanyId, StringComparison.OrdinalIgnoreCase))).ToList();
         if (!Publishing.CorrectionsFile.Read(paths.Resolve(Publishing.CorrectionsFile.Path)).SequenceEqual(corrections))
             logger.LogWarning("{File} differs from the database's corrections: run --corrections", Publishing.CorrectionsFile.Path);
-        await File.WriteAllTextAsync(paths.Resolve(ReportPath), Render(result, audited, unused, corrections, stale, Path.GetFileName(database), markets), ct);
+        await File.WriteAllTextAsync(paths.Resolve(ReportPath), Render(result, audited, unused, corrections, stale, Path.GetFileName(published), markets), ct);
 
         foreach (var c in result.Checks.Where(c => c.Count > 0))
             logger.Log(c.Severity == Severity.Error ? LogLevel.Error : LogLevel.Warning, "{Area} · {Name}: {Count}", c.Area, c.Name, c.Count);

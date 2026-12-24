@@ -247,7 +247,9 @@ public sealed partial class SummaryCompensationTableParser : ICompensationParser
 
             var rowResolved = text.Length > 0 ? ResolveHonorificSurname(text, surnames) : "";
             var (rowCandidate, rowRest) = text.Length > 0 ? SplitNameAndTitle(rowResolved) : ("", "");
-            var isDifferentPerson = name is not null && IsPlausibleName(rowCandidate) &&
+            // Mid-block, only "Mr. Harris" resolved to a named executive is someone new. Any other text there continues the
+            // title over the next year's row, and "Counsel and" or "Global Operations" looks like a name too.
+            var isDifferentPerson = name is not null && rowResolved != text && IsPlausibleName(rowCandidate) &&
                                     !rowCandidate.Equals(name, StringComparison.OrdinalIgnoreCase);
             var startsNewPerson = text.Length > 0 && !justStarted && (name is null || y >= lastYear || isDifferentPerson);
             if (startsNewPerson)

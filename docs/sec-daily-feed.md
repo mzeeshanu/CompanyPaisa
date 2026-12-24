@@ -1,6 +1,6 @@
 # SEC Daily Filings Feed — Spike & Design (CP-80 / CP-81)
 
-Status: **Designed & implemented** (`CP-80` spike + `CP-81` daily incremental job).
+Status: **Designed & implemented** (`CP-80` spike, `CP-81` daily incremental job, `CP-147` publishing it to the site).
 
 ## 1. Feed Options Compared
 
@@ -13,7 +13,7 @@ Status: **Designed & implemented** (`CP-80` spike + `CP-81` daily incremental jo
 ### Why `master.{YYYYMMDD}.idx` Wins
 - Pipe-delimited plain text (`CIK|Company Name|Form Type|Date Filed|Filename`), ~200 KB–1.5 MB per business day.
 - One HTTP request gives every filing across all ~4,000 SEC companies in our database.
-- A 3-day lookback window (`--days 3`) automatically handles weekends, US market holidays (where `master.idx` returns `404`), and missed nights idempotently.
+- A 3-day lookback window (`--days 3`) automatically handles weekends, US market holidays (where `master.idx` returns `404`), and missed nights idempotently. When the last publish is longer ago (the PC was off, or nights failed), the window grows to reach it, up to 14 days.
 
 ## 2. Watched Forms
 
@@ -37,14 +37,21 @@ SEC EDGAR enforces **10 requests/second per IP** across all processes. `SecClien
 
 ## 4. Incremental Extraction & Safe Publish Design (`CP-81`)
 
-1. **Index scan (`DailyIndexParser`)**: Fetch `master.{YYYYMMDD}.idx` for the last `N` days (default `3`), parse pipe-delimited rows after the `---` header separator, filter to watched forms, and intersect CIKs with SEC companies currently in `data/companypaisa.db`.
+1. **Index scan (`DailyIndexParser`)**: Read the quarter's `index.json` for the days that have an index: the SEC answers 403 for the others, which looks the same as an outage. If the list or a listed day can't be read, the run fails instead of reporting a quiet night. Then fetch `master.{YYYYMMDD}.idx` for the last `N` days (default `3`), parse pipe-delimited rows after the `---` header separator, filter to watched forms, and intersect CIKs with SEC companies currently in `data/companypaisa.db`.
 2. **Targeted refresh (`CachePolicy.Refresh`)**: For each matched company, bypass the 24-hour disk cache for `submissions/CIK{cik}.json` and `companyfacts/CIK{cik}.json` so filings that landed hours ago are always fetched fresh (and written back to disk cache).
 3. **Reuse existing extractors**:
    - Financials: `XbrlFinancialsExtractor` + `PredecessorFiler.Merge` + `PublishedYears.Keep` + `StatementYears.AddNewest`.
    - Executive pay & new hires: `ImportPipeline.ReadExecutivePayAsync` + `InsiderMatcher` + `NewHireReader`.
-4. **Atomic company-scoped publish (`SqliteDataStore.UpdateMarketCompanies`)**:
+4. **Company-scoped update on a copy (`SqliteDataStore.UpdateMarketCompanies`)**:
    - Replaces `financials`, `executive_compensation`, `new_executives`, `worker_pay`, and updates `companies` metadata (`as_of_date`, `fiscal_year_end`, `currency`, `pay_currency`) **only** for the updated SEC companies, leaving all other SEC companies, enriched websites/careers/locations, and non-SEC markets untouched.
-   - Runs `DataRules.Check` on the staging copy before atomically swapping `companypaisa.db`.
-   - Re-applies `financial-corrections.csv` and runs `ValidationRun` (`--strict`) after publish.
+   - Keeps a company's published data when the refresh would lose most of its pay rows, a year of pay between others, or an appointment of the last 12 months: something wasn't read. The oldest pay year does go when a new proxy arrives (the newest five are read), unless a proxy failed to download.
+   - Re-applies `financial-corrections.csv`, runs `DataRules.Check` and `ValidationRun` (`--strict`) on the copy, and only then replaces `companypaisa.db`. A failed check, or a night when no figure changed, leaves the file as it was.
+   - No `VACUUM`: it moves nearly every page of the file, which cost about 2.9 MB a night in git against 0.06 MB without (simulated, 40 companies a night). The monthly refresh compacts the file.
 5. **Run summary**: Logs every updated company with forms filed and before/after counts (`periods`, `pay rows`, `new hires`, `as_of_date`), surfaced directly in `admin.companypaisa.com`.
-6. **Safety net**: The monthly `full-refresh-pipeline` (`0 3 1 * *`) remains the full reconciliation safety net (new IPO discoveries, delistings, ticker renames, EdgarTools full sweep, non-US markets).
+6. **Publish (`tools/publish-daily.ps1`, what the `daily-sec-feed` job runs)**:
+   - Works in a checkout of its own (`\CompanyPaisa-nightly` on the repository's drive), put back to `origin/main` at every start, so the working folder is never touched. Downloads are shared through `COMPANYPAISA_CACHE_ROOT`.
+   - Commits only `data/companypaisa.db` and pushes it to `main`, which redeploys the site. The validation report and the audit worklist are left to the monthly refresh.
+   - If `main` moved during the run, the push is refused and the next night catches up.
+   - By hand: `-DryRun` writes nothing, `-NoPush` stops after the commit.
+   - Joining dates (Executive moves) are still worked out monthly, so a newly listed executive isn't called a short stay before then.
+7. **Safety net**: The monthly `full-refresh-pipeline` (`0 3 1 * *`) remains the full reconciliation safety net (new IPO discoveries, delistings, ticker renames, EdgarTools full sweep, non-US markets).
