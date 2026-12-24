@@ -16,6 +16,8 @@ public class SqliteApiTests(SampleDataFactory excel, SqliteSampleDataFactory sql
     [InlineData("/api/v1/companies/LFVN/financials?period=Annual")]
     [InlineData("/api/v1/companies/LFVN/executives?years=5")]
     [InlineData("/api/v1/executives/near?near=84043&radiusMiles=25&pageSize=200")]
+    [InlineData("/api/v1/executives/moves/short-stays?maxYears=3")]
+    [InlineData("/api/v1/executives/moves/new-teams?months=12")]
     [InlineData("/api/v1/sectors")]
     public async Task Sqlite_and_excel_give_the_same_answers(string path)
     {

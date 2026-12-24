@@ -75,6 +75,8 @@ try {
     Invoke-Step 'EdgarTools: annual reports' 'powershell' @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', 'tools\edgar\run.ps1')
     Invoke-Step 'SEC again, with the annual reports' 'dotnet' @('run', '--project', 'tools/CompanyPaisa.Importer', '-c', 'Release', '--',
         '--market', 'sec')
+    # When people joined, from the proxies the SEC import downloaded: the Executive moves page calls a stay short only with that.
+    Invoke-Step 'Joining dates' 'dotnet' @('run', '--project', 'tools/CompanyPaisa.Importer', '-c', 'Release', '--', '--joining-dates')
     # Websites, careers pages, street positions (for companies that are new or due a recheck) and every listing's category from its exchange.
     Invoke-Step 'Websites, careers pages, street positions' 'dotnet' @('run', '--project', 'tools/CompanyPaisa.Importer', '-c', 'Release', '--', '--enrich')
     # Named markets don't validate on their own (only --all does): any error-level finding stops the run here. After

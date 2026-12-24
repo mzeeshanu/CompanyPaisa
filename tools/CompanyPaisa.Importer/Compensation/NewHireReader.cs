@@ -39,11 +39,17 @@ public sealed class NewHireReader(IEdgarService edgar, IOptions<ImporterOptions>
                     SourceFiling = filing.Url(sec.Cik),
                     Package = h.Parts.Select(p => new PackageItem(Enum.Parse<PackageItemKind>(p.Kind.ToString()), p.Amount, p.Label)).ToList()
                 };
+                row = WithBackground(row, html, sec.Name);
                 // The same appointment is sometimes announced twice (an 8-K, then an amendment with the agreement's terms):
                 // keep the fuller one, dated by the first announcement.
                 var key = ImportPipeline.PersonId(h.Name);
                 if (byPerson.TryGetValue(key, out var earlier))
-                    row = row.Package.Count >= earlier.Package.Count ? row with { AnnouncedOn = earlier.AnnouncedOn } : earlier;
+                {
+                    var (kept, other) = row.Package.Count >= earlier.Package.Count ? (row with { AnnouncedOn = earlier.AnnouncedOn }, earlier) : (earlier, row);
+                    // The biography is usually in only one of the two.
+                    row = kept.Origin != HireOrigin.Unknown ? kept
+                        : kept with { Origin = other.Origin, PreviousEmployer = other.PreviousEmployer, Background = other.Background };
+                }
                 byPerson[key] = row;
             }
         }
@@ -56,6 +62,13 @@ public sealed class NewHireReader(IEdgarService edgar, IOptions<ImporterOptions>
             PersonId = knownIds.GetValueOrDefault(kv.Key)
                        ?? (InsiderMatcher.Match(kv.Value.Name, insiders) is { } match ? $"{kv.Key}-{match.Cik}" : null)
         }).ToList();
+    }
+
+    /// <summary>The appointment with where the person came from, read from its announcement.</summary>
+    public static NewExecutive WithBackground(NewExecutive e, string? html, string company)
+    {
+        var b = html is null ? HireBackground.Unknown : HireBackgroundReader.Read(html, e.Name, company, e.AnnouncedOn);
+        return e with { Origin = b.Origin, PreviousEmployer = b.PreviousEmployer, Background = b.Evidence };
     }
 
     /// <summary>"senior vice president and Chief Financial Officer" → "Senior Vice President and Chief Financial Officer".</summary>

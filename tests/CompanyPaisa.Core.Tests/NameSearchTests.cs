@@ -106,6 +106,7 @@ public class NameSearchTests
         public Task<IReadOnlyList<ExecutiveCompensation>> GetExecutiveCompensationAsync(IEnumerable<string> ids, CancellationToken ct = default) => inner.GetExecutiveCompensationAsync(ids, ct);
         public Task<IReadOnlyList<ExecutiveCompensation>> GetCompensationForPeopleAsync(IEnumerable<string> ids, CancellationToken ct = default) => inner.GetCompensationForPeopleAsync(ids, ct);
         public Task<Person?> GetPersonAsync(string id, CancellationToken ct = default) => inner.GetPersonAsync(id, ct);
+        public Task<IReadOnlyList<JoiningDate>> GetJoiningDatesAsync(CancellationToken ct = default) => inner.GetJoiningDatesAsync(ct);
         public Task<IReadOnlyList<NewExecutive>> GetNewExecutivesAsync(IEnumerable<string> ids, CancellationToken ct = default) => inner.GetNewExecutivesAsync(ids, ct);
         public Task<IReadOnlyList<WorkerPay>> GetWorkerPayAsync(string id, CancellationToken ct = default) => inner.GetWorkerPayAsync(id, ct);
         public Task<IReadOnlyList<JobSalary>> GetJobSalariesAsync(string id, CancellationToken ct = default) => inner.GetJobSalariesAsync(id, ct);

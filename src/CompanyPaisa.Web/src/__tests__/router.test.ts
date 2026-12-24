@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { companyPath, parseRoute, personPath, placeToken, salariesPath, searchPath, storiesPath } from '../lib/router';
+import { companyPath, movesPath, parseRoute, personPath, placeToken, salariesPath, searchPath, storiesPath } from '../lib/router';
 
 describe('router helpers', () => {
   it('parses all public routes accurately', () => {
     expect(parseRoute('/')).toEqual({ kind: 'home', search: null });
     expect(parseRoute(storiesPath)).toEqual({ kind: 'stories' });
+    expect(parseRoute(movesPath)).toEqual({ kind: 'moves' });
     expect(parseRoute('/company/aapl')).toEqual({ kind: 'company', ticker: 'AAPL', salaries: false });
     expect(parseRoute('/company/MSFT/salaries')).toEqual({ kind: 'company', ticker: 'MSFT', salaries: true });
     expect(parseRoute('/executive/tim-cook-123')).toEqual({ kind: 'executive', personId: 'tim-cook-123' });

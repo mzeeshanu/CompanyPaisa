@@ -9,9 +9,12 @@ export type Route =
   | { kind: 'home'; search: { place: string; executives: boolean; salaries?: boolean } | null }
   | { kind: 'company'; ticker: string; salaries: boolean }
   | { kind: 'executive'; personId: string }
-  | { kind: 'stories' };
+  | { kind: 'stories' }
+  | { kind: 'moves' };
 
 export const storiesPath = '/stories';
+/** Short stays and new leadership teams. */
+export const movesPath = '/moves';
 
 export const companyPath = (ticker: string) => `/company/${encodeURIComponent(ticker.toUpperCase())}`;
 export const personPath = (personId: string) => `/executive/${encodeURIComponent(personId)}`;
@@ -41,6 +44,7 @@ export const searchPath = (place: string, modeOrExec: boolean | 'companies' | 'e
 
 export function parseRoute(path: string): Route {
   if (/^\/stories\/?$/i.test(path)) return { kind: 'stories' };
+  if (/^\/moves\/?$/i.test(path)) return { kind: 'moves' };
   const near = /^\/near\/([^/]+)(\/executives|\/salaries)?\/?$/.exec(path);
   if (near) {
     return {

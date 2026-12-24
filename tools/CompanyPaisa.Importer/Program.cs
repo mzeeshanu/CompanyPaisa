@@ -99,6 +99,45 @@ if (args is ["--scan-new-hires", var count, .. var rest])
     Console.WriteLine($"{tickers.Count} companies, {filings} officer-change 8-Ks, {withHires} with a package read.");
     return 0;
 }
+// Where appointed officers came from, read again from the announcements already in the cache: -- --hire-origins [--dry-run]
+if (args.Contains("--hire-origins"))
+{
+    var edgar = host.Services.GetRequiredService<IEdgarService>();
+    var path = host.Services.GetRequiredService<RepoPaths>().Resolve(host.Services.GetRequiredService<Microsoft.Extensions.Options.IOptions<ImporterOptions>>().Value.Output.DatabasePath);
+    if (!args.Contains("--dry-run")) CompanyPaisa.Data.Sqlite.SqliteDataStore.Upgrade(path);
+    var data = CompanyPaisa.Data.Sqlite.SqliteDataStore.Read(path, DateTimeOffset.UtcNow);
+    var names = data.Companies.ToDictionary(c => c.CompanyId, c => c.Name, StringComparer.OrdinalIgnoreCase);
+    var read = new List<CompanyPaisa.Core.Domain.NewExecutive>();
+    foreach (var e in data.Appointments)
+    {
+        var html = e.SourceFiling is null ? null : await edgar.GetDocumentAsync(e.SourceFiling, CancellationToken.None);
+        read.Add(html is null ? e : NewHireReader.WithBackground(e, html, names[e.CompanyId]));   // couldn't be read: keep what we had
+    }
+    if (args.Contains("--dry-run"))
+        foreach (var e in read) Console.WriteLine($"{e.Origin}\t{e.CompanyId}\t{names[e.CompanyId]}\t{e.Name}\t{e.Title}\t{e.PreviousEmployer}\t{e.Background}");
+    else CompanyPaisa.Data.Sqlite.SqliteDataStore.ReplaceNewExecutives(path, ImportPipeline.Market, read);
+    Console.WriteLine($"{read.Count} appointments: " + string.Join(", ", read.GroupBy(e => e.Origin).OrderBy(g => g.Key).Select(g => $"{g.Count()} {g.Key}")));
+    return 0;
+}
+// When people joined, read from the proxies in the cache (needed before a stay can be called short): -- --joining-dates [--dry-run]
+if (args.Contains("--joining-dates"))
+{
+    var path = host.Services.GetRequiredService<RepoPaths>().Resolve(host.Services.GetRequiredService<Microsoft.Extensions.Options.IOptions<ImporterOptions>>().Value.Output.DatabasePath);
+    if (!args.Contains("--dry-run")) CompanyPaisa.Data.Sqlite.SqliteDataStore.Upgrade(path);
+    var before = CompanyPaisa.Data.Sqlite.SqliteDataStore.Read(path, DateTimeOffset.UtcNow);
+    var joined = await JoiningDates.ReadAsync(before, host.Services.GetRequiredService<IEdgarService>(), CancellationToken.None);
+    if (args.Contains("--dry-run"))
+        foreach (var j in joined) Console.WriteLine($"{j.CompanyId}\t{j.PersonId}\t{j.Year}\t{j.On:yyyy-MM-dd}\t{j.Evidence}");
+    else if (joined.Count < before.JoiningDates.Count / 2)
+    {
+        // Filings that can't be read would otherwise empty the Executive moves page without a word.
+        Console.Error.WriteLine($"Only {joined.Count} joining dates found, {before.JoiningDates.Count} on record: left as they were.");
+        return 1;
+    }
+    else CompanyPaisa.Data.Sqlite.SqliteDataStore.ReplaceJoiningDates(path, joined);
+    Console.WriteLine($"{joined.Count} joining dates.");
+    return 0;
+}
 // Officer appointments only, for the SEC companies already in the database (quicker than a full import): -- --new-hires
 if (args.Contains("--new-hires"))
 {

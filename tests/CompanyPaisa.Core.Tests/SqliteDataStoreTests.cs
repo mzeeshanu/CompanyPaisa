@@ -208,6 +208,7 @@ public sealed class SqliteDataStoreTests : IDisposable
         {
             CompanyId = "AAPL", PersonId = "terrence-moorehead-1754431", Name = "Terrence O. Moorehead", Title = "President and Chief Executive Officer",
             AnnouncedOn = new DateOnly(2026, 4, 16), StartsOn = new DateOnly(2026, 8, 5), SourceFiling = filing,
+            Origin = HireOrigin.Outside, PreviousEmployer = "Nature's Sunshine", Background = "He previously served as…",
             Package = [new(PackageItemKind.Salary, 850_000, "Base salary"), new(PackageItemKind.PerformanceStock, 3_500_000, "Performance stock")]
         };
         SqliteDataStore.ReplaceMarket(_db, "sec", Market("AAPL", 100m, "https://www.sec.gov/Archives/edgar/data/1/a/") with { NewExecutives = [hire] }, Meta("sec-1"));
@@ -215,6 +216,7 @@ public sealed class SqliteDataStoreTests : IDisposable
         var read = Assert.Single(SqliteDataStore.Read(_db, DateTimeOffset.UtcNow).Appointments);
         Assert.Equal((hire.Name, hire.PersonId, hire.StartsOn, filing, 4_350_000m), (read.Name, read.PersonId, read.StartsOn, read.SourceFiling, read.Total));
         Assert.Equal(PackageItemKind.PerformanceStock, read.Package[1].Kind);
+        Assert.Equal((hire.Origin, hire.PreviousEmployer, hire.Background), (read.Origin, read.PreviousEmployer, read.Background));
 
         // The quicker import step swaps the appointments only, leaving companies and pay alone.
         SqliteDataStore.ReplaceNewExecutives(_db, "sec", [hire with { Name = "Jane Q. Doe", PersonId = null, StartsOn = null }]);
@@ -222,6 +224,24 @@ public sealed class SqliteDataStoreTests : IDisposable
         Assert.Equal("Jane Q. Doe", Assert.Single(after.Appointments).Name);
         Assert.Equal(["AAPL"], after.Companies.Select(c => c.CompanyId));
         Assert.Throws<DataLoadException>(() => SqliteDataStore.ReplaceNewExecutives(_db, "sec", [hire with { CompanyId = "NOPE" }]));
+    }
+
+    [Fact]
+    public void Joining_dates_round_trip_survive_a_refresh_and_go_with_their_company()
+    {
+        const string proxy = "https://www.sec.gov/Archives/edgar/data/320193/000130817924000010/proxy.htm";
+        SqliteDataStore.ReplaceMarket(_db, "sec", Market("AAPL", 100m, "https://www.sec.gov/Archives/edgar/data/1/a/"), Meta("sec-1"));
+        SqliteDataStore.ReplaceJoiningDates(_db, [
+            new() { CompanyId = "AAPL", PersonId = "p1", Year = 2023, On = new(2023, 3, 1), Evidence = "joined in March 2023", SourceFiling = proxy },
+            new() { CompanyId = "GONE", PersonId = "p1", Year = 2020, Evidence = "joined in 2020", SourceFiling = proxy },
+        ]);
+        SqliteDataStore.ReplaceMarket(_db, "sec", Market("AAPL", 100m, "https://www.sec.gov/Archives/edgar/data/1/a/"), Meta("sec-2"));
+
+        var read = Assert.Single(SqliteDataStore.Read(_db, DateTimeOffset.UtcNow).JoiningDates);
+        Assert.Equal(("AAPL", "p1", 2023, new DateOnly(2023, 3, 1), proxy), (read.CompanyId, read.PersonId, read.Year, read.On!.Value, read.SourceFiling));
+
+        SqliteDataStore.ReplaceJoiningDates(_db, []);
+        Assert.Empty(SqliteDataStore.Read(_db, DateTimeOffset.UtcNow).JoiningDates);
     }
 
     [Fact]

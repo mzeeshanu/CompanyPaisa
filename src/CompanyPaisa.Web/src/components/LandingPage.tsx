@@ -4,7 +4,7 @@ import type { Country, DataMeta } from '../api/types';
 import { track } from '../lib/analytics';
 import { DISCLAIMER } from '../lib/disclaimer';
 import type { Theme } from '../lib/prefs';
-import { Link, navigate, searchPath, storiesPath } from '../lib/router';
+import { Link, movesPath, navigate, searchPath, storiesPath } from '../lib/router';
 import type { Origin } from './LocationGate';
 import { NameSearch } from './NameSearch';
 import { ThemeButton } from './TopBar';
@@ -13,6 +13,7 @@ interface Props {
   meta: DataMeta | null;
   countries: Country[];
   showExecutives: boolean;
+  showMoves: boolean;
   theme: Theme;
   onTheme: (t: Theme) => void;
   onLocated: (origin: Origin) => void;
@@ -29,7 +30,7 @@ interface Props {
  * - Coverage strip & honest AI-digested data disclaimer anchored at the bottom
  */
 export function LandingPage({
-  meta, countries, showExecutives, theme, onTheme, onLocated, onOpenAreas, onOpenAbout, onOpenPrivacy, notice,
+  meta, countries, showExecutives, showMoves, theme, onTheme, onLocated, onOpenAreas, onOpenAbout, onOpenPrivacy, notice,
 }: Props) {
   const [locating, setLocating] = useState(false);
   const [geoError, setGeoError] = useState(notice ?? '');
@@ -96,6 +97,7 @@ export function LandingPage({
             {showExecutives && (
               <button className="landing-link" onClick={() => quickLookup('us', true)}>Executives</button>
             )}
+            {showMoves && <Link className="landing-link" to={movesPath}>Executive moves</Link>}
             <Link className="landing-link" to={storiesPath}>Money Flows</Link>
             <a className="landing-link" href="/swagger" target="_blank" rel="noreferrer">API</a>
             <ThemeButton theme={theme} onTheme={onTheme} />

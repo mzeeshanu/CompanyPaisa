@@ -150,6 +150,8 @@ public abstract class SnapshotRepository : ICompanyRepository, IDataRowCounts, I
         return Task.FromResult(list);
     }
 
+    public Task<IReadOnlyList<JoiningDate>> GetJoiningDatesAsync(CancellationToken ct = default) => Task.FromResult(Data.JoiningDates);
+
     public Task<IReadOnlyList<WorkerPay>> GetWorkerPayAsync(string companyId, CancellationToken ct = default) =>
         Task.FromResult(Data.WorkerPayByCompany[companyId]);
 

@@ -16,6 +16,11 @@ public sealed record NewExecutive
     public DateOnly? StartsOn { get; init; }
     public string? SourceFiling { get; init; }
     public required IReadOnlyList<PackageItem> Package { get; init; }
+    public HireOrigin Origin { get; init; }
+    /// <summary>Their last employer as the announcement names it; only when they came from outside.</summary>
+    public string? PreviousEmployer { get; init; }
+    /// <summary>The announcement's sentence that <see cref="Origin"/> was read from.</summary>
+    public string? Background { get; init; }
 
     public decimal Total => Package.Sum(p => p.Amount);
 }

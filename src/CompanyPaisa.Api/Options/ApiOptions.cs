@@ -172,6 +172,8 @@ public sealed class FeatureOptions : Dictionary<string, bool>
     public const string SectionName = "Features";
     public FeatureOptions() : base(StringComparer.OrdinalIgnoreCase) { }
     public bool IsEnabled(string feature) => TryGetValue(feature, out var on) && on;
+    /// <summary>The Executive moves page is part of Executives: off when either is.</summary>
+    public bool ShowsMoves() => IsEnabled("Executives") && IsEnabled("ExecutiveMoves");
 }
 
 internal static class UiOptionsExtensions

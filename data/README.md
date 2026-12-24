@@ -305,6 +305,14 @@ the announced package as JSON (`[{"kind":"Salary","amount":850000,"label":"Base 
 market, or on its own — without re-running the whole import — with `-- --new-hires`. Try the reader on single filings with
 `-- --debug-new-hires <8-K url>` or on a sample of companies with `-- --scan-new-hires 150` (or a list of tickers).
 
+`new_executives` also says where each person came from: `origin` (Outside, Promoted or Unknown when the filing doesn't say),
+`previous_employer` and the sentence it was read from (`background`). `-- --hire-origins` reads these again from the filings
+in the cache. `joining_dates` holds when people who worked at more than one covered company joined each one, read from its
+proxies (`-- --joining-dates`, about half a minute, also a step of the monthly refresh); the Executive moves page calls a stay short only with
+that proof. `data/curated/related-companies.csv` lists reviewed pairs of related companies (spin-offs, sister companies,
+mergers) whose moves aren't shown; `company_b` may be a plain employer name for a company that is no longer listed. It's
+built into the site, so an edit needs a deploy. Both import commands take `--dry-run`.
+
 Workbooks from before the move to SQLite can be copied in once with `-- --migrate-xlsx`.
 
 ## Sample workbook layout

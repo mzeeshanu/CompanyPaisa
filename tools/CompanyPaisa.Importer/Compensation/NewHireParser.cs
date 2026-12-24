@@ -165,7 +165,7 @@ public static partial class NewHireParser
         "As", "Item", "Form", "Agreement", "Employment", "Offer", "Letter", "Plan", "Section", "Exhibit",
     };
 
-    private static string Surname(string name)
+    internal static string Surname(string name)
     {
         var words = name.Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(w => w.TrimEnd(',', '.')).ToList();
         while (words.Count > 1 && words[^1] is "Jr" or "Sr" or "II" or "III" or "IV") words.RemoveAt(words.Count - 1);

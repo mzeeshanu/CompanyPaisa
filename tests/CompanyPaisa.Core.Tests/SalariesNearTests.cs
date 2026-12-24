@@ -21,6 +21,7 @@ public sealed class SalariesNearTests
         public Task<IReadOnlyList<ExecutiveCompensation>> GetExecutiveCompensationAsync(IEnumerable<string> companyIds, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<ExecutiveCompensation>>([]);
         public Task<IReadOnlyList<ExecutiveCompensation>> GetCompensationForPeopleAsync(IEnumerable<string> personIds, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<ExecutiveCompensation>>([]);
         public Task<Person?> GetPersonAsync(string personId, CancellationToken ct = default) => Task.FromResult<Person?>(null);
+        public Task<IReadOnlyList<JoiningDate>> GetJoiningDatesAsync(CancellationToken ct = default) => Task.FromResult<IReadOnlyList<JoiningDate>>([]);
         public Task<IReadOnlyList<NewExecutive>> GetNewExecutivesAsync(IEnumerable<string> companyIds, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<NewExecutive>>([]);
         public Task<IReadOnlyList<WorkerPay>> GetWorkerPayAsync(string companyId, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<WorkerPay>>([]);
         public Task<IReadOnlyList<JobSalary>> GetJobSalariesAsync(string companyId, CancellationToken ct = default) => Task.FromResult<IReadOnlyList<JobSalary>>(salaries.Where(s => s.CompanyId == companyId).ToList());

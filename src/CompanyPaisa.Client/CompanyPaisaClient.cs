@@ -28,6 +28,12 @@ public interface ICompanyPaisaClient
     /// <summary>One person's career and pay across companies, or null if unknown.</summary>
     Task<ExecutiveDetailDto?> GetExecutiveAsync(string personId, CancellationToken ct = default);
 
+    /// <summary>People who left a listed company within <paramref name="maxYears"/> (1 to 3, default 2) and joined another.</summary>
+    Task<ShortStaysResponse> GetShortStaysAsync(int? maxYears = null, ExecutiveRole? role = null, string? sector = null, int? page = null, int? pageSize = null, CancellationToken ct = default);
+
+    /// <summary>Companies that announced 3 or more leaders hired from outside within 6 or 12 (default) months.</summary>
+    Task<NewTeamsResponse> GetNewTeamsAsync(int? months = null, string? sector = null, int? page = null, int? pageSize = null, CancellationToken ct = default);
+
     /// <summary>ZIP code or "City, ST" → coordinates, or null if not found.</summary>
     Task<GeoLookupDto?> LookupAsync(string query, CancellationToken ct = default);
 
@@ -51,6 +57,14 @@ public sealed class CompanyPaisaClient(HttpClient http) : ICompanyPaisaClient
     {
         Converters = { new JsonStringEnumConverter() }
     };
+
+    public Task<ShortStaysResponse> GetShortStaysAsync(int? maxYears = null, ExecutiveRole? role = null, string? sector = null, int? page = null, int? pageSize = null, CancellationToken ct = default) =>
+        GetRequiredAsync<ShortStaysResponse>("api/v1/executives/moves/short-stays" + Query(
+            ("maxYears", Num(maxYears)), ("role", role?.ToString()), ("sector", sector), ("page", Num(page)), ("pageSize", Num(pageSize))), ct);
+
+    public Task<NewTeamsResponse> GetNewTeamsAsync(int? months = null, string? sector = null, int? page = null, int? pageSize = null, CancellationToken ct = default) =>
+        GetRequiredAsync<NewTeamsResponse>("api/v1/executives/moves/new-teams" + Query(
+            ("months", Num(months)), ("sector", sector), ("page", Num(page)), ("pageSize", Num(pageSize))), ct);
 
     public Task<NearbyCompaniesResponse> GetCompaniesNearAsync(NearbyCompaniesRequest r, CancellationToken ct = default) =>
         GetRequiredAsync<NearbyCompaniesResponse>("api/v1/companies/near" + Query(
