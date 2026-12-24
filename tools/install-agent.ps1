@@ -68,12 +68,21 @@ $agent['RepoRoot'] = $repo
 @{ Agent = $agent } | ConvertTo-Json -Depth 4 | Set-Content -Path $configPath -Encoding utf8
 
 $user = "$env:USERDOMAIN\$env:USERNAME"
-Register-ScheduledTask -TaskName $name -Force `
+# Windows can refuse to replace a task that was registered with administrator rights. The task only says which program to
+# run and when, so an existing one for the same program is still right: keep it, rather than leave the agent stopped.
+$existing = Get-ScheduledTask -TaskName $name -ErrorAction SilentlyContinue
+try {
+    Register-ScheduledTask -TaskName $name -Force `
     -Description 'Runs CompanyPaisa data jobs on schedule and from the ops console. Outbound connections only.' `
     -Action (New-ScheduledTaskAction -Execute $exe -WorkingDirectory $InstallDir) `
     -Trigger (New-ScheduledTaskTrigger -AtLogOn -User $user) `
     -Principal (New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -RunLevel Limited) `
     -Settings (New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew `
         -ExecutionTimeLimit ([TimeSpan]::Zero) -RestartCount 999 -RestartInterval (New-TimeSpan -Minutes 1)) | Out-Null
+}
+catch {
+    if (-not $existing -or $existing.Actions[0].Execute -ne $exe) { throw }
+    Write-Host "Kept the existing scheduled task ($($_.Exception.Message.Trim()))"
+}
 Start-ScheduledTask -TaskName $name
 Write-Host "Installed and started '$name'. Open $($agent['ControlPlaneUrl']) to see it online."
