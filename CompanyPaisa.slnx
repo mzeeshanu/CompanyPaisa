@@ -4,6 +4,7 @@
     <Project Path="src/CompanyPaisa.Analytics/CompanyPaisa.Analytics.csproj" />
     <Project Path="src/CompanyPaisa.Analytics.Postgres/CompanyPaisa.Analytics.Postgres.csproj" />
     <Project Path="src/CompanyPaisa.Analytics.Sqlite/CompanyPaisa.Analytics.Sqlite.csproj" />
+    <Project Path="src/CompanyPaisa.Archive.S3/CompanyPaisa.Archive.S3.csproj" />
     <Project Path="src/CompanyPaisa.Archive/CompanyPaisa.Archive.csproj" />
     <Project Path="src/CompanyPaisa.Audit/CompanyPaisa.Audit.csproj" />
     <Project Path="src/CompanyPaisa.Client/CompanyPaisa.Client.csproj" />
