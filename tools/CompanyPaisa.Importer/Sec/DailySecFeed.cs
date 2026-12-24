@@ -48,16 +48,33 @@ public sealed class DailySecFeed(
         logger.LogInformation("Daily SEC feed: {Count} published SEC companies indexed; scanning last {Days} day(s) of EDGAR daily indexes",
             knownCiks.Count, lookbackDays);
 
-        // 2. Fetch master.YYYYMMDD.idx for each day in the lookback window (weekends/holidays return 404 and are skipped).
+        // 2. Fetch master.YYYYMMDD.idx for each day in the lookback window (weekends and holidays have none).
         var matchedByCik = new Dictionary<long, HashSet<string>>();
         var daysFound = 0;
+        var listed = new HashSet<DateOnly>();
+        foreach (var quarter in new[] { today, today.AddDays(1 - lookbackDays) }.DistinctBy(DailyIndexParser.ListingUrl))
+        {
+            var listing = await client.GetStringAsync(DailyIndexParser.ListingUrl(quarter), CachePolicy.NoStore, ct);
+            if (listing is not null) { listed.UnionWith(DailyIndexParser.ListedDays(listing)); continue; }
+            // A quarter has no folder until its first business day. Any other time the SEC is out of reach: say so, don't call it a quiet night.
+            var quarterStart = new DateOnly(quarter.Year, (quarter.Month - 1) / 3 * 3 + 1, 1);
+            if (today.DayNumber - quarterStart.DayNumber <= 4) continue;
+            logger.LogError("The SEC's list of daily indexes couldn't be read ({Url}); nothing was updated.", DailyIndexParser.ListingUrl(quarter));
+            return 1;
+        }
+
         for (var i = 0; i < lookbackDays; i++)
         {
             var day = today.AddDays(-i);
+            if (!listed.Contains(day)) continue;
             var url = DailyIndexParser.DailyIndexUrl(day);
             var policy = i <= 1 ? CachePolicy.NoStore : CachePolicy.Immutable;
             var content = await client.GetStringAsync(url, policy, ct);
-            if (content is null) continue;
+            if (content is null)
+            {
+                logger.LogError("The SEC's index for {Day} couldn't be read; nothing was updated.", day);
+                return 1;
+            }
             daysFound++;
             foreach (var entry in DailyIndexParser.Parse(content))
             {

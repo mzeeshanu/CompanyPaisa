@@ -21,6 +21,17 @@ public class DailySecFeedTests
     }
 
     [Fact]
+    public void ListedDays_reads_the_days_that_have_a_master_index()
+    {
+        Assert.Equal("https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/index.json", DailyIndexParser.ListingUrl(new DateOnly(2026, 12, 24)));
+        var days = DailyIndexParser.ListedDays("""
+            {"directory":{"name":"daily-index/2026/QTR4/","item":[{"name":"company.20261222.idx","type":"file"},
+            {"name":"master.20261222.idx","type":"file"},{"name":"master.20261223.idx","type":"file"},{"name":"sitemap.20261223.xml"}],"parent-dir":"../"}}
+            """);
+        Assert.Equal([new DateOnly(2026, 12, 22), new DateOnly(2026, 12, 23)], days.Order());
+    }
+
+    [Fact]
     public void Parse_reads_pipe_delimited_master_idx_and_filters_to_watched_forms()
     {
         const string sample = """
