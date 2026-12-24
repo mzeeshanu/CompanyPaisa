@@ -54,6 +54,17 @@ public enum ExecutiveRole
     Other
 }
 
+/// <summary>Where a newly appointed officer came from, as the company's announcement puts it.</summary>
+public enum HireOrigin
+{
+    /// <summary>The announcement doesn't clearly say.</summary>
+    Unknown,
+    /// <summary>Hired from outside the company.</summary>
+    Outside,
+    /// <summary>Already worked at the company.</summary>
+    Promoted
+}
+
 /// <summary>A piece of a newly appointed executive's announced package.</summary>
 public enum PackageItemKind
 {
