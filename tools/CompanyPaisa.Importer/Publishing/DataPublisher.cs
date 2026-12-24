@@ -51,9 +51,10 @@ public sealed class DataPublisher(IOptions<ImporterOptions> options, RepoPaths p
     }
 
     /// <summary>Copies data/curated/financial-corrections.csv into the database (also run on its own: --corrections).</summary>
-    public int PublishCorrections()
+    /// <param name="database">Another copy to write to, such as one still being checked; the website's database when null.</param>
+    public int PublishCorrections(string? database = null)
     {
-        var (applied, unmatched) = CorrectionsFile.Publish(paths.Resolve(CorrectionsFile.Path), DatabasePath);
+        var (applied, unmatched) = CorrectionsFile.Publish(paths.Resolve(CorrectionsFile.Path), database ?? DatabasePath);
         logger.LogInformation("Hand corrections: {Applied} figures applied from {File}", applied, CorrectionsFile.Path);
         foreach (var c in unmatched) logger.LogWarning("Hand correction {Company} FY {Year} matches no stored year", c.CompanyId, c.FiscalYear);
         return unmatched.Count;

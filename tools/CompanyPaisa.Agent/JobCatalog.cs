@@ -48,26 +48,21 @@ public sealed class JobCatalog
             {
                 Id = "daily-sec-feed",
                 Name = "Daily SEC Filings Refresh",
-                Description = "Scans EDGAR's daily master index and incrementally refreshes only published SEC companies with new 10-K, 10-Q, 20-F, 40-F, or DEF 14A filings.",
+                Description = "Scans EDGAR's daily master index and incrementally refreshes only published SEC companies with new 10-K, 10-Q, 20-F, 40-F, or DEF 14A filings, then publishes to the site if every strict check passes.",
                 ConcurrencyGroup = "sec",
                 DefaultSchedule = "30 4 * * 2-6",
                 TimeoutSeconds = 3600,
                 AllowedOptions =
                 [
                     new JobOptionSpec("lookbackDays", "Lookback window (days)", ["1", "3", "7"], "3"),
-                    new JobOptionSpec("dryRun", "Dry-run (scan & extract without writing DB)", ["false", "true"], "false"),
+                    new JobOptionSpec("dryRun", "Dry-run (download and check, publish nothing)", ["false", "true"], "false"),
                 ],
                 BuildCommand = (opts, _) =>
                 {
                     var days = opts.GetValueOrDefault("lookbackDays", "3");
-                    var args = new List<string>
-                    {
-                        "run", "--project", "tools/CompanyPaisa.Importer", "-c", "Release", "--",
-                        "--daily-sec", "--days", days,
-                    };
-                    if (opts.TryGetValue("dryRun", out var dr) && dr == "true")
-                        args.Add("--dry-run");
-                    return new JobCommandSpec("dotnet", args);
+                    var args = new List<string> { "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "tools/publish-daily.ps1", "-Days", days };
+                    if (opts.TryGetValue("dryRun", out var dr) && dr == "true") args.Add("-DryRun");
+                    return new JobCommandSpec("powershell", args);
                 },
             },
             new CatalogJob

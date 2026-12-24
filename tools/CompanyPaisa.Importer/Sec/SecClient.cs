@@ -178,13 +178,29 @@ public sealed class SecClient : ISecClient, IDisposable
 /// <summary>Resolves paths from appsettings relative to the repository root (found by walking up to the .slnx).</summary>
 public sealed class RepoPaths
 {
-    public RepoPaths()
+    /// <summary>
+    /// Environment variable naming the download cache to use instead of this checkout's data/cache. The nightly publish
+    /// runs in a checkout of its own (tools/publish-daily.ps1) and shares the main one's downloads.
+    /// </summary>
+    public const string CacheRootVariable = "COMPANYPAISA_CACHE_ROOT";
+    private const string CachePrefix = "data/cache/";
+    private readonly string? _cacheRoot;
+
+    public RepoPaths() : this(Environment.GetEnvironmentVariable(CacheRootVariable)) { }
+
+    internal RepoPaths(string? cacheRoot)
     {
+        _cacheRoot = string.IsNullOrWhiteSpace(cacheRoot) ? null : cacheRoot;
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
         while (dir is not null && !dir.GetFiles("*.slnx").Any()) dir = dir.Parent;
         Root = dir?.FullName ?? Directory.GetCurrentDirectory();
     }
 
     public string Root { get; }
-    public string Resolve(string path) => Path.GetFullPath(Path.IsPathRooted(path) ? path : Path.Combine(Root, path));
+    public string Resolve(string path)
+    {
+        if (_cacheRoot is not null && path.Replace('\\', '/').StartsWith(CachePrefix, StringComparison.OrdinalIgnoreCase))
+            return Path.GetFullPath(Path.Combine(_cacheRoot, path[CachePrefix.Length..]));
+        return Path.GetFullPath(Path.IsPathRooted(path) ? path : Path.Combine(Root, path));
+    }
 }

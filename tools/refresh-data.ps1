@@ -60,6 +60,13 @@ try {
     if ($dirty) { throw "Uncommitted changes outside data/ - commit or stash them first:`n$($dirty -join "`n")" }
 
     Invoke-Step 'git checkout main' 'git' @('checkout', 'main')
+    # main gets a new database most nights (tools/publish-daily.ps1). One changed here by a job that doesn't publish, such
+    # as import-salaries, would stop the pull; it's rebuilt below, so it's set aside in git's stash rather than lost.
+    Invoke-Step 'git fetch' 'git' @('fetch', 'origin', 'main')
+    $database = 'data/companypaisa.db'
+    if ((git status --porcelain -- $database) -and (git diff --name-only HEAD origin/main -- $database)) {
+        Invoke-Step 'Set the local database aside (git stash)' 'git' @('stash', 'push', '--message', 'database-before-refresh', '--', $database)
+    }
     Invoke-Step 'git pull' 'git' @('pull', '--ff-only')
 
     # Every market (US/Canada/Australia SEC filers, UK, Europe) publishes into data/companypaisa.db, then the data-quality
