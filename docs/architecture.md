@@ -40,5 +40,6 @@ store (for example Cloudflare R2) is a new host or a new adapter, not a redesign
 
 - [ADR 0001: ops control plane, agent, sign-in](adr/0001-ops-control-plane.md) (epics E09–E11)
 - [ADR 0002: filing archive and audit engine](adr/0002-filing-archive-and-audit.md) (epic E18)
+- [ADR 0003: ingestion API and one Windows worker](adr/0003-ingestion-api-and-worker.md) (epic E21) — **accepted, being built**; this page shows the system as it runs today
 - Hosting split and moving work off the PC (epic E19)
 - [Functional requirements and decisions log](functional-requirements.md)

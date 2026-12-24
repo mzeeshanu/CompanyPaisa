@@ -113,6 +113,30 @@ public sealed class PostingStore : IDisposable
         return (r.GetInt32(0), r.GetInt32(1));
     }
 
+    /// <summary>
+    /// Writes a dated copy into the folder, checked before it counts, and keeps the newest few. Closed ads can't be read
+    /// again, so this history can't be rebuilt. SQLite's own backup is used: a plain copy of a file in use can be torn.
+    /// </summary>
+    public string BackupTo(string folder, DateOnly today, int keep)
+    {
+        Directory.CreateDirectory(folder);
+        var path = Path.Combine(folder, $"postings-{today.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}.db");
+        var partial = path + ".part";
+        File.Delete(partial);
+        using (var copy = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = partial, Pooling = false }.ToString()))
+        {
+            copy.Open();
+            _db.BackupDatabase(copy);
+            using var check = copy.CreateCommand();
+            check.CommandText = "PRAGMA quick_check";
+            if (check.ExecuteScalar() as string != "ok") throw new InvalidDataException($"The copy {partial} is damaged.");
+        }
+        File.Move(partial, path, overwrite: true);
+        foreach (var old in Directory.EnumerateFiles(folder, "postings-????-??-??.db").OrderDescending(StringComparer.OrdinalIgnoreCase).Skip(Math.Max(1, keep)).ToList())
+            File.Delete(old);
+        return path;
+    }
+
     private void Execute(string sql)
     {
         using var cmd = _db.CreateCommand();

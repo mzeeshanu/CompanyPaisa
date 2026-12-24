@@ -122,6 +122,25 @@ public sealed class OpeningsFeedTests : IDisposable
     }
 
     [Fact]
+    public void A_backup_has_every_ad_and_only_the_newest_copies_stay()
+    {
+        var copies = Path.Combine(_folder, "copies");
+        var board = new JobBoard(JobBoard.Ashby, "acme");
+        using var store = new PostingStore(Path.Combine(_folder, "postings.db"));
+        for (var day = 1; day <= 3; day++)
+        {
+            store.Save(board, "ACME", [new($"{day}", "Engineer", "Lehi, UT", $"https://x.test/{day}", null)], new DateOnly(2026, 12, day));
+            store.BackupTo(copies, new DateOnly(2026, 12, day), keep: 2);
+        }
+        var again = store.BackupTo(copies, new DateOnly(2026, 12, 3), keep: 2);
+
+        Assert.Equal(["postings-2026-12-02.db", "postings-2026-12-03.db"], Directory.GetFiles(copies).Select(Path.GetFileName).Order());
+        using var copy = new PostingStore(again);
+        Assert.Equal(store.Counts(), copy.Counts());
+        Assert.Equal(3, copy.Counts().All);
+    }
+
+    [Fact]
     public void Companies_come_with_their_board_and_what_they_pay()
     {
         var other = Acme with { CompanyId = "NONE", Name = "No board" };
