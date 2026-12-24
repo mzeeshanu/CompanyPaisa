@@ -51,6 +51,29 @@ public sealed class ProxyHonorificNameTests
     }
 
     [Fact]
+    public void A_title_wrapped_over_the_year_rows_is_not_a_new_person()
+    {
+        // ABM Industries' 2025 proxy: the title runs on beside the older years (CP-159).
+        const string html = """
+            <html><body><p>Ms. Newborn, Mr. Feinberg.</p>
+              <table>
+                <tr><th>Name and Principal Position</th><th>Year</th><th>Salary ($)</th><th>Stock Awards ($)</th><th>All Other Compensation ($)</th><th>Total ($)</th></tr>
+                <tr><td>Andrea R. Newborn Executive Vice President, General</td><td>2022</td><td>600,000</td><td>1,500,000</td><td>30,488</td><td>2,130,488</td></tr>
+                <tr><td>Counsel and Corporate Secretary</td><td>2021</td><td>580,000</td><td>1,450,000</td><td>25,359</td><td>2,055,359</td></tr>
+                <tr><td></td><td>2020</td><td>570,000</td><td>1,480,000</td><td>19,887</td><td>2,069,887</td></tr>
+                <tr><td>Joshua H. Feinberg Executive Vice President and Chief</td><td>2022</td><td>700,000</td><td>1,800,000</td><td>88,457</td><td>2,588,457</td></tr>
+                <tr><td>Strategy and Transformation Officer</td><td>2021</td><td>690,000</td><td>2,100,000</td><td>26,707</td><td>2,816,707</td></tr>
+              </table>
+            </body></html>
+            """;
+
+        var rows = new SummaryCompensationTableParser().Parse(html).Rows;
+        Assert.Equal([2020, 2021, 2022], rows.Where(r => r.Name == "Andrea R. Newborn").Select(r => r.Year).Order());
+        Assert.Equal([2021, 2022], rows.Where(r => r.Name == "Joshua H. Feinberg").Select(r => r.Year).Order());
+        Assert.Equal(5, rows.Count);
+    }
+
+    [Fact]
     public void Does_Not_Guess_When_Two_Executives_Share_A_Surname()
     {
         const string html = """
