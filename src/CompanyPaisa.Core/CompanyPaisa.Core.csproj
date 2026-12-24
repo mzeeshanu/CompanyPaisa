@@ -13,6 +13,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="..\..\data\curated\related-companies.csv" LogicalName="related-companies.csv" />
     <ProjectReference Include="..\CompanyPaisa.Contracts\CompanyPaisa.Contracts.csproj" />
   </ItemGroup>
 
