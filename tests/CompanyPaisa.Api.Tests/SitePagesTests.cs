@@ -195,6 +195,20 @@ public class SitePagesTests(SitePagesFactory factory) : IClassFixture<SitePagesF
     }
 
     [Fact]
+    public async Task The_executive_moves_page_has_its_own_title_and_address()
+    {
+        var html = await factory.CreateClient().GetStringAsync("/moves");
+        Assert.Contains("<title>Executive moves", html);
+        Assert.Contains("http://localhost/moves", html);
+    }
+
+    [Theory]
+    [InlineData("/api/v1/executives/moves/short-stays?maxYears=4")]
+    [InlineData("/api/v1/executives/moves/new-teams?months=9")]
+    public async Task Executive_moves_refuses_lengths_it_does_not_offer(string path) =>
+        Assert.Equal(HttpStatusCode.BadRequest, (await factory.CreateClient().GetAsync(path)).StatusCode);
+
+    [Fact]
     public async Task The_sitemap_lists_areas_companies_and_executives()
     {
         var http = factory.CreateClient();
@@ -205,6 +219,7 @@ public class SitePagesTests(SitePagesFactory factory) : IClassFixture<SitePagesF
         Assert.Equal("http://localhost/sitemap-1.xml", Locs(index).First());
         var locs = await SitemapAddressesAsync(http);
         Assert.Contains("http://localhost/", locs);
+        Assert.Contains("http://localhost/moves", locs);
         Assert.Contains("http://localhost/near/84043", locs);
         Assert.Contains("http://localhost/near/FR-75008", locs);
         Assert.Contains("http://localhost/company/LFVN", locs);

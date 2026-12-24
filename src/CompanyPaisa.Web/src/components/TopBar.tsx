@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import type { Mode, Theme } from '../lib/prefs';
-import { Link, searchPath, storiesPath } from '../lib/router';
+import { Link, movesPath, searchPath, storiesPath } from '../lib/router';
 import { NameSearch } from './NameSearch';
 
 interface Props {
   placeLabel: string;
   onChangeLocation: () => void;
-  mode: Mode; onMode: (m: Mode) => void; showExecutives: boolean; showSalaries: boolean;
+  mode: Mode; onMode: (m: Mode) => void; showExecutives: boolean; showMoves: boolean; showSalaries: boolean;
   theme: Theme; onTheme: (t: Theme) => void;
   radii: number[]; radius: number; onRadius: (r: number) => void;
   /** A whole country or state is being shown ("Texas"): no radius to pick. */
@@ -39,7 +39,7 @@ const Wordmark = () => <Link className="wordmark" to="/">Company<span>Paisa</spa
 const SampleBadge = () => <span className="sample-badge" title="Figures are synthetic sample data">Sample</span>;
 
 /** The header on a company or executive page: the name (back to landing), persistent nav, search box and theme. */
-export function PageBar(p: { theme: Theme; onTheme: (t: Theme) => void; isSample: boolean; showExecutives: boolean }) {
+export function PageBar(p: { theme: Theme; onTheme: (t: Theme) => void; isSample: boolean; showExecutives: boolean; showMoves: boolean }) {
   return (
     <header className="top">
       <div className="wrap">
@@ -50,6 +50,7 @@ export function PageBar(p: { theme: Theme; onTheme: (t: Theme) => void; isSample
             <nav className="bar-nav" aria-label="Primary">
               <Link to={searchPath('us', 'companies')}>Explore</Link>
               {p.showExecutives && <Link to={searchPath('us', 'executives')}>Executives</Link>}
+              {p.showMoves && <Link to={movesPath} aria-current={location.pathname.startsWith('/moves') ? 'page' : undefined}>Executive moves</Link>}
               <Link to={storiesPath} aria-current={location.pathname.startsWith('/stories') ? 'page' : undefined}>Money Flows</Link>
               <a href="/swagger" target="_blank" rel="noreferrer">API</a>
             </nav>
@@ -88,6 +89,7 @@ export function TopBar(p: Props) {
             {p.isSample && <SampleBadge />}
             <span className="spacer" />
             <nav className="bar-nav" aria-label="Secondary">
+              {p.showMoves && <Link to={movesPath}>Executive moves</Link>}
               <Link to={storiesPath}>Money Flows</Link>
               <a href="/swagger" target="_blank" rel="noreferrer">API</a>
             </nav>

@@ -1,7 +1,7 @@
 import type {
   ClientConfig, CompanyDetail, CompanyInsights, RoleFilter, CompanySort, DataMeta, ExecutiveDetail, ExecutiveSort, ExecutivesNearResponse,
   ExecutivesResponse, FinancialsResponse, GeoLookup, JobSalariesResponse, NameSearchResponse, NearbyResponse, PeriodType, ProblemDetails,
-  ReportsOverview, SalariesNearResponse, SalarySort, SalarySourceFilter,
+  NewTeamsResponse, ReportsOverview, ShortStaysResponse, SalariesNearResponse, SalarySort, SalarySourceFilter,
 } from './types';
 
 /** Error carrying the API's problem details; `message` is safe to show to users. */
@@ -101,6 +101,9 @@ export const api = {
       q: q.q || undefined, source: q.source && q.source !== 'all' ? q.source : undefined,
       sector: q.sector || undefined, sort: q.sort, page: q.page, pageSize: q.pageSize ?? 60,
     }, signal),
+  shortStays: (q: { maxYears: number; role?: string; page?: number }, signal?: AbortSignal) =>
+    get<ShortStaysResponse>('/executives/moves/short-stays', q, signal),
+  newTeams: (q: { months: number; page?: number }, signal?: AbortSignal) => get<NewTeamsResponse>('/executives/moves/new-teams', q, signal),
   reportsOverview: () => get<ReportsOverview>('/reports/overview'),
 };
 

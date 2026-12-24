@@ -51,6 +51,13 @@ public static partial class SitePages
                     "/stories"), http))
             .ExcludeFromDescription();
 
+        app.MapGet("/moves", (IndexHtml index, IOptionsMonitor<HostingOptions> hosting, IOptionsMonitor<FeatureOptions> features, HttpContext http) =>
+                Page(index, hosting.CurrentValue, features.CurrentValue.ShowsMoves() ? new PageMeta(
+                    Titled("Executive moves"),
+                    "Executives who left a public company after a short stay and joined another, and companies that hired several new leaders close together, from company filings.",
+                    "/moves") : null, http))
+            .ExcludeFromDescription();
+
         app.MapGet("/company/{ticker}", async (string ticker, ICompanyRepository repository, PageRenderer pages, IndexHtml index, IOptionsMonitor<HostingOptions> hosting, HttpContext http, CancellationToken ct) =>
             {
                 var company = await repository.GetCompanyAsync(ticker, ct);
@@ -179,7 +186,7 @@ public static partial class SitePages
         app.MapGet("/sitemap.xml", async (ICompanyRepository repository, IOptionsMonitor<UiOptions> ui, IOptionsMonitor<FeatureOptions> features,
                 IOptionsMonitor<HostingOptions> hosting, IMemoryCache cache, HttpContext http, CancellationToken ct) =>
             {
-                var paths = await CachedSitemapPathsAsync(cache, repository, ui.CurrentValue, features.CurrentValue.IsEnabled("Executives"), ct);
+                var paths = await CachedSitemapPathsAsync(cache, repository, ui.CurrentValue, features.CurrentValue, ct);
                 var lastModified = (await repository.GetMetadataAsync(ct)).AsOfDate;
                 var files = (paths.Count + SitemapFileSize - 1) / SitemapFileSize;
                 http.Response.Headers.CacheControl = HttpCachePolicy.Sitemap;
@@ -191,7 +198,7 @@ public static partial class SitePages
                 IOptionsMonitor<FeatureOptions> features, IOptionsMonitor<HostingOptions> hosting, IMemoryCache cache, HttpContext http,
                 CancellationToken ct) =>
             {
-                var paths = await CachedSitemapPathsAsync(cache, repository, ui.CurrentValue, features.CurrentValue.IsEnabled("Executives"), ct);
+                var paths = await CachedSitemapPathsAsync(cache, repository, ui.CurrentValue, features.CurrentValue, ct);
                 var page = paths.Skip((file - 1) * SitemapFileSize).Take(SitemapFileSize).ToList();
                 if (page.Count == 0) return Results.NotFound();
                 var dated = await SitemapDatesAsync(repository, page, ct);
@@ -214,23 +221,24 @@ public static partial class SitePages
     /// for every numbered file: building them looks up every company's salaries.
     /// </summary>
     private static async Task<IReadOnlyList<string>> CachedSitemapPathsAsync(IMemoryCache cache, ICompanyRepository repository, UiOptions ui,
-        bool executives, CancellationToken ct)
+        FeatureOptions features, CancellationToken ct)
     {
         var meta = await repository.GetMetadataAsync(ct);
-        return (await cache.GetOrCreateAsync($"sitemap:{meta.DataVersion}:{meta.LoadedAt.UtcTicks}:{executives}", async entry =>
+        return (await cache.GetOrCreateAsync($"sitemap:{meta.DataVersion}:{meta.LoadedAt.UtcTicks}:{features.IsEnabled("Executives")}:{features.ShowsMoves()}", async entry =>
         {
             entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromHours(1);
             // The general cache, which has no size limit: one entry per loaded data set. (In the row-limited query cache
             // its tens of thousands of addresses were larger than the whole limit, so it was never kept.)
-            return await SitemapPathsAsync(repository, ui, executives, ct);
+            return await SitemapPathsAsync(repository, ui, features, ct);
         }))!;
     }
 
     /// <summary>The home page, every covered area, every country and state with companies, every company and every executive.</summary>
-    public static async Task<IReadOnlyList<string>> SitemapPathsAsync(ICompanyRepository repository, UiOptions ui, bool executives, CancellationToken ct)
+    public static async Task<IReadOnlyList<string>> SitemapPathsAsync(ICompanyRepository repository, UiOptions ui, FeatureOptions features, CancellationToken ct)
     {
         var companies = await repository.GetCompaniesAsync(ct);
         var paths = new List<string> { "/" };
+        if (features.ShowsMoves()) paths.Add("/moves");
         paths.AddRange(ui.Coverage.Select(a => $"/near/{Uri.EscapeDataString(PlaceToken(a.ExampleZip, a.Country))}").Distinct());
         // Every country, state and province that has a company: /near/texas, /near/united-kingdom.
         var locations = await repository.GetLocationsWithinAsync(new GeoBoundingBox(-90, 90, -180, 180), ct);
@@ -241,7 +249,7 @@ public static partial class SitePages
             paths.Add(path);
             if ((await repository.GetJobSalariesAsync(c.CompanyId, ct)).Count > 0) paths.Add(path + "/salaries");
         }
-        if (executives)
+        if (features.IsEnabled("Executives"))
             paths.AddRange((await repository.GetExecutiveCompensationAsync(companies.Select(c => c.CompanyId), ct))
                 .Select(p => p.PersonId).Distinct(StringComparer.OrdinalIgnoreCase).Order(StringComparer.Ordinal)
                 .Select(id => $"/executive/{Uri.EscapeDataString(id)}"));

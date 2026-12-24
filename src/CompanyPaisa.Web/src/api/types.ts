@@ -239,6 +239,22 @@ export interface NameSearchPlace { label: string; place: string; region: Region 
 
 export interface ProblemDetails { title?: string; detail?: string; status?: number; errors?: Record<string, string[]> }
 
+// ---------- executive moves (/moves) ----------
+
+/** One person's time at one listed company. Without dates only years are known, and a length is right to within about a year. */
+export interface Stay {
+  company: CompanyRef; title: string; fromYear: number; startKnown: boolean; startsOn: string | null; endsOn: string | null; toYear: number | null;
+  months: number | null; years: number | null; isShort: boolean; sourceFiling: string | null;
+}
+export interface ShortStayPerson { personId: string | null; name: string; title: string; stays: Stay[]; shortest: Stay }
+export interface ShortStaysResponse { people: ShortStayPerson[]; total: number; page: number; pageSize: number; maxYears: number; firstYear: number }
+export interface NewLeader {
+  personId: string | null; name: string; title: string; announcedOn: string; promoted: boolean;
+  previous: string | null; previousTicker: string | null; sourceFiling: string | null;
+}
+export interface NewTeam { company: CompanyRef; hired: number; months: number; leaders: NewLeader[] }
+export interface NewTeamsResponse { companies: NewTeam[]; total: number; page: number; pageSize: number; withinMonths: number; since: string | null }
+
 // ---------- macro reports (/stories) ----------
 
 export interface SectorFlow { sector: string; companyCount: number; revenueUsd: number; netIncomeUsd: number; spentUsd: number }

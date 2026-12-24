@@ -42,6 +42,7 @@ function updatedOn(meta: { asOfDate: string | null; markets: { market: string; a
 const CompanyPage = lazy(() => import('./components/CompanyPage').then(m => ({ default: m.CompanyPage })));
 const SalariesPage = lazy(() => import('./components/WorkforcePay').then(m => ({ default: m.SalariesPage })));
 const ExecutivePage = lazy(() => import('./components/ExecutivePage').then(m => ({ default: m.ExecutivePage })));
+const MovesPage = lazy(() => import('./components/MovesPage').then(m => ({ default: m.MovesPage })));
 const StoriesPage = lazy(() => import('./components/StoriesPage').then(m => ({ default: m.StoriesPage })));
 const pageLoading = <main className="wrap page"><p className="fine page-loading">Loading…</p></main>;
 
@@ -57,7 +58,7 @@ function isUsOrigin(o: Origin | null): boolean {
 
 const FALLBACK_CONFIG: ClientConfig = {
   defaultTheme: 'Auto', defaultRadiusMiles: 25, allowedRadiiMiles: [5, 10, 25, 50], defaultSort: 'Revenue',
-  consentCookieName: 'cp_prefs', consentCookieDays: 365, features: { Executives: true },
+  consentCookieName: 'cp_prefs', consentCookieDays: 365, features: { Executives: true, ExecutiveMoves: true },
   coverage: [],
 };
 const COVERAGE_MILES = 60;
@@ -455,6 +456,7 @@ export default function App() {
   const showLanding = onHome && !origin && !resolving;
   const gateShown = gateOpen && onHome && !resolving;
   const showExecutives = features.Executives !== false;
+  const showMoves = showExecutives && features.ExecutiveMoves !== false;
 
   return (
     <>
@@ -466,6 +468,7 @@ export default function App() {
             meta={meta}
             countries={countries}
             showExecutives={showExecutives}
+            showMoves={showMoves}
             theme={theme}
             onTheme={setTheme}
             onLocated={o => { setCompanyFind(''); onLocated(o); }}
@@ -477,14 +480,14 @@ export default function App() {
         ) : onHome ? (
           <TopBar
             placeLabel={origin?.label ?? 'Lehi, UT 84043'} onChangeLocation={() => setGateOpen(true)}
-            mode={mode} onMode={m => { track(m === 'executives' ? 'mode_executives' : 'mode_companies'); setMode(m); }} showExecutives={showExecutives} showSalaries={showSalaries}
+            mode={mode} onMode={m => { track(m === 'executives' ? 'mode_executives' : 'mode_companies'); setMode(m); }} showExecutives={showExecutives} showMoves={showMoves} showSalaries={showSalaries}
             theme={theme} onTheme={setTheme}
             radii={config.allowedRadiiMiles} radius={radius} onRadius={setRadius} region={origin?.region?.inSentence}
             sectors={sectors} sector={sector} onSector={setSector}
             hqOnly={hqOnly} onHqOnly={setHqOnly}
             isSample={meta?.isSampleData ?? false} />
         ) : (
-          <PageBar theme={theme} onTheme={setTheme} isSample={meta?.isSampleData ?? false} showExecutives={showExecutives} />
+          <PageBar theme={theme} onTheme={setTheme} isSample={meta?.isSampleData ?? false} showExecutives={showExecutives} showMoves={showMoves} />
         )}
 
         {route.kind === 'company' && (
@@ -501,6 +504,13 @@ export default function App() {
         {route.kind === 'executive' && (
           <>
             <Suspense fallback={pageLoading}><ExecutivePage personId={route.personId} from={nearby} onLoaded={setPageAbout} onBackdrop={setPageBackdrop} /></Suspense>
+            {footer}
+          </>
+        )}
+
+        {route.kind === 'moves' && (
+          <>
+            <Suspense fallback={pageLoading}><MovesPage onLoaded={setPageAbout} /></Suspense>
             {footer}
           </>
         )}
