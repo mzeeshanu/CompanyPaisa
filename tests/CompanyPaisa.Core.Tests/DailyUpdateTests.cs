@@ -24,21 +24,29 @@ public class DailyUpdateTests
     [Fact]
     public void A_pay_year_that_vanishes_is_a_loss_unless_it_left_the_range()
     {
-        Assert.Equal("executive pay for 2024", DailyUpdate.WhatWouldBeLost([2023, 2024, 2025], [2023, 2025, 2025], 2020, [], [], Today));
-        Assert.Null(DailyUpdate.WhatWouldBeLost([2015, 2024, 2025], [2024, 2025], 2016, [], [], Today));
-        Assert.Null(DailyUpdate.WhatWouldBeLost([], [2025], 2016, [], [], Today));
+        Assert.Equal("executive pay for 2024", DailyUpdate.WhatWouldBeLost([2023, 2024, 2025], [2023, 2025, 2025], 2020, false, [], [], Today));
+        Assert.Null(DailyUpdate.WhatWouldBeLost([2015, 2024, 2025], [2024, 2025], 2016, false, [], [], Today));
+        Assert.Null(DailyUpdate.WhatWouldBeLost([], [2025], 2016, false, [], [], Today));
+    }
+
+    [Fact]
+    public void The_oldest_year_goes_when_a_new_proxy_arrives_but_not_when_a_download_failed()
+    {
+        Assert.Null(DailyUpdate.WhatWouldBeLost([2019, 2020, 2021], [2020, 2021, 2022], 2016, false, [], [], Today));
+        Assert.Equal("executive pay for 2019", DailyUpdate.WhatWouldBeLost([2019, 2020, 2021], [2020, 2021, 2022], 2016, true, [], [], Today));
+        Assert.Equal("executive pay for 2020, 2021", DailyUpdate.WhatWouldBeLost([2020, 2021], [], 2016, false, [], [], Today));
     }
 
     [Fact]
     public void Losing_most_pay_rows_is_a_loss() =>
-        Assert.Equal("3 of 5 executive pay rows", DailyUpdate.WhatWouldBeLost([2025, 2025, 2025, 2024, 2024], [2025, 2024], 2016, [], [], Today));
+        Assert.Equal("3 of 5 executive pay rows", DailyUpdate.WhatWouldBeLost([2025, 2025, 2025, 2024, 2024], [2025, 2024], 2016, false, [], [], Today));
 
     [Fact]
     public void Losing_a_recent_appointment_is_a_loss_but_an_old_one_ages_out()
     {
         DateOnly recent = new(2026, 9, 1), old = new(2025, 7, 1);
-        Assert.Equal("1 of 1 recent appointments", DailyUpdate.WhatWouldBeLost([], [], 2016, [recent, old], [old], Today));
-        Assert.Null(DailyUpdate.WhatWouldBeLost([], [], 2016, [recent, old], [recent], Today));
+        Assert.Equal("1 of 1 recent appointments", DailyUpdate.WhatWouldBeLost([], [], 2016, false, [recent, old], [old], Today));
+        Assert.Null(DailyUpdate.WhatWouldBeLost([], [], 2016, false, [recent, old], [recent], Today));
     }
 
     private static CompanyData Data(params (string Company, int Year, decimal Revenue)[] rows) => new(

@@ -169,6 +169,7 @@ public sealed class DailySecFeed(
             var companyAppointments = await newHires.ReadAsync(sec, ticker, ids, ct);
             // Nobody looks at this run before it's published: a filing that couldn't be downloaded must not erase what we have.
             if (DailyUpdate.WhatWouldBeLost(publishedPay[ticker].Select(p => p.Year).ToList(), payResult.Rows.Select(p => p.Year).ToList(), historyStart.Year + 1,
+                    payResult.ProxyFailed,
                     publishedAppointments[ticker].Select(a => a.AnnouncedOn).ToList(), companyAppointments.Select(a => a.AnnouncedOn).ToList(), today) is { } lost)
             {
                 logger.LogWarning("{Ticker}: the refresh would lose {Lost}; keeping previous data", ticker, lost);

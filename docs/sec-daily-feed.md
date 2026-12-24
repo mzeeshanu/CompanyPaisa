@@ -44,7 +44,7 @@ SEC EDGAR enforces **10 requests/second per IP** across all processes. `SecClien
    - Executive pay & new hires: `ImportPipeline.ReadExecutivePayAsync` + `InsiderMatcher` + `NewHireReader`.
 4. **Company-scoped update on a copy (`SqliteDataStore.UpdateMarketCompanies`)**:
    - Replaces `financials`, `executive_compensation`, `new_executives`, `worker_pay`, and updates `companies` metadata (`as_of_date`, `fiscal_year_end`, `currency`, `pay_currency`) **only** for the updated SEC companies, leaving all other SEC companies, enriched websites/careers/locations, and non-SEC markets untouched.
-   - Keeps a company's published data when the refresh would lose a year of pay, most of its pay rows, or an appointment of the last 12 months: that is a failed download, not news.
+   - Keeps a company's published data when the refresh would lose most of its pay rows, a year of pay between others, or an appointment of the last 12 months: something wasn't read. The oldest pay year does go when a new proxy arrives (the newest five are read), unless a proxy failed to download.
    - Re-applies `financial-corrections.csv`, runs `DataRules.Check` and `ValidationRun` (`--strict`) on the copy, and only then replaces `companypaisa.db`. A failed check, or a night when no figure changed, leaves the file as it was.
    - No `VACUUM`: it moves nearly every page of the file, which cost about 2.9 MB a night in git against 0.06 MB without (simulated, 40 companies a night). The monthly refresh compacts the file.
 5. **Run summary**: Logs every updated company with forms filed and before/after counts (`periods`, `pay rows`, `new hires`, `as_of_date`), surfaced directly in `admin.companypaisa.com`.

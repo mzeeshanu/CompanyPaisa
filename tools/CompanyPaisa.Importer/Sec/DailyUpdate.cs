@@ -20,14 +20,16 @@ public static class DailyUpdate
     }
 
     /// <summary>
-    /// What a refresh would drop that was published, in words; null when nothing. A year of pay still in range, more than half
-    /// of the pay rows, or an appointment of the last 12 months doesn't disappear from the filings: a download failed.
+    /// What a refresh would drop that was published, in words; null when nothing. More than half of the pay rows, a
+    /// year of pay between others, or an appointment of the last 12 months doesn't disappear from the filings: something wasn't
+    /// read. The oldest years do go when a new proxy arrives (only the newest few are read), unless a proxy failed to download.
     /// </summary>
-    public static string? WhatWouldBeLost(IReadOnlyList<int> publishedPayYears, IReadOnlyList<int> payYears, int fromYear,
+    public static string? WhatWouldBeLost(IReadOnlyList<int> publishedPayYears, IReadOnlyList<int> payYears, int fromYear, bool proxyFailed,
         IReadOnlyList<DateOnly> publishedAppointments, IReadOnlyList<DateOnly> appointments, DateOnly today)
     {
         var inRange = publishedPayYears.Where(y => y >= fromYear).ToList();
-        var missing = inRange.Except(payYears).Order().ToList();
+        var oldestRead = payYears.Count == 0 || proxyFailed ? int.MinValue : payYears.Min();
+        var missing = inRange.Except(payYears).Where(y => y > oldestRead).Order().ToList();
         if (missing.Count > 0) return $"executive pay for {string.Join(", ", missing)}";
         if (payYears.Count * 2 < inRange.Count) return $"{inRange.Count - payYears.Count} of {inRange.Count} executive pay rows";
 
