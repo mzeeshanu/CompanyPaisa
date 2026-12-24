@@ -40,6 +40,17 @@ public sealed class S3BlobStoreTests : BlobStoreContractTests, IDisposable
     }
 
     [Fact]
+    public async Task Removes_what_is_stored_and_nothing_there_is_fine()
+    {
+        using var store = new S3BlobStore(Fake("old"));
+        await store.TryAddAsync("a.txt", new byte[] { 1 });
+        await store.TryAddAsync("b.txt", new byte[] { 1 });
+        await store.DeleteAsync("a.txt");
+        await store.DeleteAsync("a.txt");
+        Assert.Equal(["b.txt"], store.List());
+    }
+
+    [Fact]
     public async Task Lists_more_than_one_page()
     {
         using var store = new S3BlobStore(Fake("many"));
@@ -122,6 +133,11 @@ internal sealed class FakeBucket : IDisposable
         if (parts[0] != Name) Error(response, 404, "NoSuchBucket");
         else if (request.HttpMethod == "PUT") Put(request, response, key);
         else if (key.Length == 0) List(request, response);
+        else if (request.HttpMethod == "DELETE")
+        {
+            Objects.TryRemove(key, out _);
+            response.StatusCode = 204;
+        }
         else if (!Objects.TryGetValue(key, out var bytes)) Error(response, 404, "NoSuchKey");
         else
         {

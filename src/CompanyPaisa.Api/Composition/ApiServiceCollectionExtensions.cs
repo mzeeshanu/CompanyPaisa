@@ -48,6 +48,7 @@ public static class ApiServiceCollectionExtensions
         services.AddSingleton<IOpsAlertNotifier, OpsAlertNotifier>();
         services.AddSingleton<OpsDataConfidenceService>();
         services.AddSqliteIngestion(configuration);   // Ingestion: the API that owns the database (ADR 0003); off unless enabled
+        services.AddCompanyPaisaBackups(configuration);   // Backups: a copy a day of the server's databases to Cloudflare R2; off unless enabled
         services.AddSingleton<IndexHtml>();
         services.AddScoped<PageRenderer>();
         return services;

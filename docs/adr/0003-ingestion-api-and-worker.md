@@ -158,7 +158,7 @@ An older worker is told to update, and loses nothing: its batch stays on disk.
 Lists that people also edit by hand (company sites, job boards) are a mix. Their hand edits move to an overrides file in
 git, so a job can never undo one.
 
-**Backups to R2:** the database after each accepted batch, at most once a day: 7 daily, 4 weekly and 6 monthly copies. At
+**Backups to R2:** the database once a day, after the nightly update: 7 daily, 4 weekly and 6 monthly copies. At
 14.5 MB each, that is about 250 MB of the free 10 GB. A failed or old backup raises an alert in the console. Railway's own
 snapshots stay, but they disappear with the volume.
 
@@ -182,7 +182,9 @@ snapshots stay, but they disappear with the volume.
 | `CompanyPaisa.Ingestion` | Batch format, fact identities, results and refusals; ports `IDataSetIngestor`, `IBatchJournal`. Shared by both sides, no storage |
 | `CompanyPaisa.Ingestion.Sqlite` | Compare two copies into a batch; apply a batch all or nothing; revisions and journal |
 | `CompanyPaisa.Worker` | Host, scheduler, jobs behind one `IJob` interface, API client |
-| Existing `Api`, `Data.Sqlite`, `Archive` | Endpoints; snapshot swap; the R2 adapter (CP-119) |
+| `CompanyPaisa.Backups` | Daily backups, proven by reading them back, and how long they are kept |
+| `CompanyPaisa.Archive.S3` | The bucket behind `IBlobStore` (Cloudflare R2) |
+| Existing `Api`, `Data.Sqlite` | Endpoints; snapshot swap |
 
 Jobs publish through one port, `IDataSetPublisher`, with two adapters: today's local file, and the ingestion API.
 

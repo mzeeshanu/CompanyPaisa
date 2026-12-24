@@ -5,7 +5,7 @@ namespace CompanyPaisa.Archive;
 /// that is flushed to disk and then renamed into place without overwriting, so a crash leaves either nothing or the
 /// whole file, and two writers can't replace each other's bytes.
 /// </summary>
-public sealed class LocalDiskBlobStore : IBlobStore
+public sealed class LocalDiskBlobStore : IDeletableBlobStore
 {
     private const string TempMarker = ".partial-";
     private readonly string _root;
@@ -65,6 +65,13 @@ public sealed class LocalDiskBlobStore : IBlobStore
             var relative = Path.GetRelativePath(_root, file).Replace('\\', '/');
             if (relative.StartsWith(prefix, StringComparison.Ordinal)) yield return relative;
         }
+    }
+
+    public Task DeleteAsync(string path, CancellationToken ct = default)
+    {
+        var file = FullPath(path);
+        if (File.Exists(file)) File.Delete(file);
+        return Task.CompletedTask;
     }
 
     private string FullPath(string path)

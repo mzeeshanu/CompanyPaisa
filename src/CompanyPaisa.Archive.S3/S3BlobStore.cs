@@ -9,7 +9,7 @@ namespace CompanyPaisa.Archive.S3;
 /// Blobs as objects in a bucket. "Only if nothing is there yet" is decided by the store itself, as part of the write
 /// (If-None-Match), so it holds between computers too; and an object only appears once it is complete.
 /// </summary>
-public sealed class S3BlobStore : IBlobStore, IDisposable
+public sealed class S3BlobStore : IDeletableBlobStore, IDisposable
 {
     private const int MaxAttempts = 5;
     private readonly AmazonS3Client _s3;
@@ -95,6 +95,8 @@ public sealed class S3BlobStore : IBlobStore, IDisposable
             request.ContinuationToken = page.NextContinuationToken;
         } while (page.IsTruncated == true);
     }
+
+    public Task DeleteAsync(string path, CancellationToken ct = default) => _s3.DeleteObjectAsync(_bucket, Key(path), ct);
 
     public void Dispose() => _s3.Dispose();
 

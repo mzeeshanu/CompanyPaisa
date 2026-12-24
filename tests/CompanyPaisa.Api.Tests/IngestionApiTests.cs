@@ -4,6 +4,8 @@ using System.Net.Http.Json;
 using System.Security.Cryptography;
 using System.Text.Json;
 using CompanyPaisa.Api.Ops;
+using CompanyPaisa.Archive;
+using CompanyPaisa.Backups;
 using CompanyPaisa.Core.Domain;
 using CompanyPaisa.Data;
 using CompanyPaisa.Data.Sqlite;
@@ -11,6 +13,8 @@ using CompanyPaisa.Ingestion;
 using CompanyPaisa.Ingestion.Sqlite;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace CompanyPaisa.Api.Tests;
 
@@ -211,6 +215,41 @@ public sealed class IngestionApiTests : IDisposable
         Assert.Equal(HttpStatusCode.Unauthorized, publicKey.StatusCode);
         using var signedWithIt = await SendAsync(client, "public-api-key-for-tests", HttpMethod.Get, "/ops/ingest/v1/status");
         Assert.Equal(HttpStatusCode.Forbidden, signedWithIt.StatusCode);
+    }
+
+    [Fact]
+    public async Task Backups_take_the_right_files_and_never_a_pcs_key()
+    {
+        var bucket = new LocalDiskBlobStore(Path.Combine(_folder, "bucket"));
+        using var factory = new Factory(_folder, "Development", enabled: true, ("Ops:BootstrapAgentKeys:" + Agent, "a key from the settings"), ("Backups:Enabled", "true"),
+            ("Backups:Store:ServiceUrl", "http://localhost:1"), ("Backups:Store:Bucket", "b"), ("Backups:Store:AccessKeyId", "k"), ("Backups:Store:SecretAccessKey", "s"));
+        using var app = factory.WithWebHostBuilder(b => b.ConfigureTestServices(s => s.AddSingleton<IDeletableBlobStore>(bucket)));
+        using var client = app.CreateClient();
+        using var status = await SendAsync(client, "a key from the settings", HttpMethod.Get, "/ops/ingest/v1/status");   // creates both databases
+        Assert.Equal(HttpStatusCode.OK, status.StatusCode);
+
+        await app.Services.GetRequiredService<DatabaseBackup>().RunAsync();
+
+        var states = (await client.GetFromJsonAsync<OpsOverviewResponse>("/ops/overview"))!.Backups;
+        Assert.Equal([("database", null), ("ops", null)], states.Select(s => (s.Name, s.Error)));
+        var ops = Path.Combine(_folder, "restored-ops.db");
+        await using (var zip = new System.IO.Compression.GZipStream(new MemoryStream((await bucket.ReadAsync(bucket.List("ops/").Single()))!), System.IO.Compression.CompressionMode.Decompress))
+        await using (var file = File.Create(ops)) await zip.CopyToAsync(file);
+        Assert.DoesNotContain("a key from the settings", System.Text.Encoding.Latin1.GetString(await File.ReadAllBytesAsync(ops)));
+        // The site itself still has it.
+        using var still = await SendAsync(client, "a key from the settings", HttpMethod.Get, "/ops/ingest/v1/status");
+        Assert.Equal(HttpStatusCode.OK, still.StatusCode);
+    }
+
+    [Fact]
+    public void A_failed_or_old_backup_raises_an_alert()
+    {
+        var now = new DateTimeOffset(2026, 12, 24, 12, 0, 0, TimeSpan.Zero);
+        OpsAlert[] Alerts(DateOnly? latest, string? error) => [.. OpsEndpoints.BackupAlerts([new BackupState("database", latest, 1, error, now)], new BackupOptions(), now)];
+        Assert.Empty(Alerts(new(2026, 12, 23), null));
+        Assert.Equal("warn", Alerts(new(2026, 12, 23), "no connection").Single().Severity);
+        Assert.Equal("error", Alerts(new(2026, 12, 20), null).Single().Severity);
+        Assert.Equal("error", Alerts(null, "no connection").Single().Severity);
     }
 
     [Fact]

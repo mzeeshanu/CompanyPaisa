@@ -184,6 +184,7 @@ interface OpsOverview {
   dataHealth: DataHealth;
   alerts: OpsAlert[];
   recentAudit: AuditEntry[];
+  backups: { name: string; latest: string | null; count: number; error: string | null; checkedUtc: string }[];
   agentKeys: { agentId: string; active: boolean; changedUtc: string }[];
 }
 
@@ -700,6 +701,30 @@ export default function OpsApp() {
                         </p>
                       </article>
                     ))}
+                  </div>
+                  <div className="pane page-card">
+                    <h3>Backups</h3>
+                    {data.backups.length === 0 ? (
+                      <p className="ops-sub">None yet. They are off, or the server has just started.</p>
+                    ) : (
+                      <div className="ops-table-wrap">
+                        <table className="ops-table">
+                          <thead>
+                            <tr><th>Database</th><th>Latest</th><th>Kept</th><th>State</th></tr>
+                          </thead>
+                          <tbody>
+                            {data.backups.map(b => (
+                              <tr key={b.name}>
+                                <td><b>{b.name}</b></td>
+                                <td className="num">{b.latest ?? '—'}</td>
+                                <td className="num">{b.count}</td>
+                                <td>{b.error ? `Failed: ${b.error}` : `Checked ${fmtAgo(b.checkedUtc)}`}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
                   </div>
                 </section>
               )}

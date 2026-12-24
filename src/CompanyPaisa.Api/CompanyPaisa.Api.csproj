@@ -43,6 +43,8 @@
     <ProjectReference Include="..\CompanyPaisa.EdgeCache.Cloudflare\CompanyPaisa.EdgeCache.Cloudflare.csproj" />
     <ProjectReference Include="..\CompanyPaisa.Data.Excel\CompanyPaisa.Data.Excel.csproj" />
     <ProjectReference Include="..\CompanyPaisa.Data.Sqlite\CompanyPaisa.Data.Sqlite.csproj" />
+    <ProjectReference Include="..\CompanyPaisa.Archive.S3\CompanyPaisa.Archive.S3.csproj" />
+    <ProjectReference Include="..\CompanyPaisa.Backups\CompanyPaisa.Backups.csproj" />
     <ProjectReference Include="..\CompanyPaisa.Ingestion.Sqlite\CompanyPaisa.Ingestion.Sqlite.csproj" />
   </ItemGroup>
 
