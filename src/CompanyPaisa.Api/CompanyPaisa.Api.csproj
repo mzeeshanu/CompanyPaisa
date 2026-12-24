@@ -43,6 +43,7 @@
     <ProjectReference Include="..\CompanyPaisa.EdgeCache.Cloudflare\CompanyPaisa.EdgeCache.Cloudflare.csproj" />
     <ProjectReference Include="..\CompanyPaisa.Data.Excel\CompanyPaisa.Data.Excel.csproj" />
     <ProjectReference Include="..\CompanyPaisa.Data.Sqlite\CompanyPaisa.Data.Sqlite.csproj" />
+    <ProjectReference Include="..\CompanyPaisa.Ingestion.Sqlite\CompanyPaisa.Ingestion.Sqlite.csproj" />
   </ItemGroup>
 
   <!-- wwwroot holds the built React site and is git-ignored. ASP.NET Core's static-asset manifest can point at it,

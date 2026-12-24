@@ -16,6 +16,8 @@
     <Project Path="src/CompanyPaisa.EdgeCache/CompanyPaisa.EdgeCache.csproj" />
     <Project Path="src/CompanyPaisa.Extraction/CompanyPaisa.Extraction.csproj" />
     <Project Path="src/CompanyPaisa.Infrastructure/CompanyPaisa.Infrastructure.csproj" />
+    <Project Path="src/CompanyPaisa.Ingestion.Sqlite/CompanyPaisa.Ingestion.Sqlite.csproj" />
+    <Project Path="src/CompanyPaisa.Ingestion/CompanyPaisa.Ingestion.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/CompanyPaisa.Agent.Tests/CompanyPaisa.Agent.Tests.csproj" />
@@ -24,6 +26,7 @@
     <Project Path="tests/CompanyPaisa.Audit.Tests/CompanyPaisa.Audit.Tests.csproj" />
     <Project Path="tests/CompanyPaisa.Core.Tests/CompanyPaisa.Core.Tests.csproj" />
     <Project Path="tests/CompanyPaisa.Extraction.Tests/CompanyPaisa.Extraction.Tests.csproj" />
+    <Project Path="tests/CompanyPaisa.Ingestion.Tests/CompanyPaisa.Ingestion.Tests.csproj" />
   </Folder>
   <Folder Name="/tools/">
     <Project Path="tools/CompanyPaisa.Agent/CompanyPaisa.Agent.csproj" />

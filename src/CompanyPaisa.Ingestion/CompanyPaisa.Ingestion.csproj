@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The ingestion API's rules and formats (ADR 0003): what identifies each fact, how a batch of changes is written and
+       read, and the ports a data set and its journal implement. Shared by the worker and the site; no storage here. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+</Project>

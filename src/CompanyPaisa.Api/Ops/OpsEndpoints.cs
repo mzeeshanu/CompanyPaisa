@@ -28,7 +28,7 @@ public static class OpsEndpoints
         "run_job", "cancel_run", "pause_schedule", "resume_schedule",
     };
 
-    private sealed class OpsHostGateFilter(OpsSecurity security) : IEndpointFilter
+    internal sealed class OpsHostGateFilter(OpsSecurity security) : IEndpointFilter
     {
         public async ValueTask<object?> InvokeAsync(EndpointFilterInvocationContext ctx, EndpointFilterDelegate next)
         {

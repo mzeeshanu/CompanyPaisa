@@ -17,6 +17,7 @@ using CompanyPaisa.Data.Sqlite;
 using CompanyPaisa.EdgeCache;
 using CompanyPaisa.EdgeCache.Cloudflare;
 using CompanyPaisa.Infrastructure;
+using CompanyPaisa.Ingestion.Sqlite;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.RateLimiting;
@@ -45,6 +46,7 @@ public static class ApiServiceCollectionExtensions
         services.AddSingleton<OpsSecurity>();
         services.AddSingleton<IOpsAlertNotifier, OpsAlertNotifier>();
         services.AddSingleton<OpsDataConfidenceService>();
+        services.AddSqliteIngestion(configuration);   // Ingestion: the API that owns the database (ADR 0003); off unless enabled
         services.AddSingleton<IndexHtml>();
         services.AddScoped<PageRenderer>();
         return services;

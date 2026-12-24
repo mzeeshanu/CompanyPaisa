@@ -179,9 +179,8 @@ snapshots stay, but they disappear with the volume.
 
 | Project | Holds |
 |---|---|
-| `CompanyPaisa.Ingestion.Contracts` | Batch format, API types, fact identities. Shared by both sides |
-| `CompanyPaisa.Ingestion` | Compare and apply, as pure logic; ports `IDataSetStore`, `IBatchLog`, `IBackupStore` |
-| `CompanyPaisa.Ingestion.Sqlite` | The volume's files and revisions |
+| `CompanyPaisa.Ingestion` | Batch format, fact identities, results and refusals; ports `IDataSetIngestor`, `IBatchJournal`. Shared by both sides, no storage |
+| `CompanyPaisa.Ingestion.Sqlite` | Compare two copies into a batch; apply a batch all or nothing; revisions and journal |
 | `CompanyPaisa.Worker` | Host, scheduler, jobs behind one `IJob` interface, API client |
 | Existing `Api`, `Data.Sqlite`, `Archive` | Endpoints; snapshot swap; the R2 adapter (CP-119) |
 
@@ -226,3 +225,19 @@ allowance. Data updates stop causing deploys, and with them the few seconds of d
    versions stay in its history. Recommendation: decide at stage D, together with cleaning the history. Going private
    sooner protects the data sooner, but first check that the GitHub plan then still covers branch protection and enough
    minutes for the checks.
+
+## As built: the ingestion API (CP-166)
+
+Off by default (`Ingestion:Enabled`); the addresses don't exist until it is on. Files and leases come with their own tickets.
+
+- **Record of batches:** applied batches are recorded inside the database file, so data and record change together. Every
+  attempt, refused ones too, is in `companypaisa.db.journal` beside it.
+- **Signing a large body:** the worker sends the body's SHA-256 in `X-Agent-Content-SHA256` and signs that. A stranger is
+  turned away before uploading; the server then checks the body against the hash.
+- **Removals:** more than 2% of a table's rows in one market (at least 25), or more than 25 companies, waits for
+  `POST /batches/{id}/allow-removals` by a signed-in person. The OK covers that exact batch only.
+- **Measured** on Zee's PC with the full refresh of 2 December 2026: 7,684 changes, 2.8 MB sent, 21 s to apply, every table
+  equal row for row afterwards, a repeat answered in 0.2 s. The applying process peaked at 313 MB on its own, mostly from
+  loading the result to check it. On Railway that comes on top of the site's own memory, so measure it there before
+  switching on.
+- The unique indexes add 19 MB to the 50 MB file.
