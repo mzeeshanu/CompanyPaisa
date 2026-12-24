@@ -17,6 +17,7 @@ using CompanyPaisa.Data.Sqlite;
 using CompanyPaisa.EdgeCache;
 using CompanyPaisa.EdgeCache.Cloudflare;
 using CompanyPaisa.Infrastructure;
+using CompanyPaisa.Ingestion;
 using CompanyPaisa.Ingestion.Sqlite;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
@@ -131,7 +132,7 @@ public static class ApiServiceCollectionExtensions
 
         // The limits read the settings and the caller's key through injected services, not the request's service provider.
         services.AddRateLimiter(_ => { });
-        services.AddOptions<RateLimiterOptions>().Configure<IOptionsMonitor<ApiOptions>, IApiKeyValidator, ClientIpReader>((o, apiOptions, keys, ips) =>
+        services.AddOptions<RateLimiterOptions>().Configure<IOptionsMonitor<ApiOptions>, IApiKeyValidator, ClientIpReader, IOptions<IngestionOptions>>((o, apiOptions, keys, ips, ingestion) =>
         {
             o.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
             // Hourly caps per visitor IP on top of the per-minute one: API calls without a key, and server-rendered pages.
@@ -159,6 +160,8 @@ public static class ApiServiceCollectionExtensions
                     })
                     : RateLimitPartition.GetNoLimiter("unlimited");
             });
+            o.AddPolicy(IngestionEndpoints.RateLimitPolicy, context => RateLimitPartition.GetFixedWindowLimiter("ingestion:" + ips.Read(context),
+                _ => new FixedWindowRateLimiterOptions { PermitLimit = ingestion.Value.RequestsPerMinute, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
             o.AddPolicy(V1Endpoints.RateLimitPolicy, context =>
             {
                 var caller = keys.Identify(context);

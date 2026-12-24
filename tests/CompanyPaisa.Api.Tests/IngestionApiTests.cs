@@ -20,7 +20,7 @@ public sealed class IngestionApiTests : IDisposable
     private const string Agent = "test-pc";
     private readonly string _folder = Directory.CreateTempSubdirectory("ingestion-api").FullName;
 
-    private sealed class Factory(string folder, string environment, bool enabled) : WebApplicationFactory<Program>
+    private sealed class Factory(string folder, string environment, bool enabled, params (string Key, string Value)[] settings) : WebApplicationFactory<Program>
     {
         protected override void ConfigureWebHost(IWebHostBuilder builder)
         {
@@ -38,6 +38,7 @@ public sealed class IngestionApiTests : IDisposable
             builder.UseSetting("Ingestion:SeedPath", Path.Combine(folder, "seed.db"));
             builder.UseSetting("Ingestion:MaxBatchMegabytes", "1");
             if (environment == "Production") builder.UseSetting("Hosting:PublicOrigin", "https://companypaisa.com");
+            foreach (var (key, value) in settings) builder.UseSetting(key, value);
         }
     }
 
@@ -157,6 +158,75 @@ public sealed class IngestionApiTests : IDisposable
         Assert.Equal(HttpStatusCode.NoContent, allowed.StatusCode);
         using var applied = await SendAsync(client, key, HttpMethod.Put, path, body);
         Assert.Equal(38, (await applied.Content.ReadFromJsonAsync<BatchResult>())!.Tables["companies"].Removed);
+    }
+
+    [Fact]
+    public async Task A_cancelled_key_is_refused_at_once_and_stays_so_after_a_restart()
+    {
+        var bootstrap = ("Ops:BootstrapAgentKeys:" + Agent, "a key from the settings");
+        using (var factory = new Factory(_folder, "Development", enabled: true, bootstrap))
+        using (var client = factory.CreateClient())
+        {
+            using var before = await SendAsync(client, bootstrap.Item2, HttpMethod.Get, "/ops/ingest/v1/status");
+            Assert.Equal(HttpStatusCode.OK, before.StatusCode);
+            using var cancelled = await client.PostAsync($"/ops/agents/{Agent}/keys/cancel", null);
+            Assert.Equal(HttpStatusCode.NoContent, cancelled.StatusCode);
+            using var after = await SendAsync(client, bootstrap.Item2, HttpMethod.Get, "/ops/ingest/v1/status");
+            Assert.Equal(HttpStatusCode.Forbidden, after.StatusCode);
+            using var emptyKey = await SendAsync(client, "", HttpMethod.Get, "/ops/ingest/v1/status");
+            Assert.Equal(HttpStatusCode.Forbidden, emptyKey.StatusCode);
+            using var again = await client.PostAsync($"/ops/agents/{Agent}/keys/cancel", null);
+            Assert.Equal(HttpStatusCode.NotFound, again.StatusCode);
+            var overview = await client.GetFromJsonAsync<OpsOverviewResponse>("/ops/overview");
+            Assert.Equal((Agent, false), (overview!.AgentKeys.Single().AgentId, overview.AgentKeys.Single().Active));
+            Assert.Contains(overview.RecentAudit, a => a.Action == "cancel_agent_key" && a.Target == Agent);
+        }
+        using (var factory = new Factory(_folder, "Development", enabled: true, bootstrap))
+        using (var client = factory.CreateClient())
+        {
+            using var restarted = await SendAsync(client, bootstrap.Item2, HttpMethod.Get, "/ops/ingest/v1/status");
+            Assert.Equal(HttpStatusCode.Forbidden, restarted.StatusCode);
+            using var newKey = await SendAsync(client, await KeyAsync(client), HttpMethod.Get, "/ops/ingest/v1/status");
+            Assert.Equal(HttpStatusCode.OK, newKey.StatusCode);
+        }
+    }
+
+    [Fact]
+    public async Task A_pcs_key_opens_nothing_in_the_console_and_a_public_api_key_nothing_here()
+    {
+        using var factory = new Factory(_folder, "Production", enabled: true, ("Ops:BootstrapAgentKeys:" + Agent, "worker key"),
+            ("Api:Keys:0:Name", "partner"), ("Api:Keys:0:Key", "public-api-key-for-tests"));
+        using var client = factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false, BaseAddress = new Uri("https://admin.companypaisa.com") });
+        using var allowed = await SendAsync(client, "worker key", HttpMethod.Get, "/ops/ingest/v1/status");
+        Assert.Equal(HttpStatusCode.OK, allowed.StatusCode);
+        foreach (var (method, path) in new[] { (HttpMethod.Get, "/ops/overview"), (HttpMethod.Post, $"/ops/agents/{Agent}/keys/rotate"),
+                     (HttpMethod.Post, $"/ops/agents/{Agent}/keys/cancel"), (HttpMethod.Post, $"/ops/ingest/v1/batches/{Guid.NewGuid()}/allow-removals") })
+        {
+            using var refused = await SendAsync(client, "worker key", method, path);
+            Assert.True(refused.StatusCode == HttpStatusCode.Forbidden, $"{path}: {refused.StatusCode}");
+        }
+        using var request = new HttpRequestMessage(HttpMethod.Get, "/ops/ingest/v1/status");
+        request.Headers.Add("X-Api-Key", "public-api-key-for-tests");
+        using var publicKey = await client.SendAsync(request);
+        Assert.Equal(HttpStatusCode.Unauthorized, publicKey.StatusCode);
+        using var signedWithIt = await SendAsync(client, "public-api-key-for-tests", HttpMethod.Get, "/ops/ingest/v1/status");
+        Assert.Equal(HttpStatusCode.Forbidden, signedWithIt.StatusCode);
+    }
+
+    [Fact]
+    public async Task Too_many_calls_are_turned_away()
+    {
+        using var factory = new Factory(_folder, "Development", enabled: true, ("Ingestion:RequestsPerMinute", "3"));
+        using var client = factory.CreateClient();
+        var codes = new List<HttpStatusCode>();
+        for (var i = 0; i < 5; i++)
+        {
+            using var response = await SendAsync(client, "a guess", HttpMethod.Get, "/ops/ingest/v1/status");
+            codes.Add(response.StatusCode);
+        }
+        // The window may turn over once in between, never twice.
+        Assert.Contains(HttpStatusCode.TooManyRequests, codes);
+        Assert.Equal(HttpStatusCode.Forbidden, codes[0]);
     }
 
     private static async Task<string> KeyAsync(HttpClient client)

@@ -19,6 +19,8 @@ public sealed class IngestionOptions
     [Range(1, 95)] public int MaxBatchMegabytes { get; set; } = 50;
     /// <summary>The most a batch may unpack to.</summary>
     [Range(1, 4096)] public int MaxUnpackedMegabytes { get; set; } = 512;
+    /// <summary>Calls a minute from one address. A job needs three or four.</summary>
+    [Range(1, 10_000)] public int RequestsPerMinute { get; set; } = 60;
     /// <summary>Removing more than this share of a table's rows in a market needs an OK (the 2 December 2026 refresh: 0.4%).</summary>
     [Range(0, 100)] public double MaxRemovedPercent { get; set; } = 2;
     /// <summary>Up to this many rows may always go, so a small table isn't stopped by one row.</summary>

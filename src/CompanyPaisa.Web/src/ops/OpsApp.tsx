@@ -184,6 +184,7 @@ interface OpsOverview {
   dataHealth: DataHealth;
   alerts: OpsAlert[];
   recentAudit: AuditEntry[];
+  agentKeys: { agentId: string; active: boolean; changedUtc: string }[];
 }
 
 type Tab = 'jobs' | 'runs' | 'health' | 'confidence' | 'audit';
@@ -325,6 +326,22 @@ export default function OpsApp() {
       await fetchOverview();
     } catch (e) {
       showToast(e instanceof Error ? e.message : 'Could not rotate key.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const cancelKey = async (agentId: string) => {
+    if (!window.confirm(`Cancel the key of ${agentId}? That PC is refused from now on, until you give it a new key.`)) return;
+    setBusy(true);
+    try {
+      const res = await fetch(`/ops/agents/${encodeURIComponent(agentId)}/keys/cancel`, { method: 'POST', credentials: 'same-origin' });
+      if (!res.ok) throw new Error(`Could not cancel the key (${res.status})`);
+      setRotatedKey(k => (k?.agentId === agentId ? null : k));
+      showToast(`${agentId} no longer has access.`);
+      await fetchOverview();
+    } catch (e) {
+      showToast(e instanceof Error ? e.message : 'Could not cancel the key.');
     } finally {
       setBusy(false);
     }
@@ -830,6 +847,28 @@ export default function OpsApp() {
                       <div className="ops-key-reveal">
                         <b>New key for {rotatedKey.agentId} (copy now — shown once):</b>
                         <code>{rotatedKey.plaintextKey}</code>
+                      </div>
+                    )}
+                    {data.agentKeys.length > 0 && (
+                      <div className="ops-table-wrap">
+                        <table className="ops-table">
+                          <thead>
+                            <tr><th>PC</th><th>Key</th><th className="r">Actions</th></tr>
+                          </thead>
+                          <tbody>
+                            {data.agentKeys.map(k => (
+                              <tr key={k.agentId}>
+                                <td><b>{k.agentId}</b></td>
+                                <td>{k.active ? 'Active, set' : 'Cancelled'} {fmtAgo(k.changedUtc)}</td>
+                                <td className="r">
+                                  {k.active && (
+                                    <button className="ops-btn" disabled={busy} onClick={() => void cancelKey(k.agentId)}>Cancel Key</button>
+                                  )}
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
                       </div>
                     )}
                   </div>

@@ -86,7 +86,8 @@ public static class OpsEndpoints
                 PendingCommands: pendingCommands,
                 DataHealth: dataHealth,
                 Alerts: alerts,
-                RecentAudit: audit));
+                RecentAudit: audit,
+                AgentKeys: store.ListAgentKeys()));
         });
 
         group.MapGet("/runs/{runId}", async (
@@ -203,6 +204,20 @@ public static class OpsEndpoints
         });
 
         // ---------- Alerts (CP-73) ----------
+
+        group.MapPost("/agents/{agentId}/keys/cancel", async (
+            string agentId,
+            HttpContext http,
+            OpsSecurity security,
+            OpsStore store,
+            CancellationToken ct) =>
+        {
+            var auth = await security.AuthenticateHumanAsync(http, ct);
+            if (!auth.Ok) return Results.Problem(detail: auth.Reason, statusCode: auth.StatusCode);
+            if (!store.CancelAgentKey(agentId)) return Results.NotFound();
+            store.AppendAudit(auth.Actor ?? "operator", "human", OpsSecurity.ClientIp(http), "cancel_agent_key", agentId, null, "ok");
+            return Results.NoContent();
+        });
 
         group.MapPost("/alerts/{alertKey}/ack", async (
             string alertKey,

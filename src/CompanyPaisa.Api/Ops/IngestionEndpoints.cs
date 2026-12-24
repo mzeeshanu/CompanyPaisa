@@ -18,13 +18,16 @@ public static class IngestionEndpoints
     /// <summary>SHA-256 of the body in lowercase hex. It is what the signature covers, so a stranger is turned away before sending 50 MB.</summary>
     public const string BodyHashHeader = "X-Agent-Content-SHA256";
     public const string RevisionHeader = "X-Data-Revision";
+    /// <summary>Calls a minute from one address, counted before anything is checked, so guessing keys is slow too.</summary>
+    public const string RateLimitPolicy = "ingestion";
 
     private static readonly string NoBody = Convert.ToHexStringLower(SHA256.HashData([]));
 
     public static void MapCompanyPaisaIngestion(this WebApplication app)
     {
         if (!app.Services.GetRequiredService<IOptions<IngestionOptions>>().Value.Enabled) return;
-        var group = app.MapGroup("/ops/ingest/v1").ExcludeFromDescription().AddEndpointFilter<OpsEndpoints.OpsHostGateFilter>();
+        var group = app.MapGroup("/ops/ingest/v1").ExcludeFromDescription().RequireRateLimiting(RateLimitPolicy)
+            .AddEndpointFilter<OpsEndpoints.OpsHostGateFilter>();
 
         group.MapGet("/status", async (HttpContext http, OpsSecurity security, IDataSetIngestor data, IBatchJournal journal, CancellationToken ct) =>
         {
@@ -84,6 +87,10 @@ public static class IngestionEndpoints
             string hash;
             await using (var saved = File.Create(file)) hash = await SaveAsync(http.Request.Body, saved, max, ct);
             if (hash != declared) return Refused(new BatchRefusedException(RefusalCode.Malformed, "The body isn't the one that was signed."));
+
+            // A large batch takes a while to arrive; the key may have been cancelled meanwhile.
+            if (string.IsNullOrEmpty(store.GetAgentSigningSecret(auth.Actor!)))
+                return Results.Problem(detail: "The key was cancelled.", statusCode: StatusCodes.Status403Forbidden);
 
             var id = batchId.ToString("D");
             // Not the request's cancellation: a dropped connection mustn't decide how far a batch got.
