@@ -1,0 +1,51 @@
+company_a,company_b,reason
+MMM,SOLV,Solventum was spun off from 3M in 2024
+GE,GEHC,GE HealthCare was spun off from General Electric in 2023
+GE,GEV,GE Vernova was spun off from General Electric in 2024
+GEHC,GEV,both were parts of General Electric
+J,AMTM,Amentum took over Jacobs' government services business in 2024
+LH,FTRE,Fortrea was spun off from Labcorp in 2023
+VYX,NATL,NCR split into NCR Voyix and NCR Atleos in 2023
+AIG,CRBG,Corebridge was AIG's life and retirement business
+HHH,SEG,Seaport Entertainment was spun off from Howard Hughes in 2024
+GPGI,RHLD,Resolute Holdings was spun off from and manages CompoSecure (now GPGI)
+DD,Q,Qnity Electronics was spun off from DuPont in 2025
+XPO,GXO,GXO Logistics was spun off from XPO in 2021
+XPO,RXO,RXO was spun off from XPO in 2022
+GXO,RXO,both were parts of XPO
+IBM,KD,Kyndryl was spun off from IBM in 2021
+DHR,VLTO,Veralto was spun off from Danaher in 2023
+DHR,FTV,Fortive was spun off from Danaher in 2016
+FTV,VNT,Vontier was spun off from Fortive in 2020
+FTV,RAL,Ralliant was spun off from Fortive in 2025
+WDC,SNDK,Sandisk was spun off from Western Digital in 2025
+FBIN,MBC,MasterBrand was spun off from Fortune Brands in 2022
+ILMN,GRAL,Grail was owned by Illumina until 2024
+BTBT,WYFI,WhiteFiber was carved out of Bit Digital in 2025
+AD,TDS,Array Digital Infrastructure is owned by TDS
+WLK,WLKP,Westlake Chemical Partners is run by Westlake
+LGND,OABI,OmniAb was spun off from Ligand in 2022
+BGC,NMRK,Newmark was spun off from BGC and shares its owner
+ANGI,PPLI,Angi was spun off from IAC (now People Inc) in 2025
+LGL,MPTI,M-tron Industries was spun off from LGL in 2022
+CNNE,FNF,Cannae was split off from Fidelity National Financial and shares directors
+MSGE,MSGK,sister companies controlled by the Dolan family
+MSGK,SPHR,sister companies controlled by the Dolan family
+MSGE,SPHR,sister companies controlled by the Dolan family
+RMR,DHC,managed by The RMR Group
+RMR,OPI,managed by The RMR Group
+RMR,SVC,managed by The RMR Group
+RMR,SEVN,managed by The RMR Group
+DHC,OPI,both managed by The RMR Group
+DHC,SVC,both managed by The RMR Group
+DHC,SEVN,both managed by The RMR Group
+OPI,SVC,both managed by The RMR Group
+OPI,SEVN,both managed by The RMR Group
+SVC,SEVN,both managed by The RMR Group
+BATRA,GLIBA,sister companies of Liberty Media
+FWONA,GLIBA,sister companies of Liberty Media
+AFCG,SUNS,sister companies managed by Tannenbaum Capital
+EIX,SCE-PG,Southern California Edison is owned by Edison International
+NXH,TBHC,The Brand House Collective merged into Neighborhood Intelligence in 2026
+NXH,TCS,The Container Store joined Neighborhood Intelligence in 2026
+DNOW,MRC Global,DNOW took over MRC Global in 2025

@@ -14,4 +14,7 @@ public interface IExecutivePayReader
 
     /// <summary>Officer appointments these companies announced, with their stated packages.</summary>
     Task<IReadOnlyList<NewExecutive>> GetNewExecutivesAsync(IEnumerable<string> companyIds, CancellationToken ct = default);
+
+    /// <summary>When people joined, where a proxy statement says so. Only for people on record at more than one company.</summary>
+    Task<IReadOnlyList<JoiningDate>> GetJoiningDatesAsync(CancellationToken ct = default);
 }

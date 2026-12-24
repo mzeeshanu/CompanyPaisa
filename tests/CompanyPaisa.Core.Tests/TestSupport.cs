@@ -57,6 +57,9 @@ internal sealed class FakeRepository : ICompanyRepository
     public Task<IReadOnlyList<NewExecutive>> GetNewExecutivesAsync(IEnumerable<string> ids, CancellationToken ct = default) =>
         Task.FromResult<IReadOnlyList<NewExecutive>>(Appointments.Where(a => ids.Contains(a.CompanyId)).ToList());
 
+    public List<JoiningDate> JoiningDates { get; } = [];
+    public Task<IReadOnlyList<JoiningDate>> GetJoiningDatesAsync(CancellationToken ct = default) => Task.FromResult<IReadOnlyList<JoiningDate>>(JoiningDates);
+
     /// <summary>Adds one pay row per year for a person at a company.</summary>
     public FakeRepository Pay(string personId, string company, string title, int fromYear, int toYear, decimal total)
     {

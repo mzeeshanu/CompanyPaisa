@@ -15,13 +15,17 @@ public sealed record CompanyData(
     IReadOnlyList<WorkerPay>? WorkerPayRows = null,
     IReadOnlyList<JobSalary>? JobSalaryRows = null,
     IReadOnlyList<JobSalarySource>? SalarySourceRows = null,
-    IReadOnlyDictionary<string, string>? FormerTickerRows = null)
+    IReadOnlyDictionary<string, string>? FormerTickerRows = null,
+    IReadOnlyList<JoiningDate>? JoiningDateRows = null)
 {
     /// <summary>Tickers companies were published under before, and the company id each leads to now.</summary>
     public IReadOnlyDictionary<string, string> FormerTickers => FormerTickerRows ?? new Dictionary<string, string>();
 
     /// <summary>Officer appointments with their announced packages (only the SEC importer produces these).</summary>
     public IReadOnlyList<NewExecutive> Appointments => NewExecutives ?? [];
+
+    /// <summary>When people joined, read from proxy statements.</summary>
+    public IReadOnlyList<JoiningDate> JoiningDates => JoiningDateRows ?? [];
 
     /// <summary>Median-employee pay and CEO pay ratios the companies disclosed.</summary>
     public IReadOnlyList<WorkerPay> WorkerPays => WorkerPayRows ?? [];
@@ -58,7 +62,8 @@ public sealed record CompanyData(
             parts.SelectMany(p => p.WorkerPays).ToList(),
             parts.SelectMany(p => p.JobSalaries).ToList(),
             parts.SelectMany(p => p.SalarySources).DistinctBy(s => s.Kind).ToList(),
-            parts.SelectMany(p => p.FormerTickers).DistinctBy(t => t.Key, StringComparer.OrdinalIgnoreCase).ToDictionary(t => t.Key, t => t.Value));
+            parts.SelectMany(p => p.FormerTickers).DistinctBy(t => t.Key, StringComparer.OrdinalIgnoreCase).ToDictionary(t => t.Key, t => t.Value),
+            parts.SelectMany(p => p.JoiningDates).ToList());
     }
 }
 

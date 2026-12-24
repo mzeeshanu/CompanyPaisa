@@ -29,6 +29,7 @@ public sealed class DataSnapshot
         ExecutivesByCompany = GroupedRows<ExecutiveCompensation>.Build(data.Pay, e => e.CompanyId);
         CompensationByPerson = GroupedRows<ExecutiveCompensation>.Build(data.Pay, e => e.PersonId);
         NewExecutivesByCompany = GroupedRows<NewExecutive>.Build(data.Appointments, e => e.CompanyId);
+        JoiningDates = data.JoiningDates;
         WorkerPayByCompany = GroupedRows<WorkerPay>.Build(data.WorkerPays, w => w.CompanyId);
         JobSalariesByCompany = GroupedRows<JobSalary>.Build(data.JobSalaries, j => j.CompanyId);
 
@@ -47,6 +48,7 @@ public sealed class DataSnapshot
     public GroupedRows<ExecutiveCompensation> ExecutivesByCompany { get; }
     public GroupedRows<ExecutiveCompensation> CompensationByPerson { get; }
     public GroupedRows<NewExecutive> NewExecutivesByCompany { get; }
+    public IReadOnlyList<JoiningDate> JoiningDates { get; }
     public GroupedRows<WorkerPay> WorkerPayByCompany { get; }
     public GroupedRows<JobSalary> JobSalariesByCompany { get; }
     public IReadOnlyList<JobSalarySource> SalarySources { get; }

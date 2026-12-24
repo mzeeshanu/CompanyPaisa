@@ -18,9 +18,10 @@ public static class SqliteDataStore
     /// <remarks>
     /// 2: companies.careers_url. 3: worker_pay (median employee and CEO pay ratio), job_salaries and extras. 4:
     /// job_salaries.source (visa filings or job ads) and .url. 5: companies.class_* (the industry classification the
-    /// company's exchange or the SEC publishes). An older file is upgraded in place when an importer writes to it.
+    /// company's exchange or the SEC publishes). 6: new_executives.origin, .previous_employer and .background (hired from outside
+    /// or promoted, read from the announcement), and joining_dates (written whole by --joining-dates). An older file is upgraded in place when an importer writes to it.
     /// </remarks>
-    public const int SchemaVersion = 5;
+    public const int SchemaVersion = 6;
 
     // Amounts are NUMERIC: whole numbers (nearly all of them) are stored as compact integers, fractions (EPS) as REAL.
     // No per-market indexes: replacing a market scans each table once, which takes well under a second.
@@ -50,7 +51,11 @@ public static class SqliteDataStore
             PRIMARY KEY (person_id, market));
         CREATE TABLE IF NOT EXISTS new_executives (
             company_id TEXT NOT NULL, market TEXT NOT NULL, person_id TEXT, name TEXT NOT NULL, title TEXT NOT NULL,
-            announced_on TEXT NOT NULL, starts_on TEXT, filing_id INTEGER REFERENCES filings(id), package TEXT NOT NULL);
+            announced_on TEXT NOT NULL, starts_on TEXT, filing_id INTEGER REFERENCES filings(id), package TEXT NOT NULL,
+            origin TEXT, previous_employer TEXT, background TEXT);
+        CREATE TABLE IF NOT EXISTS joining_dates (
+            company_id TEXT NOT NULL, person_id TEXT NOT NULL, year INTEGER NOT NULL, joined_on TEXT, evidence TEXT NOT NULL, filing_url TEXT NOT NULL,
+            PRIMARY KEY (company_id, person_id)) WITHOUT ROWID;
         CREATE TABLE IF NOT EXISTS worker_pay (
             company_id TEXT NOT NULL, market TEXT NOT NULL, year INTEGER NOT NULL, median_pay NUMERIC NOT NULL, ceo_pay NUMERIC NOT NULL,
             ratio NUMERIC NOT NULL, filing_id INTEGER REFERENCES filings(id));
@@ -394,6 +399,20 @@ public static class SqliteDataStore
         }
     }
 
+    /// <summary>Replaces every joining date (they're worked out over all companies at once, so they belong to no market).</summary>
+    public static void ReplaceJoiningDates(string path, IReadOnlyList<JoiningDate> rows)
+    {
+        using var db = Open(path, readOnly: false);
+        Prepare(db, path);
+        using var tx = db.BeginTransaction();
+        Execute(db, "DELETE FROM joining_dates");
+        foreach (var j in rows)
+            Execute(db, "INSERT INTO joining_dates (company_id, person_id, year, joined_on, evidence, filing_url) VALUES ($c, $p, $y, $o, $e, $u)",
+                ("$c", j.CompanyId), ("$p", j.PersonId), ("$y", j.Year), ("$o", (object?)j.On?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) ?? DBNull.Value),
+                ("$e", j.Evidence), ("$u", Shorten(j.SourceFiling)));
+        tx.Commit();
+    }
+
     /// <summary>
     /// Creates the tables, or brings an older layout up to date (layout 1 → 2 adds companies.careers_url; 2 → 3 only adds
     /// tables, which the CREATE IF NOT EXISTS schema does).
@@ -401,7 +420,7 @@ public static class SqliteDataStore
     private static void Prepare(SqliteConnection db, string path)
     {
         var version = Convert.ToInt32(Scalar(db, "PRAGMA user_version"), CultureInfo.InvariantCulture);
-        if (version is not (0 or 1 or 2 or 3 or 4) && version != SchemaVersion)
+        if (version is not (0 or 1 or 2 or 3 or 4 or 5) && version != SchemaVersion)
             throw new InvalidOperationException($"'{path}' uses database layout {version}, this code writes {SchemaVersion}. " +
                                                 "Rebuild it: delete the file and run every importer (or --migrate-xlsx).");
         Execute(db, Schema);
@@ -413,8 +432,16 @@ public static class SqliteDataStore
         }
         if (version is >= 1 and <= 4)
             foreach (var column in ClassColumns) Execute(db, $"ALTER TABLE companies ADD COLUMN {column} TEXT");
+        // Added by presence: a file from before appointments were collected got the whole table just above.
+        foreach (var column in OriginColumns.Where(c => !HasColumn(db, "new_executives", c)))
+            Execute(db, $"ALTER TABLE new_executives ADD COLUMN {column} TEXT");
         Execute(db, $"PRAGMA user_version = {SchemaVersion}");
     }
+
+    private static readonly string[] OriginColumns = ["origin", "previous_employer", "background"];
+
+    private static bool HasColumn(SqliteConnection db, string table, string column) =>
+        Convert.ToInt64(Scalar(db, $"SELECT count(*) FROM pragma_table_info('{table}') WHERE name = '{column}'"), CultureInfo.InvariantCulture) > 0;
 
     private static readonly string[] ClassColumns = ["class_scheme", "class_code", "class_industry", "class_name", "class_source", "class_checked_on"];
 
@@ -624,14 +651,22 @@ public static class SqliteDataStore
         var appointments = Convert.ToInt64(Scalar(db, "SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name = 'new_executives'"), CultureInfo.InvariantCulture) == 0
             ? []
             : Query(db, """
-                SELECT company_id, person_id, name, title, announced_on, starts_on, filing_id, package FROM new_executives ORDER BY rowid
+                SELECT company_id, person_id, name, title, announced_on, starts_on, filing_id, package, origin, previous_employer, background FROM new_executives ORDER BY rowid
                 """, r => new NewExecutive
             {
                 CompanyId = pool.Of(r.GetString(0)), PersonId = pool.OrNull(Text(r, 1)), Name = pool.Of(r.GetString(2)), Title = pool.Of(ExecutiveTitles.Clean(r.GetString(3))),
                 AnnouncedOn = DateOnly.Parse(r.GetString(4), CultureInfo.InvariantCulture),
                 StartsOn = Text(r, 5) is { } s ? DateOnly.Parse(s, CultureInfo.InvariantCulture) : null,
                 SourceFiling = Filing(r, 6),
-                Package = JsonSerializer.Deserialize<List<PackageItem>>(r.GetString(7), PackageJson) ?? []
+                Package = JsonSerializer.Deserialize<List<PackageItem>>(r.GetString(7), PackageJson) ?? [],
+                Origin = Text(r, 8) is { } o ? Enum.Parse<HireOrigin>(o) : HireOrigin.Unknown, PreviousEmployer = Text(r, 9), Background = Text(r, 10)
+            });
+        // A company that has gone leaves its rows behind until the next --joining-dates.
+        var joining = Query(db, "SELECT company_id, person_id, year, joined_on, evidence, filing_url FROM joining_dates WHERE company_id COLLATE NOCASE IN (SELECT company_id FROM companies)",
+            r => new JoiningDate
+            {
+                CompanyId = pool.Of(r.GetString(0)), PersonId = pool.Of(r.GetString(1)), Year = r.GetInt32(2),
+                On = Text(r, 3) is { } on ? DateOnly.Parse(on, CultureInfo.InvariantCulture) : null, Evidence = r.GetString(4), SourceFiling = Expand(r.GetString(5))
             });
         var workerPay = Query(db, "SELECT company_id, year, median_pay, ceo_pay, ratio, filing_id FROM worker_pay ORDER BY rowid", r => new WorkerPay
         {
@@ -694,7 +729,7 @@ public static class SqliteDataStore
         var formerTickers = Query(db, "SELECT key, value FROM extras WHERE key LIKE 'former_ticker.%'", r => (Key: r.GetString(0), Value: r.GetString(1)))
             .ToDictionary(x => x.Key[FormerTickerKey.Length..], x => x.Value, StringComparer.OrdinalIgnoreCase);
 
-        return new CompanyData(companies, locations, financials, pay, people, metadata, appointments, workerPay, jobSalaries, salarySources, formerTickers);
+        return new CompanyData(companies, locations, financials, pay, people, metadata, appointments, workerPay, jobSalaries, salarySources, formerTickers, joining);
     }
 
     /// <summary>A source's date range from the extras table (layout 3 stored the visa filings' without the kind).</summary>
@@ -772,13 +807,14 @@ public static class SqliteDataStore
     private static void InsertNewExecutives(SqliteConnection db, string market, IReadOnlyList<NewExecutive> rows, Func<string?, object> filingId)
     {
         using var cmd = Command(db, """
-            INSERT INTO new_executives (company_id, market, person_id, name, title, announced_on, starts_on, filing_id, package)
-            VALUES ($0, $market, $1, $2, $3, $4, $5, $6, $7)
-            """, market, 8);
+            INSERT INTO new_executives (company_id, market, person_id, name, title, announced_on, starts_on, filing_id, package, origin, previous_employer, background)
+            VALUES ($0, $market, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+            """, market, 11);
         foreach (var e in rows)
             Run(cmd, e.CompanyId, e.PersonId, e.Name, e.Title, e.AnnouncedOn.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
                 e.StartsOn?.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), filingId(e.SourceFiling),
-                JsonSerializer.Serialize(e.Package, PackageJson));
+                JsonSerializer.Serialize(e.Package, PackageJson),
+                e.Origin == HireOrigin.Unknown ? null : e.Origin.ToString(), e.PreviousEmployer, e.Background);
     }
 
     /// <summary>Filing ids by URL; filings other markets already use are shared (matched in memory, not through an index).</summary>
