@@ -1,0 +1,79 @@
+<#
+.SYNOPSIS
+  Installs (or updates) CompanyPaisa.Agent on this PC as a scheduled task that starts when you sign in.
+
+.DESCRIPTION
+      powershell -ExecutionPolicy Bypass -File tools\install-agent.ps1 -SigningKey "<key>"    # first time
+      powershell -ExecutionPolicy Bypass -File tools\install-agent.ps1                        # update; keeps its settings
+      powershell -ExecutionPolicy Bypass -File tools\install-agent.ps1 -Uninstall
+
+  The agent runs as you, only while you're signed in, so no Windows password is stored. Windows starts it again if it
+  stops. A run missed while the PC was off, or you were signed out, runs once when the agent is back.
+
+  One agent per PC: a second copy, or one running as SYSTEM, refuses to start (CP-146). An earlier version installed a
+  Windows service; if that is still here, this script stops and says how to remove it.
+#>
+param(
+    [string]$ControlPlaneUrl,
+    [string]$SigningKey,
+    [string]$CfAccessClientId,
+    [string]$CfAccessClientSecret,
+    [string]$InstallDir = (Join-Path $env:LOCALAPPDATA 'CompanyPaisa\agent'),
+    [switch]$Uninstall
+)
+
+$ErrorActionPreference = 'Stop'
+$name = 'CompanyPaisaAgent'
+$repo = Split-Path -Parent $PSScriptRoot
+$exe = Join-Path $InstallDir 'CompanyPaisa.Agent.exe'
+
+if (Get-Service -Name $name -ErrorAction SilentlyContinue) {
+    throw "The old '$name' Windows service is still installed. In PowerShell opened as administrator, run: Stop-Service $name; sc.exe delete $name. Then run this script again."
+}
+
+# Stops the task and waits for the agent to exit, so its files can be replaced. Never in the middle of a job: that would
+# cut an import short, or leave it running where the next agent can't see it. A job is a child process of the agent.
+function Stop-Agent {
+    if (-not (Get-ScheduledTask -TaskName $name -ErrorAction SilentlyContinue)) { return }
+    $running = @(Get-Process -Name 'CompanyPaisa.Agent' -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $exe })
+    $jobs = @(Get-CimInstance Win32_Process | Where-Object { $running.Id -contains $_.ParentProcessId -and $_.Name -ne 'conhost.exe' })
+    if ($jobs) { throw "The agent is running a job ($($jobs.Name -join ', ')). Let it finish, or cancel it in the console, then run this script again." }
+    Stop-ScheduledTask -TaskName $name
+    $running | Wait-Process -Timeout 30 -ErrorAction Stop
+}
+
+if ($Uninstall) {
+    Stop-Agent
+    Unregister-ScheduledTask -TaskName $name -Confirm:$false -ErrorAction SilentlyContinue
+    Write-Host "Removed the '$name' task. Its settings and run history are still in $(Split-Path -Parent $InstallDir)."
+    return
+}
+
+Stop-Agent
+Write-Host "Publishing CompanyPaisa.Agent to $InstallDir ..."
+dotnet publish (Join-Path $repo 'tools\CompanyPaisa.Agent\CompanyPaisa.Agent.csproj') -c Release -o $InstallDir
+if ($LASTEXITCODE -ne 0) { throw "The build failed (exit code $LASTEXITCODE); the agent is stopped." }
+
+# Settings: what's there already stays, unless it was passed this time.
+$configPath = Join-Path $InstallDir 'appsettings.Local.json'
+$agent = [ordered]@{ ControlPlaneUrl = 'https://admin.companypaisa.com' }
+if (Test-Path $configPath) {
+    $saved = (Get-Content $configPath -Raw | ConvertFrom-Json).Agent
+    if ($saved) { foreach ($p in $saved.PSObject.Properties) { $agent[$p.Name] = $p.Value } }
+}
+foreach ($key in 'ControlPlaneUrl', 'SigningKey', 'CfAccessClientId', 'CfAccessClientSecret') {
+    if ($PSBoundParameters.ContainsKey($key)) { $agent[$key] = $PSBoundParameters[$key] }
+}
+$agent['RepoRoot'] = $repo
+@{ Agent = $agent } | ConvertTo-Json -Depth 4 | Set-Content -Path $configPath -Encoding utf8
+
+$user = "$env:USERDOMAIN\$env:USERNAME"
+Register-ScheduledTask -TaskName $name -Force `
+    -Description 'Runs CompanyPaisa data jobs on schedule and from the ops console. Outbound connections only.' `
+    -Action (New-ScheduledTaskAction -Execute $exe -WorkingDirectory $InstallDir) `
+    -Trigger (New-ScheduledTaskTrigger -AtLogOn -User $user) `
+    -Principal (New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -RunLevel Limited) `
+    -Settings (New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew `
+        -ExecutionTimeLimit ([TimeSpan]::Zero) -RestartCount 999 -RestartInterval (New-TimeSpan -Minutes 1)) | Out-Null
+Start-ScheduledTask -TaskName $name
+Write-Host "Installed and started '$name'. Open $($agent['ControlPlaneUrl']) to see it online."

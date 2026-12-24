@@ -18,6 +18,7 @@
     <Project Path="src/CompanyPaisa.Infrastructure/CompanyPaisa.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/CompanyPaisa.Agent.Tests/CompanyPaisa.Agent.Tests.csproj" />
     <Project Path="tests/CompanyPaisa.Api.Tests/CompanyPaisa.Api.Tests.csproj" />
     <Project Path="tests/CompanyPaisa.Archive.Tests/CompanyPaisa.Archive.Tests.csproj" />
     <Project Path="tests/CompanyPaisa.Audit.Tests/CompanyPaisa.Audit.Tests.csproj" />

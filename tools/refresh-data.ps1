@@ -4,7 +4,7 @@
   and pushes them so Railway redeploys the site with fresh data.
 
 .DESCRIPTION
-  Run by the Windows scheduled task "CompanyPaisa data refresh" (see tools/register-refresh-task.ps1), or by hand:
+  Run by the jobs agent (full-refresh-pipeline, see tools/install-agent.ps1), or by hand:
       powershell -ExecutionPolicy Bypass -File tools\refresh-data.ps1            # import, commit, push
       powershell -ExecutionPolicy Bypass -File tools\refresh-data.ps1 -NoPush    # import and commit only
 

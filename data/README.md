@@ -111,13 +111,13 @@ verify the database, commits and pushes the data files so Railway redeploys. It 
 uncommitted changes outside `data/`, and logs to `%LOCALAPPDATA%\CompanyPaisa\logs`.
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File tools\register-refresh-task.ps1          # schedule: 2nd of each month, 2 am
 powershell -ExecutionPolicy Bypass -File tools\refresh-data.ps1 -NoPush          # run now, commit but don't push
-Start-ScheduledTask 'CompanyPaisa data refresh'                                   # run the scheduled job now
-powershell -ExecutionPolicy Bypass -File tools\register-refresh-task.ps1 -Remove  # stop scheduling
+powershell -ExecutionPolicy Bypass -File tools\install-agent.ps1                 # install or update the jobs agent
 ```
 
-The task runs only while you're signed in (no stored password); if the PC was off, it runs when it's next on.
+The jobs agent runs it on the 1st of each month at 03:00 UTC (the evening before, in the US), or from the console at
+admin.companypaisa.com. The agent runs only while you're signed in; a missed run starts when it's next on. The older
+Windows task "CompanyPaisa data refresh" (`tools/register-refresh-task.ps1`) does the same job: don't enable both.
 
 ## The UK dataset
 
