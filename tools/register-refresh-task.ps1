@@ -3,6 +3,9 @@
   Creates (or updates) the Windows scheduled task that runs tools/refresh-data.ps1 once a month.
 
 .DESCRIPTION
+  The jobs agent (tools/install-agent.ps1) already runs the refresh every month. Use this only on a PC without the agent:
+  with both, the import would run twice (CP-146).
+
       powershell -ExecutionPolicy Bypass -File tools\register-refresh-task.ps1              # 2nd of each month, 2:00 am
       powershell -ExecutionPolicy Bypass -File tools\register-refresh-task.ps1 -Day 15 -At 23:00
       powershell -ExecutionPolicy Bypass -File tools\register-refresh-task.ps1 -Remove

@@ -28,7 +28,7 @@ Constraints:
                           (email login,             │  ops.db on /data-volume: agents, jobs, runs,
                            only Zee's address)      │  commands, audit log
                                                     ▲
- Zee's PC: CompanyPaisa.Agent (Windows service) ────┘  outbound HTTPS only: heartbeat, fetch commands, report runs
+ Zee's PC: CompanyPaisa.Agent (sign-in task) ───────┘  outbound HTTPS only: heartbeat, fetch commands, report runs
    ├─ job catalog (the only things it will run)
    ├─ scheduler (owns the schedules; runs with or without the internet)
    └─ agent.db: run history and full logs (the source of truth)
@@ -45,7 +45,12 @@ Constraints:
   now (see CP-20).
 
 **Agent**
-- A .NET Worker Service (CP-62), installed by Zee as a Windows service running under Zee's own user account, not SYSTEM.
+- A .NET Worker Service (CP-62) running under Zee's own user account, not SYSTEM. *Changed 2026-12-22 (CP-146):* it is
+  installed as a scheduled task that starts at sign-in (`tools/install-agent.ps1`), not as a Windows service. A service
+  under a user account needs that account's password stored; the task doesn't. The cost is that jobs run only while Zee
+  is signed in; a missed run is caught up at the next sign-in.
+- One agent runs per PC. A second copy, or one running as SYSTEM, logs why and stops (`SingleAgent`). Each account has
+  its own `agent.db`, so two copies could otherwise run the same job, and two SEC clients, at once.
 - Every 20 seconds it sends a heartbeat (version, catalog hash, running jobs, next run of each schedule) and collects
   pending commands. It reports each run's start, progress, log tail and result.
 - If the control plane is unreachable, it keeps running its schedules and catches up on the reports later.
