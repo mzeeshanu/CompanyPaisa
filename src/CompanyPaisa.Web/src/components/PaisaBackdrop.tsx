@@ -67,6 +67,12 @@ const DARK_OPACITY = 0.17;
 const LIGHT_OPACITY = 0.26;
 const COL_W = 8;
 const MAX_SETTLED = 2600;
+/** The pile a page opens with, as a share of the window's height; the left side adds a mound on top. */
+const START_PILE = 0.13;
+const START_MOUND = 0.09;
+/** Notes laid at the start each raise the pile more than a fallen one, so a wide screen needs hundreds, not thousands. */
+const START_LIFT = 2.6;
+const MAX_START_NOTES = 1800;
 /** Maximum height difference (px) between adjacent columns — creates natural rolling mounds with zero vertical canyons. */
 const MAX_SLOPE_STEP = 5.5;
 
@@ -123,6 +129,7 @@ function countForScale(scaleAmount?: number | null, viewportArea?: number): numb
 /**
  * Persistent, super-dim (16%) falling & piling world banknote backdrop mounted once at the app root.
  * - Bills fall gently like leaves with varied postures (flat, diagonal, upright)
+ * - The page opens with a pile already there, so it looks alive at once
  * - Settled bills pile organically at the bottom edge and persist across route transitions
  * - Resizing the window gathers settled bills taller when shrinking and spreads them wider when expanding
  * - Active currency & flow rate adapt to the current company, executive, or region
@@ -300,6 +307,40 @@ export function PaisaBackdrop({ context }: { context: BackdropContext }) {
       };
     };
 
+    const settle = (it: FallingBill): SettledBill => ({
+      id: it.id,
+      nx: Math.max(0.01, Math.min(0.99, it.x / Math.max(1, W))),
+      restAngle: it.posture === 'stand'
+        ? (Math.random() < 0.5 ? 1 : -1) * (1.15 + Math.random() * 0.55)
+        : it.posture === 'tilt'
+          ? (Math.random() < 0.5 ? 1 : -1) * (0.45 + Math.random() * 0.50)
+          : (Math.random() - 0.5) * 0.48,
+      scale: it.scale,
+      posture: it.posture,
+      lift: (it.posture === 'stand' ? 2.1 : 1.5 + Math.random() * 0.8) * (it.scale / 0.22),
+    });
+
+    /** Lays the opening pile: gentle waves, with a higher mound on the left. Needs the note images. */
+    const layStartingPile = () => {
+      const phase = Math.random() * Math.PI * 2;
+      const wanted = (x: number) => {
+        const t = x / Math.max(1, W);
+        const waves = 1 + 0.1 * Math.sin(t * 9 + phase) + 0.06 * Math.sin(t * 23 + phase * 2);
+        return H * (START_PILE * waves + START_MOUND * Math.max(0, 1 - t / 0.22) ** 1.5);
+      };
+      let misses = 0;
+      for (let n = 0; n < MAX_START_NOTES && misses < 40;) {
+        const note = spawnNote(true);
+        if (!sprites[note.id] || pileHeightAt(note.x) >= wanted(note.x)) { misses++; continue; }
+        misses = 0;
+        n++;
+        const bill = settle(note);
+        bill.lift *= START_LIFT;
+        settled.push(bill);
+        stampAndRaise(bill);
+      }
+    };
+
     const syncFlow = () => {
       if (!started) return;
       const desired = targetCount();
@@ -381,19 +422,7 @@ export function PaisaBackdrop({ context }: { context: BackdropContext }) {
         const groundY = H - pileHeightAt(it.x) - halfE;
 
         if (!reduced && it.y >= groundY) {
-          const restAngle = it.posture === 'stand'
-            ? (Math.random() < 0.5 ? 1 : -1) * (1.15 + Math.random() * 0.55)
-            : it.posture === 'tilt'
-              ? (Math.random() < 0.5 ? 1 : -1) * (0.45 + Math.random() * 0.50)
-              : (Math.random() - 0.5) * 0.48;
-          const bill: SettledBill = {
-            id: it.id,
-            nx: Math.max(0.01, Math.min(0.99, it.x / Math.max(1, W))),
-            restAngle,
-            scale: it.scale,
-            posture: it.posture,
-            lift: (it.posture === 'stand' ? 2.1 : 1.5 + Math.random() * 0.8) * (it.scale / 0.22),
-          };
+          const bill = settle(it);
           if (settled.length >= MAX_SETTLED) settled.shift();
           settled.push(bill);
           stampAndRaise(bill);
@@ -422,13 +451,19 @@ export function PaisaBackdrop({ context }: { context: BackdropContext }) {
     const darkMq = window.matchMedia('(prefers-color-scheme: dark)');
     darkMq.addEventListener('change', applyOpacity);
 
+    let loading = ALL_BILLS.length;
+    const imageDone = () => {
+      if (alive && --loading === 0) layStartingPile();
+    };
     for (const id of ALL_BILLS) {
       const img = new Image();
       img.onload = () => {
         if (!alive) return;
         sprites[id] = { id, img, w: img.naturalWidth || 260, h: img.naturalHeight || 115 };
         if (reduced) frame();
+        imageDone();
       };
+      img.onerror = imageDone;
       img.src = BILL_ASSETS[id];
     }
 
