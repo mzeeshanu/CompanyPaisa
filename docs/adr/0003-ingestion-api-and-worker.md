@@ -1,0 +1,229 @@
+# ADR 0003 — An ingestion API that owns the database, and one installable Windows worker
+
+- **Status:** Proposed, 2026-12-24 (CP-165). No code for it is written until Zee approves.
+- **Epic:** E21 (CP-163). Changes parts of [ADR 0001](0001-ops-control-plane.md) (agent, installation) and [ADR 0002](0002-filing-archive-and-audit.md) (stage 4, publish).
+
+## Context
+
+Zee (2026-12-24): make the system more robust, API first and on SOLID and DI; keep it cheap; and "if I lose my PC today, it
+should be just as easy as downloading the jobs on a new PC".
+
+Today:
+
+- The database (`data/companypaisa.db`, 51 MB) is committed to git and copied into the Docker image. **Every data change is
+  a commit, a push and a redeploy.** GitHub refuses files over 100 MB.
+- The jobs need this repository, git with push rights, the .NET SDK, PowerShell scripts and Python. The agent runs only
+  while Zee is signed in.
+- Some of what the jobs need exists only on the PC (see "What lives where").
+
+What already helps: every importer builds a finished copy of the database, checks it with the site's own rules
+(`DataRules.Check`) and swaps it in. The site reads the whole file into memory and can swap in a new one while running.
+
+### Measured, 2026-12-24
+
+Real versions of the database, compared row by row:
+
+| Update | Rows changed (of 583,563) | Sent, compressed |
+|---|---|---|
+| Nightly SEC update (a trial covering two weeks) | 1,700 | **48 KB** |
+| Monthly refresh of 2 December, every market | 18,804 | **598 KB** |
+| The whole database, for comparison | all | 14.5 MB |
+
+So the worker should send **only what changed**. It fits in one request, and one database transaction.
+
+## Decision 1: three parts
+
+```
+ Any Windows PC                         Railway: one service (as today)              Cloudflare
+ ┌────────────────────────┐   HTTPS    ┌──────────────────────────────────────┐
+ │ CompanyPaisa Worker    │  outbound  │ Ingestion module ─▶ SQLite on volume │──▶ R2: backups
+ │  schedule, all jobs    │───only────▶│        │ checks, one transaction     │
+ │  working copy of the db│◀─snapshot──│        ▼                             │
+ └────────────────────────┘            │ Website + public API (reads memory)  │──▶ page cache ─▶ visitors
+                                       │ Ops console (as today)               │
+                                       └──────────────────────────────────────┘
+```
+
+- **Not separate microservices.** A Railway volume attaches to one service, each extra service costs memory all month, and
+  one person runs this. The parts are separate projects with their own interfaces, so one can be split out later.
+- **SQLite on Railway's volume, not Cloudflare D1.** D1 would save cents, needs a second code base (Workers), and its free
+  plan allows 100,000 written rows a day, fewer than one full load.
+
+## Decision 2: the worker works on a copy and sends the difference
+
+1. **Sync:** ask the API for the current revision. Download the snapshot if the local copy is older or missing.
+2. **Run** the job on that working copy, exactly as the importers do now, including `--strict` validation.
+3. **Compare** the copy before and after. The differences are the batch.
+4. **Send** the batch with the revision it started from.
+
+The importers barely change: only the last step does. A new PC needs no setup of its data, because step 1 downloads it.
+
+**Rejected: each importer calls the API for each company.** Many more calls, half-finished updates visible in between, and
+every importer rewritten.
+
+**A batch** is compressed JSON lines: a header (schema version, base revision, job, worker version, counts, the reason), then
+one line per change: `put` with the whole row, or `delete` with its key. A missing row is **never** taken as a deletion.
+
+**Identity of each fact.** Checked on today's 583,563 rows; no key below has a duplicate.
+
+| Table | Identity |
+|---|---|
+| companies | company |
+| locations | location id |
+| financials | market, company, period type, fiscal year, quarter |
+| executive_compensation | market, company, person, year |
+| people | person, market |
+| new_executives | market, company, name, title, date announced |
+| worker_pay | market, company, year |
+| joining_dates | company, person |
+| financial_corrections, filing_figures | company, fiscal year |
+| extras, meta | key; market and key |
+| **job_salaries** | none: a title can repeat in a city. The unit is **all rows of one company and source**, replaced together |
+| filings | not sent. Rows carry the filing's address and the server keeps its own numbering |
+
+Quarter is empty for annual figures, and SQLite treats empty values as different from each other, so the unique index uses
+0 in its place. Company and person ids compare without regard to case, as now. The unique indexes are enforced in the
+database itself, so a bug can't slip a duplicate past the code. Stable ids across products stay with CP-90.
+
+## Decision 3: how a batch is applied
+
+`PUT /ops/ingest/v1/batches/{batchId}`; the worker makes the id once and reuses it for every retry.
+
+1. **Seen this id?** Same content: return the first result and change nothing. Different content: refuse (409).
+2. **Based on the current revision?** If not, refuse (409). The worker syncs and runs again, so two PCs can't overwrite
+   each other's work.
+3. **Apply to a copy** of the database file, in one transaction.
+4. **Check** the copy: the site's data rules, the unique indexes, the row counts in the header, and the **removal guard**.
+5. **Swap:** the copy becomes the next revision, and the data loaded for step 4 becomes what the site serves. Then the
+   Cloudflare pages are cleared.
+
+If anything fails before step 5, the copy is thrown away: **a batch is saved completely or not at all**. The live file is
+never written in place. One batch is applied at a time.
+
+If the connection drops after step 5, the worker retries with the same id and gets the first answer.
+
+**Removal guard.** Refuse a batch that removes more than 2% of a table's rows in a market, or more than 25 companies, unless
+Zee allows that batch in the ops console. The December refresh removed 0.4% of the financials and 13 companies, so normal
+updates pass. The nightly job's own, finer guard (CP-147) stays in the worker.
+
+**Record.** Each batch: time, worker, job, rows added, changed, unchanged and removed, and the result. Shown in the console.
+
+### The API
+
+All under `/ops/ingest/v1`, described with OpenAPI:
+
+| Call | For |
+|---|---|
+| `GET /status` | Current revision, schema version, last batch per market |
+| `GET /snapshot` | The current database, compressed |
+| `PUT /batches/{id}`, `GET /batches/{id}` | Send a batch; ask what became of one |
+| `GET /files`, `GET` and `PUT /files/{name}` | The worker's other files (Decision 5); a `PUT` names the version it replaces |
+| `POST /leases/{group}` | Permission to run a kind of job, so two PCs never run it together |
+
+Errors use the standard problem format with a fixed code. The worker retries on connection errors and 5xx, never on a
+rejected batch. A batch is limited to 50 MB compressed, with a limit on its unpacked size, and is read as a stream; Cloudflare's
+free plan stops at 100 MB.
+
+**Schema changes.** The server upgrades the database when it starts and accepts the current and the previous batch version.
+An older worker is told to update, and loses nothing: its batch stays on disk.
+
+## Decision 4: one connection code per PC
+
+- The API sits on `admin.companypaisa.com`, where the agent already connects. Two locks stay in place: Cloudflare Access at
+  the edge, then a key for each PC that signs every request (ADR 0001).
+- The console's **Add a PC** button shows one **connection code**, once. It holds the address, the PC's id, its key and the
+  Cloudflare service token. Setup asks for that code: one paste, not four values.
+- **Remove PC** cancels its key at once. A lost PC never had a database connection, a git login or a Railway login.
+- The Cloudflare token is shared by all PCs, so after a loss it should be replaced as well. The runbook will say how.
+- Signing must cover the compressed bytes and work on a stream. Today the server reads the whole body as text.
+- **Correction to ADR 0001:** it says the server stores only a hash of each key. As built, `ops.db` stores the key itself,
+  because checking a signature needs it. So `ops.db` stays private to Railway: R2 gets a copy without the keys, and a
+  restore means making new ones.
+
+## Decision 5: what lives where
+
+| What | Today | After |
+|---|---|---|
+| Published database | git | Railway volume; copies in R2; a working copy on each PC |
+| Lists found by jobs (company sites, positions, categories, job boards, market lists, postcodes) | git, changed by the jobs | Server `files`; copies in R2 |
+| Hand-made lists (corrections, audit decisions, overrides, aliases) | git | **Stay in git**, reviewed, and shipped inside the worker |
+| Run reports, validation report, audit worklist | git; the console reads them from the image | Server `files` |
+| **Job-ad history** (49 MB, 9 MB compressed) | This PC only | Server `files` after each run; copies in R2 |
+| Console decisions and run history (`ops.db`), analytics | Railway volume | Same, plus copies in R2 |
+| SEC archive, `facts.db`, `audit.db` | `E:\CompanyPaisa` | Same. Can be downloaded and rebuilt; backup is CP-118 |
+| Download caches | The project folder, inside OneDrive | The worker's data folder; can be downloaded again |
+| Agent run history (`agent.db`) | This PC | Same; the console keeps a summary |
+| SEC contact email, PC key | Settings on this PC | Typed or pasted at setup |
+
+Lists that people also edit by hand (company sites, job boards) are a mix. Their hand edits move to an overrides file in
+git, so a job can never undo one.
+
+**Backups to R2:** the database after each accepted batch, at most once a day: 7 daily, 4 weekly and 6 monthly copies. At
+14.5 MB each, that is about 250 MB of the free 10 GB. A failed or old backup raises an alert in the console. Railway's own
+snapshots stay, but they disappear with the volume.
+
+## Decision 6: one Windows worker
+
+- One program with its own scheduler and every job inside it: no git, .NET SDK or PowerShell scripts. The job list, options,
+  one-SEC-client rule, catch-up of missed runs and console reporting carry over from the agent.
+- **It runs as a Windows service, so nobody has to be signed in.** ADR 0001 chose a sign-in task because the jobs used Zee's
+  account and its git login. The worker needs neither, so it can use a restricted built-in account with no password.
+- **Settings** are in one file: data folder, schedules, markets, job options. Secrets are encrypted by Windows for that PC.
+- **Setup** asks for the connection code, SEC contact email and data folder, tests all three, and starts the service. It
+  can also read a settings file, for an unattended install.
+- **Python:** the monthly refresh needs EdgarTools, so the installer carries its own Python until CP-115 replaces it.
+- If the server can't be reached, finished batches wait on disk. If the revision has moved on by then, the job runs again
+  from the new one.
+
+**Code shape**, following the rules in `architecture.md`:
+
+| Project | Holds |
+|---|---|
+| `CompanyPaisa.Ingestion.Contracts` | Batch format, API types, fact identities. Shared by both sides |
+| `CompanyPaisa.Ingestion` | Compare and apply, as pure logic; ports `IDataSetStore`, `IBatchLog`, `IBackupStore` |
+| `CompanyPaisa.Ingestion.Sqlite` | The volume's files and revisions |
+| `CompanyPaisa.Worker` | Host, scheduler, jobs behind one `IJob` interface, API client |
+| Existing `Api`, `Data.Sqlite`, `Archive` | Endpoints; snapshot swap; the R2 adapter (CP-119) |
+
+Jobs publish through one port, `IDataSetPublisher`, with two adapters: today's local file, and the ingestion API.
+
+## Moving over, with a way back at each stage
+
+| Stage | Tickets | The live site | Way back |
+|---|---|---|---|
+| A. Build the API, keys, volume storage and backups | CP-166, 119, 167, 168 | Unchanged; the API is off | Leave it off |
+| B. Send every update both ways and compare | CP-169, 158 | Still uses git | Turn off the second route |
+| C. The site reads the volume | CP-170 | Switched, after Zee's OK | One setting returns to the copy in the image |
+| D. Database leaves git | CP-20 | No change | Restore from R2 |
+| E. Worker and installer | CP-171, 172 | No change | The old agent still works |
+| F. Lost-PC drill, retire the old setup | CP-173 | No change | — |
+
+- Stage C starts after one full refresh and five nightly updates gave identical data by both routes. The git route keeps
+  running for two weeks after it, so the copy in the image never falls far behind.
+- **One pull request per stage**, not one for the whole epic: each has to be live before the next can start. This is an
+  exception to `development-workflow.md`.
+- **First start:** if the volume has no database, the server fills it from the image; after stage D, from the newest R2 copy.
+
+## Cost
+
+About 25 cents a month at most: volume space, and a few minutes of extra CPU and memory a month. R2 stays inside its free
+allowance. Data updates stop causing deploys, and with them the few seconds of downtime each one has.
+
+## Risks
+
+| Risk | Answer |
+|---|---|
+| Memory while two copies of the data are loaded (about 100 MB more for a moment, estimated) | Load the new copy once and use it for both the check and the site. Measure in CP-166 before going live |
+| Volume fills up | Keep the last 3 revisions (about 150 MB); alert on free space. Check the volume's real size first |
+| The volume is lost | R2 copies; the restore is tried before stage C, not after |
+| A worker sends bad data | Strict checks on the PC, rules and removal guard on the server, and one click back to an earlier revision |
+| Railway is down | Batches wait on the PC; Cloudflare keeps serving the pages it has |
+| Two PCs | Leases stop double runs; the revision check protects the data even if a lease fails |
+
+## Questions for Zee
+
+1. **Approve this design?**
+2. **Should the repository become private?** It holds the full database today. Stage D stops adding data, but the old
+   versions stay in its history. Recommendation: decide at stage D, together with cleaning the history. Going private
+   sooner protects the data sooner, but first check that the GitHub plan then still covers branch protection and enough
+   minutes for the checks.
