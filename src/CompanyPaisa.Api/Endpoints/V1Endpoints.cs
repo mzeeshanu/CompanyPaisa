@@ -3,6 +3,7 @@ using CompanyPaisa.Api.Security;
 using CompanyPaisa.Contracts;
 using CompanyPaisa.Core;
 using CompanyPaisa.Core.Features.Companies;
+using CompanyPaisa.Core.Features.ExecutiveMoves;
 using CompanyPaisa.Core.Features.Executives;
 using CompanyPaisa.Core.Features.Reference;
 using CompanyPaisa.Core.Features.Reports;
@@ -117,6 +118,26 @@ public static class V1Endpoints
             .WithSummary("Named executive officers of public companies near a ZIP code, city or coordinates, with up to 10 years of pay.")
             .WithDescription("Examples: ?near=84043  ·  ?near=84043&sort=TotalPay&years=10  ·  ?near=84043&includeFormer=true&search=financial  ·  ?near=94105&role=Ceo")
             .Produces<ExecutivesNearResponse>();
+
+        v1.MapGet("/executives/moves/short-stays", async (int? maxYears, string? role, string? sector, int? page, int? pageSize,
+                IServiceRequestor requestor, IOptionsMonitor<FeatureOptions> features, CancellationToken ct) =>
+                features.CurrentValue.ShowsMoves()
+                    ? Results.Ok(await requestor.SendAsync(new GetShortStaysQuery(maxYears, ParseEnum<ExecutiveRole>(role, "role"), sector, page, pageSize), ct))
+                    : Results.NotFound())
+            .WithName("GetShortStays")
+            .WithSummary("Executives who left a listed company after a short stay (2 years or less by default) and joined another, newest move first.")
+            .WithDescription("Lengths come from the years companies reported paying someone, and announced dates where there are any. Moves between related companies are left out. Examples: ?maxYears=1  ·  ?role=Cfo")
+            .Produces<ShortStaysResponse>();
+
+        v1.MapGet("/executives/moves/new-teams", async (int? months, string? sector, int? page, int? pageSize,
+                IServiceRequestor requestor, IOptionsMonitor<FeatureOptions> features, CancellationToken ct) =>
+                features.CurrentValue.ShowsMoves()
+                    ? Results.Ok(await requestor.SendAsync(new GetNewTeamsQuery(months, sector, page, pageSize), ct))
+                    : Results.NotFound())
+            .WithName("GetNewTeams")
+            .WithSummary("Companies that announced 3 or more leaders hired from outside within 12 (or 6) months.")
+            .WithDescription("From appointments companies announced to the SEC (8-K Item 5.02). People promoted from inside are listed but not counted. Example: ?months=6")
+            .Produces<NewTeamsResponse>();
 
         v1.MapGet("/executives/{personId}", async (string personId, IServiceRequestor requestor, IOptionsMonitor<FeatureOptions> features, CancellationToken ct) =>
                 features.CurrentValue.IsEnabled("Executives")
