@@ -1,6 +1,6 @@
 # ADR 0003 — An ingestion API that owns the database, and one installable Windows worker
 
-- **Status:** Proposed, 2026-12-24 (CP-165). No code for it is written until Zee approves.
+- **Status:** Accepted, 2026-12-24 (CP-165). Zee: "Approve the design".
 - **Epic:** E21 (CP-163). Changes parts of [ADR 0001](0001-ops-control-plane.md) (agent, installation) and [ADR 0002](0002-filing-archive-and-audit.md) (stage 4, publish).
 
 ## Context
@@ -220,10 +220,9 @@ allowance. Data updates stop causing deploys, and with them the few seconds of d
 | Railway is down | Batches wait on the PC; Cloudflare keeps serving the pages it has |
 | Two PCs | Leases stop double runs; the revision check protects the data even if a lease fails |
 
-## Questions for Zee
+## Still open
 
-1. **Approve this design?**
-2. **Should the repository become private?** It holds the full database today. Stage D stops adding data, but the old
+1. **Should the repository become private?** It holds the full database today. Stage D stops adding data, but the old
    versions stay in its history. Recommendation: decide at stage D, together with cleaning the history. Going private
    sooner protects the data sooner, but first check that the GitHub plan then still covers branch protection and enough
    minutes for the checks.
