@@ -139,6 +139,37 @@ change and **Deploy**. Not yet tried. Limits: the snapshots go when the volume i
 losing the volume or the project (a copy off Railway would); Railway calls the feature still under development; it doesn't
 say whether a snapshot taken mid-write is consistent for SQLite.
 
+## Backups to Cloudflare R2
+
+Once a day (from 09:00 UTC, after the nightly update) the site copies its databases to an R2 bucket, outside Railway:
+`database` (companies, pay, financials), `ops` (console history, **without the PCs' keys**) and `analytics` (when it is on
+SQLite). Each copy is read back, unpacked and compared table by table before it counts. Kept: 7 days, 4 weeks, 6 months.
+That is about 250 MB of R2's free 10 GB. State: ops console → **Data Health → Backups**; a failed or old backup raises an alert.
+
+**Turn on (once):**
+
+1. Cloudflare → **R2** → **Create bucket**, name `companypaisa-backups`, not public.
+2. R2 → **Manage API tokens** → **Create API token**: permission **Object Read & Write**, for that bucket only.
+3. Railway → website service → **Variables**. The two keys are secrets: paste them only here.
+
+   | Variable | Value |
+   |---|---|
+   | `Backups__Enabled` | `true` |
+   | `Backups__Store__ServiceUrl` | `https://<account id>.r2.cloudflarestorage.com` (shown with the token) |
+   | `Backups__Store__Bucket` | `companypaisa-backups` |
+   | `Backups__Store__AccessKeyId` | from the token |
+   | `Backups__Store__SecretAccessKey` | from the token |
+
+4. Deploy. The first backup is made about two minutes after the start, whatever the hour.
+
+**Restore:**
+
+1. Cloudflare → R2 → `companypaisa-backups` → the folder → download the newest `yyyy-MM-dd.db.gz`.
+2. Unpack it (7-Zip, or `gzip -d`). It is an ordinary SQLite file.
+3. Put it where the setting points: `data/companypaisa.db` in the repository while the site is served from there; on the
+   volume after the switch-over (`Ingestion:DatabasePath`), `Ops__DbPath` or `Analytics__SqlitePath`, with the site stopped.
+4. After restoring `ops`, make a new key for each PC (Audit & Keys): the old ones are deliberately not in the backup.
+
 ## Who can use the API
 
 The API isn't open to the public. A call gets in when it carries either:

@@ -79,6 +79,7 @@ if (api.EnableOpenApi)
 
 app.MapCompanyPaisaApiV1();
 app.MapCompanyPaisaOps();           // /ops/*: private control plane, only on Ops:Host (404 on public hosts)
+app.MapCompanyPaisaIngestion();     // /ops/ingest/v1/*: the workers' way to change the data; not there unless Ingestion:Enabled
 app.MapCompanyPaisaAnalytics();
 app.MapCompanyPaisaPages();         // /, /company/{ticker}, /executive/{personId}, /near/…: the app's HTML with the page's title and content
 app.MapSiteSession();               // /api/session: the website's pass to the API (pages carry no cookie, so they can be cached)

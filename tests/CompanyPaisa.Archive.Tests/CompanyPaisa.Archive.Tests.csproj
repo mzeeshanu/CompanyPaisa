@@ -18,6 +18,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\CompanyPaisa.Archive\CompanyPaisa.Archive.csproj" />
+    <ProjectReference Include="..\..\src\CompanyPaisa.Backups\CompanyPaisa.Backups.csproj" />
+    <ProjectReference Include="..\..\src\CompanyPaisa.Archive.S3\CompanyPaisa.Archive.S3.csproj" />
     <ProjectReference Include="..\..\tools\CompanyPaisa.Archiver\CompanyPaisa.Archiver.csproj" />
   </ItemGroup>
 

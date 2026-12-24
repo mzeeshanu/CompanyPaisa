@@ -174,7 +174,12 @@ public sealed record OpsOverviewResponse(
     IReadOnlyList<OpsCommandRecord> PendingCommands,
     OpsDataHealth DataHealth,
     IReadOnlyList<OpsAlert> Alerts,
-    IReadOnlyList<OpsAuditEntry> RecentAudit);
+    IReadOnlyList<OpsAuditEntry> RecentAudit,
+    IReadOnlyList<OpsAgentKeyRecord> AgentKeys,
+    IReadOnlyList<CompanyPaisa.Backups.BackupState> Backups);
+
+/// <summary>A PC's key as the console may know it: whether it works, and since when.</summary>
+public sealed record OpsAgentKeyRecord(string AgentId, bool Active, DateTimeOffset ChangedUtc);
 
 // ---------- Inbound requests ----------
 

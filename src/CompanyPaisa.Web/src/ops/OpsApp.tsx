@@ -184,6 +184,8 @@ interface OpsOverview {
   dataHealth: DataHealth;
   alerts: OpsAlert[];
   recentAudit: AuditEntry[];
+  backups: { name: string; latest: string | null; count: number; error: string | null; checkedUtc: string }[];
+  agentKeys: { agentId: string; active: boolean; changedUtc: string }[];
 }
 
 type Tab = 'jobs' | 'runs' | 'health' | 'confidence' | 'audit';
@@ -325,6 +327,22 @@ export default function OpsApp() {
       await fetchOverview();
     } catch (e) {
       showToast(e instanceof Error ? e.message : 'Could not rotate key.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const cancelKey = async (agentId: string) => {
+    if (!window.confirm(`Cancel the key of ${agentId}? That PC is refused from now on, until you give it a new key.`)) return;
+    setBusy(true);
+    try {
+      const res = await fetch(`/ops/agents/${encodeURIComponent(agentId)}/keys/cancel`, { method: 'POST', credentials: 'same-origin' });
+      if (!res.ok) throw new Error(`Could not cancel the key (${res.status})`);
+      setRotatedKey(k => (k?.agentId === agentId ? null : k));
+      showToast(`${agentId} no longer has access.`);
+      await fetchOverview();
+    } catch (e) {
+      showToast(e instanceof Error ? e.message : 'Could not cancel the key.');
     } finally {
       setBusy(false);
     }
@@ -684,6 +702,30 @@ export default function OpsApp() {
                       </article>
                     ))}
                   </div>
+                  <div className="pane page-card">
+                    <h3>Backups</h3>
+                    {data.backups.length === 0 ? (
+                      <p className="ops-sub">None yet. They are off, or the server has just started.</p>
+                    ) : (
+                      <div className="ops-table-wrap">
+                        <table className="ops-table">
+                          <thead>
+                            <tr><th>Database</th><th>Latest</th><th>Kept</th><th>State</th></tr>
+                          </thead>
+                          <tbody>
+                            {data.backups.map(b => (
+                              <tr key={b.name}>
+                                <td><b>{b.name}</b></td>
+                                <td className="num">{b.latest ?? '—'}</td>
+                                <td className="num">{b.count}</td>
+                                <td>{b.error ? `Failed: ${b.error}` : `Checked ${fmtAgo(b.checkedUtc)}`}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
+                  </div>
                 </section>
               )}
 
@@ -830,6 +872,28 @@ export default function OpsApp() {
                       <div className="ops-key-reveal">
                         <b>New key for {rotatedKey.agentId} (copy now — shown once):</b>
                         <code>{rotatedKey.plaintextKey}</code>
+                      </div>
+                    )}
+                    {data.agentKeys.length > 0 && (
+                      <div className="ops-table-wrap">
+                        <table className="ops-table">
+                          <thead>
+                            <tr><th>PC</th><th>Key</th><th className="r">Actions</th></tr>
+                          </thead>
+                          <tbody>
+                            {data.agentKeys.map(k => (
+                              <tr key={k.agentId}>
+                                <td><b>{k.agentId}</b></td>
+                                <td>{k.active ? 'Active, set' : 'Cancelled'} {fmtAgo(k.changedUtc)}</td>
+                                <td className="r">
+                                  {k.active && (
+                                    <button className="ops-btn" disabled={busy} onClick={() => void cancelKey(k.agentId)}>Cancel Key</button>
+                                  )}
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
                       </div>
                     )}
                   </div>

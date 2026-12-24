@@ -26,7 +26,7 @@ public sealed class FixedClock(DateTimeOffset now) : TimeProvider
 }
 
 /// <summary>Blobs in memory: the second adapter the contract tests run against.</summary>
-public sealed class InMemoryBlobStore : IBlobStore
+public sealed class InMemoryBlobStore : IDeletableBlobStore
 {
     private readonly ConcurrentDictionary<string, byte[]> _blobs = new(StringComparer.Ordinal);
 
@@ -41,6 +41,12 @@ public sealed class InMemoryBlobStore : IBlobStore
 
     public bool Exists(string path) => _blobs.ContainsKey(path);
     public IEnumerable<string> List(string prefix = "") => _blobs.Keys.Where(k => k.StartsWith(prefix, StringComparison.Ordinal)).Order();
+
+    public Task DeleteAsync(string path, CancellationToken ct = default)
+    {
+        _blobs.TryRemove(path, out _);
+        return Task.CompletedTask;
+    }
 
     /// <summary>Simulates disk rot: replaces a blob's bytes behind the store's back.</summary>
     public void Corrupt(string path, byte[] bytes) => _blobs[path] = bytes;

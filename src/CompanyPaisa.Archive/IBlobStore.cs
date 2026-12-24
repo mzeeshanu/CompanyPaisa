@@ -18,3 +18,11 @@ public interface IBlobStore
     /// <summary>Every stored path that starts with the prefix ("" for all).</summary>
     IEnumerable<string> List(string prefix = "");
 }
+
+/// <summary>A blob store that can also remove: for backups, which are kept for a while. The filing archive asks for
+/// <see cref="IBlobStore"/>, so it can't.</summary>
+public interface IDeletableBlobStore : IBlobStore
+{
+    /// <summary>Removes what is stored under the key; nothing there is fine.</summary>
+    Task DeleteAsync(string path, CancellationToken ct = default);
+}

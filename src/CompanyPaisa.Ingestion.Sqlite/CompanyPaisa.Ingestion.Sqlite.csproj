@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Ingestion over the SQLite data set (ADR 0003): compares two copies into a batch, and applies a batch to the
+       published file all or nothing. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CompanyPaisa.Data.Sqlite\CompanyPaisa.Data.Sqlite.csproj" />
+    <ProjectReference Include="..\CompanyPaisa.Ingestion\CompanyPaisa.Ingestion.csproj" />
+  </ItemGroup>
+
+</Project>

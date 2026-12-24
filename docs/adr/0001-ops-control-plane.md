@@ -100,7 +100,8 @@ off, and the thing exposed to the internet is an API on the home PC rather than 
   `-Secret`). That gets it past the edge.
 - It also has its own key in the app. Each request is signed with HMAC-SHA256 over the method, path, timestamp,
   nonce and body hash. Requests older than 5 minutes, or with a nonce already used, are refused.
-- The control plane stores only a hash of each agent's key. Keys can be rotated from the console.
+- The control plane stores each agent's key itself, because checking a signature needs it (corrected by ADR 0003, decision 4),
+  so `ops.db` must stay private to the server. Keys can be rotated and cancelled from the console.
 - Each agent sees only its own commands.
 
 **Everything else (E11)**

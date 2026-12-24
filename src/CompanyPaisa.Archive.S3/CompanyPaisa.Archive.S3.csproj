@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Blob store adapter: a bucket that speaks the S3 protocol. Ours is Cloudflare R2 (ADR 0003). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AWSSDK.S3" Version="4.1.100.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CompanyPaisa.Archive\CompanyPaisa.Archive.csproj" />
+  </ItemGroup>
+
+</Project>

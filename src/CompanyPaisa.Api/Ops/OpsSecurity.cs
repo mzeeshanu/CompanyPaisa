@@ -64,27 +64,35 @@ public sealed class OpsSecurity(
     /// <summary>Verifies an agent request signed with HMAC-SHA256 over method, path, timestamp, nonce, and body hash.</summary>
     public async Task<(AuthResult Auth, string BodyText)> AuthenticateAgentAsync(HttpContext http, CancellationToken ct)
     {
+        http.Request.EnableBuffering();
+        using var reader = new StreamReader(http.Request.Body, Encoding.UTF8, leaveOpen: true);
+        var bodyText = await reader.ReadToEndAsync(ct);
+        http.Request.Body.Position = 0;
+        return (AuthenticateAgent(http, OpsStore.Sha256Hex(bodyText)), bodyText);
+    }
+
+    /// <summary>
+    /// Verifies an agent request by its body's SHA-256, without reading the body: for large ones, which the caller must then
+    /// check against that hash as they come in.
+    /// </summary>
+    public AuthResult AuthenticateAgent(HttpContext http, string bodyHash)
+    {
         var agentId = http.Request.Headers["X-Agent-Id"].FirstOrDefault()?.Trim();
         var tsRaw = http.Request.Headers["X-Agent-Timestamp"].FirstOrDefault()?.Trim();
         var nonce = http.Request.Headers["X-Agent-Nonce"].FirstOrDefault()?.Trim();
         var sigHex = http.Request.Headers["X-Agent-Signature"].FirstOrDefault()?.Trim();
 
-        http.Request.EnableBuffering();
-        using var reader = new StreamReader(http.Request.Body, Encoding.UTF8, leaveOpen: true);
-        var bodyText = await reader.ReadToEndAsync(ct);
-        http.Request.Body.Position = 0;
-
         if (string.IsNullOrWhiteSpace(agentId) || string.IsNullOrWhiteSpace(tsRaw) ||
             string.IsNullOrWhiteSpace(nonce) || string.IsNullOrWhiteSpace(sigHex))
         {
             store.AppendAudit(agentId ?? "unknown", "agent", ClientIp(http), "agent_auth", http.Request.Path, "Missing HMAC headers", "denied");
-            return (new AuthResult(false, agentId, StatusCodes.Status401Unauthorized, "Missing agent authentication headers."), bodyText);
+            return new AuthResult(false, agentId, StatusCodes.Status401Unauthorized, "Missing agent authentication headers.");
         }
 
         if (!long.TryParse(tsRaw, out var tsUnix))
         {
             store.AppendAudit(agentId, "agent", ClientIp(http), "agent_auth", http.Request.Path, "Invalid timestamp", "denied");
-            return (new AuthResult(false, agentId, StatusCodes.Status401Unauthorized, "Invalid timestamp."), bodyText);
+            return new AuthResult(false, agentId, StatusCodes.Status401Unauthorized, "Invalid timestamp.");
         }
 
         var now = DateTimeOffset.UtcNow;
@@ -92,38 +100,42 @@ public sealed class OpsSecurity(
         if (Math.Abs((now - DateTimeOffset.FromUnixTimeSeconds(tsUnix)).TotalSeconds) > skew)
         {
             store.AppendAudit(agentId, "agent", ClientIp(http), "agent_auth", http.Request.Path, "Timestamp outside allowed skew", "denied");
-            return (new AuthResult(false, agentId, StatusCodes.Status401Unauthorized, "Request timestamp expired."), bodyText);
+            return new AuthResult(false, agentId, StatusCodes.Status401Unauthorized, "Request timestamp expired.");
         }
 
         var secret = store.GetAgentSigningSecret(agentId);
         if (string.IsNullOrWhiteSpace(secret))
         {
             store.AppendAudit(agentId, "agent", ClientIp(http), "agent_auth", http.Request.Path, "Unknown agent key", "denied");
-            return (new AuthResult(false, agentId, StatusCodes.Status403Forbidden, "Unknown or unprovisioned agent."), bodyText);
+            return new AuthResult(false, agentId, StatusCodes.Status403Forbidden, "Unknown or unprovisioned agent.");
         }
 
-        var expectedHex = ComputeAgentSignatureHex(secret, http.Request.Method, http.Request.Path.Value ?? "/", tsRaw, nonce, bodyText);
+        var expectedHex = SignatureHex(secret, http.Request.Method, http.Request.Path.Value ?? "/", tsRaw, nonce, bodyHash);
         var sigBytes = Encoding.UTF8.GetBytes(sigHex.ToLowerInvariant());
         var expBytes = Encoding.UTF8.GetBytes(expectedHex);
         if (sigBytes.Length != expBytes.Length || !CryptographicOperations.FixedTimeEquals(sigBytes, expBytes))
         {
             store.AppendAudit(agentId, "agent", ClientIp(http), "agent_auth", http.Request.Path, "Invalid HMAC signature", "denied");
-            return (new AuthResult(false, agentId, StatusCodes.Status403Forbidden, "Invalid signature."), bodyText);
+            return new AuthResult(false, agentId, StatusCodes.Status403Forbidden, "Invalid signature.");
         }
 
         if (!store.TryConsumeNonce($"{agentId}:{nonce}", now, skew))
         {
             store.AppendAudit(agentId, "agent", ClientIp(http), "agent_auth", http.Request.Path, "Replayed nonce", "denied");
-            return (new AuthResult(false, agentId, StatusCodes.Status403Forbidden, "Replayed request nonce."), bodyText);
+            return new AuthResult(false, agentId, StatusCodes.Status403Forbidden, "Replayed request nonce.");
         }
 
-        return (new AuthResult(true, agentId, StatusCodes.Status200OK, null), bodyText);
+        return new AuthResult(true, agentId, StatusCodes.Status200OK, null);
     }
 
     public static string ComputeAgentSignatureHex(
-        string secret, string method, string path, string timestampUnix, string nonce, string body)
+        string secret, string method, string path, string timestampUnix, string nonce, string body) =>
+        SignatureHex(secret, method, path, timestampUnix, nonce, OpsStore.Sha256Hex(body));
+
+    /// <param name="bodyHash">SHA-256 of the body's bytes, in lowercase hex.</param>
+    public static string SignatureHex(
+        string secret, string method, string path, string timestampUnix, string nonce, string bodyHash)
     {
-        var bodyHash = OpsStore.Sha256Hex(body);
         var canonical = $"{method.ToUpperInvariant()}\n{path}\n{timestampUnix}\n{nonce}\n{bodyHash}";
         using var hmac = new HMACSHA256(Encoding.UTF8.GetBytes(secret));
         return Convert.ToHexStringLower(hmac.ComputeHash(Encoding.UTF8.GetBytes(canonical)));

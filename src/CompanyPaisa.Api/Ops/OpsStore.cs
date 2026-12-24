@@ -9,7 +9,8 @@ namespace CompanyPaisa.Api.Ops;
 /// <summary>
 /// Thread-safe SQLite backing store (<c>ops.db</c>) for the Ops Control Plane.
 /// Stores agents, reported job catalogs, runs with capped log tails, pending commands,
-/// replay-protection nonces, hashed agent keys, and an append-only audit log.
+/// replay-protection nonces, agent keys, and an append-only audit log. The keys themselves are kept, because checking a
+/// signature needs them (ADR 0003): the file must stay private to the server.
 /// </summary>
 public sealed class OpsStore : IDisposable
 {
@@ -154,7 +155,7 @@ public sealed class OpsStore : IDisposable
             using var check = conn.CreateCommand();
             check.CommandText = "SELECT 1 FROM ops_agent_keys WHERE agent_id = $id";
             check.Parameters.AddWithValue("$id", agentId.Trim());
-            if (check.ExecuteScalar() is not null) continue;
+            if (check.ExecuteScalar() is not null) continue;   // a cancelled key has a row too, so it doesn't come back
 
             using var ins = conn.CreateCommand();
             ins.CommandText = """
@@ -207,6 +208,38 @@ public sealed class OpsStore : IDisposable
             cmd.ExecuteNonQuery();
         }
         return new RotateAgentKeyResponse(agentId, plaintext, now);
+    }
+
+    /// <summary>
+    /// Takes the PC's key away: its next request is refused. The row stays, empty, so a key from the settings doesn't bring
+    /// it back at the next start. A new key lets the PC in again. False when it has no key to cancel.
+    /// </summary>
+    public bool CancelAgentKey(string agentId)
+    {
+        lock (_gate)
+        {
+            using var conn = Open();
+            using var cmd = conn.CreateCommand();
+            cmd.CommandText = "UPDATE ops_agent_keys SET key_hash = '', key_ciphertext = '', rotated_utc = $now WHERE agent_id = $id AND key_ciphertext <> ''";
+            cmd.Parameters.AddWithValue("$id", agentId);
+            cmd.Parameters.AddWithValue("$now", DateTimeOffset.UtcNow.ToString("O"));
+            return cmd.ExecuteNonQuery() == 1;
+        }
+    }
+
+    /// <summary>Every PC that has or had a key. Never the key.</summary>
+    public IReadOnlyList<OpsAgentKeyRecord> ListAgentKeys()
+    {
+        lock (_gate)
+        {
+            using var conn = Open();
+            using var cmd = conn.CreateCommand();
+            cmd.CommandText = "SELECT agent_id, key_ciphertext <> '', rotated_utc FROM ops_agent_keys ORDER BY agent_id";
+            using var r = cmd.ExecuteReader();
+            var list = new List<OpsAgentKeyRecord>();
+            while (r.Read()) list.Add(new OpsAgentKeyRecord(r.GetString(0), r.GetInt64(1) != 0, DateTimeOffset.Parse(r.GetString(2))));
+            return list;
+        }
     }
 
     public bool TryConsumeNonce(string nonce, DateTimeOffset nowUtc, int skewSeconds)

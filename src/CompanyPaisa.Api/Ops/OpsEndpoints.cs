@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Text.Json;
+using CompanyPaisa.Backups;
 using CompanyPaisa.Core.Abstractions;
 using Microsoft.Extensions.Options;
 
@@ -28,7 +29,7 @@ public static class OpsEndpoints
         "run_job", "cancel_run", "pause_schedule", "resume_schedule",
     };
 
-    private sealed class OpsHostGateFilter(OpsSecurity security) : IEndpointFilter
+    internal sealed class OpsHostGateFilter(OpsSecurity security) : IEndpointFilter
     {
         public async ValueTask<object?> InvokeAsync(EndpointFilterInvocationContext ctx, EndpointFilterDelegate next)
         {
@@ -54,6 +55,8 @@ public static class OpsEndpoints
             OpsStore store,
             ICompanyRepository repository,
             IOptionsMonitor<OpsOptions> opts,
+            BackupStatus backups,
+            IOptions<BackupOptions> backupOptions,
             CancellationToken ct) =>
         {
             var auth = await security.AuthenticateHumanAsync(http, ct);
@@ -65,7 +68,7 @@ public static class OpsEndpoints
             var pendingCommands = store.ListPendingCommands();
             var audit = store.ListAudit(limit: 40);
             var dataHealth = await BuildDataHealthAsync(repository, opts.CurrentValue.StaleMarketAlertDays, ct);
-            var alerts = BuildAlerts(agents, recentRuns, dataHealth, store);
+            var alerts = BuildAlerts(agents, recentRuns, dataHealth, BackupAlerts(backups.States, backupOptions.Value, DateTimeOffset.UtcNow), store);
 
             var activeAlerts = alerts.Where(a => !a.Acknowledged).ToList();
             var overall = activeAlerts.Any(a => a.Severity == "error")
@@ -86,7 +89,9 @@ public static class OpsEndpoints
                 PendingCommands: pendingCommands,
                 DataHealth: dataHealth,
                 Alerts: alerts,
-                RecentAudit: audit));
+                RecentAudit: audit,
+                AgentKeys: store.ListAgentKeys(),
+                Backups: backups.States));
         });
 
         group.MapGet("/runs/{runId}", async (
@@ -203,6 +208,20 @@ public static class OpsEndpoints
         });
 
         // ---------- Alerts (CP-73) ----------
+
+        group.MapPost("/agents/{agentId}/keys/cancel", async (
+            string agentId,
+            HttpContext http,
+            OpsSecurity security,
+            OpsStore store,
+            CancellationToken ct) =>
+        {
+            var auth = await security.AuthenticateHumanAsync(http, ct);
+            if (!auth.Ok) return Results.Problem(detail: auth.Reason, statusCode: auth.StatusCode);
+            if (!store.CancelAgentKey(agentId)) return Results.NotFound();
+            store.AppendAudit(auth.Actor ?? "operator", "human", OpsSecurity.ClientIp(http), "cancel_agent_key", agentId, null, "ok");
+            return Results.NoContent();
+        });
 
         group.MapPost("/alerts/{alertKey}/ack", async (
             string alertKey,
@@ -387,10 +406,25 @@ public static class OpsEndpoints
             Markets: marketRows);
     }
 
+    /// <summary>A backup that failed or is getting old. The key has the day in it, so an acknowledged one comes back tomorrow.</summary>
+    public static IEnumerable<OpsAlert> BackupAlerts(IEnumerable<BackupState> states, BackupOptions options, DateTimeOffset now)
+    {
+        var today = DateOnly.FromDateTime(now.UtcDateTime);
+        foreach (var s in states)
+        {
+            var age = s.Latest is { } latest ? today.DayNumber - latest.DayNumber : (int?)null;
+            if (s.Error is null && age <= options.WarnAfterDays) continue;
+            var last = s.Latest is { } day ? $"The last good one is from {day:yyyy-MM-dd}." : "There is no good one yet.";
+            yield return new OpsAlert($"backup:{s.Name}:{today:yyyy-MM-dd}", age is null || age > options.WarnAfterDays ? "error" : "warn", "backup",
+                $"Backup of '{s.Name}' {(s.Error is null ? "is old" : "failed")}", s.Error is null ? last : $"{last} {s.Error}", s.Name);
+        }
+    }
+
     private static IReadOnlyList<OpsAlert> BuildAlerts(
         IReadOnlyList<OpsAgentRecord> agents,
         IReadOnlyList<OpsRunRecord> recentRuns,
         OpsDataHealth data,
+        IEnumerable<OpsAlert> backups,
         OpsStore store)
     {
         var raw = new List<OpsAlert>();
@@ -422,6 +456,8 @@ public static class OpsEndpoints
             raw.Add(new OpsAlert($"stale_market:{m.Market}:{m.AsOfDate}", "warn", "stale_market", $"{m.Label} data is {m.AgeDays} days old",
                 $"Last updated {m.AsOfDate}. Consider queueing a refresh job.", m.Market));
         }
+
+        raw.AddRange(backups);
 
         var activeKeys = raw.Select(a => a.AlertKey).ToHashSet(StringComparer.Ordinal);
         store.ClearResolvedAlerts(activeKeys);

@@ -110,6 +110,10 @@ src/
   CompanyPaisa.Infrastructure/  IServiceRequestor + pipeline (logging → analytics → validation → caching), ZIP lookup, clock
   CompanyPaisa.Data/            the in-memory data set, its integrity rules, the reloading repository base
   CompanyPaisa.Data.Sqlite/     ICompanyRepository over the published SQLite database (the live data)
+  CompanyPaisa.Archive.S3/      Files in a bucket: Cloudflare R2 (AWSSDK.S3)
+  CompanyPaisa.Backups/         A copy a day of the server's databases, read back before it counts
+  CompanyPaisa.Ingestion/       What identifies each fact, and the batch format workers send changes in (ADR 0003)
+  CompanyPaisa.Ingestion.Sqlite/ Compares two databases into a batch; applies a batch all or nothing
   CompanyPaisa.Data.Excel/      ICompanyRepository over Excel workbooks (sample data, hand-made sets)
   CompanyPaisa.Analytics/       the site's own visitor analytics: queue, background writer, the adapter contract
   CompanyPaisa.Analytics.Sqlite/   analytics adapter: one SQLite file
