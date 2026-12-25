@@ -19,7 +19,9 @@
 
   <ItemGroup>
     <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
-    <None Update="appsettings.Local.json" CopyToOutputDirectory="PreserveNewest" Condition="Exists('appsettings.Local.json')" />
+    <None Update="appsettings.Local.json" CopyToOutputDirectory="PreserveNewest" Condition="Exists('appsettings.Local.json') And '$(Worker)' != 'true'" />
+    <!-- The checks use the website's exchange rates; copied here because a worker has no source code beside it. -->
+    <None Include="..\..\src\CompanyPaisa.Api\appsettings.json" Link="site-settings.json" CopyToOutputDirectory="PreserveNewest" />
     <InternalsVisibleTo Include="CompanyPaisa.Core.Tests" />
   </ItemGroup>
 

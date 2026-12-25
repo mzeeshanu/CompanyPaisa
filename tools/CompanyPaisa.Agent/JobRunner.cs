@@ -1,6 +1,4 @@
 using System.Collections.Concurrent;
-using System.Diagnostics;
-using System.Text;
 using Microsoft.Extensions.Options;
 
 namespace CompanyPaisa.Agent;
@@ -54,7 +52,7 @@ public sealed class JobRunner(
         CancellationTokenSource runCts)
     {
         var startedUtc = DateTimeOffset.UtcNow;
-        var repoRoot = options.Value.ResolveRepoRoot();
+        var folder = options.Value.ResolveFolder();
         var logLines = new List<string>();
         var logGate = new object();
         var warnings = 0;
@@ -94,7 +92,7 @@ public sealed class JobRunner(
             await groupLock.WaitAsync(runCts.Token);
             lockAcquired = true;
 
-            AppendLine($"Started '{job.Name}' in {repoRoot}");
+            AppendLine($"Started '{job.Name}' in {folder}");
             store.SaveRun(runId, job.Id, job.Name, "running", trigger, startedUtc, null, null, "Running…", SnapshotFull());
             await PushReportAsync(runId, job, "running", trigger, startedUtc, null, null, "Running…", warnings, SnapshotTail(), CancellationToken.None);
 
@@ -114,15 +112,15 @@ public sealed class JobRunner(
 
             if (job.BuiltInAction is not null)
             {
-                summary = await job.BuiltInAction(repoRoot, AppendLine, runCts.Token);
+                summary = await job.BuiltInAction(new JobContext(folder, validatedOptions, AppendLine), runCts.Token);
                 exitCode = 0;
             }
             else
             {
-                var spec = job.BuildCommand(validatedOptions, repoRoot)
+                var spec = job.BuildCommand?.Invoke(validatedOptions, folder)
                            ?? throw new InvalidOperationException($"Job '{job.Id}' produced no command.");
                 AppendLine($"Executing: {spec.FileName} {string.Join(' ', spec.Arguments)}");
-                exitCode = await RunChildProcessAsync(spec, repoRoot, AppendLine, runCts.Token);
+                exitCode = await ChildProcess.RunAsync(spec, folder, AppendLine, runCts.Token);
                 summary = exitCode == 0 ? "Completed successfully." : $"Exited with code {exitCode}.";
             }
 
@@ -156,45 +154,6 @@ public sealed class JobRunner(
             _runningByJob.TryRemove(job.Id, out _);
             _activeRuns.TryRemove(runId, out _);
             runCts.Dispose();
-        }
-    }
-
-    private static async Task<int> RunChildProcessAsync(
-        JobCommandSpec spec,
-        string workingDir,
-        Action<string> onLine,
-        CancellationToken ct)
-    {
-        var psi = new ProcessStartInfo
-        {
-            FileName = spec.FileName,
-            WorkingDirectory = workingDir,
-            RedirectStandardOutput = true,
-            RedirectStandardError = true,
-            UseShellExecute = false,
-            CreateNoWindow = true,
-            StandardOutputEncoding = Encoding.UTF8,
-            StandardErrorEncoding = Encoding.UTF8,
-        };
-        foreach (var arg in spec.Arguments) psi.ArgumentList.Add(arg);
-
-        using var proc = new Process { StartInfo = psi };
-        proc.OutputDataReceived += (_, e) => { if (e.Data is not null) onLine(e.Data); };
-        proc.ErrorDataReceived += (_, e) => { if (e.Data is not null) onLine($"[stderr] {e.Data}"); };
-
-        if (!proc.Start()) throw new InvalidOperationException($"Failed to start '{spec.FileName}'.");
-        proc.BeginOutputReadLine();
-        proc.BeginErrorReadLine();
-
-        try
-        {
-            await proc.WaitForExitAsync(ct);
-            return proc.ExitCode;
-        }
-        catch (OperationCanceledException)
-        {
-            try { if (!proc.HasExited) proc.Kill(entireProcessTree: true); } catch { }
-            throw;
         }
     }
 

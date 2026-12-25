@@ -23,6 +23,15 @@ public sealed class AgentOptions
     /// <summary>Path to the CompanyPaisa git repository. Auto-detected if blank.</summary>
     public string RepoRoot { get; set; } = "";
 
+    /// <summary>
+    /// Set on a PC without the source code: the jobs then work in this folder and publish through the ingestion API
+    /// (<see cref="WorkerJobs"/>). Blank: the repository's scripts. Any drive; downloads make it grow to several GB.
+    /// </summary>
+    public string DataFolder { get; set; } = "";
+
+    /// <summary>How the SEC asks to be told who is calling: "CompanyPaisa name@example.com". Sent to sec.gov only.</summary>
+    public string SecUserAgent { get; set; } = "";
+
     /// <summary>Path to local SQLite run history (<c>agent.db</c>). Defaults to <c>%LOCALAPPDATA%\CompanyPaisa\agent.db</c>.</summary>
     public string DbPath { get; set; } = "";
 
@@ -46,6 +55,11 @@ public sealed class AgentOptions
         : Path.GetFullPath(IngestionFolder);
 
     public WorkerCredentials Credentials() => new(AgentId, SigningKey, CfAccessClientId, CfAccessClientSecret);
+
+    public bool HasDataFolder => !string.IsNullOrWhiteSpace(DataFolder);
+
+    /// <summary>Where the jobs work.</summary>
+    public string ResolveFolder() => HasDataFolder ? Path.GetFullPath(DataFolder) : ResolveRepoRoot();
 
     public string ResolveRepoRoot()
     {

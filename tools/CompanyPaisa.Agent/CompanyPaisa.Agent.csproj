@@ -17,4 +17,28 @@
     <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.5" />
   </ItemGroup>
 
+  <!-- The worker for a PC without the source code (CP-171): the agent, the importer and the lists it reads, in one folder.
+         dotnet publish tools/CompanyPaisa.Agent -c Release -r win-x64 -p:Worker=true -o <folder>
+       This PC's own settings (keys, the SEC contact) stay out of it, whichever way it is built. -->
+  <PropertyGroup Condition="'$(Worker)' == 'true'">
+    <SelfContained>true</SelfContained>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(Worker)' == 'true'">
+    <Content Update="appsettings.Local.json" CopyToOutputDirectory="Never" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+  <Target Name="AddImporterAndLists" AfterTargets="Publish" Condition="'$(Worker)' == 'true'">
+    <PropertyGroup>
+      <WorkerFolder>$([System.IO.Path]::GetFullPath('$(PublishDir)'))</WorkerFolder>
+      <DataFolder>$(MSBuildThisFileDirectory)..\..\data\</DataFolder>
+    </PropertyGroup>
+    <Exec Command="dotnet publish &quot;$(MSBuildThisFileDirectory)..\CompanyPaisa.Importer&quot; -c $(Configuration) -r $(RuntimeIdentifier) --self-contained -p:Worker=true -v quiet -nologo -o &quot;$(WorkerFolder)importer&quot;" />
+    <ItemGroup>
+      <ShippedList Include="$(DataFolder)curated\*.csv" Folder="curated" />
+      <ShippedList Include="$(DataFolder)reference\*.csv" Folder="reference" />
+      <PrivateFile Include="$(WorkerFolder)**\*.Local.json" />
+    </ItemGroup>
+    <Copy SourceFiles="@(ShippedList)" DestinationFolder="$(WorkerFolder)shipped\data\%(ShippedList.Folder)" />
+    <Error Condition="'@(PrivateFile)' != ''" Text="Private settings ended up in the worker: @(PrivateFile)" />
+  </Target>
+
 </Project>

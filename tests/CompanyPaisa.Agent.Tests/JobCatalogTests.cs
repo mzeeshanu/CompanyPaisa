@@ -4,7 +4,7 @@ namespace CompanyPaisa.Agent.Tests;
 
 public class JobCatalogTests
 {
-    private static readonly JobCatalog Catalog = new(new SendDataJob(new NoPublisher()));
+    private static readonly JobCatalog Catalog = new(RepositoryJobs.Create(new SendDataJob(new NoPublisher())));
 
     private static string Command(params (string, string)[] options) => Command("daily-sec-feed", options);
 
@@ -13,7 +13,7 @@ public class JobCatalogTests
         var catalog = Catalog;
         Assert.True(catalog.TryGet(id, out var job));
         Assert.True(catalog.TryValidateOptions(job, options.ToDictionary(o => o.Item1, o => o.Item2), out var valid, out _));
-        var spec = job.BuildCommand(valid, ".")!;
+        var spec = job.BuildCommand!(valid, ".")!;
         return $"{spec.FileName} {string.Join(' ', spec.Arguments)}";
     }
 

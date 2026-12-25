@@ -18,11 +18,24 @@ public sealed record PublisherSettings(string Folder, string Version, IReadOnlyL
 /// the result and compares again. Nothing has to be remembered between runs: whatever an earlier run couldn't send is
 /// still a difference in the next one.
 /// </summary>
-public sealed class ApiDataSetPublisher(IIngestionApi api, PublisherSettings settings) : IDataSetPublisher
+public sealed class ApiDataSetPublisher(IIngestionApi api, PublisherSettings settings) : IPublishedData
 {
     private string Published => Path.Combine(settings.Folder, "published.db");
 
-    public async Task<PublishResult> PublishAsync(string database, string job, Action<string> log, CancellationToken ct = default)
+    public async Task<string> DownloadAsync(string database, Action<string> log, CancellationToken ct = default)
+    {
+        Directory.CreateDirectory(settings.Folder);
+        await SyncAsync(log, ct);
+        File.Copy(Published, database, overwrite: true);
+        return LocalRevision()!;
+    }
+
+    public Task<PublishResult> PublishAsync(string database, string job, Action<string> log, CancellationToken ct = default) => PublishAsync(database, null, job, log, ct);
+
+    async Task<PublishResult> IPublishedData.PublishAsync(string database, string basedOn, string job, Action<string> log, CancellationToken ct) =>
+        await PublishAsync(database, basedOn, job, log, ct);
+
+    private async Task<PublishResult> PublishAsync(string database, string? basedOn, string job, Action<string> log, CancellationToken ct)
     {
         Directory.CreateDirectory(settings.Folder);
         var mine = Path.Combine(settings.Folder, "mine.db");
@@ -32,12 +45,15 @@ public sealed class ApiDataSetPublisher(IIngestionApi api, PublisherSettings set
             File.Copy(database, mine, overwrite: true);
             SqliteDataStore.Upgrade(mine);
             await SyncAsync(log, ct);
+            // The batch names this revision, so the server refuses it too if the data moves on from here.
+            if (basedOn is not null && LocalRevision() is var now && now != basedOn)
+                throw new BatchRefusedException(RefusalCode.StaleRevision, $"This work started from revision {basedOn}, the published data is at {now}.");
             var (id, changes) = Compare(mine, batch, job);
             if (changes == 0)
             {
-                var now = DataSetState.Revision(Published)!;
-                log($"Nothing to send: revision {now} is the same in every table.");
-                return new PublishResult(now, 0, new Dictionary<string, TableCounts>());
+                var same = DataSetState.Revision(Published)!;
+                log($"Nothing to send: revision {same} is the same in every table.");
+                return new PublishResult(same, 0, new Dictionary<string, TableCounts>());
             }
 
             log($"Sending {changes:N0} changes ({new FileInfo(batch).Length / 1024.0:N0} KB) as batch {id:D}.");
