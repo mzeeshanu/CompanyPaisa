@@ -106,6 +106,9 @@ public static partial class SitePages
                 PageRenderer pages, IndexHtml index, IOptionsMonitor<HostingOptions> hosting, HttpContext http, CancellationToken ct) =>
             {
                 var person = features.CurrentValue.IsEnabled("Executives") ? await repository.GetPersonAsync(personId, ct) : null;
+                // Someone listed under two ids, since merged: the old address leads to the one kept.
+                if (person is not null && !person.PersonId.Equals(personId, StringComparison.OrdinalIgnoreCase))
+                    return Results.Redirect($"/executive/{Uri.EscapeDataString(person.PersonId)}{http.Request.QueryString}", permanent: true);
                 PageMeta? meta = null;
                 PageContent? content = null;
                 if (person is not null)

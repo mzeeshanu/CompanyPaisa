@@ -218,13 +218,25 @@ public sealed class IngestionTests : IDisposable
     [Fact]
     public async Task Changed_rows_keep_their_place()
     {
-        var order = SqliteDataStore.Read(_seed, Now).Companies.Select(c => c.CompanyId).ToList();
+        var order = StoredOrder(_seed);
         // The importer writes a whole market again, in another order.
         var (before, after) = await Work(_ => { }, path => Publish(path, Enumerable.Reverse(Companies(40)).Select(c => c with { Name = c.Name + " Inc" }).ToList()));
         await Send(Batch(before, after));
         var now = SqliteDataStore.Read(_live, Now).Companies;
-        Assert.Equal(order, now.Select(c => c.CompanyId));
+        Assert.Equal(order, StoredOrder(_live));
         Assert.All(now, c => Assert.EndsWith(" Inc", c.Name));
+    }
+
+    private static List<string> StoredOrder(string path)
+    {
+        using var db = new SqliteConnection($"Data Source={path};Mode=ReadOnly;Pooling=False");
+        db.Open();
+        using var cmd = db.CreateCommand();
+        cmd.CommandText = "SELECT company_id FROM companies ORDER BY rowid";
+        using var r = cmd.ExecuteReader();
+        var ids = new List<string>();
+        while (r.Read()) ids.Add(r.GetString(0));
+        return ids;
     }
 
     [Fact]

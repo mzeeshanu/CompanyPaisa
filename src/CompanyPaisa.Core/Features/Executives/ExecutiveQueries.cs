@@ -82,7 +82,9 @@ public sealed class GetExecutivesNearHandler(
         var rows = new List<ExecutiveSummaryDto>();
         foreach (var personRows in allRows.GroupBy(x => x.PersonId, StringComparer.OrdinalIgnoreCase))
         {
-            var ordered = personRows.OrderBy(x => x.Year).ThenByDescending(x => x.Total).ToList();
+            // The last row is the role shown. Two companies reporting the same pay for one person (PG&E and its utility, PCG-PA):
+            // the first by id, so the parent.
+            var ordered = personRows.OrderBy(x => x.Year).ThenByDescending(x => x.Total).ThenByDescending(x => x.CompanyId, StringComparer.Ordinal).ToList();
             var latest = ordered[^1];
             var isCurrent = nearbyCompanies.ContainsKey(latest.CompanyId);
             if (!isCurrent && !r.IncludeFormer) continue;
@@ -101,7 +103,7 @@ public sealed class GetExecutivesNearHandler(
             // Pay per year (a mid-year move can mean two rows in one year).
             var byYear = ordered.Where(x => x.Year >= fromYear)
                 .GroupBy(x => x.Year)
-                .Select(g => new PayPointDto(g.Key, g.Sum(x => x.Total), CompanyOf(g.MaxBy(x => x.Total)!.CompanyId)?.Ticker ?? g.First().CompanyId))
+                .Select(g => new PayPointDto(g.Key, g.Sum(x => x.Total), CompanyOf(g.OrderByDescending(x => x.Total).ThenBy(x => x.CompanyId, StringComparer.Ordinal).First().CompanyId)?.Ticker ?? g.First().CompanyId))
                 .OrderBy(p => p.Year)
                 .ToList();
             if (byYear.Count == 0) continue;
@@ -212,7 +214,8 @@ public sealed class GetExecutiveHandler(ICompanyRepository repository) : IReques
 {
     public async Task<ExecutiveDetailDto> HandleAsync(GetExecutiveQuery q, CancellationToken ct)
     {
-        var rows = (await repository.GetCompensationForPeopleAsync([q.PersonId], ct)).OrderBy(x => x.Year).ThenByDescending(x => x.Total).ToList();
+        var rows = (await repository.GetCompensationForPeopleAsync([q.PersonId], ct))
+            .OrderBy(x => x.Year).ThenByDescending(x => x.Total).ThenByDescending(x => x.CompanyId, StringComparer.Ordinal).ToList();
         if (rows.Count == 0) throw new NotFoundException($"No executive with id '{q.PersonId}'.");
 
         var person = await repository.GetPersonAsync(q.PersonId, ct);
@@ -233,7 +236,7 @@ public sealed class GetExecutiveHandler(ICompanyRepository repository) : IReques
 
         var latest = rows[^1];
         return new ExecutiveDetailDto(
-            q.PersonId,
+            person?.PersonId ?? q.PersonId,
             person?.Name ?? latest.ExecutiveName,
             person?.SecCik,
             latest.Title,

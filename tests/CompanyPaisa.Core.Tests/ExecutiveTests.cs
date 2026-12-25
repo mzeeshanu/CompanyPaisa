@@ -164,4 +164,19 @@ public class ExecutiveTests
     [Fact]
     public async Task Unknown_person_is_not_found() =>
         await Assert.ThrowsAsync<NotFoundException>(() => new GetExecutiveHandler(Repo()).HandleAsync(new GetExecutiveQuery("NOPE"), CancellationToken.None));
+
+    [Fact]
+    public async Task The_same_pay_at_a_parent_and_its_subsidiary_shows_the_parent_whatever_the_order()
+    {
+        // PG&E Corp and its utility (PCG, PCG-PA) both report the chief executive's pay.
+        foreach (var ids in new[] { new[] { "PCG", "PCG-PA" }, ["PCG-PA", "PCG"] })
+        {
+            var repo = new FakeRepository();
+            foreach (var id in ids) repo.Add(id, "Energy", LocationType.Headquarters, 40.39, -111.85, 1000).Pay("P1", id, "Chief Executive Officer", 2024, 2025, 5_000_000);
+
+            var detail = await new GetExecutiveHandler(repo).HandleAsync(new GetExecutiveQuery("P1"), CancellationToken.None);
+
+            Assert.Equal("PCG", detail.CurrentCompany.Ticker);
+        }
+    }
 }

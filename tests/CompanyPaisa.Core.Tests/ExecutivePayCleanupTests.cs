@@ -191,4 +191,48 @@ public class ExecutivePayCleanupTests
 
         Assert.Equal("Chief Information Security Officer", Assert.Single(r.Pay).Title);
     }
+
+    /// <summary>The same rows in every order must give one answer: a person's page address comes from the id kept.</summary>
+    private static ExecutivePayCleanup.Result InAnyOrder(params ExecutiveCompensation[] rows)
+    {
+        static IEnumerable<ExecutiveCompensation[]> Orders(ExecutiveCompensation[] r) => r.Length <= 1 ? [r]
+            : r.SelectMany((x, i) => Orders([.. r[..i], .. r[(i + 1)..]]).Select(rest => (ExecutiveCompensation[])[x, .. rest]));
+        var results = Orders(rows).Select(o => ExecutivePayCleanup.Apply(o, [])).ToList();
+        static string Text(ExecutivePayCleanup.Result r) => string.Join('\n', r.Pay.Select(p => p.ToString()).Order(StringComparer.Ordinal));
+        Assert.All(results, r => Assert.Equal(Text(results[0]), Text(r)));
+        return results[0];
+    }
+
+    [Fact]
+    public void Keeps_the_id_made_from_the_surname_whatever_the_order()
+    {
+        // AMN Healthcare: the pay-versus-performance table's "Susan R. Salka PEO" made a second id.
+        var r = InAnyOrder(
+            Pay("AMN", "susan-peo-amn", "Susan R. Salka PEO", 2020, 6_025_299), Pay("AMN", "susan-peo-amn", "Susan R. Salka PEO", 2021, 9_472_551),
+            Pay("AMN", "susan-salka-1158584", "Susan R. Salka", 2020, 6_025_299), Pay("AMN", "susan-salka-1158584", "Susan R. Salka", 2021, 9_472_551));
+
+        Assert.Equal(2, r.Pay.Count);
+        Assert.All(r.Pay, p => Assert.Equal("susan-salka-1158584", p.PersonId));
+    }
+
+    [Fact]
+    public void Keeps_the_most_used_of_equally_full_spellings_whatever_the_order()
+    {
+        var r = InAnyOrder(
+            Pay("V", "ryan-mcinerney-1", "Ryan McInerney", 2023, 5), Pay("V", "ryan-mcinerney-1", "Ryan McInerney", 2024, 6),
+            Pay("V", "ryan-mclnerney-v", "Ryan Mclnerney", 2024, 6));
+
+        Assert.All(r.Pay, p => Assert.Equal(("ryan-mcinerney-1", "Ryan McInerney"), (p.PersonId, p.ExecutiveName)));
+    }
+
+    [Fact]
+    public void A_year_in_two_filings_keeps_the_newest_ones_figures_whatever_the_order()
+    {
+        const string older = "https://www.sec.gov/Archives/edgar/data/6201/000119312525100798/a.htm", newer = "https://www.sec.gov/Archives/edgar/data/6201/000000620126000012/b.htm";
+        var r = InAnyOrder(
+            Pay("X", "jane-doe-1", "Jane Doe", 2024, 1_000_000) with { SourceFiling = older },
+            Pay("X", "jane-doe-x", "Jane Doe", 2024, 1_200_000) with { SourceFiling = newer });
+
+        Assert.Equal((1_200_000m, newer), (Assert.Single(r.Pay).Total, r.Pay[0].SourceFiling));
+    }
 }

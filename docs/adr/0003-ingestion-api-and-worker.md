@@ -259,8 +259,11 @@ Off by default (`Ingestion:Enabled`); the addresses don't exist until it is on. 
 - `IDataSetPublisher` is the port. The importers still write a local file; they move to the port in stage E.
 - **Measured** on Zee's PC against a local server, 2 to 24 December 2026: 4,245 changes, 221 KB, 57 s in all; 13 s when
   nothing changed. The server peaked at 463 MB.
-- **Row order differs** between the two databases, because changed rows keep their place. The site's clean-up of names
-  picks between two equal ids by row order, so one person of 23,512 gets another id. To settle before stage C (CP-170).
+- **Row order differs** between the two databases, because changed rows keep their place. The site read
+  rows in stored order, which decided ties: which id a merged person kept, which filing a year came from, how equal rows
+  were listed. Settled (CP-175): every table is read in the order of what identifies its rows, and merging has its own
+  rules for ties. Checked on the 24 December data with 42,197 addresses of the site and its API: identical from `main`'s
+  database and from a copy with every table shuffled.
 - **Switching on, in this order:** `Ingestion__Enabled=true` on Railway, then the new agent on the PC. The other way
   round, `send-data` fails every day saying the API is off.
 - **Switched on** in production on 24 December 2026, with the new agent on Zee's PC the same evening.

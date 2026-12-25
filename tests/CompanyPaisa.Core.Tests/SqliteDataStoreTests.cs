@@ -254,4 +254,42 @@ public sealed class SqliteDataStoreTests : IDisposable
         Assert.Throws<DataLoadException>(() => SqliteDataStore.ReplaceMarket(_db, "uk", bad, Meta("uk-1")));
         Assert.Equal(["AAPL"], SqliteDataStore.Read(_db, DateTimeOffset.UtcNow).Companies.Select(c => c.CompanyId));
     }
+
+    [Fact]
+    public void Reads_the_same_whatever_order_the_rows_are_stored_in()
+    {
+        var a = Market("AAPL", 100m, "https://example.com/a", "jane-smith-1");
+        var b = Market("MSFT", 200m, "https://example.com/b", "jane-smith-1");
+        CompanyData Both(CompanyData x, CompanyData y) => new([.. x.Companies, .. y.Companies], [.. x.Locations, .. y.Locations],
+            [.. x.Financials, .. y.Financials], [.. x.Pay, .. y.Pay], x.People, x.Metadata);
+
+        SqliteDataStore.ReplaceMarket(_db, "sec", Both(a, b), Meta("sec-1"));
+        var first = SqliteDataStore.Read(_db, DateTimeOffset.UtcNow);
+        SqliteDataStore.ReplaceMarket(_db, "sec", Both(b, a) with { Financials = [.. b.Financials.Concat(a.Financials).Reverse()] }, Meta("sec-1"));
+        var second = SqliteDataStore.Read(_db, DateTimeOffset.UtcNow);
+
+        Assert.Equal(first.Companies, second.Companies);
+        Assert.Equal(first.Locations, second.Locations);
+        Assert.Equal(first.Financials, second.Financials);
+        Assert.Equal(first.Pay, second.Pay);
+    }
+
+    [Fact]
+    public void An_id_merged_into_another_still_finds_the_person()
+    {
+        var market = Market("AMN", 100m, "https://example.com/a", "susan-salka-1");
+        var pay = market.Pay[0] with { ExecutiveName = "Susan R. Salka" };
+        SqliteDataStore.ReplaceMarket(_db, "sec", market with
+        {
+            Pay = [pay, pay with { PersonId = "susan-peo-amn", ExecutiveName = "Susan R. Salka PEO" }],
+            People = [new Person { PersonId = "susan-salka-1", Name = "Susan R. Salka" }, new Person { PersonId = "susan-peo-amn", Name = "Susan R. Salka PEO" }]
+        }, Meta("sec-1"));
+
+        var data = new DataSnapshot(SqliteDataStore.Read(_db, DateTimeOffset.UtcNow));
+
+        Assert.Equal("susan-salka-1", Assert.Single(data.PeopleById).Key);
+        Assert.Equal("susan-salka-1", data.PersonIdNow("Susan-PEO-amn"));
+        Assert.Equal("susan-salka-1", data.PersonIdNow("susan-salka-1"));
+        Assert.Equal("nobody", data.PersonIdNow("nobody"));
+    }
 }
