@@ -145,10 +145,14 @@ public sealed class OpeningsFeedTests : IDisposable
     {
         var other = Acme with { CompanyId = "NONE", Name = "No board" };
         var pay = new WorkerPay { CompanyId = "ACME", Year = 2025, MedianEmployeePay = 81_000, CeoPay = 8_100_000, Ratio = 100 };
-        var data = new CompanyData([Acme, other], [], [], [], [], new DataSetMetadata("test", null, true, Now), WorkerPayRows: [pay]);
+        var data = new CompanyData([Acme, other], [], [], [], [], new DataSetMetadata("test", null, true, Now), WorkerPayRows: [pay],
+            SalarySourceRows: [new(new(2024, 10, 1), new(2026, 6, 30), "US Department of Labor")]);
         OpeningsFeed.WriteCompanies(_folder, data, data.Companies, id => id == "ACME" ? new JobBoard(JobBoard.Lever, "acme") : null);
 
         var lines = Lines(OpeningsFeed.CompaniesFile);
+        Assert.Equal(("salarySource", "h1b", "2024-10-01", "2026-06-30"),
+            (lines[0].GetProperty("type").GetString(), lines[0].GetProperty("source").GetString(), lines[0].GetProperty("from").GetString(), lines[0].GetProperty("to").GetString()));
+        lines.RemoveAt(0);
         Assert.Equal("lever", lines[0].GetProperty("jobBoard").GetProperty("system").GetString());
         Assert.Equal(81_000, lines[0].GetProperty("medianEmployeePay")[0].GetProperty("amount").GetInt32());
         Assert.False(lines[1].TryGetProperty("jobBoard", out _));

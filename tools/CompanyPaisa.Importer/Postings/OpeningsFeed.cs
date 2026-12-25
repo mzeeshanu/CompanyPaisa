@@ -79,7 +79,9 @@ public sealed class OpeningsFeed : IDisposable
         var years = data.Financials.Where(f => f.PeriodType == PeriodType.Annual).ToLookup(f => f.CompanyId);
         var workers = data.WorkerPays.ToLookup(w => w.CompanyId);
         var salaries = data.JobSalaries.ToLookup(s => s.CompanyId);
-        WriteAll(Path.Combine(folder, CompaniesFile), companies.Select(c => (object)new
+        // First, so that a reader knows them before it meets the salaries.
+        var sources = data.SalarySources.Select(s => (object)new { Type = "salarySource", Source = s.Kind, s.From, s.To, Name = s.Source });
+        WriteAll(Path.Combine(folder, CompaniesFile), sources.Concat(companies.Select(c => (object)new
         {
             Type = "company", c.CompanyId, c.Name, c.Ticker, c.Exchange, c.Website, c.CareersUrl, c.Sector, c.Industry, c.Employees,
             JobBoard = boardOf(c.CompanyId) is { } board ? new { board.System, board.Board, board.Host } : null,
@@ -88,7 +90,7 @@ public sealed class OpeningsFeed : IDisposable
             Years = years[c.CompanyId].OrderByDescending(y => y.FiscalYear).Select(y => new { y.FiscalYear, y.Revenue, y.NetIncome }),
             MedianEmployeePay = workers[c.CompanyId].OrderByDescending(w => w.Year).Select(w => new { w.Year, Amount = w.MedianEmployeePay }),
             Salaries = salaries[c.CompanyId].Select(s => new { s.Source, s.Title, s.City, s.State, Count = s.Filings, s.Low, s.Median, s.High })
-        }));
+        })));
     }
 
     /// <summary>Every ad ever seen, with its first and last day: a head start for a reader that begins today.</summary>
