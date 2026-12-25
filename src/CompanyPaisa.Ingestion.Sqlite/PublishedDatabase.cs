@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using CompanyPaisa.Core.Abstractions;
+using CompanyPaisa.Core.Services;
 using CompanyPaisa.Data;
 using CompanyPaisa.Data.Sqlite;
 using CompanyPaisa.Ingestion;
@@ -22,6 +23,9 @@ public sealed class PublishedDatabase(IOptions<IngestionOptions> options, IFileP
 
     /// <summary>Where the next version is prepared, before it takes the file's place in one move.</summary>
     internal string Staging => FilePath + ".incoming";
+
+    /// <summary>The folder of earlier versions.</summary>
+    internal string Revisions => FilePath + ".revisions";
 
     /// <summary>Runs the work off the request's thread, with nothing else touching the file.</summary>
     internal async Task<T> Alone<T>(Func<T> work, CancellationToken ct)
@@ -53,16 +57,22 @@ public sealed class PublishedDatabase(IOptions<IngestionOptions> options, IFileP
 
     /// <summary>
     /// Checking loads a second copy of the whole data set. .NET would keep that space until the next restart, and the host
-    /// bills for it (CP-176). Everything pauses for a moment, at most once per update.
+    /// bills for it (CP-176). Everything pauses for a moment, at most once per update. Linux keeps the files that were read
+    /// and copied in the same way; the site reads them once, so they don't need to stay.
     /// </summary>
     private void Leave()
     {
-        if (_checked)
+        try
         {
-            _checked = false;
-            GC.Collect(GC.MaxGeneration, GCCollectionMode.Aggressive, blocking: true, compacting: true);
+            if (_checked)
+            {
+                _checked = false;
+                GC.Collect(GC.MaxGeneration, GCCollectionMode.Aggressive, blocking: true, compacting: true);
+                if (Directory.Exists(Revisions)) foreach (var old in Directory.GetFiles(Revisions, "*.db")) FileCache.Release(old);
+            }
+            FileCache.Release(FilePath);
         }
-        _gate.Release();
+        finally { _gate.Release(); }
     }
 
     private void EnsureReady()

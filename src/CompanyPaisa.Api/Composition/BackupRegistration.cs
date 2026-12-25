@@ -29,7 +29,7 @@ public static class BackupRegistration
         {
             var ingestion = sp.GetRequiredService<IOptions<IngestionOptions>>().Value;
             var published = ingestion.Enabled || sp.GetRequiredService<IOptions<DataSourceOptions>>().Value.Provider == DataSourceProvider.Published;
-            return new BackupSource("database", Resolve(sp.GetRequiredService<IFilePathResolver>(), published ? ingestion.DatabasePath : configuration["DataSource:Sqlite:Path"]));
+            return new BackupSource("database", Resolve(sp.GetRequiredService<IFilePathResolver>(), published ? ingestion.DatabasePath : configuration["DataSource:Sqlite:Path"]), ReplacedWhole: true);
         });
         services.AddSingleton(sp => new BackupSource("ops", Resolve(sp.GetRequiredService<IFilePathResolver>(), sp.GetRequiredService<IOptions<OpsOptions>>().Value.DbPath), RemoveAgentKeys));
         if (string.Equals(configuration["Analytics:Provider"], "Sqlite", StringComparison.OrdinalIgnoreCase))

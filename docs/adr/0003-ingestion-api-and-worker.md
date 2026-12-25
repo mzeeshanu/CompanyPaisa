@@ -211,8 +211,9 @@ Jobs publish through one port, `IDataSetPublisher`, with two adapters: today's l
 
 ## Cost
 
-About 25 cents a month at most: volume space, and a few minutes of extra CPU and memory a month. R2 stays inside its free
-allowance. Data updates stop causing deploys, and with them the few seconds of downtime each one has.
+About 25 cents a month at most: volume space, and a few minutes of extra CPU and memory a month. That holds only if the
+server gives back the memory an update and a backup use: kept until the next restart, 200 MB would cost about $2 a month
+at Railway's $10 per GB (CP-176, under stage B). R2 stays inside its free allowance. Data updates stop causing deploys, and with them the few seconds of downtime each one has.
 
 ## Risks
 
@@ -273,3 +274,6 @@ Off by default (`Ingestion:Enabled`); the addresses don't exist until it is on. 
 - **Memory (CP-176).** Checking an update loads a second copy of the data, and .NET kept that space: Railway went from 303
   to about 536 MB and stayed there. The server now gives it back when the work ends. Measured in Linux containers with the
   December changes: 461 MB before the fix, 270 MB after, against 335 MB just after starting.
+  Railway still rose from 327 to 460 MB with the first scheduled update. Two causes were left: Linux keeps the files it
+  copied (`FileCache` now lets them go), and the daily backup kept its packed copies. Measured in Linux containers after one
+  update and one backup: 417 MB before, 222 MB after, against about 215 MB just after starting. Not yet seen on Railway.
