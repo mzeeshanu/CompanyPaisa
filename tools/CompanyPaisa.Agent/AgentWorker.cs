@@ -24,8 +24,8 @@ public sealed class AgentWorker(
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
         var opts = options.Value;
-        logger.LogInformation("CompanyPaisa.Agent v{Version} starting (AgentId={AgentId}, ControlPlane={Url}, Repo={Repo})",
-            _version, opts.AgentId, opts.ControlPlaneUrl, opts.ResolveRepoRoot());
+        logger.LogInformation("CompanyPaisa.Agent v{Version} starting (AgentId={AgentId}, ControlPlane={Url}, Folder={Folder})",
+            _version, opts.AgentId, opts.ControlPlaneUrl, opts.ResolveFolder());
 
         if (!controlPlane.IsConfigured)
         {
@@ -157,7 +157,7 @@ public sealed class AgentWorker(
         long? freeBytes = null, totalBytes = null;
         try
         {
-            var root = Path.GetPathRoot(opts.ResolveRepoRoot());
+            var root = Path.GetPathRoot(opts.ResolveFolder());
             if (!string.IsNullOrEmpty(root))
             {
                 var drive = new DriveInfo(root);

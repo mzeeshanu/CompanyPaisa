@@ -175,7 +175,10 @@ public sealed class SecClient : ISecClient, IDisposable
     public void Dispose() => _http.Dispose();
 }
 
-/// <summary>Resolves paths from appsettings relative to the repository root (found by walking up to the .slnx).</summary>
+/// <summary>
+/// Resolves paths from appsettings relative to the repository root (found by walking up to the .slnx) or, on a PC without
+/// the source code, to the worker's data folder.
+/// </summary>
 public sealed class RepoPaths
 {
     /// <summary>
@@ -183,14 +186,21 @@ public sealed class RepoPaths
     /// runs in a checkout of its own (tools/publish-daily.ps1) and shares the main one's downloads.
     /// </summary>
     public const string CacheRootVariable = "COMPANYPAISA_CACHE_ROOT";
+    /// <summary>Environment variable naming the folder that holds data/ when there is no repository (CP-171).</summary>
+    public const string DataRootVariable = "COMPANYPAISA_DATA_ROOT";
     private const string CachePrefix = "data/cache/";
     private readonly string? _cacheRoot;
 
-    public RepoPaths() : this(Environment.GetEnvironmentVariable(CacheRootVariable)) { }
+    public RepoPaths() : this(Environment.GetEnvironmentVariable(CacheRootVariable), Environment.GetEnvironmentVariable(DataRootVariable)) { }
 
-    internal RepoPaths(string? cacheRoot)
+    internal RepoPaths(string? cacheRoot, string? dataRoot = null)
     {
         _cacheRoot = string.IsNullOrWhiteSpace(cacheRoot) ? null : cacheRoot;
+        if (!string.IsNullOrWhiteSpace(dataRoot))
+        {
+            Root = Path.GetFullPath(dataRoot);
+            return;
+        }
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
         while (dir is not null && !dir.GetFiles("*.slnx").Any()) dir = dir.Parent;
         Root = dir?.FullName ?? Directory.GetCurrentDirectory();

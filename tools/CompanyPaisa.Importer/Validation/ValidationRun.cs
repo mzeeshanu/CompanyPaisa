@@ -18,7 +18,8 @@ public sealed class ValidationRun(IOptions<ImporterOptions> options, RepoPaths p
     public const string ReportPath = "data/validation-report.md";
     public const string EdgarReportPath = "data/edgar-crosscheck.md";
     public const string EdgarCacheDir = "data/cache/edgar";
-    private const string ApiSettings = "src/CompanyPaisa.Api/appsettings.json";
+    /// <summary>The website's settings, copied beside the importer when it is built.</summary>
+    private static readonly string SiteSettings = Path.Combine(AppContext.BaseDirectory, "site-settings.json");
 
     /// <param name="candidate">A copy to check before it replaces the published database; the published one when null.</param>
     public async Task<int> RunAsync(bool strict, CancellationToken ct, string? candidate = null)
@@ -64,9 +65,9 @@ public sealed class ValidationRun(IOptions<ImporterOptions> options, RepoPaths p
     }
 
     /// <summary>The website's own exchange rates, so "large" means the same thing here and on the site.</summary>
-    private Dictionary<string, decimal> ReadRates()
+    internal static Dictionary<string, decimal> ReadRates()
     {
-        using var doc = JsonDocument.Parse(File.ReadAllText(paths.Resolve(ApiSettings)), new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip });
+        using var doc = JsonDocument.Parse(File.ReadAllText(SiteSettings), new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip });
         return doc.RootElement.GetProperty("Currency").GetProperty("UsdPer").EnumerateObject()
             .ToDictionary(p => p.Name, p => p.Value.GetDecimal(), StringComparer.OrdinalIgnoreCase);
     }

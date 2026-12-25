@@ -95,4 +95,16 @@ public class DailyUpdateTests
         Assert.Equal(Path.Combine(paths.Root, "data", "companypaisa.db"), paths.Resolve("data/companypaisa.db"));
         Assert.Equal(Path.Combine(paths.Root, "data", "cache", "sec"), new RepoPaths(null).Resolve("data/cache/sec"));
     }
+
+    [Fact]
+    public void The_checks_know_the_websites_exchange_rates_without_the_source_code() =>
+        Assert.True(CompanyPaisa.Importer.Validation.ValidationRun.ReadRates()["GBP"] > 0);
+
+    [Fact]
+    public void Without_the_repository_everything_is_in_the_data_folder()
+    {
+        var folder = Path.Combine(Path.GetTempPath(), "worker-data");
+        Assert.Equal(Path.Combine(folder, "data", "companypaisa.db"), new RepoPaths(null, folder).Resolve("data/companypaisa.db"));
+        Assert.Equal(Path.Combine(folder, "data", "cache", "sec"), new RepoPaths(null, folder).Resolve("data/cache/sec"));
+    }
 }

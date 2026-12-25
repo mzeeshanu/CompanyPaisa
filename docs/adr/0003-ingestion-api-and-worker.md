@@ -152,6 +152,7 @@ An older worker is told to update, and loses nothing: its batch stays on disk.
 | **Job-ad history** (49 MB, 9 MB compressed) | This PC only | Server `files` after each run; copies in R2 |
 | Console decisions and run history (`ops.db`), analytics | Railway volume | Same, plus copies in R2 |
 | SEC archive, `facts.db`, `audit.db` | `E:\CompanyPaisa` | Same. Can be downloaded and rebuilt; backup is CP-118 |
+| Figures read from the annual reports (`data/cache/edgar`) | This PC only | Server `files`; copies in R2 |
 | Download caches | The project folder, inside OneDrive | The worker's data folder; can be downloaded again |
 | Agent run history (`agent.db`) | This PC | Same; the console keeps a summary |
 | SEC contact email, PC key | Settings on this PC | Typed or pasted at setup |
@@ -213,7 +214,8 @@ Jobs publish through one port, `IDataSetPublisher`, with two adapters: today's l
 
 About 25 cents a month at most: volume space, and a few minutes of extra CPU and memory a month. That holds only if the
 server gives back the memory an update and a backup use: kept until the next restart, 200 MB would cost about $2 a month
-at Railway's $10 per GB (CP-176, under stage B). R2 stays inside its free allowance. Data updates stop causing deploys, and with them the few seconds of downtime each one has.
+at Railway's $10 per GB (CP-176, under stage B). R2 stays inside its free allowance. Data updates stop causing deploys, and with them the few
+seconds of downtime each one has.
 
 ## Risks
 
@@ -277,3 +279,28 @@ Off by default (`Ingestion:Enabled`); the addresses don't exist until it is on. 
   Railway still rose from 327 to 460 MB with the first scheduled update. Two causes were left: Linux keeps the files it
   copied (`FileCache` now lets them go), and the daily backup kept its packed copies. Measured in Linux containers after one
   update and one backup: 417 MB before, 222 MB after, against about 215 MB just after starting. Not yet seen on Railway.
+
+## As built: a worker without the source code (CP-171, first part)
+
+- **The agent became the worker**, instead of a new `CompanyPaisa.Worker` project: scheduler, catch-up, console reporting and
+  one-SEC-client rule are already there. `Agent:DataFolder` decides: set, the jobs are `WorkerJobs` and publish through the
+  ingestion API; blank, they are `RepositoryJobs`, today's scripts. Ids, schedules and options are the same.
+- **The importer stays a program of its own**, shipped inside the worker's folder, rather than running inside the worker:
+  cancelling it is certain and its memory is gone when it ends. `COMPANYPAISA_DATA_ROOT` tells it where `data/` is.
+- **Each job starts from the published data:** download it, run the importer on that copy, run the strict checks, send what
+  changed. If the published data moved on meanwhile, sending would undo the newer change, so it is refused (on the PC and on
+  the server) and the job runs once more from the newer revision.
+- **Lists:** the ones kept by hand (corrections, audit decisions, categories, related companies, offices) always come from the
+  worker's version. The ones the importer adds to (websites, postcodes, job boards) are only put there when missing, until
+  they live in the server's `files` (decision 5).
+- **Not a cache after all:** `data/cache/edgar` holds the figures EdgarTools read from the annual reports (4,030 files,
+  0.3 MB compressed). The nightly job prefers them, so without them it would publish other numbers. A worker that lacks
+  them refuses to publish SEC figures. They belong in the server's `files` (CP-179), next to the job-ad history.
+- **Building it:** `dotnet publish tools/CompanyPaisa.Agent -c Release -r win-x64 -p:Worker=true -o <folder>`. About 195 MB,
+  with .NET inside. The build leaves out this PC's private settings, and stops if any got in.
+- **Tried on 25 December 2026** on this PC, in a folder without the source code and with an empty SEC cache, against a local
+  server holding the data from before that night's update: 183 companies read in under 6 minutes, 1,469 changes published, and
+  no difference in any table from what the nightly job had published. `data/cache/edgar` was copied in by hand.
+- **Don't switch it on before stage D.** Until then `send-data` makes the server the same as `main` every day, and would undo
+  what a worker published.
+- **Still to do:** the server's `files` (CP-179), the monthly refresh and the annual reports (they need the bundled Python), secrets protected by Windows, two PCs taking turns, and running as a service.

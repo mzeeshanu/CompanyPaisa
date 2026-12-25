@@ -16,11 +16,18 @@ builder.Services.AddHttpClient("ingestion", (services, c) =>
 }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
 builder.Services.AddSingleton<IIngestionApi>(services => new HttpIngestionApi(
     services.GetRequiredService<IHttpClientFactory>().CreateClient("ingestion"), services.GetRequiredService<IOptions<AgentOptions>>().Value.Credentials()));
-builder.Services.AddSingleton<IDataSetPublisher>(services => new ApiDataSetPublisher(services.GetRequiredService<IIngestionApi>(), new PublisherSettings(
+builder.Services.AddSingleton<IPublishedData>(services => new ApiDataSetPublisher(services.GetRequiredService<IIngestionApi>(), new PublisherSettings(
     services.GetRequiredService<IOptions<AgentOptions>>().Value.ResolveIngestionFolder(),
     typeof(SendDataJob).Assembly.GetName().Version?.ToString(3) ?? "1.0.0")));
+builder.Services.AddSingleton<IDataSetPublisher>(services => services.GetRequiredService<IPublishedData>());
 builder.Services.AddSingleton<SendDataJob>();
-builder.Services.AddSingleton<JobCatalog>();
+builder.Services.AddSingleton(services =>
+{
+    var agent = services.GetRequiredService<IOptions<AgentOptions>>().Value;
+    return new JobCatalog(agent.HasDataFolder
+        ? WorkerJobs.Create(new ImporterJobs(services.GetRequiredService<IPublishedData>(), ImporterSettings.From(agent)))
+        : RepositoryJobs.Create(services.GetRequiredService<SendDataJob>()));
+});
 builder.Services.AddSingleton<AgentStore>();
 builder.Services.AddSingleton<ControlPlaneClient>();
 builder.Services.AddSingleton<JobRunner>();

@@ -198,6 +198,35 @@ public sealed class IngestionApiTests : IDisposable
         Assert.Equal(["published.db"], Directory.GetFiles(Path.Combine(_folder, "worker")).Select(Path.GetFileName));
     }
 
+    [Fact]
+    public async Task Work_from_an_older_revision_is_refused_instead_of_undoing_the_newer_one()
+    {
+        using var factory = new Factory(_folder, "Development", enabled: true);
+        IPublishedData published = Worker(factory, await KeyAsync(factory.CreateClient())).Publisher;
+        string mine = Path.Combine(_folder, "mine.db"), theirs = Path.Combine(_folder, "theirs.db");
+        var start = await published.DownloadAsync(mine, _ => { });
+        Assert.Equal(start, await published.DownloadAsync(theirs, _ => { }));
+        void Rename(string path, string id)
+        {
+            using var db = new Microsoft.Data.Sqlite.SqliteConnection($"Data Source={path};Pooling=False");
+            db.Open();
+            using var cmd = db.CreateCommand();
+            cmd.CommandText = $"UPDATE companies SET name = 'Renamed' WHERE company_id = '{id}'";
+            cmd.ExecuteNonQuery();
+        }
+        Rename(theirs, "C1");
+        Rename(mine, "C2");
+        var first = await published.PublishAsync(theirs, start, "test", _ => { });
+        Assert.Equal(1, first.Changes);
+
+        Assert.Equal(RefusalCode.StaleRevision, (await Assert.ThrowsAsync<BatchRefusedException>(() => published.PublishAsync(mine, start, "test", _ => { }))).Code);
+        // Started again from the newer one, both changes are there.
+        var now = await published.DownloadAsync(mine, _ => { });
+        Assert.Equal(first.Revision, now);
+        Rename(mine, "C2");
+        Assert.Equal(1, (await published.PublishAsync(mine, now, "test", _ => { })).Changes);
+    }
+
     private static async Task<bool> ShowsAsync(HttpClient client, string name) => (await client.GetStringAsync("/company/C1")).Contains(name, StringComparison.Ordinal);
 
     [Fact]
