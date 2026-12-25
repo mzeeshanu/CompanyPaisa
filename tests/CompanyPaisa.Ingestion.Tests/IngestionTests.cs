@@ -2,8 +2,10 @@ using System.Security.Cryptography;
 using CompanyPaisa.Contracts;
 using CompanyPaisa.Core.Abstractions;
 using CompanyPaisa.Core.Domain;
+using CompanyPaisa.Core.Services;
 using CompanyPaisa.Data;
 using CompanyPaisa.Data.Sqlite;
+using CompanyPaisa.Infrastructure.Services;
 using CompanyPaisa.Ingestion.Sqlite;
 using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -46,7 +48,6 @@ public sealed class IngestionTests : IDisposable
 
     public void Dispose()
     {
-        _ingestor.Dispose();
         Directory.Delete(_folder, recursive: true);
     }
 
@@ -88,7 +89,7 @@ public sealed class IngestionTests : IDisposable
         Assert.Equal(first.Tables, again.Tables);
         Assert.Equal(bytes, Hash(_live));
         // Still true after a restart: the record is in the data set itself.
-        using var restarted = NewIngestor();
+        var restarted = NewIngestor();
         Assert.True((await restarted.ApplyAsync(batch)).Repeated);
     }
 
@@ -265,7 +266,97 @@ public sealed class IngestionTests : IDisposable
 
     // ---- Helpers ---------------------------------------------------------------------------------------------------
 
-    private SqliteDataSetIngestor NewIngestor() => new(Options.Create(_options), new Paths(), new Clock(), _journal, NullLogger<SqliteDataSetIngestor>.Instance);
+    private SqliteDataSetIngestor NewIngestor() => NewSite([]).Ingestor;
+
+    private (SqliteDataSetIngestor Ingestor, PublishedCompanyRepository Site) NewSite(IPublishedDataReader[] others, IDataChangeSignal? signal = null)
+    {
+        var database = new PublishedDatabase(Options.Create(_options), new Paths(), new Clock(), NullLogger<PublishedDatabase>.Instance);
+        var site = new PublishedCompanyRepository(database, new Clock(), signal ?? new DataChangeSignal(), NullLogger<PublishedCompanyRepository>.Instance);
+        IPublishedDataReader[] readers = signal is null ? others : [site, .. others];
+        return (new SqliteDataSetIngestor(Options.Create(_options), database, new Clock(), _journal, readers, NullLogger<SqliteDataSetIngestor>.Instance), site);
+    }
+
+    [Fact]
+    public async Task The_site_shows_an_update_as_soon_as_it_is_applied()
+    {
+        var signal = new DataChangeSignal();
+        var (ingestor, site) = NewSite([], signal);
+        Assert.Equal("Company 1", (await site.GetCompanyAsync("C1"))!.Name);   // also creates the file, from the seed
+        var (before, after) = await Work(db => Run(db, "UPDATE companies SET name = 'Renamed' WHERE company_id = 'C1'"));
+        var batch = Batch(before, after);
+
+        await ingestor.ApplyAsync(batch);
+        Assert.Equal("Renamed", (await site.GetCompanyAsync("C1"))!.Name);
+        Assert.Equal(1, signal.Generation);
+        var shown = await site.GetCompaniesAsync();
+        await ingestor.ApplyAsync(batch);   // a repeat changes nothing, so nothing is swapped or purged
+        Assert.Equal(1, signal.Generation);
+        Assert.Same(shown, await site.GetCompaniesAsync());
+        // After a restart it reads the same from the file.
+        Assert.Equal("Renamed", (await NewSite([], signal).Site.GetCompanyAsync("C1"))!.Name);
+    }
+
+    [Fact]
+    public async Task An_update_that_arrives_before_the_first_visitor_shows_too()
+    {
+        var (before, after) = await Work(db => Run(db, "UPDATE companies SET name = 'Renamed' WHERE company_id = 'C1'"));
+        var (ingestor, site) = NewSite([], new DataChangeSignal());
+        await ingestor.ApplyAsync(Batch(before, after));
+        Assert.Equal("Renamed", (await site.GetCompanyAsync("C1"))!.Name);
+    }
+
+    [Fact]
+    public async Task Visitors_and_updates_at_the_same_moment_dont_wait_for_each_other_forever()
+    {
+        var (before, after) = await Work(db => Run(db, "UPDATE companies SET name = 'Renamed' WHERE company_id = 'C1'"));
+        var (ingestor, site) = NewSite([], new DataChangeSignal());
+        var visitors = Enumerable.Range(0, 8).Select(_ => Task.Run(() => site.GetCompanyAsync("C1"))).ToList();
+        await Task.WhenAll([ingestor.ApplyAsync(Batch(before, after)), .. visitors]).WaitAsync(TimeSpan.FromSeconds(60));
+        Assert.Equal("Renamed", (await site.GetCompanyAsync("C1"))!.Name);
+    }
+
+    private sealed class BrokenReader : IPublishedDataReader
+    {
+        public void EnsureLoaded() { }
+        public Action Prepare(CompanyData data) => throw new ArgumentException("can't be shown");
+    }
+
+    [Fact]
+    public async Task Data_the_site_cant_show_is_refused_and_the_last_good_data_stays()
+    {
+        var signal = new DataChangeSignal();
+        var (ingestor, site) = NewSite([new BrokenReader()], signal);
+        Assert.Equal("Company 1", (await site.GetCompanyAsync("C1"))!.Name);
+        var (before, after) = await Work(db => Run(db, "UPDATE companies SET name = 'Renamed' WHERE company_id = 'C1'"));
+        var bytes = Hash(_live);
+
+        var ex = await Assert.ThrowsAsync<BatchRefusedException>(() => ingestor.ApplyAsync(Batch(before, after)));
+        Assert.Equal(RefusalCode.ChecksFailed, ex.Code);
+        Assert.Equal(bytes, Hash(_live));
+        Assert.Equal("Company 1", (await site.GetCompanyAsync("C1"))!.Name);
+        Assert.Equal(0, signal.Generation);
+    }
+
+    [Fact]
+    public async Task What_was_worked_out_from_the_old_data_goes_with_it()
+    {
+        var (ingestor, site) = NewSite([], new DataChangeSignal());
+        var perDataSet = new PerDataSet<List<string>>(site, (companies, _) => Task.FromResult(companies.Select(c => c.Name).ToList()));
+        var (before, after) = await Work(db => Run(db, "UPDATE companies SET name = 'Renamed' WHERE company_id = 'C1'"));
+
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        WeakReference Old()
+        {
+            var list = perDataSet.GetAsync().GetAwaiter().GetResult();
+            Assert.Same(list, perDataSet.GetAsync().GetAwaiter().GetResult());
+            return new WeakReference(list);
+        }
+        var old = await Task.Run(Old);
+        await ingestor.ApplyAsync(Batch(before, after));
+        for (var i = 0; i < 10 && old.IsAlive; i++) { GC.Collect(); GC.WaitForPendingFinalizers(); await Task.Delay(20); }
+        Assert.False(old.IsAlive);
+        Assert.Contains("Renamed", await perDataSet.GetAsync());
+    }
 
     private Task<BatchResult> Send(IncomingBatch batch) => _ingestor.ApplyAsync(batch);
 

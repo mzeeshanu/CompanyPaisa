@@ -1,4 +1,3 @@
-using System.Security.Cryptography;
 using CompanyPaisa.Core.Abstractions;
 using CompanyPaisa.Data;
 using CompanyPaisa.Data.Sqlite;
@@ -14,30 +13,28 @@ namespace CompanyPaisa.Ingestion.Sqlite;
 /// and only then does it take the file's place in one move. The file itself is never written to, so whatever goes wrong, and
 /// whenever, the last good data is still there.
 /// </summary>
-public sealed class SqliteDataSetIngestor(IOptions<IngestionOptions> options, IFilePathResolver paths, IClock clock, IBatchJournal journal,
-    ILogger<SqliteDataSetIngestor> logger) : IDataSetIngestor, IDisposable
+public sealed class SqliteDataSetIngestor(IOptions<IngestionOptions> options, PublishedDatabase database, IClock clock, IBatchJournal journal,
+    IEnumerable<IPublishedDataReader> readers, ILogger<SqliteDataSetIngestor> logger) : IDataSetIngestor
 {
     private readonly IngestionOptions _o = options.Value;
-    private readonly string _live = paths.Resolve(options.Value.DatabasePath);
-    private readonly SemaphoreSlim _gate = new(1, 1);   // one batch, or one copy of the file, at a time
-    private bool _ready;
-    private bool _loaded;   // the whole data set was read, to check it
+    private readonly string _live = database.FilePath;
+    private readonly IReadOnlyList<IPublishedDataReader> _readers = [.. readers];
 
-    private string Staging => _live + ".incoming";
+    private string Staging => database.Staging;
 
-    public Task<string> CurrentRevisionAsync(CancellationToken ct = default) => Alone(() =>
+    public Task<string> CurrentRevisionAsync(CancellationToken ct = default) => database.Alone(() =>
     {
         using var db = Sql.Open(_live, readOnly: true);
         return DataSetState.Revision(db)!;
     }, ct);
 
-    public Task<BatchResult?> FindAsync(string batchId, CancellationToken ct = default) => Alone(() =>
+    public Task<BatchResult?> FindAsync(string batchId, CancellationToken ct = default) => database.Alone(() =>
     {
         using var db = Sql.Open(_live, readOnly: true);
         return DataSetState.Find(db, batchId)?.Result;
     }, ct);
 
-    public Task<(string Revision, Stream Database)> SnapshotAsync(CancellationToken ct = default) => Alone(() =>
+    public Task<(string Revision, Stream Database)> SnapshotAsync(CancellationToken ct = default) => database.Alone(() =>
     {
         // A copy, so a slow download never holds up a batch or sees one arrive half way.
         var copy = $"{_live}.{Guid.NewGuid():N}.snapshot";
@@ -52,7 +49,8 @@ public sealed class SqliteDataSetIngestor(IOptions<IngestionOptions> options, IF
         string? job = null;
         try
         {
-            var result = await Alone(() => Apply(batch, h => job = h.Job), ct);
+            if (_readers.Count > 0) await Task.Run(() => { foreach (var reader in _readers) reader.EnsureLoaded(); }, ct);
+            var result = await database.Alone(() => Apply(batch, h => job = h.Job), ct);
             journal.Record(new BatchAttempt(batch.BatchId, batch.ContentHash, batch.Worker, job, clock.UtcNow,
                 result.Repeated ? "repeated" : result.Changed ? "applied" : "unchanged", result.Revision));
             logger.LogInformation("Batch {Batch} from {Worker}: {Outcome}, revision {Revision}", batch.BatchId, batch.Worker,
@@ -93,9 +91,10 @@ public sealed class SqliteDataSetIngestor(IOptions<IngestionOptions> options, IF
             File.Copy(_live, Staging, overwrite: true);
             var result = WriteStaging(batch, header, changes, current);
             if (!result.Changed) return result;
-            Check();
+            var show = Check();
             KeepRevision(current);
             File.Move(Staging, _live, overwrite: true);
+            foreach (var swap in show) swap();
             return result;
         }
         finally
@@ -159,10 +158,17 @@ public sealed class SqliteDataSetIngestor(IOptions<IngestionOptions> options, IF
             throw new BatchRefusedException(RefusalCode.TooManyRemovals, $"The batch removes {string.Join(", ", tooMany)}. Allow it in the console if that is right.");
     }
 
-    /// <summary>The site must be able to load the result: the rules it applies when it starts.</summary>
-    private void Check()
+    /// <summary>
+    /// The site must be able to load the result: the rules it applies when it starts. What was loaded for that is what the
+    /// site shows next, so an update is read once.
+    /// </summary>
+    private List<Action> Check()
     {
-        try { CheckRules("the batch"); }
+        try
+        {
+            var data = database.CheckStaging("the batch");
+            return _readers.Select(r => r.Prepare(data)).ToList();
+        }
         catch (Exception ex) when (ex is DataLoadException or FormatException or InvalidCastException or ArgumentException or OverflowException or System.Text.Json.JsonException)
         {
             throw new BatchRefusedException(RefusalCode.ChecksFailed, ex.Message, ex);
@@ -179,68 +185,4 @@ public sealed class SqliteDataSetIngestor(IOptions<IngestionOptions> options, IF
 
         static int Number(string path) => int.TryParse(Path.GetFileName(path).Split('-')[0], out var n) ? n : -1;
     }
-
-    /// <summary>Runs the work off the request's thread, with nothing else touching the file.</summary>
-    private async Task<T> Alone<T>(Func<T> work, CancellationToken ct)
-    {
-        await _gate.WaitAsync(ct);
-        // Once started it finishes: a dropped connection must not decide how far a batch got.
-        try { return await Task.Run(() => { EnsureReady(); return work(); }, CancellationToken.None); }
-        finally
-        {
-            GiveMemoryBack();
-            _gate.Release();
-        }
-    }
-
-    private void CheckRules(string source)
-    {
-        _loaded = true;
-        DataRules.Check(SqliteDataStore.Read(Staging, clock.UtcNow), source);
-    }
-
-    /// <summary>
-    /// Checking loads a second copy of the whole data set. .NET would keep that space until the next restart, and the host
-    /// bills for it (CP-176). Everything pauses for a moment, at most once per update.
-    /// </summary>
-    private void GiveMemoryBack()
-    {
-        if (!_loaded) return;
-        _loaded = false;
-        GC.Collect(GC.MaxGeneration, GCCollectionMode.Aggressive, blocking: true, compacting: true);
-    }
-
-    private void EnsureReady()
-    {
-        if (_ready) return;
-        Directory.CreateDirectory(Path.GetDirectoryName(_live)!);
-        foreach (var left in Directory.GetFiles(Path.GetDirectoryName(_live)!, Path.GetFileName(_live) + ".*.snapshot")) File.Delete(left);
-        if (File.Exists(_live) && IsPrepared()) { _ready = true; return; }
-        // New, or from an older version of the site: prepared on a copy, like everything else.
-        var source = File.Exists(_live) ? _live : paths.Resolve(_o.SeedPath);
-        try
-        {
-            File.Copy(source, Staging, overwrite: true);
-            string hash;
-            using (var bytes = File.OpenRead(Staging)) hash = Convert.ToHexStringLower(SHA256.HashData(bytes));
-            SqliteDataStore.Upgrade(Staging);
-            using (var db = Sql.Open(Staging)) DataSetState.Prepare(db, $"0-{hash[..8]}");
-            CheckRules(source);
-            File.Move(Staging, _live, overwrite: true);
-        }
-        finally
-        {
-            File.Delete(Staging);
-        }
-        if (source != _live) logger.LogInformation("Ingestion database created at {Path} from {Seed}", _live, source);
-        _ready = true;
-    }
-
-    private bool IsPrepared()
-    {
-        using var db = Sql.Open(_live, readOnly: true);
-        return Sql.Number(db, "PRAGMA user_version") == SqliteDataStore.SchemaVersion && DataSetState.Revision(db) is not null;
-    }
-
-    public void Dispose() => _gate.Dispose();
 }

@@ -17,6 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\src\CompanyPaisa.Infrastructure\CompanyPaisa.Infrastructure.csproj" />
     <ProjectReference Include="..\..\src\CompanyPaisa.Ingestion.Sqlite\CompanyPaisa.Ingestion.Sqlite.csproj" />
   </ItemGroup>
 

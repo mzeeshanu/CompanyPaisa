@@ -202,6 +202,9 @@ Jobs publish through one port, `IDataSetPublisher`, with two adapters: today's l
 
 - Stage C starts after one full refresh and five nightly updates gave identical data by both routes. The git route keeps
   running for two weeks after it, so the copy in the image never falls far behind.
+- Stage C is one setting, `DataSource:Provider` = `Published` (steps in `deployment-railway.md`). Measured on 24 December
+  2026 in the Linux image with real data: 339 MB after an update and 300 pages, against 351 MB reading the image's copy;
+  no page failed during an update; 2,500 pages were identical.
 - **One pull request per stage**, not one for the whole epic: each has to be live before the next can start. This is an
   exception to `development-workflow.md`.
 - **First start:** if the volume has no database, the server fills it from the image; after stage D, from the newest R2 copy.

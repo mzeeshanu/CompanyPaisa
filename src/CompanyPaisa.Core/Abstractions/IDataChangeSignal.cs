@@ -7,5 +7,7 @@ namespace CompanyPaisa.Core.Abstractions;
 public interface IDataChangeSignal
 {
     long Generation { get; }
+    /// <summary>Raised after each change, on the thread that made it: handlers only do something short.</summary>
+    event Action? Changed;
     void Signal();
 }

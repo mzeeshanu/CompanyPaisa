@@ -69,6 +69,22 @@ redeploy (the API reloads the workbook automatically when the file changes):
 Later, a database (Railway Postgres) plugs in through `DataSource__Provider` + `DataSource__ConnectionString`
 once the SQL repository exists.
 
+## Which database the site reads
+
+One Railway variable decides. Changing it redeploys the site: a few seconds' downtime.
+
+| `DataSource__Provider` | The site reads | New data shows |
+|---|---|---|
+| not set, or `Sqlite` | `data/companypaisa.db` in the image | with a deploy |
+| `Published` | the ingestion API's database on the volume (`Ingestion:DatabasePath`) | when an update is applied; no commit, deploy or restart |
+
+- **Switching over** (stage C of [ADR 0003](adr/0003-ingestion-api-and-worker.md)): only after one full refresh and five
+  nightly updates came out identical by both routes, and with Zee's OK. The start-up log then says
+  `Loaded … companies … from /data-volume/ingest/companypaisa.db`.
+- **Going back:** remove the variable. The site then shows the data of the last deploy.
+- An update that can't be loaded is refused, and the site keeps the data it has.
+- The nightly job commits at 9:30 pm; the update is sent at 1:00 am. With `Published`, visitors see it at 1:00 am.
+
 ## Visitor analytics (Postgres)
 
 The site records its own analytics (visits, areas searched, companies and executives opened, a few clicks) into a
@@ -246,8 +262,9 @@ are logged and, with enforcement on, counted by the proxy's address.
 Rendered pages (`/`, `/company/…`, `/executive/…`, `/near/…`) are the same for every visitor and set no cookie, so the
 app marks them `Cache-Control: public, max-age=300, s-maxage=86400`: Cloudflare may keep a page for a day, a browser for
 five minutes (`Hosting:PageEdgeCacheSeconds`, `Hosting:PageBrowserCacheSeconds`; 0 turns caching off). Repeat visits and
-Google's crawls are then answered by Cloudflare without waking the app. After every start (a deploy is how new data
-arrives) the app waits a minute, for Railway to switch visitors to the new copy, then empties Cloudflare's cache.
+Google's crawls are then answered by Cloudflare without waking the app. After every start the app
+waits a minute, for Railway to switch visitors to the new copy, then empties Cloudflare's cache. It does so again a few
+seconds after each data update, once the site reads the published database (below).
 
 The website's built files under `/assets/` are named after their content (`index-DaqpULkU.js`), so they never change:
 they're sent `public, max-age=31536000, immutable` and browsers and Cloudflare keep them a year without asking again.

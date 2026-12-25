@@ -2,6 +2,7 @@ using CompanyPaisa.Api.Composition;
 using CompanyPaisa.Core.Abstractions;
 using CompanyPaisa.Data.Excel;
 using CompanyPaisa.Data.Sqlite;
+using CompanyPaisa.Ingestion.Sqlite;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -28,6 +29,15 @@ public sealed class DataSourceProviderTests
     public void Provider_names_any_case_and_defaults_to_Sqlite(string? provider, Type expected) =>
         Assert.Equal(expected, RegisteredRepository(provider));
 
+    [Fact]
+    public void Published_is_the_database_the_ingestion_api_owns()
+    {
+        var configuration = new ConfigurationBuilder().AddInMemoryCollection([new("DataSource:Provider", "Published")]).Build();
+        var services = new ServiceCollection().AddCompanyPaisaDataSource(configuration);
+        Assert.Single(services, d => d.ServiceType == typeof(PublishedCompanyRepository));
+        Assert.Single(services, d => d.ServiceType == typeof(ICompanyRepository));
+    }
+
     [Theory]
     [InlineData("Postgres")]
     [InlineData("")]
@@ -36,6 +46,6 @@ public sealed class DataSourceProviderTests
     {
         var error = Assert.Throws<InvalidOperationException>(() => RegisteredRepository(provider));
         Assert.Contains($"'{provider}' isn't supported", error.Message);
-        Assert.Contains("Supported: Sqlite, Excel", error.Message);
+        Assert.Contains("Supported: Sqlite, Excel, Published", error.Message);
     }
 }

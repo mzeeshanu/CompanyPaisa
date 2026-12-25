@@ -1,8 +1,10 @@
 using System.Net;
 using System.Text;
 using CompanyPaisa.Api.Composition;
+using CompanyPaisa.Core.Abstractions;
 using CompanyPaisa.EdgeCache;
 using CompanyPaisa.EdgeCache.Cloudflare;
+using CompanyPaisa.Infrastructure.Services;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -61,9 +63,9 @@ public class EdgeCacheTests
             ++Attempts <= failures ? Task.FromException(new HttpRequestException("down")) : Task.CompletedTask;
     }
 
-    private static EdgeCachePurgeOnStart Purger(IEdgeCache cache) => new(cache, new EdgeCacheStatus("Test", true, ""),
-        Microsoft.Extensions.Options.Options.Create(new EdgeCacheOptions()), new Lifetime(), NullLogger<EdgeCachePurgeOnStart>.Instance,
-        retries: [TimeSpan.Zero, TimeSpan.Zero]);
+    private static EdgeCachePurger Purger(IEdgeCache cache, IDataChangeSignal? signal = null, IHostApplicationLifetime? lifetime = null) => new(cache, new EdgeCacheStatus("Test", true, ""),
+        Microsoft.Extensions.Options.Options.Create(new EdgeCacheOptions { PurgeDelaySeconds = 0 }), lifetime ?? new Lifetime(), signal ?? new DataChangeSignal(),
+        NullLogger<EdgeCachePurger>.Instance, retries: [TimeSpan.Zero, TimeSpan.Zero], settle: TimeSpan.Zero);
 
     private sealed class Lifetime : IHostApplicationLifetime
     {
@@ -97,12 +99,44 @@ public class EdgeCacheTests
         Assert.Equal(3, cache.Attempts);
     }
 
+    private sealed class Started : IHostApplicationLifetime
+    {
+        public CancellationToken ApplicationStarted { get; } = new(canceled: true);
+        public CancellationToken ApplicationStopping => CancellationToken.None;
+        public CancellationToken ApplicationStopped => CancellationToken.None;
+        public void StopApplication() { }
+    }
+
+    private sealed class CountingCache : IEdgeCache
+    {
+        private readonly SemaphoreSlim _purges = new(0);
+        public string Name => "Test";
+        public Task PurgeAllAsync(CancellationToken ct) { _purges.Release(); return Task.CompletedTask; }
+        public Task<bool> PurgedAsync(int withinMs = 10_000) => _purges.WaitAsync(withinMs);
+    }
+
+    [Fact]
+    public async Task New_data_while_the_site_runs_purges_again()
+    {
+        var (cache, signal) = (new CountingCache(), new DataChangeSignal());
+        using var purger = Purger(cache, signal, new Started());
+        await purger.StartAsync(CancellationToken.None);
+        Assert.True(await cache.PurgedAsync());     // the start
+        Assert.False(await cache.PurgedAsync(100)); // and nothing more until something changes
+
+        signal.Signal();
+        Assert.True(await cache.PurgedAsync());
+        signal.Signal();
+        Assert.True(await cache.PurgedAsync());
+        await purger.StopAsync(CancellationToken.None);
+    }
+
     /// <summary>The services the site registers for these EdgeCache settings, with the adapters it ships.</summary>
     private static (ServiceProvider Services, EdgeCacheStatus Status) Build(params (string Key, string Value)[] settings)
     {
         var configuration = new ConfigurationBuilder()
             .AddInMemoryCollection(settings.Select(s => new KeyValuePair<string, string?>($"EdgeCache:{s.Key}", s.Value))).Build();
-        var services = new ServiceCollection().AddLogging().AddSingleton<IHostApplicationLifetime, Lifetime>();
+        var services = new ServiceCollection().AddLogging().AddSingleton<IHostApplicationLifetime, Lifetime>().AddSingleton<IDataChangeSignal, DataChangeSignal>();
         var status = services.AddCompanyPaisaEdgeCache(configuration, ApiServiceCollectionExtensions.AddEdgeCacheAdapters);
         return (services.BuildServiceProvider(), status);
     }
@@ -123,11 +157,11 @@ public class EdgeCacheTests
         Assert.Equal(("Cloudflare", false), (incompleteStatus.Provider, incompleteStatus.Enabled));
         Assert.Contains("ApiToken", incompleteStatus.Reason);
         Assert.Null(incomplete.GetService<IEdgeCache>());
-        Assert.Single(incomplete.GetServices<IHostedService>(), s => s is EdgeCachePurgeOnStart);
+        Assert.Single(incomplete.GetServices<IHostedService>(), s => s is EdgeCachePurger);
 
         Assert.True(completeStatus.Enabled);
         Assert.IsType<CloudflareEdgeCache>(complete.GetService<IEdgeCache>());
-        Assert.Single(complete.GetServices<IHostedService>(), s => s is EdgeCachePurgeOnStart);
+        Assert.Single(complete.GetServices<IHostedService>(), s => s is EdgeCachePurger);
     }
 
     [Fact]
