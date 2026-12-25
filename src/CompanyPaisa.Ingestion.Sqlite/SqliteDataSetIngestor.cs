@@ -178,7 +178,7 @@ public sealed class SqliteDataSetIngestor(IOptions<IngestionOptions> options, Pu
     private void KeepRevision(string revision)
     {
         if (_o.RevisionsKept == 0) return;
-        var folder = _live + ".revisions";
+        var folder = database.Revisions;
         Directory.CreateDirectory(folder);
         File.Copy(_live, Path.Combine(folder, $"{revision}.db"), overwrite: true);
         foreach (var old in Directory.GetFiles(folder, "*.db").OrderByDescending(Number).Skip(_o.RevisionsKept)) File.Delete(old);

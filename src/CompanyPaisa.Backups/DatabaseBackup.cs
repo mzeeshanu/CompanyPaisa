@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.IO.Compression;
 using CompanyPaisa.Archive;
+using CompanyPaisa.Core.Services;
 using Microsoft.Data.Sqlite;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
@@ -20,6 +21,7 @@ public sealed class DatabaseBackup(IDeletableBlobStore store, IEnumerable<Backup
     /// <summary>Makes the backups that are due. A failing source is reported and doesn't stop the others.</summary>
     public async Task RunAsync(CancellationToken ct = default)
     {
+        var made = false;
         foreach (var source in sources.Where(s => File.Exists(s.Path)))
         {
             IReadOnlyList<DateOnly> days = [];
@@ -31,6 +33,7 @@ public sealed class DatabaseBackup(IDeletableBlobStore store, IEnumerable<Backup
                 var today = DateOnly.FromDateTime(now.UtcDateTime);
                 if (!days.Contains(today) && (now.Hour >= _o.FromUtcHour || days.Count == 0))
                 {
+                    made = true;
                     await BackUpAsync(source, PathOf(source, today), ct);
                     days = await CleanUpAsync(source, [.. days, today], ct);
                 }
@@ -42,6 +45,8 @@ public sealed class DatabaseBackup(IDeletableBlobStore store, IEnumerable<Backup
             }
             status.Set(new BackupState(source.Name, days.Count > 0 ? days.Max() : LastKnown(source), days.Count, error, clock.GetUtcNow()));
         }
+        // The packed copies were in memory. .NET would keep that space, and the host bills for it (CP-176). Once a day.
+        if (made) GC.Collect(GC.MaxGeneration, GCCollectionMode.Aggressive, blocking: true, compacting: true);
     }
 
     private DateOnly? LastKnown(BackupSource source) => status.States.FirstOrDefault(s => s.Name == source.Name)?.Latest;
@@ -53,6 +58,7 @@ public sealed class DatabaseBackup(IDeletableBlobStore store, IEnumerable<Backup
         {
             var copy = Path.Combine(folder.FullName, "copy.db");
             Copy(source, copy);
+            if (source.ReplacedWhole) FileCache.Release(source.Path);
             var rows = Rows(copy);
 
             using var packed = new MemoryStream();
