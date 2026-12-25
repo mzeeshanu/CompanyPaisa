@@ -1,3 +1,5 @@
+using CompanyPaisa.Ingestion.Client;
+
 namespace CompanyPaisa.Agent;
 
 public sealed class AgentOptions
@@ -24,6 +26,9 @@ public sealed class AgentOptions
     /// <summary>Path to local SQLite run history (<c>agent.db</c>). Defaults to <c>%LOCALAPPDATA%\CompanyPaisa\agent.db</c>.</summary>
     public string DbPath { get; set; } = "";
 
+    /// <summary>Holds a copy of the ingestion API's database (about 70 MB) between runs. Defaults to <c>ingestion</c> beside <c>agent.db</c>.</summary>
+    public string IngestionFolder { get; set; } = "";
+
     public int HeartbeatIntervalSeconds { get; set; } = 20;
     public int LogFlushIntervalSeconds { get; set; } = 3;
     public bool EnableScheduler { get; set; } = true;
@@ -35,6 +40,12 @@ public sealed class AgentOptions
         var baseDir = string.IsNullOrWhiteSpace(localAppData) ? Path.GetTempPath() : localAppData;
         return Path.Combine(baseDir, "CompanyPaisa", "agent.db");
     }
+
+    public string ResolveIngestionFolder() => string.IsNullOrWhiteSpace(IngestionFolder)
+        ? Path.Combine(Path.GetDirectoryName(ResolveDbPath())!, "ingestion")
+        : Path.GetFullPath(IngestionFolder);
+
+    public WorkerCredentials Credentials() => new(AgentId, SigningKey, CfAccessClientId, CfAccessClientSecret);
 
     public string ResolveRepoRoot()
     {

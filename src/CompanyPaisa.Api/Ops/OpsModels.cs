@@ -176,7 +176,11 @@ public sealed record OpsOverviewResponse(
     IReadOnlyList<OpsAlert> Alerts,
     IReadOnlyList<OpsAuditEntry> RecentAudit,
     IReadOnlyList<OpsAgentKeyRecord> AgentKeys,
-    IReadOnlyList<CompanyPaisa.Backups.BackupState> Backups);
+    IReadOnlyList<CompanyPaisa.Backups.BackupState> Backups,
+    IReadOnlyList<OpsDataUpdate> DataUpdates);
+
+/// <summary>One time a PC sent a batch to the ingestion API. <paramref name="NeedsOk"/>: refused only for removing a lot, and nobody has allowed it yet.</summary>
+public sealed record OpsDataUpdate(string BatchId, string Worker, DateTimeOffset AtUtc, string Outcome, string? Message, bool NeedsOk);
 
 /// <summary>A PC's key as the console may know it: whether it works, and since when.</summary>
 public sealed record OpsAgentKeyRecord(string AgentId, bool Active, DateTimeOffset ChangedUtc);

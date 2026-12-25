@@ -30,6 +30,9 @@ internal sealed class BatchWriter : IDisposable
     /// <summary>Rows removed, by table and market ("" for tables that belong to none).</summary>
     public Dictionary<(string Table, string Market), int> Removed { get; } = [];
 
+    /// <summary>Rows added to rolling tables, by table and market.</summary>
+    public Dictionary<(string Table, string Market), int> Added { get; } = [];
+
     public void Apply(Change change)
     {
         var writer = _writers.GetValueOrDefault(change.Table) ?? throw Bad($"The header doesn't list '{change.Table}'.");
@@ -69,7 +72,7 @@ internal sealed class BatchWriter : IDisposable
         private readonly BatchWriter _owner;
         private readonly IReadOnlyList<string> _columns;
         private readonly int[] _keyAt;
-        private readonly int _filingAt;
+        private readonly int _filingAt, _marketAt;
         private readonly SqliteCommand _find, _insert, _update, _delete;
 
         public TableWriter(BatchWriter owner, FactTable table, IReadOnlyList<string> columns)
@@ -77,6 +80,7 @@ internal sealed class BatchWriter : IDisposable
             (_owner, Table, _columns) = (owner, table, columns);
             _keyAt = [.. table.Key.Select(k => columns.ToList().IndexOf(k.Name))];
             _filingAt = columns.ToList().IndexOf(FactTables.Filing);
+            _marketAt = columns.ToList().IndexOf("market");
             var stored = columns.Select(c => c == FactTables.Filing ? "filing_id" : c).ToList();
             var values = new object?[columns.Count];
             var key = new object?[table.Key.Count];
@@ -98,6 +102,8 @@ internal sealed class BatchWriter : IDisposable
             if (existing is null)
             {
                 Set(_insert, Stored(values)).ExecuteNonQuery();
+                if (Table.Rolling && _marketAt >= 0 && values[_marketAt] is string market)
+                    _owner.Added[(Table.Name, market)] = _owner.Added.GetValueOrDefault((Table.Name, market)) + 1;
                 return TableCounts.None with { Added = 1 };
             }
             if (existing.Zip(values).All(p => Sql.Same(p.First, p.Second))) return TableCounts.None with { Unchanged = 1 };

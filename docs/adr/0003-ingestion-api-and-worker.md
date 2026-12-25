@@ -104,7 +104,8 @@ If the connection drops after step 5, the worker retries with the same id and ge
 
 **Removal guard.** Refuse a batch that removes more than 2% of a table's rows in a market, or more than 25 companies, unless
 Zee allows that batch in the ops console. The December refresh removed 0.4% of the financials and 13 companies, so normal
-updates pass. The nightly job's own, finer guard (CP-147) stays in the worker.
+updates pass. The list of new executives covers the last 18 months, so rows leave it every month: only its shrinking counts.
+The nightly job's own, finer guard (CP-147) stays in the worker.
 
 **Record.** Each batch: time, worker, job, rows added, changed, unchanged and removed, and the result. Shown in the console.
 
@@ -243,3 +244,22 @@ Off by default (`Ingestion:Enabled`); the addresses don't exist until it is on. 
   loading the result to check it. On Railway that comes on top of the site's own memory, so measure it there before
   switching on.
 - The unique indexes add 19 MB to the 50 MB file.
+
+## As built: sending both ways (CP-169, stage B)
+
+- **One job, `send-data`** (daily at 08:00 UTC, before the server's backup), instead of a second publish step in each
+  importer. It reads `data/companypaisa.db` from `origin/main`, which is where every update ends up, and never from the
+  working folder. It runs after the git route and apart from it, so its failures can't hold up the live site.
+- **No list of unsent batches.** Unsent changes are still a difference the next day, so they go then. During a run it
+  retries for about 8 minutes on lost connections and 5xx answers, never on a refusal.
+- **The batch id comes from the content**, so the same changes keep their id in a later run and an OK given in the
+  console still counts.
+- **The comparison:** after sending, it downloads the new revision and compares it with `main` table by table. Any
+  difference fails the run.
+- `IDataSetPublisher` is the port. The importers still write a local file; they move to the port in stage E.
+- **Measured** on Zee's PC against a local server, 2 to 24 December 2026: 4,245 changes, 221 KB, 57 s in all; 13 s when
+  nothing changed. The server peaked at 463 MB.
+- **Row order differs** between the two databases, because changed rows keep their place. The site's clean-up of names
+  picks between two equal ids by row order, so one person of 23,512 gets another id. To settle before stage C (CP-170).
+- **Switching on, in this order:** `Ingestion__Enabled=true` on Railway, then the new agent on the PC. The other way
+  round, `send-data` fails every day saying the API is off.

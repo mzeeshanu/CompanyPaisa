@@ -7,17 +7,12 @@ using Microsoft.Extensions.Options;
 
 namespace CompanyPaisa.Api.Ops;
 
-public sealed record IngestionStatus(string Revision, IReadOnlyList<BatchAttempt> Recent);
-
 /// <summary>
 /// <c>/ops/ingest/v1</c>: how a worker gets the current data set and sends back what a job changed (ADR 0003). Same host
 /// gate and signed requests as the agent's other calls. The addresses only exist when Ingestion:Enabled is true.
 /// </summary>
 public static class IngestionEndpoints
 {
-    /// <summary>SHA-256 of the body in lowercase hex. It is what the signature covers, so a stranger is turned away before sending 50 MB.</summary>
-    public const string BodyHashHeader = "X-Agent-Content-SHA256";
-    public const string RevisionHeader = "X-Data-Revision";
     /// <summary>Calls a minute from one address, counted before anything is checked, so guessing keys is slow too.</summary>
     public const string RateLimitPolicy = "ingestion";
 
@@ -26,7 +21,7 @@ public static class IngestionEndpoints
     public static void MapCompanyPaisaIngestion(this WebApplication app)
     {
         if (!app.Services.GetRequiredService<IOptions<IngestionOptions>>().Value.Enabled) return;
-        var group = app.MapGroup("/ops/ingest/v1").ExcludeFromDescription().RequireRateLimiting(RateLimitPolicy)
+        var group = app.MapGroup(IngestionProtocol.Root).ExcludeFromDescription().RequireRateLimiting(RateLimitPolicy)
             .AddEndpointFilter<OpsEndpoints.OpsHostGateFilter>();
 
         group.MapGet("/status", async (HttpContext http, OpsSecurity security, IDataSetIngestor data, IBatchJournal journal, CancellationToken ct) =>
@@ -40,7 +35,7 @@ public static class IngestionEndpoints
             var auth = security.AuthenticateAgent(http, NoBody);
             if (!auth.Ok) return Denied(auth);
             var (revision, database) = await data.SnapshotAsync(ct);
-            http.Response.Headers[RevisionHeader] = revision;
+            http.Response.Headers[IngestionProtocol.RevisionHeader] = revision;
             return Results.Stream(async output =>
             {
                 await using (database)
@@ -73,7 +68,7 @@ public static class IngestionEndpoints
     private static async Task<IResult> PutBatch(Guid batchId, HttpContext http, OpsSecurity security, OpsStore store, IDataSetIngestor data,
         IOptions<IngestionOptions> options, CancellationToken ct)
     {
-        var declared = http.Request.Headers[BodyHashHeader].FirstOrDefault()?.Trim().ToLowerInvariant() ?? "";
+        var declared = http.Request.Headers[IngestionProtocol.BodyHashHeader].FirstOrDefault()?.Trim().ToLowerInvariant() ?? "";
         var auth = security.AuthenticateAgent(http, declared);
         if (!auth.Ok) return Denied(auth);
 

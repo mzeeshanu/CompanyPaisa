@@ -40,7 +40,7 @@ public sealed class JobCatalog
     public string CatalogHash { get; }
     public IReadOnlyList<CatalogJob> All => _jobs;
 
-    public JobCatalog()
+    public JobCatalog(SendDataJob sendData)
     {
         _jobs =
         [
@@ -138,19 +138,20 @@ public sealed class JobCatalog
             {
                 Id = "import-salaries",
                 Name = "Salaries & Job Postings",
-                Description = "Refreshes Department of Labor H-1B salaries and/or company job-ad pay ranges.",
-                ConcurrencyGroup = "db",
-                DefaultSchedule = "0 4 15 * *",
-                TimeoutSeconds = 3600,
+                Description = "Refreshes Department of Labor H-1B salaries or company job-ad pay ranges, then publishes to the site.",
+                // It publishes from the same checkout as the nightly update, so never beside it.
+                ConcurrencyGroup = "sec",
+                // After the nightly update, before send-data. It reads over 4 million filings.
+                DefaultSchedule = "0 6 15 * *",
+                TimeoutSeconds = 7200,
                 AllowedOptions =
                 [
                     new JobOptionSpec("source", "Data source", ["salaries", "postings"], "salaries"),
                 ],
                 BuildCommand = (opts, _) =>
                 {
-                    var flag = opts.GetValueOrDefault("source", "salaries") == "postings" ? "--postings" : "--salaries";
-                    return new JobCommandSpec(
-                        "dotnet", ["run", "--project", "tools/CompanyPaisa.Importer", "-c", "Release", "--", flag]);
+                    return new JobCommandSpec("powershell", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "tools/publish-daily.ps1",
+                        "-Job", opts.GetValueOrDefault("source", "salaries")]);
                 },
             },
             new CatalogJob
@@ -164,6 +165,19 @@ public sealed class JobCatalog
                 AllowedOptions = [],
                 BuildCommand = (_, _) => new JobCommandSpec(
                     "dotnet", ["run", "--project", "tools/CompanyPaisa.Importer", "-c", "Release", "--", "--validate", "--strict"]),
+            },
+            new CatalogJob
+            {
+                Id = SendDataJob.JobId,
+                Name = "Send Data to the Ingestion API",
+                Description = "Sends what changed in the live site's database to the ingestion API, then compares the two. The site itself doesn't use that copy yet.",
+                ConcurrencyGroup = "ingestion",
+                // After the nightly update, before the server's backup at 09:00.
+                DefaultSchedule = "0 8 * * *",
+                TimeoutSeconds = 1800,
+                AllowedOptions = [],
+                BuildCommand = (_, _) => null,
+                BuiltInAction = sendData.RunAsync,
             },
             new CatalogJob
             {

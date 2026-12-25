@@ -198,6 +198,24 @@ public sealed class IngestionTests : IDisposable
     }
 
     [Fact]
+    public async Task A_list_of_the_last_months_may_move_on_but_not_shrink()
+    {
+        static void Hires(SqliteConnection db, int from, int count) => Run(db, $"""
+            WITH RECURSIVE n(i) AS (SELECT {from} UNION ALL SELECT i + 1 FROM n WHERE i < {from + count - 1})
+            INSERT INTO new_executives (company_id, market, name, title, announced_on, package)
+            SELECT 'C1', 'sec', 'Person ' || i, 'CEO', '2026-01-01', '[]' FROM n
+            """);
+        var (before, after) = await Work(db => Hires(db, 1, 100));
+        await Send(Batch(before, after));
+
+        (before, after) = await Work(db => { Run(db, "DELETE FROM new_executives WHERE rowid IN (SELECT rowid FROM new_executives LIMIT 60)"); Hires(db, 101, 50); });
+        Assert.Equal((50, 60), ((await Send(Batch(before, after))).Tables["new_executives"] is var c ? (c.Added, c.Removed) : default));
+
+        (before, after) = await Work(db => { Run(db, "DELETE FROM new_executives WHERE rowid IN (SELECT rowid FROM new_executives LIMIT 60)"); Hires(db, 201, 10); });
+        await Refused(RefusalCode.TooManyRemovals, Batch(before, after));
+    }
+
+    [Fact]
     public async Task Changed_rows_keep_their_place()
     {
         var order = SqliteDataStore.Read(_seed, Now).Companies.Select(c => c.CompanyId).ToList();

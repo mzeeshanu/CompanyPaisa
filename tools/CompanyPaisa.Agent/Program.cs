@@ -1,10 +1,25 @@
 using CompanyPaisa.Agent;
+using CompanyPaisa.Ingestion;
+using CompanyPaisa.Ingestion.Client;
+using Microsoft.Extensions.Options;
 
 var builder = Host.CreateApplicationBuilder(args);
 
 builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true, reloadOnChange: true);
 builder.Services.Configure<AgentOptions>(builder.Configuration.GetSection(AgentOptions.SectionName));
 builder.Services.AddHttpClient("control-plane", c => c.Timeout = TimeSpan.FromSeconds(15));
+// Longer than Cloudflare waits (100 s), so its answer is seen. Redirects aren't followed: one means Access wants a sign-in.
+builder.Services.AddHttpClient("ingestion", (services, c) =>
+{
+    c.BaseAddress = new Uri(services.GetRequiredService<IOptions<AgentOptions>>().Value.ControlPlaneUrl);
+    c.Timeout = TimeSpan.FromMinutes(3);
+}).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
+builder.Services.AddSingleton<IIngestionApi>(services => new HttpIngestionApi(
+    services.GetRequiredService<IHttpClientFactory>().CreateClient("ingestion"), services.GetRequiredService<IOptions<AgentOptions>>().Value.Credentials()));
+builder.Services.AddSingleton<IDataSetPublisher>(services => new ApiDataSetPublisher(services.GetRequiredService<IIngestionApi>(), new PublisherSettings(
+    services.GetRequiredService<IOptions<AgentOptions>>().Value.ResolveIngestionFolder(),
+    typeof(SendDataJob).Assembly.GetName().Version?.ToString(3) ?? "1.0.0")));
+builder.Services.AddSingleton<SendDataJob>();
 builder.Services.AddSingleton<JobCatalog>();
 builder.Services.AddSingleton<AgentStore>();
 builder.Services.AddSingleton<ControlPlaneClient>();

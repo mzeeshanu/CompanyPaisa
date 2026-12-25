@@ -18,6 +18,7 @@
     <Project Path="src/CompanyPaisa.EdgeCache/CompanyPaisa.EdgeCache.csproj" />
     <Project Path="src/CompanyPaisa.Extraction/CompanyPaisa.Extraction.csproj" />
     <Project Path="src/CompanyPaisa.Infrastructure/CompanyPaisa.Infrastructure.csproj" />
+    <Project Path="src/CompanyPaisa.Ingestion.Client/CompanyPaisa.Ingestion.Client.csproj" />
     <Project Path="src/CompanyPaisa.Ingestion.Sqlite/CompanyPaisa.Ingestion.Sqlite.csproj" />
     <Project Path="src/CompanyPaisa.Ingestion/CompanyPaisa.Ingestion.csproj" />
   </Folder>

@@ -186,7 +186,24 @@ interface OpsOverview {
   recentAudit: AuditEntry[];
   backups: { name: string; latest: string | null; count: number; error: string | null; checkedUtc: string }[];
   agentKeys: { agentId: string; active: boolean; changedUtc: string }[];
+  dataUpdates: DataUpdate[];
 }
+
+interface DataUpdate {
+  batchId: string;
+  worker: string;
+  atUtc: string;
+  outcome: string;
+  message?: string | null;
+  needsOk: boolean;
+}
+
+const UPDATE_RESULT: Record<string, string> = {
+  applied: 'Applied',
+  unchanged: 'Nothing new',
+  repeated: 'Already applied',
+  TooManyRemovals: 'Refused: removes a lot',
+};
 
 type Tab = 'jobs' | 'runs' | 'health' | 'confidence' | 'audit';
 
@@ -343,6 +360,21 @@ export default function OpsApp() {
       await fetchOverview();
     } catch (e) {
       showToast(e instanceof Error ? e.message : 'Could not cancel the key.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const allowRemovals = async (u: DataUpdate) => {
+    if (!window.confirm(`${u.message ?? 'This update removes a lot of data.'}\n\nAllow exactly this update?`)) return;
+    setBusy(true);
+    try {
+      const res = await fetch(`/ops/ingest/v1/batches/${encodeURIComponent(u.batchId)}/allow-removals`, { method: 'POST', credentials: 'same-origin' });
+      if (!res.ok) throw new Error(`Could not allow the update (${res.status})`);
+      showToast('Allowed. Now run "Send Data to the Ingestion API" again.');
+      await fetchOverview();
+    } catch (e) {
+      showToast(e instanceof Error ? e.message : 'Could not allow the update.');
     } finally {
       setBusy(false);
     }
@@ -719,6 +751,35 @@ export default function OpsApp() {
                                 <td className="num">{b.latest ?? '—'}</td>
                                 <td className="num">{b.count}</td>
                                 <td>{b.error ? `Failed: ${b.error}` : `Checked ${fmtAgo(b.checkedUtc)}`}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    )}
+                  </div>
+                  <div className="pane page-card">
+                    <h3>Data Updates Received</h3>
+                    {data.dataUpdates.length === 0 ? (
+                      <p className="ops-sub">None yet. The ingestion API is off, or no PC has sent anything.</p>
+                    ) : (
+                      <div className="ops-table-wrap">
+                        <table className="ops-table">
+                          <thead>
+                            <tr><th>When</th><th>From</th><th>Result</th><th>Details</th><th /></tr>
+                          </thead>
+                          <tbody>
+                            {data.dataUpdates.map((u, i) => (
+                              <tr key={`${u.batchId}-${i}`}>
+                                <td>{fmtAgo(u.atUtc)}</td>
+                                <td>{u.worker}</td>
+                                <td><b>{UPDATE_RESULT[u.outcome] ?? `Refused (${u.outcome})`}</b></td>
+                                <td>{u.message ?? '—'}</td>
+                                <td className="r">
+                                  {u.needsOk && (
+                                    <button className="ops-btn" style={{ whiteSpace: 'nowrap' }} disabled={busy} onClick={() => void allowRemovals(u)}>Allow Removals</button>
+                                  )}
+                                </td>
                               </tr>
                             ))}
                           </tbody>

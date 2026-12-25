@@ -17,7 +17,8 @@ public sealed record KeyColumn(string Name, KeyMatch Match = KeyMatch.Exact);
 /// <param name="Name">The table.</param>
 /// <param name="Key">The columns that identify a row or, for <paramref name="ReplacedAsSet"/>, a group of rows.</param>
 /// <param name="ReplacedAsSet">Rows have no identity of their own: every row with the same key is replaced together.</param>
-public sealed record FactTable(string Name, IReadOnlyList<KeyColumn> Key, bool ReplacedAsSet = false);
+/// <param name="Rolling">Covers a moving stretch of time: rows leave it in every update, so only shrinking counts as losing data.</param>
+public sealed record FactTable(string Name, IReadOnlyList<KeyColumn> Key, bool ReplacedAsSet = false, bool Rolling = false);
 
 /// <summary>
 /// Every table a batch may change (ADR 0003, decision 2). Anything not listed can't be written through the API. Filings
@@ -38,7 +39,8 @@ public static class FactTables
         new("financials", [Is("market"), Id("company_id"), Is("period_type"), Is("fiscal_year"), new("fiscal_quarter", KeyMatch.MissingIsZero)]),
         new("executive_compensation", [Is("market"), Id("company_id"), Id("person_id"), Is("year")]),
         new("people", [Id("person_id"), Is("market")]),
-        new("new_executives", [Is("market"), Id("company_id"), Is("name"), Is("title"), Is("announced_on")]),
+        // The last 18 months: about one row in 18 leaves every month.
+        new("new_executives", [Is("market"), Id("company_id"), Is("name"), Is("title"), Is("announced_on")], Rolling: true),
         new("worker_pay", [Is("market"), Id("company_id"), Is("year")]),
         new("joining_dates", [Id("company_id"), Id("person_id")]),
         new("financial_corrections", [Id("company_id"), Is("fiscal_year")]),
