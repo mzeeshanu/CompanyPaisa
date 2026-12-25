@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The worker's side of the ingestion API (ADR 0003): signs and sends requests, and publishes a finished database by
+       sending only what differs from the published one. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\CompanyPaisa.Ingestion.Sqlite\CompanyPaisa.Ingestion.Sqlite.csproj" />
+  </ItemGroup>
+</Project>

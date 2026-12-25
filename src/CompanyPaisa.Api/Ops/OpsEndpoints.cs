@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Text.Json;
 using CompanyPaisa.Backups;
 using CompanyPaisa.Core.Abstractions;
+using CompanyPaisa.Ingestion;
 using Microsoft.Extensions.Options;
 
 namespace CompanyPaisa.Api.Ops;
@@ -41,6 +42,10 @@ public static class OpsEndpoints
         }
     }
 
+    private static List<OpsDataUpdate> DataUpdates(IBatchJournal journal) => journal.Recent(15)
+        .Select(a => new OpsDataUpdate(a.BatchId, a.Worker, a.At, a.Outcome, a.Message,
+            a.Outcome == nameof(RefusalCode.TooManyRemovals) && !journal.RemovalsAllowed(a.BatchId, a.ContentHash))).ToList();
+
     public static void MapCompanyPaisaOps(this WebApplication app)
     {
         var group = app.MapGroup("/ops")
@@ -57,6 +62,8 @@ public static class OpsEndpoints
             IOptionsMonitor<OpsOptions> opts,
             BackupStatus backups,
             IOptions<BackupOptions> backupOptions,
+            IBatchJournal journal,
+            IOptions<IngestionOptions> ingestion,
             CancellationToken ct) =>
         {
             var auth = await security.AuthenticateHumanAsync(http, ct);
@@ -91,7 +98,8 @@ public static class OpsEndpoints
                 Alerts: alerts,
                 RecentAudit: audit,
                 AgentKeys: store.ListAgentKeys(),
-                Backups: backups.States));
+                Backups: backups.States,
+                DataUpdates: ingestion.Value.Enabled ? DataUpdates(journal) : []));
         });
 
         group.MapGet("/runs/{runId}", async (

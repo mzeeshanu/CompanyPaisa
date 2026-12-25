@@ -10,6 +10,7 @@ using CompanyPaisa.Core.Domain;
 using CompanyPaisa.Data;
 using CompanyPaisa.Data.Sqlite;
 using CompanyPaisa.Ingestion;
+using CompanyPaisa.Ingestion.Client;
 using CompanyPaisa.Ingestion.Sqlite;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -139,6 +140,130 @@ public sealed class IngestionApiTests : IDisposable
         Assert.Equal(HttpStatusCode.Forbidden, wrongKey.StatusCode);
         using var large = await SendAsync(client, key, HttpMethod.Put, $"/ops/ingest/v1/batches/{Guid.NewGuid()}", new byte[1024 * 1024 + 1]);
         Assert.Equal((HttpStatusCode.RequestEntityTooLarge, "TooLarge"), (large.StatusCode, await CodeAsync(large)));
+    }
+
+    /// <summary>Breaks chosen requests, before or after the server handled them.</summary>
+    private sealed class Line(Func<HttpRequestMessage, string?> fault) : DelegatingHandler
+    {
+        public List<string> Calls { get; } = [];
+
+        protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken ct)
+        {
+            Calls.Add($"{request.Method} {request.RequestUri!.AbsolutePath.Split('/')[4]}");
+            var what = fault(request);
+            if (what == "busy") return new HttpResponseMessage(HttpStatusCode.ServiceUnavailable);
+            var response = await base.SendAsync(request, ct);
+            if (what != "answer lost") return response;
+            response.Dispose();
+            throw new HttpRequestException("The connection dropped.");
+        }
+    }
+
+    private (ApiDataSetPublisher Publisher, Line Line) Worker(Factory factory, string key, Func<HttpRequestMessage, string?>? fault = null)
+    {
+        var line = new Line(fault ?? (_ => null));
+        var api = new HttpIngestionApi(factory.CreateDefaultClient(line), new WorkerCredentials(Agent, key));
+        return (new ApiDataSetPublisher(api, new PublisherSettings(Path.Combine(_folder, "worker"), "1.0", [TimeSpan.Zero, TimeSpan.Zero])), line);
+    }
+
+    private string Database(string name, string sql)
+    {
+        var path = Path.Combine(_folder, name);
+        File.Copy(Path.Combine(_folder, "seed.db"), path);
+        Execute(path, sql);
+        return path;
+    }
+
+    [Fact]
+    public async Task Publishing_sends_only_the_difference_and_checks_the_result()
+    {
+        using var factory = new Factory(_folder, "Development", enabled: true);
+        var (publisher, line) = Worker(factory, await KeyAsync(factory.CreateClient()));
+        var log = new List<string>();
+        var one = Database("one.db", "UPDATE companies SET name = 'Renamed' WHERE company_id = 'C1'; DELETE FROM companies WHERE company_id = 'C2'");
+        var bytes = await File.ReadAllBytesAsync(one);
+
+        var first = await publisher.PublishAsync(one, "test", log.Add);
+        Assert.Equal(2, first.Changes);
+        Assert.Equal((0, 1, 1), (first.Tables["companies"].Added, first.Tables["companies"].Changed, first.Tables["companies"].Removed));
+        Assert.Contains(log, l => l.StartsWith("Checked: revision " + first.Revision, StringComparison.Ordinal));
+        Assert.Equal(bytes, await File.ReadAllBytesAsync(one));   // only read
+
+        line.Calls.Clear();
+        var again = await publisher.PublishAsync(one, "test", log.Add);
+        Assert.Equal((first.Revision, 0), (again.Revision, again.Changes));
+        Assert.Equal(["GET status"], line.Calls);   // the copy it kept is enough
+        Assert.Equal(["published.db"], Directory.GetFiles(Path.Combine(_folder, "worker")).Select(Path.GetFileName));
+    }
+
+    [Fact]
+    public async Task A_busy_server_and_a_lost_answer_still_end_in_one_update()
+    {
+        using var factory = new Factory(_folder, "Development", enabled: true);
+        using var client = factory.CreateClient();
+        var key = await KeyAsync(client);
+        var (busy, lost) = (true, true);
+        var (publisher, line) = Worker(factory, key, r =>
+        {
+            if (busy) { busy = false; return "busy"; }
+            if (r.Method != HttpMethod.Put || !lost) return null;
+            lost = false;
+            return "answer lost";
+        });
+        var result = await publisher.PublishAsync(Database("one.db", "UPDATE companies SET name = 'Renamed' WHERE company_id = 'C1'"), "test", _ => { });
+
+        Assert.StartsWith("1-", result.Revision);
+        Assert.Single(line.Calls, "PUT batches");
+        using var status = await SendAsync(client, key, HttpMethod.Get, "/ops/ingest/v1/status");
+        Assert.Equal(["applied"], (await status.Content.ReadFromJsonAsync<IngestionStatus>())!.Recent.Select(a => a.Outcome));
+    }
+
+    [Fact]
+    public async Task What_could_not_be_sent_goes_with_the_next_update()
+    {
+        using var factory = new Factory(_folder, "Development", enabled: true);
+        var key = await KeyAsync(factory.CreateClient());
+        var down = Worker(factory, key, _ => "busy").Publisher;
+        var lost = await Assert.ThrowsAsync<HttpRequestException>(() => down.PublishAsync(Database("one.db", "UPDATE companies SET name = 'One' WHERE company_id = 'C1'"), "test", _ => { }));
+        Assert.Equal(HttpStatusCode.ServiceUnavailable, lost.StatusCode);
+
+        var later = Database("two.db", "UPDATE companies SET name = 'One' WHERE company_id = 'C1'; UPDATE companies SET name = 'Two' WHERE company_id = 'C2'");
+        Assert.Equal(2, (await Worker(factory, key).Publisher.PublishAsync(later, "test", _ => { })).Changes);
+    }
+
+    [Fact]
+    public async Task An_update_a_person_allowed_goes_through_when_sent_again()
+    {
+        using var factory = new Factory(_folder, "Development", enabled: true);
+        using var client = factory.CreateClient();
+        var publisher = Worker(factory, await KeyAsync(client)).Publisher;
+        var few = Database("few.db", "DELETE FROM companies WHERE company_id NOT IN ('C1', 'C2')");
+        var refused = await Assert.ThrowsAsync<BatchRefusedException>(() => publisher.PublishAsync(few, "test", _ => { }));
+        Assert.Equal(RefusalCode.TooManyRemovals, refused.Code);
+
+        async Task<JsonElement> Update() => (await client.GetFromJsonAsync<JsonElement>("/ops/overview")).GetProperty("dataUpdates")[0];
+        var update = await Update();
+        Assert.True(update.GetProperty("needsOk").GetBoolean());
+        using var allowed = await client.PostAsync($"/ops/ingest/v1/batches/{update.GetProperty("batchId").GetString()}/allow-removals", null);
+        Assert.Equal(HttpStatusCode.NoContent, allowed.StatusCode);
+        Assert.False((await Update()).GetProperty("needsOk").GetBoolean());
+        Assert.Equal(38, (await publisher.PublishAsync(few, "test", _ => { })).Tables["companies"].Removed);
+    }
+
+    [Fact]
+    public async Task A_worker_is_told_at_once_when_the_api_is_off_or_its_key_is_wrong()
+    {
+        using var off = new Factory(_folder, "Development", enabled: false);
+        var (publisher, line) = Worker(off, await KeyAsync(off.CreateClient()));
+        var seed = Path.Combine(_folder, "seed.db");
+        Assert.Contains("switched off", (await Assert.ThrowsAsync<HttpRequestException>(() => publisher.PublishAsync(seed, "test", _ => { }))).Message);
+        Assert.Single(line.Calls);
+
+        using var on = new Factory(_folder, "Development", enabled: true);
+        var wrong = Worker(on, "another key");
+        Assert.Equal(HttpStatusCode.Forbidden, (await Assert.ThrowsAsync<HttpRequestException>(() => wrong.Publisher.PublishAsync(seed, "test", _ => { }))).StatusCode);
+        Assert.Single(wrong.Line.Calls);
+        Assert.DoesNotContain("another key", new WorkerCredentials(Agent, "another key", "id", "secret").ToString());
     }
 
     [Fact]
@@ -282,7 +407,7 @@ public sealed class IngestionApiTests : IDisposable
         await using (var file = File.Create(path))
         await using (var zip = new System.IO.Compression.GZipStream(await response.Content.ReadAsStreamAsync(), System.IO.Compression.CompressionMode.Decompress))
             await zip.CopyToAsync(file);
-        var revision = response.Headers.GetValues(IngestionEndpoints.RevisionHeader).Single();
+        var revision = response.Headers.GetValues(IngestionProtocol.RevisionHeader).Single();
         Assert.Equal(revision, DataSetState.Revision(path));
         return (path, revision);
     }
@@ -315,7 +440,7 @@ public sealed class IngestionApiTests : IDisposable
         {
             request.Content = new ByteArrayContent(body);
             request.Content.Headers.ContentType = new MediaTypeHeaderValue(BatchFormat.ContentType);
-            request.Headers.Add(IngestionEndpoints.BodyHashHeader, hash);
+            request.Headers.Add(IngestionProtocol.BodyHashHeader, hash);
         }
         request.Headers.Add("X-Agent-Id", Agent);
         request.Headers.Add("X-Agent-Timestamp", time);

@@ -52,6 +52,7 @@ SEC EDGAR enforces **10 requests/second per IP** across all processes. `SecClien
    - Works in a checkout of its own (`\CompanyPaisa-nightly` on the repository's drive), put back to `origin/main` at every start, so the working folder is never touched. Downloads are shared through `COMPANYPAISA_CACHE_ROOT`.
    - Commits only `data/companypaisa.db` and pushes it to `main`, which redeploys the site. The validation report and the audit worklist are left to the monthly refresh.
    - If `main` moved during the run, the push is refused and the next night catches up.
+   - `-Job salaries` and `-Job postings` publish the salary sources the same way, after the strict checks (the `import-salaries` job, CP-158).
    - By hand: `-DryRun` writes nothing, `-NoPush` stops after the commit.
    - Joining dates (Executive moves) are still worked out monthly, so a newly listed executive isn't called a short stay before then.
 7. **Safety net**: The monthly `full-refresh-pipeline` (`0 3 1 * *`) remains the full reconciliation safety net (new IPO discoveries, delistings, ticker renames, EdgarTools full sweep, non-US markets).

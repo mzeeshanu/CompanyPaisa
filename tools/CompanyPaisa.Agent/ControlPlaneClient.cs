@@ -60,24 +60,11 @@ public sealed class ControlPlaneClient(
 
         var baseUrl = opts.ControlPlaneUrl.TrimEnd('/');
         var body = JsonSerializer.Serialize(payload, JsonOpts);
-        var ts = DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString();
-        var nonce = Guid.NewGuid().ToString("N");
-        var sig = Sign(opts.SigningKey, "POST", path, ts, nonce, body);
-
         using var req = new HttpRequestMessage(HttpMethod.Post, baseUrl + path)
         {
             Content = new StringContent(body, Encoding.UTF8, "application/json"),
         };
-        req.Headers.Add("X-Agent-Id", opts.AgentId);
-        req.Headers.Add("X-Agent-Timestamp", ts);
-        req.Headers.Add("X-Agent-Nonce", nonce);
-        req.Headers.Add("X-Agent-Signature", sig);
-
-        if (!string.IsNullOrWhiteSpace(opts.CfAccessClientId) && !string.IsNullOrWhiteSpace(opts.CfAccessClientSecret))
-        {
-            req.Headers.Add("CF-Access-Client-Id", opts.CfAccessClientId);
-            req.Headers.Add("CF-Access-Client-Secret", opts.CfAccessClientSecret);
-        }
+        opts.Credentials().Sign(req, path, Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(body))));
 
         try
         {
@@ -94,13 +81,5 @@ public sealed class ControlPlaneClient(
             logger.LogWarning("Control plane unreachable for {Path}: {Message}", path, ex.Message);
             return null;
         }
-    }
-
-    public static string Sign(string secret, string method, string path, string timestampUnix, string nonce, string body)
-    {
-        var bodyHash = Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(body)));
-        var canonical = $"{method.ToUpperInvariant()}\n{path}\n{timestampUnix}\n{nonce}\n{bodyHash}";
-        using var hmac = new HMACSHA256(Encoding.UTF8.GetBytes(secret));
-        return Convert.ToHexStringLower(hmac.ComputeHash(Encoding.UTF8.GetBytes(canonical)));
     }
 }

@@ -22,6 +22,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\CompanyPaisa.Api\CompanyPaisa.Api.csproj" />
     <ProjectReference Include="..\..\src\CompanyPaisa.Client\CompanyPaisa.Client.csproj" />
+    <ProjectReference Include="..\..\src\CompanyPaisa.Ingestion.Client\CompanyPaisa.Ingestion.Client.csproj" />
   </ItemGroup>
 
 </Project>

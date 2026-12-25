@@ -119,7 +119,7 @@ public sealed class SqliteDataSetIngestor(IOptions<IngestionOptions> options, IF
             var result = new BatchResult(batch.BatchId, changed, changed ? DataSetState.Next(current, batch.ContentHash) : current, clock.UtcNow, writer.Counts);
             if (!changed) return result;
 
-            GuardRemovals(db, batch, writer.Removed);
+            GuardRemovals(db, batch, writer);
             Sql.Execute(db, """
                 DELETE FROM filings WHERE id NOT IN (
                     SELECT filing_id FROM financials WHERE filing_id IS NOT NULL
@@ -141,14 +141,16 @@ public sealed class SqliteDataSetIngestor(IOptions<IngestionOptions> options, IF
     }
 
     /// <summary>A half-read source looks like companies and years that went. Real updates remove few rows.</summary>
-    private void GuardRemovals(SqliteConnection db, IncomingBatch batch, IReadOnlyDictionary<(string Table, string Market), int> removed)
+    private void GuardRemovals(SqliteConnection db, IncomingBatch batch, BatchWriter writer)
     {
+        var removed = writer.Removed;
         var tooMany = new List<string>();
         foreach (var ((table, market), rows) in removed)
         {
             var left = market.Length > 0 ? Sql.Number(db, $"SELECT count(*) FROM {table} WHERE market = $0", market) : Sql.Number(db, $"SELECT count(*) FROM {table}");
             var allowed = Math.Max(_o.AlwaysRemovable, (left + rows) * _o.MaxRemovedPercent / 100);
-            if (rows > allowed) tooMany.Add($"{rows:N0} of {left + rows:N0} rows of {table}{(market.Length > 0 ? $" ({market})" : "")}");
+            var lost = FactTables.Find(table)!.Rolling ? rows - writer.Added.GetValueOrDefault((table, market)) : rows;
+            if (lost > allowed) tooMany.Add($"{rows:N0} of {left + rows:N0} rows of {table}{(market.Length > 0 ? $" ({market})" : "")}");
         }
         var companies = removed.Where(r => r.Key.Table == "companies").Sum(r => r.Value);
         if (companies > _o.MaxRemovedCompanies) tooMany.Add($"{companies:N0} companies");
