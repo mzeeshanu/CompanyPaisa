@@ -595,6 +595,11 @@ public static class SqliteDataStore
     /// <summary>Every market's rows as one data set; metadata combined across markets.</summary>
     /// <param name="withFilingFigures">Apply the filing_figures table (the default, as the site loads); false gives the
     /// importer's figures with only the hand corrections, for the auditor's publish command to judge.</param>
+    /// <remarks>
+    /// Every table is read in the order of what identifies its rows, never the order they are stored in: the same rows can
+    /// be stored differently (an importer rewrites a market, the ingestion API changes rows in place), and stored order
+    /// would otherwise decide ties all over the site — which id a merged person keeps, how equal rows are listed.
+    /// </remarks>
     public static CompanyData Read(string path, DateTimeOffset loadedAt, bool withFilingFigures = true)
     {
         if (!File.Exists(path)) throw new FileNotFoundException($"Database not found at '{path}'. Check DataSource:Sqlite:Path in appsettings.", path);
@@ -609,7 +614,7 @@ public static class SqliteDataStore
         var companies = Query(db, """
             SELECT company_id, name, ticker, exchange, sector, industry, website, employees, market_cap, description,
                    currency, pay_currency, fiscal_year_end, logo_url, as_of_date, careers_url, market,
-                   class_scheme, class_code, class_industry, class_name, class_source, class_checked_on FROM companies ORDER BY rowid
+                   class_scheme, class_code, class_industry, class_name, class_source, class_checked_on FROM companies ORDER BY company_id
             """, r => new Company
         {
             CompanyId = r.GetString(0), Name = r.GetString(1), Ticker = r.GetString(2), Exchange = pool.Of(r.GetString(3)), Sector = pool.Of(r.GetString(4)),
@@ -626,7 +631,7 @@ public static class SqliteDataStore
                 : null
         });
         var locations = Query(db, """
-            SELECT location_id, company_id, type, label, street, city, state, postal_code, latitude, longitude FROM locations ORDER BY rowid
+            SELECT location_id, company_id, type, label, street, city, state, postal_code, latitude, longitude FROM locations ORDER BY company_id, location_id
             """, r => new CompanyLocation
         {
             LocationId = r.GetString(0), CompanyId = pool.Of(r.GetString(1)), Type = Enum.Parse<LocationType>(r.GetString(2)), Label = pool.Of(r.GetString(3)),
@@ -635,7 +640,7 @@ public static class SqliteDataStore
         });
         var financials = Query(db, """
             SELECT company_id, period_type, fiscal_year, fiscal_quarter, revenue, net_income, operating_income, eps, filing_id
-            FROM financials ORDER BY rowid
+            FROM financials ORDER BY company_id, period_type, fiscal_year, fiscal_quarter
             """, r => new FinancialPeriod
         {
             CompanyId = pool.Of(r.GetString(0)), PeriodType = Enum.Parse<PeriodType>(r.GetString(1)), FiscalYear = r.GetInt32(2),
@@ -644,7 +649,7 @@ public static class SqliteDataStore
         });
         var pay = Query(db, """
             SELECT company_id, person_id, exec_name, title, year, salary, bonus, stock_awards, other, total, filing_id
-            FROM executive_compensation ORDER BY rowid
+            FROM executive_compensation ORDER BY company_id, person_id, year
             """, r => new ExecutiveCompensation
         {
             // Titles are tidied by ExecutivePayCleanup below (as they load, so footnote text a past import let in doesn't reach
@@ -657,7 +662,8 @@ public static class SqliteDataStore
         var appointments = Convert.ToInt64(Scalar(db, "SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name = 'new_executives'"), CultureInfo.InvariantCulture) == 0
             ? []
             : Query(db, """
-                SELECT company_id, person_id, name, title, announced_on, starts_on, filing_id, package, origin, previous_employer, background FROM new_executives ORDER BY rowid
+                SELECT company_id, person_id, name, title, announced_on, starts_on, filing_id, package, origin, previous_employer, background FROM new_executives
+                ORDER BY company_id, announced_on, name, title, starts_on, package
                 """, r => new NewExecutive
             {
                 CompanyId = pool.Of(r.GetString(0)), PersonId = pool.OrNull(Text(r, 1)), Name = pool.Of(r.GetString(2)), Title = pool.Of(ExecutiveTitles.Clean(r.GetString(3))),
@@ -674,13 +680,14 @@ public static class SqliteDataStore
                 CompanyId = pool.Of(r.GetString(0)), PersonId = pool.Of(r.GetString(1)), Year = r.GetInt32(2),
                 On = Text(r, 3) is { } on ? DateOnly.Parse(on, CultureInfo.InvariantCulture) : null, Evidence = r.GetString(4), SourceFiling = Expand(r.GetString(5))
             });
-        var workerPay = Query(db, "SELECT company_id, year, median_pay, ceo_pay, ratio, filing_id FROM worker_pay ORDER BY rowid", r => new WorkerPay
+        var workerPay = Query(db, "SELECT company_id, year, median_pay, ceo_pay, ratio, filing_id FROM worker_pay ORDER BY company_id, year", r => new WorkerPay
         {
             CompanyId = pool.Of(r.GetString(0)), Year = r.GetInt32(1), MedianEmployeePay = Money(r, 2)!.Value, CeoPay = Money(r, 3)!.Value,
             Ratio = Money(r, 4)!.Value, SourceFiling = Filing(r, 5)
         });
         var jobSalaries = Query(db, """
-            SELECT company_id, title, occupation, city, state, latitude, longitude, filings, low, median, high, min, max, source, url FROM job_salaries ORDER BY rowid
+            SELECT company_id, title, occupation, city, state, latitude, longitude, filings, low, median, high, min, max, source, url FROM job_salaries
+            ORDER BY company_id, source, title, city, state, url, filings, median
             """, r => new JobSalary
         {
             CompanyId = pool.Of(r.GetString(0)), Title = pool.Of(r.GetString(1)), Occupation = pool.OrNull(Text(r, 2)), City = pool.OrNull(Text(r, 3)), State = pool.OrNull(Text(r, 4)),
@@ -691,7 +698,7 @@ public static class SqliteDataStore
         var extras = Query(db, "SELECT key, value FROM extras", r => (Key: r.GetString(0), Value: r.GetString(1)))
             .ToDictionary(x => x.Key, x => x.Value, StringComparer.Ordinal);
         var salarySources = jobSalaries.Select(j => j.Source).Distinct().Select(kind => SalarySource(extras, kind)).OfType<JobSalarySource>().ToList();
-        var people = Query(db, "SELECT person_id, name, sec_cik FROM people ORDER BY rowid",
+        var people = Query(db, "SELECT person_id, name, sec_cik FROM people ORDER BY person_id, sec_cik IS NULL, market",
                 r => new Person { PersonId = pool.Of(r.GetString(0)), Name = pool.Of(r.GetString(1)), SecCik = Text(r, 2) })
             .DistinctBy(p => p.PersonId, StringComparer.OrdinalIgnoreCase).ToList();
         // Names tidied, table labels dropped and one executive under two spellings merged as they load, so what a past
@@ -735,7 +742,11 @@ public static class SqliteDataStore
         var formerTickers = Query(db, "SELECT key, value FROM extras WHERE key LIKE 'former_ticker.%'", r => (Key: r.GetString(0), Value: r.GetString(1)))
             .ToDictionary(x => x.Key[FormerTickerKey.Length..], x => x.Value, StringComparer.OrdinalIgnoreCase);
 
-        return new CompanyData(companies, locations, financials, pay, people, metadata, appointments, workerPay, jobSalaries, salarySources, formerTickers, joining);
+        return new CompanyData(companies, locations, financials, pay, people, metadata, appointments, workerPay, jobSalaries, salarySources, formerTickers, joining)
+        {
+            MergedPeople = cleaned.Merged.GroupBy(m => m.Key.PersonId, StringComparer.OrdinalIgnoreCase)
+                .ToDictionary(g => g.Key, g => g.OrderBy(m => m.Key.CompanyId, StringComparer.Ordinal).First().Value, StringComparer.OrdinalIgnoreCase)
+        };
     }
 
     /// <summary>A source's date range from the extras table (layout 3 stored the visa filings' without the kind).</summary>

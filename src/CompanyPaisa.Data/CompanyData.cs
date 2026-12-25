@@ -21,6 +21,9 @@ public sealed record CompanyData(
     /// <summary>Tickers companies were published under before, and the company id each leads to now.</summary>
     public IReadOnlyDictionary<string, string> FormerTickers => FormerTickerRows ?? new Dictionary<string, string>();
 
+    /// <summary>Ids of people merged into another as the data loaded, and the id each leads to now.</summary>
+    public IReadOnlyDictionary<string, string> MergedPeople { get; init; } = new Dictionary<string, string>();
+
     /// <summary>Officer appointments with their announced packages (only the SEC importer produces these).</summary>
     public IReadOnlyList<NewExecutive> Appointments => NewExecutives ?? [];
 

@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.RegularExpressions;
 using CompanyPaisa.Core.Domain;
 
@@ -8,7 +9,8 @@ namespace CompanyPaisa.Core.Services;
 /// table debris ("Timothy Pitoniak (", "Mike Nassif (6)", "David E. Benson VP", "Thomas M. Rutledg e"), rows that aren't a
 /// person ("Other NEOs Required to Be Discussed"), and one executive counted twice because two filings spell the name
 /// differently ("Charles Collier" and "Charlie Collier", both paid $53,304,896 in 2022). Used by the data store when it
-/// loads, so data already published is fixed too, and by the importer when it publishes.
+/// loads, so data already published is fixed too, and by the importer when it publishes. Which id, name and row a merged
+/// person keeps never depends on the order the rows come in: a person's page address must not change with it.
 /// </summary>
 public static partial class ExecutivePayCleanup
 {
@@ -81,7 +83,8 @@ public static partial class ExecutivePayCleanup
                     if (ra != rb) parent[rb] = ra;
                 }
         }
-        // The id each merged group keeps: an SEC insider's, else the one with most rows, else the fullest name.
+        // The id each merged group keeps: an SEC insider's, else the one with most rows, else the fullest name, else one made
+        // from the surname ("susan-salka-1158584", not "susan-peo-amn", from "Susan R. Salka PEO").
         var rowsById = rows.GroupBy(r => (r.CompanyId.ToUpperInvariant(), r.PersonId.ToLowerInvariant())).ToDictionary(g => g.Key, g => g.ToList());
         var groups = parent.Keys.Concat(parent.Values).Distinct().GroupBy(Find).ToList();
         var merged = new Dictionary<(string CompanyId, string PersonId), string>();
@@ -90,9 +93,13 @@ public static partial class ExecutivePayCleanup
         {
             var members = grp.Where(rowsById.ContainsKey).ToList();
             var keep = members.OrderByDescending(m => cik.GetValueOrDefault(rowsById[m][0].PersonId) is { Length: > 0 })
-                .ThenByDescending(m => rowsById[m].Count).ThenByDescending(m => rowsById[m][0].ExecutiveName.Length).First();
+                .ThenByDescending(m => rowsById[m].Count).ThenByDescending(m => rowsById[m].Max(r => r.ExecutiveName.Length))
+                .ThenByDescending(m => rowsById[m].Any(r => LastName(r.ExecutiveName) is { Length: > 0 } last && m.Item2.Split('-').Contains(last)))
+                .ThenBy(m => m.Item2, StringComparer.Ordinal).First();
             var keepId = rowsById[keep][0].PersonId;
-            var fullest = members.SelectMany(m => rowsById[m]).Select(r => r.ExecutiveName).OrderByDescending(n => Letters(n).Length).First();
+            // The fullest spelling; of equally full ones the most used ("Ryan McInerney", not one filing's "Ryan Mclnerney").
+            var fullest = members.SelectMany(m => rowsById[m]).GroupBy(r => r.ExecutiveName, StringComparer.Ordinal)
+                .OrderByDescending(n => Letters(n.Key).Length).ThenByDescending(n => n.Count()).ThenBy(n => n.Key, StringComparer.Ordinal).First().Key;
             foreach (var m in members)
             {
                 nameOf[m] = fullest;
@@ -100,8 +107,9 @@ public static partial class ExecutivePayCleanup
             }
         }
 
-        // 3. Rows under the kept id and name; one row per person, company and year (the one with the fuller title).
+        // 3. Rows under the kept id and name; one row per person, company and year.
         var duplicates = 0;
+        var repeated = new Dictionary<int, List<ExecutiveCompensation>>();
         var result = new List<ExecutiveCompensation>(rows.Count);
         var seen = new Dictionary<(string, string, int), int>();
         foreach (var r in rows)
@@ -123,12 +131,13 @@ public static partial class ExecutivePayCleanup
             if (seen.TryGetValue(slot, out var at))
             {
                 duplicates++;
-                if (row.Title.Length > result[at].Title.Length && row.Total == result[at].Total) result[at] = row;
+                (repeated.TryGetValue(at, out var same) ? same : repeated[at] = [result[at]]).Add(row);
                 continue;
             }
             seen[slot] = result.Count;
             result.Add(row);
         }
+        foreach (var (at, same) in repeated) result[at] = Best(same);
 
         // People: names tidied the same way; an id merged away everywhere it appeared is gone.
         var stillUsed = result.Select(r => r.PersonId).ToHashSet(StringComparer.OrdinalIgnoreCase);
@@ -140,6 +149,21 @@ public static partial class ExecutivePayCleanup
         cleanPeople = cleanPeople.Where(p => stillUsed.Contains(p.PersonId) || !everUsed.Contains(p.PersonId)).ToList();
         return new Result(result, cleanPeople, merged, namesFixed, dropped, duplicates, misattributed.Count);
     }
+
+    /// <summary>Of several rows for one person, company and year: the newest filing's figures, from the row with the fullest title.</summary>
+    private static ExecutiveCompensation Best(List<ExecutiveCompensation> rows)
+    {
+        var newest = rows.OrderByDescending(FiledYear).ThenByDescending(r => r.SourceFiling, StringComparer.Ordinal)
+            .ThenByDescending(r => r.Total).ThenBy(r => r.Title, StringComparer.Ordinal).ToList();
+        return newest.Where(r => r.Total == newest[0].Total).MaxBy(r => r.Title.Length)!;
+    }
+
+    /// <summary>The year in an SEC accession number ("…/000119312526187096/…" is 2026); 0 for any other link.</summary>
+    private static int FiledYear(ExecutiveCompensation row) =>
+        row.SourceFiling is { } url && Accession().Match(url) is { Success: true } m && int.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture) is var yy
+            ? yy + (yy >= 90 ? 1900 : 2000) : 0;
+
+    [GeneratedRegex(@"/\d{10}(\d{2})\d{6}(/|$)")] private static partial Regex Accession();
 
     /// <summary>
     /// "Caryn Seidman-" with the title "Becker Chairman and CEO": the name's last part ran into the title cell.

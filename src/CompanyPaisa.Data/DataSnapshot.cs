@@ -16,6 +16,7 @@ public sealed class DataSnapshot
         Locations = data.Locations;
         SalarySources = data.SalarySources;
         Metadata = data.Metadata;
+        MergedPeople = data.MergedPeople.ToDictionary(p => p.Key, p => p.Value, StringComparer.OrdinalIgnoreCase);
         FormerTickers = data.FormerTickers.ToDictionary(t => t.Key, t => t.Value, StringComparer.OrdinalIgnoreCase);
 
         CompaniesById = data.Companies.ToDictionary(c => c.CompanyId, StringComparer.OrdinalIgnoreCase);
@@ -54,6 +55,11 @@ public sealed class DataSnapshot
     public IReadOnlyList<JobSalarySource> SalarySources { get; }
     public IReadOnlyList<string> Sectors { get; }
     public IReadOnlyDictionary<string, string> FormerTickers { get; }
+    public IReadOnlyDictionary<string, string> MergedPeople { get; }
+
+    /// <summary>The id a person has now: theirs, or the one theirs was merged into (an old link still finds them).</summary>
+    public string PersonIdNow(string personId) =>
+        !PeopleById.ContainsKey(personId) && MergedPeople.TryGetValue(personId, out var now) ? now : personId;
 
     /// <summary>By id or ticker; failing both, by a ticker it used to have (a company using that ticker now always wins).</summary>
     public Company? Find(string idOrTicker) =>

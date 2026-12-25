@@ -134,13 +134,16 @@ public abstract class SnapshotRepository : ICompanyRepository, IDataRowCounts, I
     public Task<IReadOnlyList<ExecutiveCompensation>> GetCompensationForPeopleAsync(IEnumerable<string> personIds, CancellationToken ct = default)
     {
         var data = Data;
-        IReadOnlyList<ExecutiveCompensation> list = personIds.Distinct(StringComparer.OrdinalIgnoreCase)
+        IReadOnlyList<ExecutiveCompensation> list = personIds.Select(data.PersonIdNow).Distinct(StringComparer.OrdinalIgnoreCase)
             .SelectMany(id => data.CompensationByPerson[id]).ToList();
         return Task.FromResult(list);
     }
 
-    public Task<Person?> GetPersonAsync(string personId, CancellationToken ct = default) =>
-        Task.FromResult(Data.PeopleById.GetValueOrDefault(personId.Trim()));
+    public Task<Person?> GetPersonAsync(string personId, CancellationToken ct = default)
+    {
+        var data = Data;
+        return Task.FromResult(data.PeopleById.GetValueOrDefault(data.PersonIdNow(personId.Trim())));
+    }
 
     public Task<IReadOnlyList<NewExecutive>> GetNewExecutivesAsync(IEnumerable<string> companyIds, CancellationToken ct = default)
     {
