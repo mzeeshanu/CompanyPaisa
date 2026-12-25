@@ -1,5 +1,5 @@
 # CompanyPaisa — one container: ASP.NET Core API + the React website in wwwroot.
-# Used by Railway (see railway.json); works with any Docker host.
+# Used by Railway (see .railway/railway.ts); works with any Docker host.
 
 # ---------- 1. Build the React website ----------
 FROM node:22-alpine AS web

@@ -1,0 +1,7 @@
+{
+  "name": "companypaisa-railway-config",
+  "private": true,
+  "type": "module",
+  "description": "Only for `railway config plan`. The website and API don't use it.",
+  "dependencies": { "railway": "3.26.0" }
+}

@@ -1,7 +1,7 @@
 # Deploying CompanyPaisa to Railway
 
 CompanyPaisa deploys as **one Railway service**: a Docker image containing the ASP.NET Core API with the
-React website in `wwwroot`. Railway builds it from the repo's `Dockerfile` (selected by `railway.json`).
+React website in `wwwroot`. Railway builds it from the repo's `Dockerfile` (it uses one whenever it finds it at the top of the repo).
 
 ## What's already set up
 
@@ -9,7 +9,7 @@ React website in `wwwroot`. Railway builds it from the repo's `Dockerfile` (sele
 |---|---|
 | `Dockerfile` | 3 stages: Node builds the website → .NET SDK publishes the API (+ data files) → small ASP.NET runtime image |
 | `.dockerignore` | Keeps bin/obj/node_modules/tests out of the build |
-| `railway.json` | Dockerfile builder, health check on `/health`, restart on failure |
+| `.railway/railway.ts` | The Railway settings in writing: Dockerfile, health check on `/health`, volume, domains ("Railway settings in the repo" below) |
 | `appsettings.Production.json` | Data paths inside the container, trusts Railway's proxy headers |
 | `Program.cs` | Listens on Railway's `PORT` (IPv4 + IPv6); forwarded headers so rate limits see real visitor IPs and https is detected |
 | `CompanyPaisa.Api.csproj` | Workstation GC with conserve mode 9: the heap hands memory back (≈325 MB instead of ≈425 MB). Override with the `DOTNET_GCConserveMemory` variable (0–9) |
@@ -17,7 +17,8 @@ React website in `wwwroot`. Railway builds it from the repo's `Dockerfile` (sele
 ## First deployment
 
 1. **Push the repo to GitHub** (needs Git installed).
-2. In Railway: **New Project → Deploy from GitHub repo** → pick the repo. Railway finds `railway.json` and builds the Dockerfile.
+2. In Railway: **New Project → Deploy from GitHub repo** → pick the repo. Railway finds the `Dockerfile` and builds it.
+   Then set the health check and volume from `.railway/railway.ts` (below).
    (Alternative without GitHub: install the Railway CLI and run `railway up` from the repo root.)
 3. **Variables** (service → Variables). Double underscore `__` means a nested setting:
 
@@ -37,6 +38,22 @@ React website in `wwwroot`. Railway builds it from the repo's `Dockerfile` (sele
    (the `*.up.railway.app` address, `www.`) is sent there with a 301 — only `/health` still answers on every host, for
    Railway's health check. If the domain changes, set `Hosting__PublicOrigin` in the Railway variables (or empty it to
    turn the redirect off); with a wrong value the whole site redirects away.
+
+## Railway settings in the repo
+
+Production keeps its settings in Railway. `.railway/railway.ts` is the written copy, to check against and to rebuild from
+(CP-174). **A deploy doesn't read it**, so a change here does nothing until it is applied. It replaced `railway.json`, which
+Railway stopped reading. Variables and secrets are not in it and are never touched by it.
+
+```powershell
+npm --prefix .railway ci --ignore-scripts
+railway config plan --verbose
+```
+
+- `plan` only compares. "No changes" means the file and production agree.
+- `railway config apply` changes production and can redeploy the site. Read the plan first and stop if it mentions
+  `volumeAttachments` or says "destructive": that would detach the site's data.
+- Don't replace the file with `railway config migrate`: what it wrote on 2026-12-24 left the volume out.
 
 ## Updating data
 
@@ -164,7 +181,8 @@ That is about 250 MB of R2's free 10 GB. State: ops console → **Data Health �
 
 **Restore:**
 
-1. Cloudflare → R2 → `companypaisa-backups` → the folder → download the newest `yyyy-MM-dd.db.gz`.
+1. Cloudflare → R2 → `companypaisa-backups` → the folder → download the newest `yyyy-MM-dd.db.gz`
+   (it is saved as `database_yyyy-MM-dd.db.gz`). Tried 2026-12-24: identical to the site's database in all 14 tables.
 2. Unpack it (7-Zip, or `gzip -d`). It is an ordinary SQLite file.
 3. Put it where the setting points: `data/companypaisa.db` in the repository while the site is served from there; on the
    volume after the switch-over (`Ingestion:DatabasePath`), `Ops__DbPath` or `Analytics__SqlitePath`, with the site stopped.

@@ -56,7 +56,7 @@ Front-end only (with the API already running): `cd src/CompanyPaisa.Web && npm r
 Publishing (`dotnet publish src/CompanyPaisa.Api -c Release`) builds the React site into the API's `wwwroot`,
 so production is a single app.
 
-**Deploying:** Railway (Dockerfile + `railway.json`) — see [`docs/deployment-railway.md`](docs/deployment-railway.md).
+**Deploying:** Railway (Dockerfile; settings in `.railway/railway.ts`) — see [`docs/deployment-railway.md`](docs/deployment-railway.md).
 
 Run the tests:
 
