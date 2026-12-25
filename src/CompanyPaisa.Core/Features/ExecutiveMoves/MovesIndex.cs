@@ -1,5 +1,5 @@
 using CompanyPaisa.Core.Abstractions;
-using CompanyPaisa.Core.Domain;
+using CompanyPaisa.Core.Services;
 
 namespace CompanyPaisa.Core.Features.ExecutiveMoves;
 
@@ -9,23 +9,7 @@ namespace CompanyPaisa.Core.Features.ExecutiveMoves;
 /// </summary>
 public sealed class MovesIndex(ICompanyRepository repository)
 {
-    private readonly SemaphoreSlim _build = new(1, 1);
-    private volatile Built? _built;
+    private readonly PerDataSet<MovesData> _moves = new(repository, (_, ct) => MovesData.LoadAsync(repository, ct));
 
-    private sealed record Built(IReadOnlyList<Company> Source, MovesData Data);
-
-    internal async Task<MovesData> GetAsync(CancellationToken ct)
-    {
-        var source = await repository.GetCompaniesAsync(ct);
-        if (_built is { } b && ReferenceEquals(b.Source, source)) return b.Data;
-        await _build.WaitAsync(ct);
-        try
-        {
-            if (_built is { } again && ReferenceEquals(again.Source, source)) return again.Data;
-            var data = await MovesData.LoadAsync(repository, ct);
-            _built = new Built(source, data);
-            return data;
-        }
-        finally { _build.Release(); }
-    }
+    internal Task<MovesData> GetAsync(CancellationToken ct) => _moves.GetAsync(ct);
 }

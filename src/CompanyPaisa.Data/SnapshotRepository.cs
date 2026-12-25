@@ -63,10 +63,34 @@ public abstract class SnapshotRepository : ICompanyRepository, IDataRowCounts, I
         }
     }
 
+    /// <summary>Loads the data unless that was done already.</summary>
+    public void EnsureLoaded() => _ = Data;
+
+    /// <summary>
+    /// For data that was read and checked elsewhere. Preparing may throw and changes nothing; the returned action makes it
+    /// what the site shows.
+    /// </summary>
+    public Action Prepare(CompanyData data)
+    {
+        var fresh = Index(data, System.Diagnostics.Stopwatch.StartNew());
+        return () => Show(fresh);
+    }
+
     private DataSnapshot Load()
     {
         var watch = System.Diagnostics.Stopwatch.StartNew();
-        var snapshot = new DataSnapshot(DataRules.Check(Read(_clock.UtcNow), Source));
+        return Index(DataRules.Check(Read(_clock.UtcNow), Source), watch);
+    }
+
+    private void Show(DataSnapshot fresh)
+    {
+        lock (_loadLock) _snapshot = fresh;
+        _changeSignal.Signal();
+    }
+
+    private DataSnapshot Index(CompanyData data, System.Diagnostics.Stopwatch watch)
+    {
+        var snapshot = new DataSnapshot(data);
         _logger.LogInformation("Loaded {Companies} companies, {Locations} locations from {Source} in {Ms} ms (version {Version}{Sample})",
             snapshot.Companies.Count, snapshot.Locations.Count, Source, watch.ElapsedMilliseconds, snapshot.Metadata.DataVersion,
             snapshot.Metadata.IsSampleData ? ", SAMPLE DATA" : "");
@@ -77,9 +101,7 @@ public abstract class SnapshotRepository : ICompanyRepository, IDataRowCounts, I
     {
         try
         {
-            var fresh = Load();
-            lock (_loadLock) _snapshot = fresh;
-            _changeSignal.Signal();
+            Show(Load());
         }
         catch (Exception ex)
         {

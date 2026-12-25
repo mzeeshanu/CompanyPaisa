@@ -1,7 +1,7 @@
 namespace CompanyPaisa.Core.Services;
 
 /// <summary>
-/// Small retry-with-delays helper shared by background startup jobs (<c>AnalyticsImport</c>, <c>EdgeCachePurgeOnStart</c>).
+/// Small retry-with-delays helper shared by background startup jobs (<c>AnalyticsImport</c>, <c>EdgeCachePurger</c>).
 /// Cancellation (<see cref="OperationCanceledException"/>) propagates immediately without retrying.
 /// </summary>
 public static class Retry

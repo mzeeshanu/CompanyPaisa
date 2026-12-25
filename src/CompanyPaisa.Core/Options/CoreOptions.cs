@@ -60,7 +60,9 @@ public enum DataSourceProvider
     /// <summary>The SQLite database the importers publish (every market in one file).</summary>
     Sqlite,
     /// <summary>Excel workbooks — the sample data, or a hand-edited set.</summary>
-    Excel
+    Excel,
+    /// <summary>The database the ingestion API owns (Ingestion:DatabasePath); updates show without a restart.</summary>
+    Published
 }
 
 /// <summary>appsettings section "DataSource" — which storage implementation backs <c>ICompanyRepository</c>.</summary>

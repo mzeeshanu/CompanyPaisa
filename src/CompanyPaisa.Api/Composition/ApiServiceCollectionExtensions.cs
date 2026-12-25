@@ -61,7 +61,8 @@ public static class ApiServiceCollectionExtensions
     private static readonly Dictionary<DataSourceProvider, Func<IServiceCollection, IConfiguration, IServiceCollection>> DataSources = new()
     {
         [DataSourceProvider.Sqlite] = static (services, configuration) => services.AddSqliteDataSource(configuration),
-        [DataSourceProvider.Excel] = static (services, configuration) => services.AddExcelDataSource(configuration)
+        [DataSourceProvider.Excel] = static (services, configuration) => services.AddExcelDataSource(configuration),
+        [DataSourceProvider.Published] = static (services, _) => services.AddPublishedDataSource()
     };
 
     /// <summary>Picks the <see cref="ICompanyRepository"/> implementation named in DataSource:Provider.</summary>

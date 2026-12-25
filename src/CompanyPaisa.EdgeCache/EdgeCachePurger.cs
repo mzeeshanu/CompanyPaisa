@@ -1,4 +1,6 @@
 using System.ComponentModel.DataAnnotations;
+using System.Threading.Channels;
+using CompanyPaisa.Core.Abstractions;
 using CompanyPaisa.Core.Services;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
@@ -7,8 +9,8 @@ using Microsoft.Extensions.Options;
 namespace CompanyPaisa.EdgeCache;
 
 /// <summary>
-/// appsettings section "EdgeCache" — the cache in front of the site that keeps rendered pages. After each start (a deploy,
-/// which is how new data arrives) the app empties it, so visitors and crawlers see the new data at once. Each adapter reads
+/// appsettings section "EdgeCache" — the cache in front of the site that keeps rendered pages. After each start (a
+/// deploy) and each change of the data the app empties it, so visitors and crawlers see the new data at once. Each adapter reads
 /// its own keys from this section (Cloudflare: EdgeCache:Cloudflare:ZoneId and ApiToken).
 /// </summary>
 public sealed class EdgeCacheOptions
@@ -26,14 +28,18 @@ public sealed class EdgeCacheOptions
 }
 
 /// <summary>
-/// Empties the edge cache once, <see cref="EdgeCacheOptions.PurgeDelaySeconds"/> after the app has started. Tries three
-/// times; if it still fails the site carries on and the log says so (pages then refresh when the edge's copy expires).
+/// Empties the edge cache <see cref="EdgeCacheOptions.PurgeDelaySeconds"/> after the app has started, and again whenever
+/// the data changes while it runs. Tries three times; if it still fails the site carries on and the log says so (pages then refresh when the edge's copy expires).
 /// Registered whenever a provider is named: without a usable cache (settings missing) it only logs why it won't purge.
 /// </summary>
-public sealed class EdgeCachePurgeOnStart(IEdgeCache? cache, EdgeCacheStatus status, IOptions<EdgeCacheOptions> options,
-    IHostApplicationLifetime lifetime, ILogger<EdgeCachePurgeOnStart> logger, IReadOnlyList<TimeSpan>? retries = null) : BackgroundService
+public sealed class EdgeCachePurger(IEdgeCache? cache, EdgeCacheStatus status, IOptions<EdgeCacheOptions> options,
+    IHostApplicationLifetime lifetime, IDataChangeSignal dataChange, ILogger<EdgeCachePurger> logger,
+    IReadOnlyList<TimeSpan>? retries = null, TimeSpan? settle = null) : BackgroundService
 {
     private readonly IReadOnlyList<TimeSpan> _retries = retries ?? [TimeSpan.FromSeconds(30), TimeSpan.FromSeconds(60)];
+
+    /// <summary>After a change: pages that were being written from the old data are out by then, so none is kept.</summary>
+    private readonly TimeSpan _settle = settle ?? TimeSpan.FromSeconds(5);
 
     /// <summary>Whether the last run purged (for tests).</summary>
     public bool Purged { get; private set; }
@@ -45,18 +51,32 @@ public sealed class EdgeCachePurgeOnStart(IEdgeCache? cache, EdgeCacheStatus sta
             logger.LogWarning("The {Provider} edge cache won't be purged after a deploy: {Reason}", status.Provider, status.Reason);
             return;
         }
+        // One waiting change is enough: a purge covers everything that changed before it.
+        var changes = Channel.CreateBounded<bool>(new BoundedChannelOptions(1) { FullMode = BoundedChannelFullMode.DropWrite });
+        void Changed() => changes.Writer.TryWrite(true);
+        dataChange.Changed += Changed;
+        try { await PurgeWhenNeededAsync(changes.Reader, stoppingToken); }
+        catch (OperationCanceledException) { }
+        finally { dataChange.Changed -= Changed; }
+    }
+
+    private async Task PurgeWhenNeededAsync(ChannelReader<bool> changes, CancellationToken stoppingToken)
+    {
         var started = new TaskCompletionSource();
         using (lifetime.ApplicationStarted.Register(() => started.TrySetResult()))
         using (stoppingToken.Register(() => started.TrySetCanceled()))
         {
-            try { await started.Task; } catch (TaskCanceledException) { return; }
+            await started.Task;
         }
-        try
+        await Task.Delay(TimeSpan.FromSeconds(options.Value.PurgeDelaySeconds), stoppingToken);
+        await PurgeAsync(stoppingToken);
+
+        while (await changes.WaitToReadAsync(stoppingToken))
         {
-            await Task.Delay(TimeSpan.FromSeconds(options.Value.PurgeDelaySeconds), stoppingToken);
+            await Task.Delay(_settle, stoppingToken);
+            changes.TryRead(out _);
             await PurgeAsync(stoppingToken);
         }
-        catch (OperationCanceledException) { }
     }
 
     public async Task PurgeAsync(CancellationToken ct)
@@ -67,7 +87,7 @@ public sealed class EdgeCachePurgeOnStart(IEdgeCache? cache, EdgeCacheStatus sta
             {
                 await cache.PurgeAllAsync(token);
                 Purged = true;
-                logger.LogInformation("Purged the {Cache} cache, so pages show this deploy's data", cache.Name);
+                logger.LogInformation("Purged the {Cache} cache, so pages show the current data", cache.Name);
             },
             _retries,
             ex => logger.LogWarning(ex, "Purging the {Cache} cache failed; retrying", cache.Name),

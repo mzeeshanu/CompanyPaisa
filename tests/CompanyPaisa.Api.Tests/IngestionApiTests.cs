@@ -196,6 +196,31 @@ public sealed class IngestionApiTests : IDisposable
         Assert.Equal(["published.db"], Directory.GetFiles(Path.Combine(_folder, "worker")).Select(Path.GetFileName));
     }
 
+    private static async Task<bool> ShowsAsync(HttpClient client, string name) => (await client.GetStringAsync("/company/C1")).Contains(name, StringComparison.Ordinal);
+
+    [Fact]
+    public async Task The_site_follows_updates_without_a_restart_and_one_setting_goes_back()
+    {
+        (string, string)[] old = [("DataSource:Provider", "Sqlite"), ("DataSource:Sqlite:Path", Path.Combine(_folder, "seed.db")), ("DataSource:Sqlite:ReloadOnChange", "false")];
+        var renamed = Database("one.db", "UPDATE companies SET name = 'Renamed' WHERE company_id = 'C1'");
+        using (var factory = new Factory(_folder, "Development", enabled: true, ("DataSource:Provider", "Published")))
+        {
+            using var client = factory.CreateClient();
+            var publisher = Worker(factory, await KeyAsync(client)).Publisher;
+            Assert.True(await ShowsAsync(client, "Company 1"));
+            await publisher.PublishAsync(renamed, "test", _ => { });
+            Assert.True(await ShowsAsync(client, "Renamed"));   // the page had been made, and its answers cached, before
+
+            await Assert.ThrowsAsync<BatchRefusedException>(() => publisher.PublishAsync(Database("few.db", "DELETE FROM companies WHERE company_id <> 'C1'"), "test", _ => { }));
+            Assert.True(await ShowsAsync(client, "Renamed"));
+        }
+        using (var back = new Factory(_folder, "Development", enabled: true, old))
+            Assert.True(await ShowsAsync(back.CreateClient(), "Company 1"));
+        // And forward again; it doesn't need the API to be on.
+        using (var again = new Factory(_folder, "Development", enabled: false, ("DataSource:Provider", "Published")))
+            Assert.True(await ShowsAsync(again.CreateClient(), "Renamed"));
+    }
+
     [Fact]
     public async Task A_busy_server_and_a_lost_answer_still_end_in_one_update()
     {

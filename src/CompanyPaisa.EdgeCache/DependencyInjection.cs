@@ -1,3 +1,4 @@
+using CompanyPaisa.Core.Abstractions;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -10,7 +11,7 @@ public static class DependencyInjection
 {
     /// <summary>
     /// Registers the adapter named in EdgeCache:Provider (from the ones <paramref name="adapters"/> adds) and the purge after
-    /// each start. An adapter whose settings are incomplete (Cloudflare without a zone ID or token) logs a warning at startup
+    /// each start and each change of the data. An adapter whose settings are incomplete (Cloudflare without a zone ID or token) logs a warning at startup
     /// and purges nothing; an unknown provider name stops startup. The returned status says which.
     /// </summary>
     public static EdgeCacheStatus AddCompanyPaisaEdgeCache(this IServiceCollection services, IConfiguration configuration,
@@ -29,9 +30,9 @@ public static class DependencyInjection
         if (adapter is null) return status;   // None: nothing to purge, nothing to say
 
         if (status.Enabled) services.AddSingleton(sp => adapter.Create(sp, section));
-        services.AddHostedService(sp => new EdgeCachePurgeOnStart(sp.GetService<IEdgeCache>(), status,
+        services.AddHostedService(sp => new EdgeCachePurger(sp.GetService<IEdgeCache>(), status,
             sp.GetRequiredService<IOptions<EdgeCacheOptions>>(), sp.GetRequiredService<IHostApplicationLifetime>(),
-            sp.GetRequiredService<ILogger<EdgeCachePurgeOnStart>>()));
+            sp.GetRequiredService<IDataChangeSignal>(), sp.GetRequiredService<ILogger<EdgeCachePurger>>()));
         return status;
     }
 }

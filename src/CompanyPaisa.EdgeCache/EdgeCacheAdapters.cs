@@ -48,7 +48,7 @@ public sealed class EdgeCacheAdapters
         if (adapter is null) return new EdgeCacheStatus(None, false, "EdgeCache:Provider is None.");
         var problem = adapter.Problem(settings);
         return problem is null
-            ? new EdgeCacheStatus(adapter.Name, true, $"Purging {adapter.Name} after each start.")
+            ? new EdgeCacheStatus(adapter.Name, true, $"Purging {adapter.Name} after each start and data update.")
             : new EdgeCacheStatus(adapter.Name, false, problem);
     }
 }
