@@ -30,6 +30,8 @@ public sealed class IngestionApiTests : IDisposable
         protected override void ConfigureWebHost(IWebHostBuilder builder)
         {
             builder.UseEnvironment(environment);
+            builder.UseWebRoot(Directory.CreateDirectory(Path.Combine(folder, "web")).FullName);   // not whatever was built on this PC
+            File.WriteAllText(Path.Combine(folder, "web", "index.html"), SitePagesFactory.IndexHtml);
             builder.UseSetting("DataSource:Provider", "Excel");
             builder.UseSetting("DataSource:Excel:Path", "../../data/sample/companypaisa.sample.xlsx");
             builder.UseSetting("DataSource:Excel:ReloadOnChange", "false");
