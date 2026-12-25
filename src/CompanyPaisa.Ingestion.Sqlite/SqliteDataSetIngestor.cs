@@ -21,6 +21,7 @@ public sealed class SqliteDataSetIngestor(IOptions<IngestionOptions> options, IF
     private readonly string _live = paths.Resolve(options.Value.DatabasePath);
     private readonly SemaphoreSlim _gate = new(1, 1);   // one batch, or one copy of the file, at a time
     private bool _ready;
+    private bool _loaded;   // the whole data set was read, to check it
 
     private string Staging => _live + ".incoming";
 
@@ -161,7 +162,7 @@ public sealed class SqliteDataSetIngestor(IOptions<IngestionOptions> options, IF
     /// <summary>The site must be able to load the result: the rules it applies when it starts.</summary>
     private void Check()
     {
-        try { DataRules.Check(SqliteDataStore.Read(Staging, clock.UtcNow), "the batch"); }
+        try { CheckRules("the batch"); }
         catch (Exception ex) when (ex is DataLoadException or FormatException or InvalidCastException or ArgumentException or OverflowException or System.Text.Json.JsonException)
         {
             throw new BatchRefusedException(RefusalCode.ChecksFailed, ex.Message, ex);
@@ -185,7 +186,28 @@ public sealed class SqliteDataSetIngestor(IOptions<IngestionOptions> options, IF
         await _gate.WaitAsync(ct);
         // Once started it finishes: a dropped connection must not decide how far a batch got.
         try { return await Task.Run(() => { EnsureReady(); return work(); }, CancellationToken.None); }
-        finally { _gate.Release(); }
+        finally
+        {
+            GiveMemoryBack();
+            _gate.Release();
+        }
+    }
+
+    private void CheckRules(string source)
+    {
+        _loaded = true;
+        DataRules.Check(SqliteDataStore.Read(Staging, clock.UtcNow), source);
+    }
+
+    /// <summary>
+    /// Checking loads a second copy of the whole data set. .NET would keep that space until the next restart, and the host
+    /// bills for it (CP-176). Everything pauses for a moment, at most once per update.
+    /// </summary>
+    private void GiveMemoryBack()
+    {
+        if (!_loaded) return;
+        _loaded = false;
+        GC.Collect(GC.MaxGeneration, GCCollectionMode.Aggressive, blocking: true, compacting: true);
     }
 
     private void EnsureReady()
@@ -203,7 +225,7 @@ public sealed class SqliteDataSetIngestor(IOptions<IngestionOptions> options, IF
             using (var bytes = File.OpenRead(Staging)) hash = Convert.ToHexStringLower(SHA256.HashData(bytes));
             SqliteDataStore.Upgrade(Staging);
             using (var db = Sql.Open(Staging)) DataSetState.Prepare(db, $"0-{hash[..8]}");
-            DataRules.Check(SqliteDataStore.Read(Staging, clock.UtcNow), source);
+            CheckRules(source);
             File.Move(Staging, _live, overwrite: true);
         }
         finally

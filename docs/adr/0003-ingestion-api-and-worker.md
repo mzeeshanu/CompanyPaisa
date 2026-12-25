@@ -263,3 +263,7 @@ Off by default (`Ingestion:Enabled`); the addresses don't exist until it is on. 
   picks between two equal ids by row order, so one person of 23,512 gets another id. To settle before stage C (CP-170).
 - **Switching on, in this order:** `Ingestion__Enabled=true` on Railway, then the new agent on the PC. The other way
   round, `send-data` fails every day saying the API is off.
+- **Switched on** in production on 24 December 2026, with the new agent on Zee's PC the same evening.
+- **Memory (CP-176).** Checking an update loads a second copy of the data, and .NET kept that space: Railway went from 303
+  to about 536 MB and stayed there. The server now gives it back when the work ends. Measured in Linux containers with the
+  December changes: 461 MB before the fix, 270 MB after, against 335 MB just after starting.
