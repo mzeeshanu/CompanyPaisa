@@ -21,7 +21,7 @@ public static class WorkerJobs
                 3600, "30 4 * * 2-6",
                 [new("lookbackDays", "Lookback window (days)", ["1", "3", "7"], "3"), new("dryRun", "Dry-run (download and check, publish nothing)", YesNo, "false")],
                 o => [["--daily-sec", "--days", o["lookbackDays"], .. o["dryRun"] == "true" ? ["--dry-run"] : Array.Empty<string>()]],
-                o => o["dryRun"] != "true"),
+                o => o["dryRun"] == "true" ? JobOutput.Nothing : JobOutput.Everything),
             Job("import-market", "Import Single Market",
                 "Imports one market (SEC, UK, EU, or ANZ), checks the data and publishes what changed.",
                 14400, null,
@@ -37,16 +37,16 @@ public static class WorkerJobs
                 o => [[$"--{o["source"]}"], Check]),
             Job("validate-data", "Validate Dataset (--strict)",
                 "Runs the strict financial and reference checks on the published data. Changes nothing.",
-                1800, "0 9 1 * *", [], _ => [Check], _ => false),
+                1800, "0 9 1 * *", [], _ => [Check], _ => JobOutput.Reports),
             RepositoryJobs.HealthPing(),
         ];
 
         CatalogJob Job(string id, string name, string description, int timeout, string? schedule, IReadOnlyList<JobOptionSpec> options,
-            Func<IReadOnlyDictionary<string, string>, IReadOnlyList<IReadOnlyList<string>>> steps, Func<IReadOnlyDictionary<string, string>, bool>? publish = null) => new()
+            Func<IReadOnlyDictionary<string, string>, IReadOnlyList<IReadOnlyList<string>>> steps, Func<IReadOnlyDictionary<string, string>, JobOutput>? output = null) => new()
         {
             Id = id, Name = name, Description = description, ConcurrencyGroup = OneAtATime, DefaultSchedule = schedule, TimeoutSeconds = timeout,
             AllowedOptions = options,
-            BuiltInAction = (job, ct) => importer.RunAsync(id, job, steps(job.Options), publish?.Invoke(job.Options) ?? true, ct),
+            BuiltInAction = (job, ct) => importer.RunAsync(id, job, steps(job.Options), output?.Invoke(job.Options) ?? JobOutput.Everything, ct),
         };
     }
 }

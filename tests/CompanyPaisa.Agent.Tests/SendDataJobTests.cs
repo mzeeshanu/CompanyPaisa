@@ -57,21 +57,25 @@ public sealed class SendDataJobTests : IDisposable
         Commit(published);   // main moved on after this PC last looked
         await File.WriteAllBytesAsync(Path.Combine(mine, "data", "companypaisa.db"), [9]);
 
-        var (publisher, log) = (new Publisher(1234), new List<string>());
-        var summary = await new SendDataJob(publisher).RunAsync(mine, log.Add, CancellationToken.None);
+        var (publisher, files, log) = (new Publisher(1234), new NoFiles(), new List<string>());
+        var summary = await new SendDataJob(publisher, files).RunAsync(mine, log.Add, CancellationToken.None);
 
         Assert.Equal(published, publisher.Sent);
         Assert.Contains("1,234 changes", summary);
         Assert.Contains("7-abc", summary);
-        Assert.Contains("commit ", log.Single());
+        Assert.Contains("commit ", log[0]);
+        // What is on this PC only goes along; made here, so its version counts.
+        var (names, mineCounts) = Assert.Single(files.Saved);
+        Assert.Equal(["annual-reports", "job-ads"], names);
+        Assert.True(mineCounts);
         Assert.Equal([9], await File.ReadAllBytesAsync(Path.Combine(mine, "data", "companypaisa.db")));
-        Assert.Contains("the same", await new SendDataJob(new Publisher(0)).RunAsync(mine, log.Add, CancellationToken.None));
+        Assert.Contains("the same", await new SendDataJob(new Publisher(0), new NoFiles()).RunAsync(mine, log.Add, CancellationToken.None));
     }
 
     [Fact]
     public async Task Says_why_when_git_fails()
     {
-        var error = await Assert.ThrowsAsync<InvalidOperationException>(() => new SendDataJob(new Publisher(0)).RunAsync(_folder, _ => { }, CancellationToken.None));
+        var error = await Assert.ThrowsAsync<InvalidOperationException>(() => new SendDataJob(new Publisher(0), new NoFiles()).RunAsync(_folder, _ => { }, CancellationToken.None));
         Assert.StartsWith("git fetch failed", error.Message);
     }
 }

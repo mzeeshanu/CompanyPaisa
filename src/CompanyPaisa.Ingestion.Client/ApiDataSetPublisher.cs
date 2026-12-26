@@ -125,24 +125,5 @@ public sealed class ApiDataSetPublisher(IIngestionApi api, PublisherSettings set
         }, log, ct);
     }
 
-    private async Task<T> RetryAsync<T>(Func<Task<T>> call, Action<string> log, CancellationToken ct)
-    {
-        for (var attempt = 0; ; attempt++)
-        {
-            try { return await call(); }
-            catch (Exception ex) when (attempt < settings.Waits.Count && !ct.IsCancellationRequested && MayPass(ex))
-            {
-                log($"{ex.Message} Trying again in {settings.Waits[attempt].TotalSeconds:N0} seconds.");
-                await Task.Delay(settings.Waits[attempt], ct);
-            }
-        }
-    }
-
-    /// <summary>No connection, a timeout, a busy server or a fault there. A refusal, or a key that isn't accepted, won't change by asking again.</summary>
-    private static bool MayPass(Exception ex) => ex switch
-    {
-        HttpRequestException { StatusCode: null } or IOException or TaskCanceledException => true,
-        HttpRequestException { StatusCode: { } status } => (int)status is >= 500 or 408 or 429,
-        _ => false
-    };
+    private Task<T> RetryAsync<T>(Func<Task<T>> call, Action<string> log, CancellationToken ct) => Retry.RunAsync(call, settings.Waits, log, ct);
 }

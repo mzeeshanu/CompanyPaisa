@@ -177,7 +177,7 @@ say whether a snapshot taken mid-write is consistent for SQLite.
 Once a day (from 09:00 UTC, after the nightly update) the site copies its databases to an R2 bucket, outside Railway:
 `database` (companies, pay, financials), `ops` (console history, **without the PCs' keys**) and `analytics` (when it is on
 SQLite). Each copy is read back, unpacked and compared table by table before it counts. Kept: 7 days, 4 weeks, 6 months.
-That is about 250 MB of R2's free 10 GB. State: ops console → **Data Health → Backups**; a failed or old backup raises an alert.
+That is about 440 MB with the workers' files (11 MB a copy) of R2's free 10 GB. State: ops console → **Data Health → Backups**; a failed or old backup raises an alert.
 
 **Turn on (once):**
 
@@ -202,7 +202,9 @@ That is about 250 MB of R2's free 10 GB. State: ops console → **Data Health �
 2. Unpack it (7-Zip, or `gzip -d`). It is an ordinary SQLite file.
 3. Put it where the setting points: `data/companypaisa.db` in the repository while the site is served from there; on the
    volume after the switch-over (`Ingestion:DatabasePath`), `Ops__DbPath` or `Analytics__SqlitePath`, with the site stopped.
-4. After restoring `ops`, make a new key for each PC (Audit & Keys): the old ones are deliberately not in the backup.
+4. `files` holds what the jobs found and need again (annual-report figures, job-ad history, lists, reports). It goes
+   beside the database, under the same name with `.files` added.
+5. After restoring `ops`, make a new key for each PC (Audit & Keys): the old ones are deliberately not in the backup.
 
 ## Who can use the API
 

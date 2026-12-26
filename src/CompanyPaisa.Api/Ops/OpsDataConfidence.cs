@@ -1,6 +1,8 @@
 using System.Globalization;
+using System.IO.Compression;
 using System.Text;
 using System.Text.RegularExpressions;
+using CompanyPaisa.Ingestion;
 using Microsoft.Extensions.Options;
 
 namespace CompanyPaisa.Api.Ops;
@@ -12,15 +14,17 @@ namespace CompanyPaisa.Api.Ops;
 public sealed partial class OpsDataConfidenceService(
     IOptionsMonitor<OpsOptions> options,
     IHostEnvironment env,
-    OpsStore store)
+    OpsStore store,
+    IOptions<IngestionOptions> ingestion,
+    IFileStore files)
 {
     public OpsDataConfidenceResponse ReadSnapshot()
     {
         var dataDir = ResolveDataDirectory();
-        var (valUtc, errors, openWarnings, reviewed, checks) = ParseValidationReport(Path.Combine(dataDir, "validation-report.md"));
-        var (xcUtc, coRead, coOk, coNoRep, coNoFig, matrix, discrepancies) = ParseEdgarCrossCheck(Path.Combine(dataDir, "edgar-crosscheck.md"));
+        var (valUtc, errors, openWarnings, reviewed, checks) = ParseValidationReport(Lines(dataDir, "validation-report.md"));
+        var (xcUtc, coRead, coOk, coNoRep, coNoFig, matrix, discrepancies) = ParseEdgarCrossCheck(Lines(dataDir, "edgar-crosscheck.md"));
         var decisions = store.ListWorklistDecisions();
-        var worklist = ParseWorklist(Path.Combine(dataDir, "audit-worklist.csv"), decisions);
+        var worklist = ParseWorklist(Lines(dataDir, "audit-worklist.csv"), decisions);
 
         return new OpsDataConfidenceResponse(
             ValidationReportUtc: valUtc,
@@ -38,6 +42,20 @@ public sealed partial class OpsDataConfidenceService(
             Worklist: worklist);
     }
 
+    /// <summary>A report: the one a worker stored, or else the one the site came with. Null when there is neither.</summary>
+    private IReadOnlyList<string>? Lines(string dataDir, string name)
+    {
+        if (ingestion.Value.Enabled && files.Open(name) is var (_, content))
+        {
+            using var reader = new StreamReader(new GZipStream(content, CompressionMode.Decompress));
+            var lines = new List<string>();
+            while (reader.ReadLine() is { } line) lines.Add(line);
+            return lines;
+        }
+        var path = Path.Combine(dataDir, name);
+        return File.Exists(path) ? File.ReadAllLines(path) : null;
+    }
+
     private string ResolveDataDirectory()
     {
         var configured = options.CurrentValue.DataDirectory;
@@ -51,16 +69,16 @@ public sealed partial class OpsDataConfidenceService(
     }
 
     private static (string? Timestamp, int Errors, int OpenWarnings, int Reviewed, IReadOnlyList<OpsValidationCheck> Checks)
-        ParseValidationReport(string path)
+        ParseValidationReport(IReadOnlyList<string>? lines)
     {
-        if (!File.Exists(path)) return (null, 0, 0, 0, []);
+        if (lines is null) return (null, 0, 0, 0, []);
 
         string? ts = null;
         int errors = 0, warnings = 0, reviewed = 0;
         var checks = new List<OpsValidationCheck>();
         var inTable = false;
 
-        foreach (var raw in File.ReadLines(path))
+        foreach (var raw in lines)
         {
             var line = raw.Trim();
             if (ts is null && line.StartsWith("# Data validation report", StringComparison.OrdinalIgnoreCase))
@@ -95,9 +113,9 @@ public sealed partial class OpsDataConfidenceService(
     }
 
     private static (string? Timestamp, int Read, int Ok, int NoReport, int NoFigures, IReadOnlyList<OpsAgreementRow> Matrix, IReadOnlyList<OpsDiscrepancyItem> Discrepancies)
-        ParseEdgarCrossCheck(string path)
+        ParseEdgarCrossCheck(IReadOnlyList<string>? lines)
     {
-        if (!File.Exists(path)) return (null, 0, 0, 0, 0, [], []);
+        if (lines is null) return (null, 0, 0, 0, 0, [], []);
 
         string? ts = null;
         int read = 0, ok = 0, noRep = 0, noFig = 0;
@@ -105,7 +123,7 @@ public sealed partial class OpsDataConfidenceService(
         var discrepancies = new List<OpsDiscrepancyItem>();
         var inDiscrepancySection = false;
 
-        foreach (var raw in File.ReadLines(path))
+        foreach (var raw in lines)
         {
             var line = raw.Trim();
             if (ts is null && line.StartsWith("# EdgarTools cross-check", StringComparison.OrdinalIgnoreCase))
@@ -154,13 +172,13 @@ public sealed partial class OpsDataConfidenceService(
     }
 
     private static IReadOnlyList<OpsWorklistItem> ParseWorklist(
-        string path,
+        IReadOnlyList<string>? lines,
         Dictionary<string, OpsWorklistDecision> decisions)
     {
-        if (!File.Exists(path)) return [];
+        if (lines is null) return [];
         var items = new List<OpsWorklistItem>();
         var first = true;
-        foreach (var line in File.ReadLines(path))
+        foreach (var line in lines)
         {
             if (first) { first = false; continue; }
             if (string.IsNullOrWhiteSpace(line)) continue;

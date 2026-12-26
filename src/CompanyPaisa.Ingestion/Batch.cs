@@ -52,7 +52,9 @@ public enum RefusalCode
     /// <summary>The result would break the site's data rules.</summary>
     ChecksFailed,
     /// <summary>Removes more than an update should; needs an OK in the console.</summary>
-    TooManyRemovals
+    TooManyRemovals,
+    /// <summary>A file that lost most of its content.</summary>
+    MuchSmaller
 }
 
 /// <summary>A batch that wasn't applied. The published data is exactly as it was.</summary>

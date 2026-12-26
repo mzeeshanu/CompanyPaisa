@@ -10,7 +10,7 @@ namespace CompanyPaisa.Ingestion.Client;
 
 /// <summary>The ingestion API over HTTPS. The client's base address is the console's; every request is signed.</summary>
 /// <remarks>Throws <see cref="HttpRequestException"/> when the server can't be reached or answers with something other than a refusal.</remarks>
-public sealed class HttpIngestionApi(HttpClient http, WorkerCredentials credentials) : IIngestionApi
+public sealed class HttpIngestionApi(HttpClient http, WorkerCredentials credentials) : IIngestionApi, IServerFiles
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
     private static readonly string NoBody = Convert.ToHexStringLower(SHA256.HashData([]));
@@ -54,11 +54,44 @@ public sealed class HttpIngestionApi(HttpClient http, WorkerCredentials credenti
         return await ReadAsync<BatchResult>(response, ct);
     }
 
-    private async Task<HttpResponseMessage> SendAsync(HttpMethod method, string call, HttpContent? body, string bodyHash, CancellationToken ct)
+    public async Task<IReadOnlyList<StoredFile>> ListFilesAsync(CancellationToken ct = default)
+    {
+        using var response = await SendAsync(HttpMethod.Get, "/files", null, NoBody, ct);
+        await EnsureAsync(response, ct);
+        return await ReadAsync<List<StoredFile>>(response, ct);
+    }
+
+    public async Task<string> DownloadFileAsync(string name, string path, CancellationToken ct = default)
+    {
+        using var response = await SendAsync(HttpMethod.Get, "/files/" + name, null, NoBody, ct);
+        await EnsureAsync(response, ct);
+        var version = response.Headers.TryGetValues(IngestionProtocol.FileVersionHeader, out var values) ? values.First()
+            : throw new HttpRequestException($"{name} came without its version.");
+        await using var file = File.Create(path);
+        await response.Content.CopyToAsync(file, ct);
+        file.Position = 0;
+        if (Convert.ToHexStringLower(await SHA256.HashDataAsync(file, ct)) != version) throw new IOException($"{name} didn't arrive whole.");
+        return version;
+    }
+
+    public async Task<StoredFile> SendFileAsync(string name, string path, string? replaces, CancellationToken ct = default)
+    {
+        await using var file = File.OpenRead(path);
+        var hash = Convert.ToHexStringLower(await SHA256.HashDataAsync(file, ct));
+        file.Position = 0;
+        using var body = new StreamContent(file);
+        body.Headers.ContentType = new MediaTypeHeaderValue("application/octet-stream");
+        using var response = await SendAsync(HttpMethod.Put, "/files/" + name, body, hash, ct, replaces);
+        await EnsureAsync(response, ct);
+        return await ReadAsync<StoredFile>(response, ct);
+    }
+
+    private async Task<HttpResponseMessage> SendAsync(HttpMethod method, string call, HttpContent? body, string bodyHash, CancellationToken ct, string? replaces = null)
     {
         var path = IngestionProtocol.Root + call;
         using var request = new HttpRequestMessage(method, path) { Content = body };
         if (body is not null) request.Headers.Add(IngestionProtocol.BodyHashHeader, bodyHash);
+        if (replaces is not null) request.Headers.Add(IngestionProtocol.ReplacesHeader, replaces);
         credentials.Sign(request, path, bodyHash);
         return await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, ct);
     }

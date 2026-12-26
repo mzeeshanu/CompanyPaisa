@@ -133,7 +133,7 @@ public static class RepositoryJobs
         {
             Id = SendDataJob.JobId,
             Name = "Send Data to the Ingestion API",
-            Description = "Sends what changed in the live site's database to the ingestion API, then compares the two. The site itself doesn't use that copy yet.",
+            Description = "Sends what changed in the live site's database to the ingestion API, then compares the two. The site itself doesn't use that copy yet. Also stores the annual-report figures and job-ad history, which are on this PC only.",
             ConcurrencyGroup = "ingestion",
             // After the nightly update, before the server's backup at 09:00.
             DefaultSchedule = "0 8 * * *",
