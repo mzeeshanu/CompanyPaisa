@@ -487,6 +487,7 @@ docs/                             this document, prototype/
 | 2026-12-25 | **The server also gives back the memory of copied files and backups (CP-176)** — Zee: "Yes, fix it". After an update or the daily backup, Linux may forget the database files it copied and .NET returns what the backup used. In a local copy of the server: 222 MB instead of 417 MB after both. |
 | 2026-12-25 | **The jobs can run on a PC without the source code; not used yet (CP-171)** — Zee: "lets keep building". With a data folder set, the jobs agent downloads the published data, updates and checks it, and publishes through the ingestion API: no git, .NET or scripts. A job never overwrites something newer. The monthly refresh still has to follow. |
 | 2026-12-25 | **The server keeps the files that jobs create (CP-179)** — Zee: "Start CP-179". Annual-report figures, job-ad history, the lists jobs build up and the run reports go through the ingestion API and into the daily R2 backup. A PC with an empty folder gets them from there. Until the database leaves git, Zee's PC sends the two that exist nowhere else every night. |
+| 2026-12-26 | **Two PCs take turns (CP-180)** — part of the approved ADR 0003. A worker asks the server before each job: one PC at a time, a scheduled run is done once, and if the first PC fails or disappears the other takes over. Only for the worker without the source code, which is still switched off. |
 
 ## 11. Open Questions
 

@@ -1,6 +1,7 @@
 using System.Buffers;
 using System.IO.Compression;
 using System.Security.Cryptography;
+using System.Text.Json;
 using CompanyPaisa.Ingestion;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.Extensions.Options;
@@ -16,6 +17,9 @@ public static class IngestionEndpoints
     /// <summary>Calls a minute from one address, counted before anything is checked, so guessing keys is slow too.</summary>
     public const string RateLimitPolicy = "ingestion";
 
+    /// <summary>A run can't be for a later time than now; a little for clocks that differ.</summary>
+    private static readonly TimeSpan ClockSlack = TimeSpan.FromMinutes(10);
+    private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
     private static readonly string NoBody = Convert.ToHexStringLower(SHA256.HashData([]));
 
     public static void MapCompanyPaisaIngestion(this WebApplication app)
@@ -67,6 +71,12 @@ public static class IngestionEndpoints
 
         group.MapPut("/files/{name}", PutFile);
 
+        // Not audited: a worker calls every two minutes, and its runs are in the console already.
+        group.MapPost("/leases/{name}", (string name, HttpContext http, OpsSecurity security, ILeases leases, CancellationToken ct) =>
+            LeaseAsync<LeaseRequest>(name, http, security, r => (r.Token, r.Job, r.Due), (worker, r) => Results.Ok(leases.Take(name, worker, r)), ct));
+        group.MapPost("/leases/{name}/release", (string name, HttpContext http, OpsSecurity security, ILeases leases, CancellationToken ct) =>
+            LeaseAsync<LeaseRelease>(name, http, security, r => (r.Token, r.Job, r.Due), (worker, r) => { leases.Release(name, worker, r); return Results.NoContent(); }, ct));
+
         // A person, in the console: lets one refused batch remove what it asked to. The worker then sends it again.
         group.MapPost("/batches/{batchId:guid}/allow-removals", async (Guid batchId, HttpContext http, OpsSecurity security, OpsStore store, IBatchJournal journal, CancellationToken ct) =>
         {
@@ -77,6 +87,20 @@ public static class IngestionEndpoints
             store.AppendAudit(auth.Actor ?? "operator", "human", OpsSecurity.ClientIp(http), "ingest:allow_removals", id, null, "ok");
             return Results.NoContent();
         });
+    }
+
+    private static async Task<IResult> LeaseAsync<T>(string name, HttpContext http, OpsSecurity security,
+        Func<T, (string? Token, string? Job, DateTimeOffset? Due)> parts, Func<string, T, IResult> handle, CancellationToken ct) where T : class
+    {
+        if (http.Features.Get<IHttpMaxRequestBodySizeFeature>() is { IsReadOnly: false } limit) limit.MaxRequestBodySize = 4096;
+        var (auth, body) = await security.AuthenticateAgentAsync(http, ct);
+        if (!auth.Ok) return Denied(auth);
+        T? request = null;
+        try { request = JsonSerializer.Deserialize<T>(body, Json); } catch (JsonException) { }
+        // A time ahead of now would make every run until then look done.
+        return request is null || !FileNames.IsValid(name) || parts(request) is not ({ Length: > 0 and <= 100 }, { Length: > 0 and <= 100 }, var due) || due > DateTimeOffset.UtcNow + ClockSlack
+            ? Refused(new BatchRefusedException(RefusalCode.Malformed, "Not a request for a turn."))
+            : handle(auth.Actor!, request);
     }
 
     private static Task<IResult> PutBatch(Guid batchId, HttpContext http, OpsSecurity security, OpsStore store, IDataSetIngestor data,

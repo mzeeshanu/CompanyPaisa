@@ -119,7 +119,7 @@ All under `/ops/ingest/v1`, described with OpenAPI:
 | `GET /snapshot` | The current database, compressed |
 | `PUT /batches/{id}`, `GET /batches/{id}` | Send a batch; ask what became of one |
 | `GET /files`, `GET` and `PUT /files/{name}` | The worker's other files (Decision 5); a `PUT` names the version it replaces |
-| `POST /leases/{group}` | Permission to run a kind of job, so two PCs never run it together |
+| `POST /leases/{group}`, `POST /leases/{group}/release` | Permission to run a kind of job, so two PCs never run it together |
 
 Errors use the standard problem format with a fixed code. The worker retries on connection errors and 5xx, never on a
 rejected batch. A batch is limited to 50 MB compressed, with a limit on its unpacked size, and is read as a stream; Cloudflare's
@@ -303,7 +303,7 @@ Off by default (`Ingestion:Enabled`); the addresses don't exist until it is on. 
   no difference in any table from what the nightly job had published. `data/cache/edgar` was copied in by hand.
 - **Don't switch it on before stage D.** Until then `send-data` makes the server the same as `main` every day, and would undo
   what a worker published.
-- **Still to do:** the monthly refresh and the annual reports (they need the bundled Python), secrets protected by Windows, two PCs taking turns, and running as a service.
+- **Still to do:** the monthly refresh and the annual reports (they need the bundled Python), secrets protected by Windows, and running as a service. Two PCs taking turns is built (CP-180, below).
 
 ## As built: the server's files (CP-179)
 
@@ -325,4 +325,19 @@ Off by default (`Ingestion:Enabled`); the addresses don't exist until it is on. 
   Until then git has them.
 - **Tried on 25 December 2026** against a local server: this PC's two things sent in 7 s (10.6 MB), 1 s when nothing changed.
   Then the nightly update on a worker with an empty data folder: 1,469 changes published and no difference in any table from
-  what the nightly job had published. A second empty folder then had the same data and lists. Not yet tried in production.
+  what the nightly job had published. A second empty folder then had the same data and lists.
+- **In production since 25 December 2026:** the 1:00 am run of 26 December stored both, and the backup an hour later has them.
+
+## As built: two PCs take turns (CP-180)
+
+- **A worker asks the server before each job** and says every 2 minutes that it is still busy. While another PC has the turn it
+  asks again every 30 seconds. One turn for all jobs that change the data (`sec`), as on one PC.
+- **A scheduled run is done once.** Both PCs keep the same schedule; the second finds the run done and skips it. If the first
+  failed or was cancelled, the second does it. Runs a person starts are never skipped, and don't stand in for a scheduled one.
+- **A PC that goes silent** loses its turn after 10 minutes (`Ingestion:LeaseMinutes`). When it is back and another PC took over, it
+  stops its job. Should both have run for a moment, the check on the revision still protects the data.
+- **The turn belongs to a run, not to a PC,** so two PCs with the same settings by mistake take turns too. The price: after a crash
+  the same PC waits up to 10 minutes.
+- **After days off** the run that is due is the last one missed, not the first; otherwise it could look done.
+- Kept in `{DatabasePath}.leases`, so a deploy in the middle of a job changes nothing. No backup: it is worth nothing a day later.
+- Only for the worker without the source code. Today's agent doesn't ask, and there must be only one of it.

@@ -10,7 +10,7 @@ namespace CompanyPaisa.Ingestion.Client;
 
 /// <summary>The ingestion API over HTTPS. The client's base address is the console's; every request is signed.</summary>
 /// <remarks>Throws <see cref="HttpRequestException"/> when the server can't be reached or answers with something other than a refusal.</remarks>
-public sealed class HttpIngestionApi(HttpClient http, WorkerCredentials credentials) : IIngestionApi, IServerFiles
+public sealed class HttpIngestionApi(HttpClient http, WorkerCredentials credentials) : IIngestionApi, IServerFiles, IServerLeases
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
     private static readonly string NoBody = Convert.ToHexStringLower(SHA256.HashData([]));
@@ -84,6 +84,26 @@ public sealed class HttpIngestionApi(HttpClient http, WorkerCredentials credenti
         using var response = await SendAsync(HttpMethod.Put, "/files/" + name, body, hash, ct, replaces);
         await EnsureAsync(response, ct);
         return await ReadAsync<StoredFile>(response, ct);
+    }
+
+    public async Task<Lease> TakeLeaseAsync(string group, LeaseRequest request, CancellationToken ct = default)
+    {
+        using var response = await PostAsync("/leases/" + group, request, ct);
+        return await ReadAsync<Lease>(response, ct);
+    }
+
+    public async Task ReleaseLeaseAsync(string group, LeaseRelease release, CancellationToken ct = default) =>
+        (await PostAsync($"/leases/{group}/release", release, ct)).Dispose();
+
+    private async Task<HttpResponseMessage> PostAsync<T>(string call, T value, CancellationToken ct)
+    {
+        var bytes = JsonSerializer.SerializeToUtf8Bytes(value, Json);
+        using var body = new ByteArrayContent(bytes);
+        body.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+        var response = await SendAsync(HttpMethod.Post, call, body, Convert.ToHexStringLower(SHA256.HashData(bytes)), ct);
+        try { await EnsureAsync(response, ct); }
+        catch { response.Dispose(); throw; }
+        return response;
     }
 
     private async Task<HttpResponseMessage> SendAsync(HttpMethod method, string call, HttpContent? body, string bodyHash, CancellationToken ct, string? replaces = null)

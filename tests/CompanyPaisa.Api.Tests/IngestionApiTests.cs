@@ -84,13 +84,13 @@ public sealed class IngestionApiTests : IDisposable
         foreach (var host in new[] { "companypaisa.com", "admin.companypaisa.com" })
             foreach (var (method, path) in new[] { (HttpMethod.Get, "status"), (HttpMethod.Get, "snapshot"), (HttpMethod.Get, $"batches/{Guid.NewGuid()}"),
                          (HttpMethod.Put, $"batches/{Guid.NewGuid()}"), (HttpMethod.Get, "files"), (HttpMethod.Get, "files/job-ads"),
-                         (HttpMethod.Put, "files/job-ads"), (HttpMethod.Post, $"batches/{Guid.NewGuid()}/allow-removals") })
+                         (HttpMethod.Put, "files/job-ads"), (HttpMethod.Post, "leases/sec"), (HttpMethod.Post, "leases/sec/release"), (HttpMethod.Post, $"batches/{Guid.NewGuid()}/allow-removals") })
             {
                 using var request = new HttpRequestMessage(method, "/ops/ingest/v1/" + path);
                 request.Headers.Host = host;
                 using var response = await client.SendAsync(request);
                 // On the console's host: a worker without a signature is unknown (401), a person without a sign-in not allowed (403).
-                var expected = host == "companypaisa.com" ? HttpStatusCode.NotFound : method == HttpMethod.Post ? HttpStatusCode.Forbidden : HttpStatusCode.Unauthorized;
+                var expected = host == "companypaisa.com" ? HttpStatusCode.NotFound : path.EndsWith("allow-removals", StringComparison.Ordinal) ? HttpStatusCode.Forbidden : HttpStatusCode.Unauthorized;
                 Assert.True(expected == response.StatusCode, $"{host} {method} {path}: {response.StatusCode}");
             }
     }
@@ -486,6 +486,27 @@ public sealed class IngestionApiTests : IDisposable
         var files = new WorkerFiles(new HttpIngestionApi(client, new WorkerCredentials(Agent, await KeyAsync(client))), new PublisherSettings(Path.Combine(_folder, "worker"), "1.0", []));
         await files.SaveAsync([new WorkerFile("validation-report.md", report)], _ => { });
         Assert.Equal(("from a worker", 2), ((await ShownAsync()).ValidationReportUtc, (await ShownAsync()).ErrorsCount));
+    }
+
+    [Fact]
+    public async Task Workers_take_turns_over_the_api()
+    {
+        using var factory = new Factory(_folder, "Development", enabled: true, ("Ops:BootstrapAgentKeys:pc-a", "key a"), ("Ops:BootstrapAgentKeys:pc-b", "key b"));
+        HttpIngestionApi Api(string agent, string key) => new(factory.CreateClient(), new WorkerCredentials(agent, key));
+        HttpIngestionApi a = Api("pc-a", "key a"), b = Api("pc-b", "key b");
+        var due = DateTimeOffset.UtcNow.AddMinutes(-1);
+        Assert.True((await a.TakeLeaseAsync("sec", new LeaseRequest("1", "daily-sec-feed", due))).Granted);
+        var busy = await b.TakeLeaseAsync("sec", new LeaseRequest("2", "daily-sec-feed", due));
+        Assert.Equal((false, false, "pc-a", "daily-sec-feed"), (busy.Granted, busy.AlreadyDone, busy.Worker, busy.Job));
+        await a.ReleaseLeaseAsync("sec", new LeaseRelease("1", "daily-sec-feed", due, true));
+        Assert.True((await b.TakeLeaseAsync("sec", new LeaseRequest("2", "daily-sec-feed", due))).AlreadyDone);
+        Assert.True((await b.TakeLeaseAsync("sec", new LeaseRequest("2", "daily-sec-feed", null))).Granted);
+
+        // A run that is still to come can't be reported as done, and a stranger gets no turn.
+        var early = new LeaseRelease("2", "daily-sec-feed", DateTimeOffset.UtcNow.AddDays(1), true);
+        Assert.Equal(RefusalCode.Malformed, (await Assert.ThrowsAsync<BatchRefusedException>(() => b.ReleaseLeaseAsync("sec", early))).Code);
+        Assert.Equal(RefusalCode.Malformed, (await Assert.ThrowsAsync<BatchRefusedException>(() => b.TakeLeaseAsync("sec", new LeaseRequest("", "x", null)))).Code);
+        Assert.Equal(HttpStatusCode.Forbidden, (await Assert.ThrowsAsync<HttpRequestException>(() => Api("pc-b", "key a").TakeLeaseAsync("sec", new LeaseRequest("3", "x", null)))).StatusCode);
     }
 
     [Fact]

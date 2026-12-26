@@ -29,6 +29,8 @@ public sealed class IngestionOptions
     [Range(0, 100_000)] public int MaxRemovedCompanies { get; set; } = 25;
     /// <summary>A worker's file may not shrink below this share of the stored one; 0 lets one through that really did.</summary>
     [Range(0, 100)] public int MinFilePercent { get; set; } = 50;
+    /// <summary>A worker that hasn't been heard from for this long loses its turn. Workers call every 2 minutes.</summary>
+    [Range(5, 120)] public int LeaseMinutes { get; set; } = 10;
 }
 
 /// <summary>A batch as it arrived, already signed for and saved to a file that can be read again.</summary>

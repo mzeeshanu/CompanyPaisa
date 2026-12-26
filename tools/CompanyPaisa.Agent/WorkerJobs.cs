@@ -1,3 +1,5 @@
+using CompanyPaisa.Ingestion.Client;
+
 namespace CompanyPaisa.Agent;
 
 /// <summary>
@@ -6,12 +8,12 @@ namespace CompanyPaisa.Agent;
 /// </summary>
 public static class WorkerJobs
 {
-    // They all change the same copy of the database, and there is one SEC client at a time.
+    // They all change the same copy of the database, and there is one SEC client at a time: on this PC, and with turns (CP-180) on all of them.
     private const string OneAtATime = "sec";
     private static readonly IReadOnlyList<string> Check = ["--validate", "--strict"];
     private static readonly IReadOnlyList<string> YesNo = ["false", "true"];
 
-    public static IReadOnlyList<CatalogJob> Create(ImporterJobs importer)
+    public static IReadOnlyList<CatalogJob> Create(ImporterJobs importer, IJobTurns turns)
     {
         return
         [
@@ -46,7 +48,8 @@ public static class WorkerJobs
         {
             Id = id, Name = name, Description = description, ConcurrencyGroup = OneAtATime, DefaultSchedule = schedule, TimeoutSeconds = timeout,
             AllowedOptions = options,
-            BuiltInAction = (job, ct) => importer.RunAsync(id, job, steps(job.Options), output?.Invoke(job.Options) ?? JobOutput.Everything, ct),
+            BuiltInAction = (job, ct) => turns.RunAsync(OneAtATime, id, job.Due,
+                mine => importer.RunAsync(id, job, steps(job.Options), output?.Invoke(job.Options) ?? JobOutput.Everything, mine), job.Log, ct),
         };
     }
 }

@@ -79,6 +79,17 @@ public sealed class CronSchedule
         return null;
     }
 
+    /// <summary>
+    /// The newest UTC occurrence after <paramref name="afterUtc"/> up to <paramref name="nowUtc"/>, or null: after days off, the
+    /// run that is due is the last one missed, not the first.
+    /// </summary>
+    public DateTimeOffset? GetLatestDue(DateTimeOffset afterUtc, DateTimeOffset nowUtc)
+    {
+        DateTimeOffset? latest = null;
+        while (GetNextOccurrence(latest ?? afterUtc) is { } next && next <= nowUtc) latest = next;
+        return latest;
+    }
+
     private static HashSet<int> ParseField(string field, int min, int max)
     {
         var set = new HashSet<int>();

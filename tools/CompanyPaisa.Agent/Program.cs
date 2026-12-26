@@ -27,7 +27,8 @@ builder.Services.AddSingleton(services =>
 {
     var agent = services.GetRequiredService<IOptions<AgentOptions>>().Value;
     return new JobCatalog(agent.HasDataFolder
-        ? WorkerJobs.Create(new ImporterJobs(services.GetRequiredService<IPublishedData>(), services.GetRequiredService<IWorkerFiles>(), ImporterSettings.From(agent)))
+        ? WorkerJobs.Create(new ImporterJobs(services.GetRequiredService<IPublishedData>(), services.GetRequiredService<IWorkerFiles>(), ImporterSettings.From(agent)),
+            new JobTurns(services.GetRequiredService<HttpIngestionApi>(), TurnTimes.Default))
         : RepositoryJobs.Create(services.GetRequiredService<SendDataJob>()));
 });
 builder.Services.AddSingleton<AgentStore>();
