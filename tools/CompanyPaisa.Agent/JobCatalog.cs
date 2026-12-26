@@ -15,7 +15,8 @@ public sealed record JobCommandSpec(string FileName, IReadOnlyList<string> Argum
 /// <param name="Folder">The folder the agent works in: the repository or, without one, the data folder.</param>
 /// <param name="Options">Checked against the job's allow-list, defaults filled in.</param>
 /// <param name="Log">Gets a line for each step.</param>
-public sealed record JobContext(string Folder, IReadOnlyDictionary<string, string> Options, Action<string> Log);
+/// <param name="Due">The scheduled time the run is for; null when a person started it.</param>
+public sealed record JobContext(string Folder, IReadOnlyDictionary<string, string> Options, Action<string> Log, DateTimeOffset? Due = null);
 
 public sealed class CatalogJob
 {

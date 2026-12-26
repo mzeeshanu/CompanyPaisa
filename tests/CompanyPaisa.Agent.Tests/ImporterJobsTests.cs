@@ -1,4 +1,5 @@
 using CompanyPaisa.Ingestion;
+using CompanyPaisa.Ingestion.Client;
 
 namespace CompanyPaisa.Agent.Tests;
 
@@ -58,6 +59,42 @@ public sealed class ImporterJobsTests : IDisposable
         public Task<PublishResult> PublishAsync(string database, string job, Action<string> log, CancellationToken ct = default) => throw new NotSupportedException();
     }
 
+    private static readonly DateTimeOffset Due = new(2026, 12, 29, 4, 30, 0, TimeSpan.Zero);
+    private readonly Turns _turns = new();
+
+    private sealed class Turns : IJobTurns
+    {
+        public readonly List<(string Group, string Job, DateTimeOffset? Due)> Asked = [];
+        public string? DoneElsewhere;
+
+        public Task<string> RunAsync(string group, string job, DateTimeOffset? due, Func<CancellationToken, Task<string>> work, Action<string> log, CancellationToken ct = default)
+        {
+            Asked.Add((group, job, due));
+            return DoneElsewhere is null ? work(ct) : Task.FromResult(DoneElsewhere);
+        }
+    }
+
+    [Fact]
+    public async Task Every_job_takes_its_turn_and_one_done_elsewhere_touches_nothing()
+    {
+        await Run("daily-sec-feed");
+        await Run("validate-data");
+        Assert.Equal([("sec", "daily-sec-feed", Due), ("sec", "validate-data", Due)], _turns.Asked);
+        var (runs, fetched) = (_runs.Count, _files.Fetched.Count);
+        _turns.DoneElsewhere = "Nothing to do.";
+        Assert.Equal("Nothing to do.", await Run("daily-sec-feed"));
+        Assert.Equal((runs, fetched), (_runs.Count, _files.Fetched.Count));
+    }
+
+    [Fact]
+    public void After_days_off_the_run_that_is_due_is_the_last_one()
+    {
+        var nightly = CronSchedule.Parse("30 4 * * 2-6");
+        DateTimeOffset At(int day, int hour) => new(2026, 12, day, hour, 0, 0, TimeSpan.Zero);
+        Assert.Equal(new DateTimeOffset(2026, 12, 26, 4, 30, 0, TimeSpan.Zero), nightly.GetLatestDue(At(22, 5), At(28, 12)));
+        Assert.Null(nightly.GetLatestDue(At(26, 5), At(28, 12)));
+    }
+
     private Task<string> Run(string id, string contact = "CompanyPaisa test@example.invalid", params (string, string)[] options)
     {
         var importer = new ImporterJobs(_published, _files, new ImporterSettings("importer.exe", _shipped, contact), async (command, folder, log, ct, environment) =>
@@ -67,10 +104,10 @@ public sealed class ImporterJobsTests : IDisposable
             if (!command.Arguments.Contains("--validate")) await File.AppendAllTextAsync(Mine("companypaisa.db"), "+new", ct);
             return _exitCode;
         });
-        var catalog = new JobCatalog(WorkerJobs.Create(importer));
+        var catalog = new JobCatalog(WorkerJobs.Create(importer, _turns));
         Assert.True(catalog.TryGet(id, out var job));
         Assert.True(catalog.TryValidateOptions(job, options.ToDictionary(o => o.Item1, o => o.Item2), out var valid, out _));
-        return job.BuiltInAction!(new JobContext(_data, valid, _log.Add), CancellationToken.None);
+        return job.BuiltInAction!(new JobContext(_data, valid, _log.Add, Due), CancellationToken.None);
     }
 
     [Fact]
@@ -169,7 +206,7 @@ public sealed class ImporterJobsTests : IDisposable
     public void The_console_sees_the_same_jobs_as_with_the_repository()
     {
         var repository = RepositoryJobs.Create(new SendDataJob(_published, _files));
-        var worker = WorkerJobs.Create(new ImporterJobs(_published, _files, new ImporterSettings("", "", "")));
+        var worker = WorkerJobs.Create(new ImporterJobs(_published, _files, new ImporterSettings("", "", "")), _turns);
         foreach (var job in worker)
         {
             var same = repository.Single(j => j.Id == job.Id);

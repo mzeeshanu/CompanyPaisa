@@ -83,13 +83,12 @@ public sealed class AgentWorker(
 
                 // Missed-run catch-up: if lastScheduledUtc is recorded and the next occurrence after it is <= now, run once.
                 var anchor = state.LastScheduledUtc ?? now;
-                var due = cron.GetNextOccurrence(anchor);
-                if (due is { } d && d <= now)
+                if (cron.GetLatestDue(anchor, now) is { } d)
                 {
                     logger.LogInformation("Scheduled job {JobId} is due (scheduled {DueUtc:u}); starting.", job.Id, d);
                     if (catalog.TryValidateOptions(job, null, out var defaults, out _))
                     {
-                        var (started, _, _) = runner.TryStart(job, defaults, "schedule", ct);
+                        var (started, _, _) = runner.TryStart(job, defaults, "schedule", ct, d);
                         if (started) store.RecordScheduledRun(job.Id, now);
                     }
                 }

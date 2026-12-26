@@ -30,7 +30,8 @@ public sealed class JobRunner(
         CatalogJob job,
         IReadOnlyDictionary<string, string> validatedOptions,
         string trigger,
-        CancellationToken hostStopping)
+        CancellationToken hostStopping,
+        DateTimeOffset? due = null)
     {
         var runId = $"run_{DateTimeOffset.UtcNow:yyyyMMddHHmmss}_{Guid.NewGuid():N}"[..24];
         if (!_runningByJob.TryAdd(job.Id, runId))
@@ -40,7 +41,7 @@ public sealed class JobRunner(
         runCts.CancelAfter(TimeSpan.FromSeconds(Math.Max(30, job.TimeoutSeconds)));
         _activeRuns[runId] = runCts;
 
-        _ = Task.Run(() => ExecuteAsync(runId, job, validatedOptions, trigger, runCts), CancellationToken.None);
+        _ = Task.Run(() => ExecuteAsync(runId, job, validatedOptions, trigger, due, runCts), CancellationToken.None);
         return (true, runId, null);
     }
 
@@ -49,6 +50,7 @@ public sealed class JobRunner(
         CatalogJob job,
         IReadOnlyDictionary<string, string> validatedOptions,
         string trigger,
+        DateTimeOffset? due,
         CancellationTokenSource runCts)
     {
         var startedUtc = DateTimeOffset.UtcNow;
@@ -112,7 +114,7 @@ public sealed class JobRunner(
 
             if (job.BuiltInAction is not null)
             {
-                summary = await job.BuiltInAction(new JobContext(folder, validatedOptions, AppendLine), runCts.Token);
+                summary = await job.BuiltInAction(new JobContext(folder, validatedOptions, AppendLine, due), runCts.Token);
                 exitCode = 0;
             }
             else

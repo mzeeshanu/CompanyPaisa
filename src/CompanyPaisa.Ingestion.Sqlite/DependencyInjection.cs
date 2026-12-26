@@ -18,6 +18,7 @@ public static class DependencyInjection
         services.AddSingleton<PublishedDatabase>();
         services.AddSingleton<IBatchJournal, SqliteBatchJournal>();
         services.AddSingleton<IFileStore, SqliteFileStore>();
+        services.AddSingleton<ILeases, SqliteLeases>();
         services.AddSingleton<IDataSetIngestor, SqliteDataSetIngestor>();
         return services;
     }
