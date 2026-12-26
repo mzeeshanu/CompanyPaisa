@@ -8,6 +8,7 @@ public sealed class ImporterJobsTests : IDisposable
     private readonly string _data, _shipped;
     private readonly List<string> _log = [], _runs = [];
     private readonly Published _published = new();
+    private readonly NoFiles _files = new();
     private int _exitCode;
 
     public ImporterJobsTests()
@@ -59,7 +60,7 @@ public sealed class ImporterJobsTests : IDisposable
 
     private Task<string> Run(string id, string contact = "CompanyPaisa test@example.invalid", params (string, string)[] options)
     {
-        var importer = new ImporterJobs(_published, new ImporterSettings("importer.exe", _shipped, contact), async (command, folder, log, ct, environment) =>
+        var importer = new ImporterJobs(_published, _files, new ImporterSettings("importer.exe", _shipped, contact), async (command, folder, log, ct, environment) =>
         {
             Assert.Equal(("importer.exe", _data, _data, contact), (command.FileName, folder, environment!["COMPANYPAISA_DATA_ROOT"], environment["Importer__Sec__UserAgent"]));
             _runs.Add(string.Join(' ', command.Arguments));
@@ -78,6 +79,11 @@ public sealed class ImporterJobsTests : IDisposable
         Assert.Contains("Published 1 changes (revision r2)", await Run("daily-sec-feed"));
         Assert.Equal("published+new", _published.Text);
         Assert.Equal(["--daily-sec --days 3"], _runs);
+        // The lists people keep come with the worker, so the server never gets a say in them.
+        Assert.Contains("company-sites.csv", _files.Fetched);
+        Assert.Contains("annual-reports", _files.Fetched);
+        Assert.DoesNotContain("financial-corrections.csv", _files.Fetched);
+        Assert.Equal(_files.Fetched, _files.Saved.Single().Names);
     }
 
     [Fact]
@@ -95,6 +101,7 @@ public sealed class ImporterJobsTests : IDisposable
         _exitCode = 1;
         Assert.Contains("Nothing was published", (await Assert.ThrowsAsync<InvalidOperationException>(() => Run("import-salaries"))).Message);
         Assert.Single(_runs);   // the steps after it don't run
+        Assert.Equal(["job-ads"], _files.Saved.Single().Names);   // ads that were seen can't be seen again
         Assert.Equal("published", _published.Text);
     }
 
@@ -102,7 +109,10 @@ public sealed class ImporterJobsTests : IDisposable
     public async Task A_trial_and_a_check_publish_nothing()
     {
         Assert.Contains("nothing was published", await Run("daily-sec-feed", options: ("dryRun", "true")));
+        Assert.Empty(_files.Saved);
         Assert.Contains("nothing was published", await Run("validate-data"));
+        Assert.Contains("validation-report.md", _files.Saved.Single().Names);
+        Assert.DoesNotContain("company-sites.csv", _files.Saved.Single().Names);
         Assert.Equal(["--daily-sec --days 3 --dry-run", "--validate --strict"], _runs);
         Assert.Equal("published", _published.Text);
     }
@@ -143,6 +153,9 @@ public sealed class ImporterJobsTests : IDisposable
         Assert.Empty(_runs);
         await Run("daily-sec-feed", options: ("dryRun", "true"));
         await Run("import-market", options: ("market", "uk"));   // doesn't use them
+
+        _files.OnFetch = () => File.WriteAllText(Mine("cache/edgar/C1.json"), "{}");   // the server has them
+        await Run("daily-sec-feed");
     }
 
     [Fact]
@@ -155,8 +168,8 @@ public sealed class ImporterJobsTests : IDisposable
     [Fact]
     public void The_console_sees_the_same_jobs_as_with_the_repository()
     {
-        var repository = RepositoryJobs.Create(new SendDataJob(_published));
-        var worker = WorkerJobs.Create(new ImporterJobs(_published, new ImporterSettings("", "", "")));
+        var repository = RepositoryJobs.Create(new SendDataJob(_published, _files));
+        var worker = WorkerJobs.Create(new ImporterJobs(_published, _files, new ImporterSettings("", "", "")));
         foreach (var job in worker)
         {
             var same = repository.Single(j => j.Id == job.Id);

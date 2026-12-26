@@ -4,7 +4,7 @@ namespace CompanyPaisa.Agent.Tests;
 
 public class JobCatalogTests
 {
-    private static readonly JobCatalog Catalog = new(RepositoryJobs.Create(new SendDataJob(new NoPublisher())));
+    private static readonly JobCatalog Catalog = new(RepositoryJobs.Create(new SendDataJob(new NoPublisher(), new NoFiles())));
 
     private static string Command(params (string, string)[] options) => Command("daily-sec-feed", options);
 

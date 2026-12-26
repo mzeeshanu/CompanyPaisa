@@ -53,6 +53,20 @@ public static class IngestionEndpoints
 
         group.MapPut("/batches/{batchId:guid}", PutBatch);
 
+        group.MapGet("/files", (HttpContext http, OpsSecurity security, IFileStore files) =>
+            security.AuthenticateAgent(http, NoBody) is { Ok: false } denied ? Denied(denied) : Results.Ok(files.List()));
+
+        group.MapGet("/files/{name}", (string name, HttpContext http, OpsSecurity security, IFileStore files) =>
+        {
+            var auth = security.AuthenticateAgent(http, NoBody);
+            if (!auth.Ok) return Denied(auth);
+            if (files.Open(name) is not var (file, content)) return Results.NotFound();
+            http.Response.Headers[IngestionProtocol.FileVersionHeader] = file.Version;
+            return Results.Stream(content, "application/octet-stream");
+        });
+
+        group.MapPut("/files/{name}", PutFile);
+
         // A person, in the console: lets one refused batch remove what it asked to. The worker then sends it again.
         group.MapPost("/batches/{batchId:guid}/allow-removals", async (Guid batchId, HttpContext http, OpsSecurity security, OpsStore store, IBatchJournal journal, CancellationToken ct) =>
         {
@@ -65,15 +79,34 @@ public static class IngestionEndpoints
         });
     }
 
-    private static async Task<IResult> PutBatch(Guid batchId, HttpContext http, OpsSecurity security, OpsStore store, IDataSetIngestor data,
-        IOptions<IngestionOptions> options, CancellationToken ct)
+    private static Task<IResult> PutBatch(Guid batchId, HttpContext http, OpsSecurity security, OpsStore store, IDataSetIngestor data,
+        IOptions<IngestionOptions> options, CancellationToken ct) =>
+        ReceiveAsync("ingest:batch", batchId.ToString("D"), http, security, store, options, async (worker, hash, file) =>
+        {
+            // Not the request's cancellation: a dropped connection mustn't decide how far a batch got.
+            var result = await data.ApplyAsync(new IncomingBatch(batchId.ToString("D"), hash, worker, file), CancellationToken.None);
+            return (result, result.Changed ? $"revision {result.Revision}" : "nothing new");
+        }, ct);
+
+    private static Task<IResult> PutFile(string name, HttpContext http, OpsSecurity security, OpsStore store, IFileStore files,
+        IOptions<IngestionOptions> options, CancellationToken ct) => !FileNames.IsValid(name) ? Task.FromResult(Results.NotFound()) :
+        ReceiveAsync("ingest:file", name, http, security, store, options, async (worker, hash, file) =>
+        {
+            var replaces = http.Request.Headers[IngestionProtocol.ReplacesHeader].FirstOrDefault();
+            var stored = await Task.Run(() => files.Put(new IncomingFile(name, hash, worker, file, string.IsNullOrEmpty(replaces) ? null : replaces)), CancellationToken.None);
+            return (stored, $"version {stored.Version[..8]}, {stored.Size:N0} bytes");
+        }, ct);
+
+    /// <summary>Takes in a signed body as a temporary file and hands it on; every outcome is audited.</summary>
+    private static async Task<IResult> ReceiveAsync(string action, string subject, HttpContext http, OpsSecurity security, OpsStore store,
+        IOptions<IngestionOptions> options, Func<string, string, string, Task<(object Result, string Note)>> apply, CancellationToken ct)
     {
         var declared = http.Request.Headers[IngestionProtocol.BodyHashHeader].FirstOrDefault()?.Trim().ToLowerInvariant() ?? "";
         var auth = security.AuthenticateAgent(http, declared);
         if (!auth.Ok) return Denied(auth);
 
         var max = options.Value.MaxBatchMegabytes * 1024L * 1024L;
-        if (http.Request.ContentLength > max) return Refused(new BatchRefusedException(RefusalCode.TooLarge, $"A batch can be {options.Value.MaxBatchMegabytes} MB at most."));
+        if (http.Request.ContentLength > max) return Refused(TooLarge(max));
         if (http.Features.Get<IHttpMaxRequestBodySizeFeature>() is { IsReadOnly: false } limit) limit.MaxRequestBodySize = max;
 
         var file = Path.GetTempFileName();
@@ -83,19 +116,17 @@ public static class IngestionEndpoints
             await using (var saved = File.Create(file)) hash = await SaveAsync(http.Request.Body, saved, max, ct);
             if (hash != declared) return Refused(new BatchRefusedException(RefusalCode.Malformed, "The body isn't the one that was signed."));
 
-            // A large batch takes a while to arrive; the key may have been cancelled meanwhile.
+            // A large body takes a while to arrive; the key may have been cancelled meanwhile.
             if (string.IsNullOrEmpty(store.GetAgentSigningSecret(auth.Actor!)))
                 return Results.Problem(detail: "The key was cancelled.", statusCode: StatusCodes.Status403Forbidden);
 
-            var id = batchId.ToString("D");
-            // Not the request's cancellation: a dropped connection mustn't decide how far a batch got.
-            var result = await data.ApplyAsync(new IncomingBatch(id, hash, auth.Actor!, file), CancellationToken.None);
-            store.AppendAudit(auth.Actor!, "agent", OpsSecurity.ClientIp(http), "ingest:batch", id, result.Changed ? $"revision {result.Revision}" : "nothing new", "ok");
+            var (result, note) = await apply(auth.Actor!, hash, file);
+            store.AppendAudit(auth.Actor!, "agent", OpsSecurity.ClientIp(http), action, subject, note, "ok");
             return Results.Ok(result);
         }
         catch (BatchRefusedException ex)
         {
-            store.AppendAudit(auth.Actor!, "agent", OpsSecurity.ClientIp(http), "ingest:batch", batchId.ToString("D"), $"{ex.Code}: {ex.Message}", "denied");
+            store.AppendAudit(auth.Actor!, "agent", OpsSecurity.ClientIp(http), action, subject, $"{ex.Code}: {ex.Message}", "denied");
             return Refused(ex);
         }
         finally
@@ -103,6 +134,8 @@ public static class IngestionEndpoints
             File.Delete(file);
         }
     }
+
+    private static BatchRefusedException TooLarge(long max) => new(RefusalCode.TooLarge, $"One upload can be {max / (1024 * 1024)} MB at most.");
 
     /// <summary>Copies the body to a file, hashing on the way, and stops at the limit whatever the headers said.</summary>
     private static async Task<string> SaveAsync(Stream body, Stream file, long max, CancellationToken ct)
@@ -114,7 +147,7 @@ public static class IngestionEndpoints
             long total = 0;
             for (int n; (n = await body.ReadAsync(buffer, ct)) > 0;)
             {
-                if ((total += n) > max) throw new BatchRefusedException(RefusalCode.TooLarge, $"A batch can be {max / (1024 * 1024)} MB at most.");
+                if ((total += n) > max) throw TooLarge(max);
                 sha.AppendData(buffer, 0, n);
                 await file.WriteAsync(buffer.AsMemory(0, n), ct);
             }
@@ -128,12 +161,12 @@ public static class IngestionEndpoints
 
     private static IResult Denied(OpsSecurity.AuthResult auth) => Results.Problem(detail: auth.Reason, statusCode: auth.StatusCode);
 
-    private static IResult Refused(BatchRefusedException ex) => Results.Problem(detail: ex.Message, title: "The batch was refused; nothing changed.",
+    private static IResult Refused(BatchRefusedException ex) => Results.Problem(detail: ex.Message, title: "Refused; nothing changed.",
         statusCode: ex.Code switch
         {
             RefusalCode.TooLarge => StatusCodes.Status413PayloadTooLarge,
             RefusalCode.StaleRevision or RefusalCode.BatchIdReused => StatusCodes.Status409Conflict,
-            RefusalCode.ChecksFailed or RefusalCode.TooManyRemovals or RefusalCode.UnsupportedSchema => StatusCodes.Status422UnprocessableEntity,
+            RefusalCode.ChecksFailed or RefusalCode.TooManyRemovals or RefusalCode.MuchSmaller or RefusalCode.UnsupportedSchema => StatusCodes.Status422UnprocessableEntity,
             _ => StatusCodes.Status400BadRequest
         },
         extensions: new Dictionary<string, object?> { ["code"] = ex.Code.ToString() });

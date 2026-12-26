@@ -83,7 +83,8 @@ public sealed class IngestionApiTests : IDisposable
         using var client = factory.CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
         foreach (var host in new[] { "companypaisa.com", "admin.companypaisa.com" })
             foreach (var (method, path) in new[] { (HttpMethod.Get, "status"), (HttpMethod.Get, "snapshot"), (HttpMethod.Get, $"batches/{Guid.NewGuid()}"),
-                         (HttpMethod.Put, $"batches/{Guid.NewGuid()}"), (HttpMethod.Post, $"batches/{Guid.NewGuid()}/allow-removals") })
+                         (HttpMethod.Put, $"batches/{Guid.NewGuid()}"), (HttpMethod.Get, "files"), (HttpMethod.Get, "files/job-ads"),
+                         (HttpMethod.Put, "files/job-ads"), (HttpMethod.Post, $"batches/{Guid.NewGuid()}/allow-removals") })
             {
                 using var request = new HttpRequestMessage(method, "/ops/ingest/v1/" + path);
                 request.Headers.Host = host;
@@ -409,10 +410,12 @@ public sealed class IngestionApiTests : IDisposable
         using var status = await SendAsync(client, "a key from the settings", HttpMethod.Get, "/ops/ingest/v1/status");   // creates both databases
         Assert.Equal(HttpStatusCode.OK, status.StatusCode);
 
+        using var sent = await SendAsync(client, "a key from the settings", HttpMethod.Put, "/ops/ingest/v1/files/job-ads", [1, 2, 3]);
+        Assert.Equal(HttpStatusCode.OK, sent.StatusCode);
         await app.Services.GetRequiredService<DatabaseBackup>().RunAsync();
 
         var states = (await client.GetFromJsonAsync<OpsOverviewResponse>("/ops/overview"))!.Backups;
-        Assert.Equal([("database", null), ("ops", null)], states.Select(s => (s.Name, s.Error)));
+        Assert.Equal([("database", null), ("files", null), ("ops", null)], states.Select(s => (s.Name, s.Error)));
         var ops = Path.Combine(_folder, "restored-ops.db");
         await using (var zip = new System.IO.Compression.GZipStream(new MemoryStream((await bucket.ReadAsync(bucket.List("ops/").Single()))!), System.IO.Compression.CompressionMode.Decompress))
         await using (var file = File.Create(ops)) await zip.CopyToAsync(file);
@@ -431,6 +434,58 @@ public sealed class IngestionApiTests : IDisposable
         Assert.Equal("warn", Alerts(new(2026, 12, 23), "no connection").Single().Severity);
         Assert.Equal("error", Alerts(new(2026, 12, 20), null).Single().Severity);
         Assert.Equal("error", Alerts(null, "no connection").Single().Severity);
+    }
+
+    [Fact]
+    public async Task A_file_is_kept_for_the_next_worker_and_only_replaced_by_one_who_had_it()
+    {
+        using var factory = new Factory(_folder, "Development", enabled: true);
+        var api = new HttpIngestionApi(factory.CreateClient(), new WorkerCredentials(Agent, await KeyAsync(factory.CreateClient())));
+        string Bytes(string name, byte value, int count)
+        {
+            var path = Path.Combine(_folder, name);
+            File.WriteAllBytes(path, [.. Enumerable.Repeat(value, count)]);
+            return path;
+        }
+        Assert.Empty(await api.ListFilesAsync());
+        var one = await api.SendFileAsync("job-ads", Bytes("one", 1, 100_000), null);
+        Assert.Equal(one, Assert.Single(await api.ListFilesAsync()));
+        Assert.Equal((Agent, 100_000L), (one.Worker, one.Size));
+
+        var got = Path.Combine(_folder, "got");
+        Assert.Equal(one.Version, await api.DownloadFileAsync("job-ads", got));
+        Assert.Equal(await File.ReadAllBytesAsync(Path.Combine(_folder, "one")), await File.ReadAllBytesAsync(got));
+
+        async Task<RefusalCode> RefusedAsync(string path, string? replaces) => (await Assert.ThrowsAsync<BatchRefusedException>(() => api.SendFileAsync("job-ads", path, replaces))).Code;
+        var two = Bytes("two", 2, 100_001);
+        Assert.Equal(RefusalCode.StaleRevision, await RefusedAsync(two, null));
+        Assert.Equal(RefusalCode.StaleRevision, await RefusedAsync(two, "another version"));
+        Assert.Equal(RefusalCode.MuchSmaller, await RefusedAsync(Bytes("small", 3, 49_000), one.Version));
+        Assert.Equal(RefusalCode.TooLarge, await RefusedAsync(Bytes("large", 3, 1024 * 1024 + 1), one.Version));
+        Assert.Equal(one, Assert.Single(await api.ListFilesAsync()));
+
+        var next = await api.SendFileAsync("job-ads", two, one.Version);
+        Assert.Equal(next, await api.SendFileAsync("job-ads", two, one.Version));   // the first answer got lost
+        Assert.Equal(next.Version, await api.DownloadFileAsync("job-ads", got));
+        Assert.Equal(await File.ReadAllBytesAsync(two), await File.ReadAllBytesAsync(got));
+        foreach (var name in new[] { "Job-Ads", "a..b", ".hidden", "a%2Fb", "a%5Cb" })
+            await Assert.ThrowsAsync<HttpRequestException>(() => api.SendFileAsync(name, two, null));
+    }
+
+    [Fact]
+    public async Task The_console_shows_the_report_a_worker_stored()
+    {
+        using var factory = new Factory(_folder, "Development", enabled: true, ("Ops:DataDirectory", Directory.CreateDirectory(Path.Combine(_folder, "image")).FullName));
+        using var client = factory.CreateClient();
+        await File.WriteAllTextAsync(Path.Combine(_folder, "image", "validation-report.md"), "# Data validation report — from the image\n- Errors: **7**\n");
+        async Task<OpsDataConfidenceResponse> ShownAsync() => factory.Services.GetRequiredService<OpsDataConfidenceService>().ReadSnapshot();
+        Assert.Equal(("from the image", 7), ((await ShownAsync()).ValidationReportUtc, (await ShownAsync()).ErrorsCount));
+
+        var report = Path.Combine(_folder, "validation-report.md");
+        await File.WriteAllTextAsync(report, "# Data validation report — from a worker\n- Errors: **2**\n");
+        var files = new WorkerFiles(new HttpIngestionApi(client, new WorkerCredentials(Agent, await KeyAsync(client))), new PublisherSettings(Path.Combine(_folder, "worker"), "1.0", []));
+        await files.SaveAsync([new WorkerFile("validation-report.md", report)], _ => { });
+        Assert.Equal(("from a worker", 2), ((await ShownAsync()).ValidationReportUtc, (await ShownAsync()).ErrorsCount));
     }
 
     [Fact]

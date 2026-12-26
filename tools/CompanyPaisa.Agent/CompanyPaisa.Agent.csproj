@@ -34,7 +34,7 @@
     <Exec Command="dotnet publish &quot;$(MSBuildThisFileDirectory)..\CompanyPaisa.Importer&quot; -c $(Configuration) -r $(RuntimeIdentifier) --self-contained -p:Worker=true -v quiet -nologo -o &quot;$(WorkerFolder)importer&quot;" />
     <ItemGroup>
       <ShippedList Include="$(DataFolder)curated\*.csv" Folder="curated" />
-      <ShippedList Include="$(DataFolder)reference\*.csv" Folder="reference" />
+      <ShippedList Include="$(DataFolder)reference\*.csv" Exclude="$(DataFolder)reference\*.sample.csv" Folder="reference" />
       <PrivateFile Include="$(WorkerFolder)**\*.Local.json" />
     </ItemGroup>
     <Copy SourceFiles="@(ShippedList)" DestinationFolder="$(WorkerFolder)shipped\data\%(ShippedList.Folder)" />

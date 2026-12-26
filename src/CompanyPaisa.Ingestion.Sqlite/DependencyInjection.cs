@@ -17,6 +17,7 @@ public static class DependencyInjection
                 "Ingestion:DatabasePath must be a file of its own, not the one it starts from.");
         services.AddSingleton<PublishedDatabase>();
         services.AddSingleton<IBatchJournal, SqliteBatchJournal>();
+        services.AddSingleton<IFileStore, SqliteFileStore>();
         services.AddSingleton<IDataSetIngestor, SqliteDataSetIngestor>();
         return services;
     }

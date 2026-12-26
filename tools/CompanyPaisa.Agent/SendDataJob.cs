@@ -1,13 +1,15 @@
 using System.Diagnostics;
 using CompanyPaisa.Ingestion;
+using CompanyPaisa.Ingestion.Client;
 
 namespace CompanyPaisa.Agent;
 
 /// <summary>
 /// Brings the ingestion API's database level with the one the live site uses: the copy on main (ADR 0003, stage B). Every
 /// update ends up on main, whichever job or person made it, so one job covers them all and a missed day catches up by itself.
+/// It also gives the server the files that are on this PC only, so losing it doesn't lose them (CP-179).
 /// </summary>
-public sealed class SendDataJob(IDataSetPublisher publisher)
+public sealed class SendDataJob(IDataSetPublisher publisher, IWorkerFiles files)
 {
     public const string JobId = "send-data";
     private const string Database = "data/companypaisa.db";
@@ -24,9 +26,13 @@ public sealed class SendDataJob(IDataSetPublisher publisher)
             var copy = Path.Combine(folder, "main.db");
             await GitAsync(repoRoot, copy, ct, "cat-file", "blob", $"origin/main:{Database}");
             var result = await publisher.PublishAsync(copy, JobId, log, ct);
-            return result.Changes == 0
+            var summary = result.Changes == 0
                 ? $"Already the same (revision {result.Revision})."
                 : $"Sent {result.Changes:N0} changes; both databases are the same (revision {result.Revision}).";
+            // They are made here, so this PC's are right. Said first, or a file's problem would hide that the data is fine.
+            log(summary);
+            await files.SaveAsync(JobFiles.OnlyHere(repoRoot), log, thisPcIsRight: true, ct);
+            return summary;
         }
         finally
         {

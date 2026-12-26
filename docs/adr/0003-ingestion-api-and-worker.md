@@ -291,11 +291,11 @@ Off by default (`Ingestion:Enabled`); the addresses don't exist until it is on. 
   changed. If the published data moved on meanwhile, sending would undo the newer change, so it is refused (on the PC and on
   the server) and the job runs once more from the newer revision.
 - **Lists:** the ones kept by hand (corrections, audit decisions, categories, related companies, offices) always come from the
-  worker's version. The ones the importer adds to (websites, postcodes, job boards) are only put there when missing, until
-  they live in the server's `files` (decision 5).
+  worker's version. The ones the importer adds to (websites, postcodes, job boards) come from the server's `files`; the
+  shipped ones are only a start for when the server has none.
 - **Not a cache after all:** `data/cache/edgar` holds the figures EdgarTools read from the annual reports (4,030 files,
   0.3 MB compressed). The nightly job prefers them, so without them it would publish other numbers. A worker that lacks
-  them refuses to publish SEC figures. They belong in the server's `files` (CP-179), next to the job-ad history.
+  them refuses to publish SEC figures. They are in the server's `files` now (CP-179), next to the job-ad history.
 - **Building it:** `dotnet publish tools/CompanyPaisa.Agent -c Release -r win-x64 -p:Worker=true -o <folder>`. About 195 MB,
   with .NET inside. The build leaves out this PC's private settings, and stops if any got in.
 - **Tried on 25 December 2026** on this PC, in a folder without the source code and with an empty SEC cache, against a local
@@ -303,4 +303,26 @@ Off by default (`Ingestion:Enabled`); the addresses don't exist until it is on. 
   no difference in any table from what the nightly job had published. `data/cache/edgar` was copied in by hand.
 - **Don't switch it on before stage D.** Until then `send-data` makes the server the same as `main` every day, and would undo
   what a worker published.
-- **Still to do:** the server's `files` (CP-179), the monthly refresh and the annual reports (they need the bundled Python), secrets protected by Windows, two PCs taking turns, and running as a service.
+- **Still to do:** the monthly refresh and the annual reports (they need the bundled Python), secrets protected by Windows, two PCs taking turns, and running as a service.
+
+## As built: the server's files (CP-179)
+
+- **One SQLite file beside the database** (`{DatabasePath}.files`) holds them all, whole, the latest version of each. The
+  daily backup takes and proves it like the others, as `files`; earlier versions are in those backups. The server doesn't
+  look inside, except that the console shows a stored report instead of the one in the image.
+- **Which:** `annual-reports` (`data/cache/edgar`, one zip), `job-ads` (`postings.db`), the lists the importer writes, and
+  the reports. `JobFiles` names them. Lists kept by hand never go there.
+- **A version is the hash of the bytes.** A new one names the version it replaces and is refused if that isn't the stored
+  one. It is also refused if it is less than half the size of the stored one (`Ingestion:MinFilePercent`; 0 lets one through).
+- **Before a job** the worker downloads what is newer, so what a failed job left in a list is gone. **After it** the
+  worker sends what changed. What couldn't be sent stays and goes after the next job. A check sends only its reports,
+  also when it finds errors; a trial sends nothing.
+- **Job ads can't be read again once they close.** So the history is also sent after a failed job, and if it changed both
+  here and on the server, this PC's copy is set aside instead of overwritten.
+- **Before stage D**, `send-data` also sends the two things that are on Zee's PC only: the annual reports and the job ads.
+  That PC makes them, so its version always counts. This starts once the server and then the agent are updated.
+- **Hand edits of mixed lists** (company sites, job boards) get their overrides file in stage D, when those lists leave git.
+  Until then git has them.
+- **Tried on 25 December 2026** against a local server: this PC's two things sent in 7 s (10.6 MB), 1 s when nothing changed.
+  Then the nightly update on a worker with an empty data folder: 1,469 changes published and no difference in any table from
+  what the nightly job had published. A second empty folder then had the same data and lists. Not yet tried in production.

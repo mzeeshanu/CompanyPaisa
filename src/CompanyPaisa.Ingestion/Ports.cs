@@ -27,6 +27,8 @@ public sealed class IngestionOptions
     [Range(0, 100_000)] public int AlwaysRemovable { get; set; } = 25;
     /// <summary>Removing more companies than this needs an OK (the 2 December 2026 refresh: 13).</summary>
     [Range(0, 100_000)] public int MaxRemovedCompanies { get; set; } = 25;
+    /// <summary>A worker's file may not shrink below this share of the stored one; 0 lets one through that really did.</summary>
+    [Range(0, 100)] public int MinFilePercent { get; set; } = 50;
 }
 
 /// <summary>A batch as it arrived, already signed for and saved to a file that can be read again.</summary>

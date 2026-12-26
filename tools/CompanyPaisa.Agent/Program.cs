@@ -14,18 +14,20 @@ builder.Services.AddHttpClient("ingestion", (services, c) =>
     c.BaseAddress = new Uri(services.GetRequiredService<IOptions<AgentOptions>>().Value.ControlPlaneUrl);
     c.Timeout = TimeSpan.FromMinutes(3);
 }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
-builder.Services.AddSingleton<IIngestionApi>(services => new HttpIngestionApi(
+builder.Services.AddSingleton(services => new HttpIngestionApi(
     services.GetRequiredService<IHttpClientFactory>().CreateClient("ingestion"), services.GetRequiredService<IOptions<AgentOptions>>().Value.Credentials()));
-builder.Services.AddSingleton<IPublishedData>(services => new ApiDataSetPublisher(services.GetRequiredService<IIngestionApi>(), new PublisherSettings(
+builder.Services.AddSingleton(services => new PublisherSettings(
     services.GetRequiredService<IOptions<AgentOptions>>().Value.ResolveIngestionFolder(),
-    typeof(SendDataJob).Assembly.GetName().Version?.ToString(3) ?? "1.0.0")));
+    typeof(SendDataJob).Assembly.GetName().Version?.ToString(3) ?? "1.0.0"));
+builder.Services.AddSingleton<IPublishedData>(services => new ApiDataSetPublisher(services.GetRequiredService<HttpIngestionApi>(), services.GetRequiredService<PublisherSettings>()));
+builder.Services.AddSingleton<IWorkerFiles>(services => new WorkerFiles(services.GetRequiredService<HttpIngestionApi>(), services.GetRequiredService<PublisherSettings>()));
 builder.Services.AddSingleton<IDataSetPublisher>(services => services.GetRequiredService<IPublishedData>());
 builder.Services.AddSingleton<SendDataJob>();
 builder.Services.AddSingleton(services =>
 {
     var agent = services.GetRequiredService<IOptions<AgentOptions>>().Value;
     return new JobCatalog(agent.HasDataFolder
-        ? WorkerJobs.Create(new ImporterJobs(services.GetRequiredService<IPublishedData>(), ImporterSettings.From(agent)))
+        ? WorkerJobs.Create(new ImporterJobs(services.GetRequiredService<IPublishedData>(), services.GetRequiredService<IWorkerFiles>(), ImporterSettings.From(agent)))
         : RepositoryJobs.Create(services.GetRequiredService<SendDataJob>()));
 });
 builder.Services.AddSingleton<AgentStore>();

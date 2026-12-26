@@ -8,6 +8,10 @@ public static class IngestionProtocol
     public const string BodyHashHeader = "X-Agent-Content-SHA256";
     /// <summary>The revision a snapshot is.</summary>
     public const string RevisionHeader = "X-Data-Revision";
+    /// <summary>The version a downloaded file is.</summary>
+    public const string FileVersionHeader = "X-File-Version";
+    /// <summary>The version a sent file was made from; left out for a new one.</summary>
+    public const string ReplacesHeader = "X-File-Replaces";
 }
 
 /// <summary>The published revision and the latest batches, newest first.</summary>
