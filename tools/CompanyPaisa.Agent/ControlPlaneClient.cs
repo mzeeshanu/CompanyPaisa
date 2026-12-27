@@ -76,7 +76,8 @@ public sealed class ControlPlaneClient(
             }
             return res;
         }
-        catch (Exception ex) when (ex is not OperationCanceledException)
+        // A timeout is an OperationCanceledException too: only the caller stopping counts as one (CP-181).
+        catch (Exception ex) when (!ct.IsCancellationRequested)
         {
             logger.LogWarning("Control plane unreachable for {Path}: {Message}", path, ex.Message);
             return null;

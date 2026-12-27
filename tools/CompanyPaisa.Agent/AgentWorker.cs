@@ -56,7 +56,7 @@ public sealed class AgentWorker(
                     }
                 }
             }
-            catch (Exception ex) when (ex is not OperationCanceledException)
+            catch (Exception ex) when (!ct.IsCancellationRequested)   // whatever went wrong, the next one may work
             {
                 logger.LogWarning(ex, "Heartbeat loop iteration failed.");
             }
