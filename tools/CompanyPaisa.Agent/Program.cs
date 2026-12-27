@@ -5,8 +5,11 @@ using Microsoft.Extensions.Options;
 
 var builder = Host.CreateApplicationBuilder(args);
 
-builder.Configuration.AddJsonFile("appsettings.Local.json", optional: true, reloadOnChange: true);
+builder.Configuration.AddJsonFile(ProtectedSettings.FileName, optional: true, reloadOnChange: true);
 builder.Services.Configure<AgentOptions>(builder.Configuration.GetSection(AgentOptions.SectionName));
+if (OperatingSystem.IsWindows()) builder.Services.AddSingleton<ISecretProtector, WindowsSecretProtector>();
+builder.Services.AddSingleton(services => new ProtectedSettings(services.GetService<ISecretProtector>(), services.GetRequiredService<ILogger<ProtectedSettings>>()));
+builder.Services.AddSingleton<IPostConfigureOptions<AgentOptions>>(services => services.GetRequiredService<ProtectedSettings>());
 builder.Services.AddHttpClient("control-plane", c => c.Timeout = TimeSpan.FromSeconds(15));
 // Longer than Cloudflare waits (100 s), so its answer is seen. Redirects aren't followed: one means Access wants a sign-in.
 builder.Services.AddHttpClient("ingestion", (services, c) =>
@@ -44,5 +47,6 @@ if (claim is null)
     host.Dispose();   // writes the log out
     return 1;
 }
+host.Services.GetRequiredService<ProtectedSettings>().Protect(Path.Combine(builder.Environment.ContentRootPath, ProtectedSettings.FileName));
 host.Run();
 return 0;

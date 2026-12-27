@@ -303,7 +303,7 @@ Off by default (`Ingestion:Enabled`); the addresses don't exist until it is on. 
   no difference in any table from what the nightly job had published. `data/cache/edgar` was copied in by hand.
 - **Don't switch it on before stage D.** Until then `send-data` makes the server the same as `main` every day, and would undo
   what a worker published.
-- **Still to do:** the monthly refresh and the annual reports (they need the bundled Python), secrets protected by Windows, and running as a service. Two PCs taking turns is built (CP-180, below).
+- **Still to do:** the monthly refresh and the annual reports (they need the bundled Python), and running as a service. Two PCs taking turns (CP-180) and encrypted keys are built, below.
 
 ## As built: the server's files (CP-179)
 
@@ -327,6 +327,20 @@ Off by default (`Ingestion:Enabled`); the addresses don't exist until it is on. 
   Then the nightly update on a worker with an empty data folder: 1,469 changes published and no difference in any table from
   what the nightly job had published. A second empty folder then had the same data and lists.
 - **In production since 25 December 2026:** the 1:00 am run of 26 December stored both, and the backup an hour later has them.
+
+## As built: keys encrypted by Windows (CP-171)
+
+- **The agent does it itself when it starts:** a signing key or Cloudflare secret that is still plain text in
+  `appsettings.Local.json` is replaced by `windows-protected:…`. So setup, a hand edit and an older file need nothing special,
+  and today's agent gets it too. Other settings, the SEC contact email among them, stay readable.
+- **For the account, not only the PC** (DPAPI, current user): a copy of the file is useless on another PC or to another account.
+  It doesn't stop a program that runs as the same account; nothing on the PC could.
+- **Only the one agent that may run does it** (`SingleAgent`), or another account's copy would encrypt the keys for itself.
+- **Never a lost key:** each is decrypted again before the file is replaced, whole. If that fails, the file stays as it was, the
+  log says so and the jobs run on.
+- **A key that can't be decrypted** counts as missing: the agent says so in its log and runs its schedule without the console.
+- **Consequences:** a new PC, a reset of the Windows password by an administrator, or going back to an older agent needs new keys.
+  So does moving to the service, which has an account of its own: its setup (CP-172) has to take the connection code again.
 
 ## As built: two PCs take turns (CP-180)
 
