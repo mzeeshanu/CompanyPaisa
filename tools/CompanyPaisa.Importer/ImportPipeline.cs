@@ -308,7 +308,7 @@ public sealed partial class ImportPipeline(
             foreach (var f in PayVersusPerformance.Read(html)) pvp.TryAdd((f.PeriodEnd, f.Name), f);
             var result = compensation.Parse(html);
             ReadPayRatio(html, proxy, result.Rows, sec.Cik, ratios);
-            if (result.Rows.Count == 0) { warnings.Add($"proxy {proxy.FilingDate}: no compensation table recognised"); continue; }
+            if (result.Rows.Count == 0) { warnings.Add($"proxy {proxy.FilingDate}: {result.Warnings[0]}"); continue; }
             warnings.AddRange(result.Warnings.Take(3).Select(w => $"proxy {proxy.FilingDate}: {w}"));
 
             // A proxy covers the last fiscal year and a few before it; any other year is a misread cell (one table produced 2042).

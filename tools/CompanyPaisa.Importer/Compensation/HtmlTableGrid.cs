@@ -55,6 +55,8 @@ public static partial class HtmlTableGrid
         var s = TagPattern().Replace(cellHtml, " ");
         s = WebUtility.HtmlDecode(s)
             .Replace(' ', ' ').Replace("​", "").Replace("﻿", "").Replace("‌", "").Replace("‍", "")
+            // Dashes and quotes in the old Windows encoding ("&#151;"), or lost in decoding: an amount's dash is a zero.
+            .Replace('\u0097', '—').Replace('\u0096', '–').Replace('\u0092', '\'').Replace('\u0091', '\'').Replace('\u0093', '“').Replace('\u0094', '”').Replace('\uFFFD', '—')
             .Replace('—', '—').Replace('–', '–').Replace('’', '\'');
         return WhitespacePattern().Replace(s, " ").Trim();
     }
