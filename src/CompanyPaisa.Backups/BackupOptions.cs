@@ -24,7 +24,8 @@ public sealed class BackupOptions
 /// <param name="Path">The file. Skipped while it doesn't exist.</param>
 /// <param name="RemoveSecretsSql">Run on the copy before it leaves the server.</param>
 /// <param name="ReplacedWhole">Nothing writes to the file itself; a new version takes its place. Linux may then forget it after the copy.</param>
-public sealed record BackupSource(string Name, string Path, string? RemoveSecretsSql = null, bool ReplacedWhole = false);
+/// <param name="RestoreWhenMissing">A server that starts without the file gets the newest backup (<see cref="DatabaseRestore"/>).</param>
+public sealed record BackupSource(string Name, string Path, string? RemoveSecretsSql = null, bool ReplacedWhole = false, bool RestoreWhenMissing = false);
 
 /// <summary>How a source's backups stand.</summary>
 /// <param name="Latest">The day of the newest one in the store.</param>

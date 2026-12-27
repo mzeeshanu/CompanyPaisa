@@ -34,6 +34,7 @@ public static class DependencyInjection
         if (!configuration.GetValue<bool>($"{BackupOptions.SectionName}:{nameof(BackupOptions.Enabled)}")) return false;
         services.TryAddSingleton(TimeProvider.System);
         services.AddSingleton<DatabaseBackup>();
+        services.AddSingleton<DatabaseRestore>();
         services.AddHostedService<BackupService>();
         return true;
     }

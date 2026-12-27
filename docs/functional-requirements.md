@@ -489,6 +489,8 @@ docs/                             this document, prototype/
 | 2026-12-25 | **The server keeps the files that jobs create (CP-179)** — Zee: "Start CP-179". Annual-report figures, job-ad history, the lists jobs build up and the run reports go through the ingestion API and into the daily R2 backup. A PC with an empty folder gets them from there. Until the database leaves git, Zee's PC sends the two that exist nowhere else every night. |
 | 2026-12-26 | **Two PCs take turns (CP-180)** — part of the approved ADR 0003. A worker asks the server before each job: one PC at a time, a scheduled run is done once, and if the first PC fails or disappears the other takes over. Only for the worker without the source code, which is still switched off. |
 | 2026-12-27 | **The agent's keys are encrypted by Windows (CP-171)** — Zee: "Yes, start it". The signing key and the Cloudflare secret in the agent's settings file are readable only by Zee's Windows account on that PC; the agent encrypts them when it starts. A new PC, or a move to another account, needs new keys. |
+| 2026-12-27 | **The data move is brought forward (CP-163)** — Zee: "I want to get done with the data migration … asap". The full refresh runs today instead of 31 December. If Railway's copy then equals GitHub's in every table, the live site switches to it the same evening, without waiting for five matching nights (three so far). One setting goes back. |
+| 2026-12-27 | **The worker does the monthly refresh too (CP-171)**, with a Python of its own, so its PC needs none. The refresh's time limit goes from 4 to 10 hours: the last one took 4 h 16 min. |
 
 ## 11. Open Questions
 

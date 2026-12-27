@@ -97,9 +97,16 @@ public sealed class ImporterJobsTests : IDisposable
 
     private Task<string> Run(string id, string contact = "CompanyPaisa test@example.invalid", params (string, string)[] options)
     {
-        var importer = new ImporterJobs(_published, _files, new ImporterSettings("importer.exe", _shipped, contact), async (command, folder, log, ct, environment) =>
+        var importer = new ImporterJobs(_published, _files, new ImporterSettings("importer.exe", _shipped, contact, "reader"), async (command, folder, log, ct, environment) =>
         {
-            Assert.Equal(("importer.exe", _data, _data, contact), (command.FileName, folder, environment!["COMPANYPAISA_DATA_ROOT"], environment["Importer__Sec__UserAgent"]));
+            Assert.Equal((_data, _data, contact), (folder, environment!["COMPANYPAISA_DATA_ROOT"], environment["Importer__Sec__UserAgent"]));
+            if (command.FileName == Path.Combine("reader", "python", "python.exe"))
+            {
+                Assert.Equal(Path.Combine("reader", "extract.py"), command.Arguments[^1]);
+                _runs.Add("annual reports");
+                return _exitCode;
+            }
+            Assert.Equal("importer.exe", command.FileName);
             _runs.Add(string.Join(' ', command.Arguments));
             if (!command.Arguments.Contains("--validate")) await File.AppendAllTextAsync(Mine("companypaisa.db"), "+new", ct);
             return _exitCode;
@@ -130,6 +137,27 @@ public sealed class ImporterJobsTests : IDisposable
         await Run("import-market", options: [("market", "uk"), ("refreshLists", "true")]);
         await Run("enrich-companies");
         Assert.Equal(["--postings", "--validate --strict", "--market uk --refresh-lists", "--validate --strict", "--enrich", "--validate --strict"], _runs);
+    }
+
+    [Fact]
+    public async Task The_monthly_refresh_reads_the_annual_reports_between_two_SEC_imports_and_checks_at_the_end()
+    {
+        Assert.Contains("nothing was published", await Run("full-refresh-pipeline", options: ("noPush", "true")));
+        Assert.Empty(_files.Saved);
+        _runs.Clear();
+        Assert.Contains("Published 1 changes", await Run("full-refresh-pipeline"));
+        Assert.Equal(["--market sec --market uk --market eu --market anz --refresh-lists", "annual reports", "--market sec", "--joining-dates", "--enrich",
+            "--salaries", "--postings", "--validate --strict"], _runs);
+        Assert.Contains("annual-reports", _files.Saved.Single().Names);
+    }
+
+    [Fact]
+    public async Task Reading_the_annual_reports_keeps_them_on_the_server_even_where_there_were_none()
+    {
+        File.Delete(Mine("cache/edgar/C1.json"));
+        Assert.Contains("No figures changed", await Run("edgar-annual-reports"));
+        Assert.Equal(["annual reports"], _runs);
+        Assert.Contains("annual-reports", _files.Saved.Single().Names);
     }
 
     [Fact]
@@ -206,14 +234,14 @@ public sealed class ImporterJobsTests : IDisposable
     public void The_console_sees_the_same_jobs_as_with_the_repository()
     {
         var repository = RepositoryJobs.Create(new SendDataJob(_published, _files));
-        var worker = WorkerJobs.Create(new ImporterJobs(_published, _files, new ImporterSettings("", "", "")), _turns);
+        var worker = WorkerJobs.Create(new ImporterJobs(_published, _files, new ImporterSettings("", "", "", "")), _turns);
         foreach (var job in worker)
         {
             var same = repository.Single(j => j.Id == job.Id);
             Assert.Equal((same.Name, same.DefaultSchedule), (job.Name, job.DefaultSchedule));
             Assert.Equal(same.AllowedOptions.Select(o => (o.Name, o.DefaultValue, string.Join(',', o.AllowedValues))), job.AllowedOptions.Select(o => (o.Name, o.DefaultValue, string.Join(',', o.AllowedValues))));
         }
-        // What is left to move (CP-171). send-data only copies main's database to the server, which the worker does itself.
-        Assert.Equal(["edgar-annual-reports", "full-refresh-pipeline", "send-data"], repository.Select(j => j.Id).Except(worker.Select(j => j.Id)).Order());
+        // send-data only copies main's database to the server, which the worker does itself.
+        Assert.Equal(["send-data"], repository.Select(j => j.Id).Except(worker.Select(j => j.Id)).Order());
     }
 }

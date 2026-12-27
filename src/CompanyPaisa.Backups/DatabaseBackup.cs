@@ -28,7 +28,7 @@ public sealed class DatabaseBackup(IDeletableBlobStore store, IEnumerable<Backup
             string? error = null;
             try
             {
-                days = Days(source);
+                days = Days(store, source);
                 var now = clock.GetUtcNow();
                 var today = DateOnly.FromDateTime(now.UtcDateTime);
                 if (!days.Contains(today) && (now.Hour >= _o.FromUtcHour || days.Count == 0))
@@ -95,15 +95,22 @@ public sealed class DatabaseBackup(IDeletableBlobStore store, IEnumerable<Backup
 
     private async Task ProveAsync(string path, string restored, IReadOnlyDictionary<string, long> expected, CancellationToken ct)
     {
-        var bytes = await store.ReadAsync(path, ct) ?? throw new InvalidDataException("it isn't in the store");
-        await using (var zip = new GZipStream(new MemoryStream(bytes), CompressionMode.Decompress))
-        await using (var file = File.Create(restored)) await zip.CopyToAsync(file, ct);
+        await UnpackAsync(store, path, restored, ct);
         var actual = Rows(restored);
         if (actual.Count != expected.Count || expected.FirstOrDefault(t => actual.GetValueOrDefault(t.Key, -1) != t.Value) is { Key: not null } wrong)
             throw new InvalidDataException("its tables have other row counts");
     }
 
-    private static Dictionary<string, long> Rows(string path)
+    internal static async Task UnpackAsync(IBlobStore store, string path, string target, CancellationToken ct)
+    {
+        var bytes = await store.ReadAsync(path, ct) ?? throw new InvalidDataException("it isn't in the store");
+        await using var zip = new GZipStream(new MemoryStream(bytes), CompressionMode.Decompress);
+        await using var file = File.Create(target);
+        await zip.CopyToAsync(file, ct);
+    }
+
+    /// <summary>The rows in every table, once SQLite has found the file whole.</summary>
+    internal static Dictionary<string, long> Rows(string path)
     {
         using var db = Open(path, SqliteOpenMode.ReadOnly);
         if (Values(db, "PRAGMA quick_check(1)") is not ["ok"]) throw new InvalidDataException("the file is damaged");
@@ -136,10 +143,10 @@ public sealed class DatabaseBackup(IDeletableBlobStore store, IEnumerable<Backup
     }
 
     /// <summary>The days there is a backup of. Anything else in the folder isn't ours to count or delete.</summary>
-    private List<DateOnly> Days(BackupSource source) => store.List(source.Name + "/")
+    internal static List<DateOnly> Days(IBlobStore store, BackupSource source) => store.List(source.Name + "/")
         .Where(p => p.EndsWith(Extension, StringComparison.Ordinal))
         .Select(p => DateOnly.TryParseExact(p[(source.Name.Length + 1)..^Extension.Length], "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var d) ? d : (DateOnly?)null)
         .OfType<DateOnly>().ToList();
 
-    private static string PathOf(BackupSource source, DateOnly day) => $"{source.Name}/{day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}{Extension}";
+    internal static string PathOf(BackupSource source, DateOnly day) => $"{source.Name}/{day.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)}{Extension}";
 }

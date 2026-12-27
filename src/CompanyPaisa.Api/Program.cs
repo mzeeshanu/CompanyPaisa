@@ -4,6 +4,7 @@ using CompanyPaisa.Api.Endpoints;
 using CompanyPaisa.Api.Ops;
 using CompanyPaisa.Api.Options;
 using CompanyPaisa.Api.Security;
+using CompanyPaisa.Backups;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.Extensions.Options;
 
@@ -89,6 +90,7 @@ app.MapMemoryReport();              // /health/memory: what the process is holdi
 // Client-side routes of the React app (anything that isn't an API, docs, health or a real file).
 app.MapFallbackToFile("{*path:regex(^(?!api/|ops/|openapi/|swagger|health|assets/).*$)}", "index.html");
 
+await app.Services.RestoreMissingDatabasesAsync();   // an empty disk gets the newest backups, before anything reads the data
 app.Run();
 
 /// <summary>Exposed so integration tests can host the app with WebApplicationFactory.</summary>
