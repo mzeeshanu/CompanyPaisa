@@ -10,6 +10,9 @@
   The agent runs as you, only while you're signed in, so no Windows password is stored. Windows starts it again if it
   stops. A run missed while the PC was off, or you were signed out, runs once when the agent is back.
 
+  The agent encrypts its keys in appsettings.Local.json when it starts, for your Windows account on this PC. A copy of that
+  file is useless elsewhere, so a new PC (or going back to an agent from before 27 December 2026) needs new keys.
+
   One agent per PC: a second copy, or one running as SYSTEM, refuses to start (CP-146). An earlier version installed a
   Windows service; if that is still here, this script stops and says how to remove it.
 #>
@@ -85,4 +88,13 @@ catch {
     Write-Host "Kept the existing scheduled task ($($_.Exception.Message.Trim()))"
 }
 Start-ScheduledTask -TaskName $name
+
+# The agent encrypts the keys as it starts; say so if it didn't.
+function Test-PlainKey {
+    $saved = (Get-Content $configPath -Raw | ConvertFrom-Json).Agent
+    @($saved.SigningKey, $saved.CfAccessClientSecret | Where-Object { $_ -and -not $_.StartsWith('windows-protected:') }).Count -gt 0
+}
+for ($i = 0; $i -lt 15 -and (Test-PlainKey); $i++) { Start-Sleep -Seconds 1 }
+if (Test-PlainKey) { Write-Warning "The keys in $configPath are still plain text; the agent should have encrypted them." }
+
 Write-Host "Installed and started '$name'. Open $($agent['ControlPlaneUrl']) to see it online."
