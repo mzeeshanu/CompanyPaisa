@@ -71,15 +71,38 @@ public sealed partial class ImportPipeline(
         var outcome = new Outcome();
         await geo.LoadAsync(ct);
 
+        // What this run replaces: a company can't lose its newest years to a gap in the SEC's feed (PublishedYears), its
+        // history to a new filer ID (SuccessorLinks) or its place to an address without a ZIP.
+        var database = paths.Resolve(o.Output.DatabasePath);
+        var before = File.Exists(database) ? SqliteDataStore.Read(database, DateTimeOffset.UtcNow) : null;
+        var published = before?.Companies.Where(x => x.Market == Market).ToDictionary(x => x.CompanyId, StringComparer.OrdinalIgnoreCase) ?? [];
+        var publishedHeadquarters = before?.Locations.Where(l => l.Type == LocationType.Headquarters && published.ContainsKey(l.CompanyId))
+            .DistinctBy(l => l.CompanyId, StringComparer.OrdinalIgnoreCase).ToDictionary(l => l.CompanyId, StringComparer.OrdinalIgnoreCase) ?? [];
+        var predecessors = await SuccessorLinks.FindAsync(edgar, o.Sec.Predecessors,
+            before is null ? new Dictionary<long, string>() : SqliteDataStore.ReadMarketCiks(database, Market), historyStart, ct);
+        foreach (var (now, old) in predecessors.Where(p => !o.Sec.Predecessors.ContainsKey(p.Key)))
+        {
+            logger.LogInformation("CIK {New} took over from CIK {Old} (its successor notice); the old filer's history stays", now, old);
+            outcome.Warnings.Add($"CIK {now} took over from CIK {old}, by its successor notice: linked automatically. Add it to Importer:Sec:Predecessors to keep the link for good.");
+        }
+
         // 1. Filers in the configured states (EDGAR full-text search), filtered to the covered metros and to listed companies.
         var candidates = new Dictionary<long, Candidate>();
         var discovered = await edgar.DiscoverFilerCiksAsync(ct);
+        // The old filer can still have tickers of its own (Brookfield's old shares, traded over the counter).
+        var replaced = predecessors.Where(p => discovered.Contains(p.Key)).DistinctBy(p => p.Value).ToDictionary(p => p.Value, p => p.Key);
         var seen = 0;
         foreach (var cik in discovered)
         {
             if (++seen % 250 == 0) logger.LogInformation("Screening filers: {Seen}/{Total} ({Kept} in covered metros so far)", seen, discovered.Count, candidates.Count);
+            if (replaced.TryGetValue(cik, out var successor)) { outcome.Excluded.Add($"CIK {cik}: files as CIK {successor} now"); continue; }
             var sec = await edgar.GetCompanyAsync(cik, historyStart, ct);
-            if (sec?.BusinessAddress is not { } addr) { outcome.Excluded.Add($"CIK {cik}: no company record"); continue; }
+            if (sec?.BusinessAddress is not { } addr)
+            {
+                var id = await edgar.FindTickerAsync(cik, ct);
+                outcome.Excluded.Add($"{(id is not null && published.ContainsKey(id) ? id : "CIK")} {cik}: no company record");
+                continue;
+            }
             geo.LearnCityName(addr.Zip, addr.City, addr.State);
 
             // Cheapest test first: most filers are funds, trusts and shells with no ticker.
@@ -88,16 +111,42 @@ public sealed partial class ImportPipeline(
             if (sec.PrimaryTicker is { } t && o.Listing.SkipTickers.TryGetValue(t, out var why)) { outcome.Excluded.Add($"{Label(sec)}: {why}"); continue; }
             if (IsExchangeTradedFund(sec.Sic, sec.Name)) { outcome.Excluded.Add($"{Label(sec)}: an exchange-traded fund holding commodities, currencies or bitcoin, not an operating company"); continue; }
             // Still reporting? The ticker file also lists companies that stopped filing years ago.
-            if (!sec.Filings.Any(f => StillReportingForms.Contains(f.Form) && f.FilingDate >= o.Discovery.Since)) { outcome.NotReporting++; continue; }
-            if (geo.Place(addr) is not { } placed)
+            // A new holding company's first report comes months after it: until then, the old filer's count.
+            bool Reports(SecCompany s) => s.Filings.Any(f => StillReportingForms.Contains(f.Form) && f.FilingDate >= o.Discovery.Since);
+            var shown = sec.PrimaryTicker is { } pt && published.ContainsKey(pt);
+            if (!Reports(sec) && !(predecessors.TryGetValue(cik, out var oldFiler) && await edgar.GetCompanyAsync(oldFiler, historyStart, ct) is { } earlier && Reports(earlier)))
+            {
+                outcome.NotReporting++;
+                if (shown) outcome.Excluded.Add($"{Label(sec)}: no annual or quarterly report since {o.Discovery.Since:yyyy-MM-dd}");
+                continue;
+            }
+            var placed = geo.Place(addr);
+            // An address without a usable ZIP (Palvella's in December 2026) says nothing new: the published one stays if it's in the same state.
+            if (placed is null && shown && publishedHeadquarters.TryGetValue(sec.PrimaryTicker!, out var hq) && hq.State.Equals(addr.State.Trim(), StringComparison.OrdinalIgnoreCase)
+                && geo.RegionFor(hq.Point, hq.State, "US") is { } hqRegion)
+            {
+                outcome.Warnings.Add($"{Label(sec)}: the SEC's address has no usable postal code ({Text.TitleCase(addr.City)}, {addr.State}); the published one stays ({hq.City})");
+                candidates[cik] = new Candidate(sec, hq, hqRegion.Region, false, null);
+                continue;
+            }
+            if (placed is null)
             {
                 // Listed in the US but based abroad (ADRs, Israeli and Chinese companies…): counted, not listed.
                 if (addr.State is { Length: 2 } s && char.IsLetter(s[0]) && char.IsLetter(s[1]) || addr.State is "A0" or "A1" or "A2" or "A3" or "A4" or "A5" or "A6" or "A7" or "A8" or "A9" or "B0" or "Z4")
                     outcome.Excluded.Add($"{Label(sec)}: unknown postal code {addr.Zip} ({Text.TitleCase(addr.City)}, {addr.State})");
-                else outcome.Abroad++;
+                else
+                {
+                    outcome.Abroad++;
+                    if (shown) outcome.Excluded.Add($"{Label(sec)}: headquartered outside the covered countries now ({Text.TitleCase(addr.City)})");
+                }
                 continue;
             }
-            if (geo.RegionFor(placed.Point, placed.State, placed.Country) is not { } region) { outcome.OutsideMetros++; continue; }
+            if (geo.RegionFor(placed.Point, placed.State, placed.Country) is not { } region)
+            {
+                outcome.OutsideMetros++;
+                if (shown) outcome.Excluded.Add($"{Label(sec)}: outside the covered areas now ({Text.TitleCase(addr.City)}, {addr.State})");
+                continue;
+            }
             candidates[cik] = new Candidate(sec, HeadquartersLocation(sec, addr, placed), region.Region, false, null);
         }
 
@@ -140,9 +189,6 @@ public sealed partial class ImportPipeline(
             .Where(r => r.Cik > 0 && r.ToStatement() is not null)
             .GroupBy(r => r.Cik).ToDictionary(g => g.Key, g => g.MaxBy(r => r.Filed)!.ToStatement()!);
         if (statements.Count == 0) logger.LogWarning("No EdgarTools statements found: run tools/edgar/run.ps1 first, or revenue falls back to company facts alone");
-        // What this run replaces, so a company can't lose its newest years to a gap in the SEC's feed (PublishedYears).
-        var database = paths.Resolve(o.Output.DatabasePath);
-        var before = File.Exists(database) ? SqliteDataStore.Read(database, DateTimeOffset.UtcNow) : null;
         var publishedPeriods = before?.Financials.ToLookup(p => p.CompanyId, StringComparer.OrdinalIgnoreCase);
         var publishedCurrencies = before?.Companies.ToLookup(x => x.CompanyId, x => x.Currency, StringComparer.OrdinalIgnoreCase);
         var parsedProxies = 0;
@@ -155,7 +201,7 @@ public sealed partial class ImportPipeline(
             var facts = await edgar.GetCompanyFactsAsync(c.Sec.Cik, ct);
             var statement = statements.GetValueOrDefault(c.Sec.Cik);
             var fin = facts is null ? null : financials.Extract(ticker, c.Sec.Cik, facts, o.History.Years, statement);
-            var predecessor = o.Sec.Predecessors.TryGetValue(c.Sec.Cik, out var oldCik) ? oldCik : (long?)null;
+            var predecessor = predecessors.TryGetValue(c.Sec.Cik, out var oldCik) ? oldCik : (long?)null;
             if (predecessor is { } pc && await edgar.GetCompanyFactsAsync(pc, ct) is { } oldFacts)
                 fin = PredecessorFiler.Merge(fin, financials.Extract(ticker, pc, oldFacts, o.History.Years, statements.GetValueOrDefault(pc)), pc, o.History.Years);
             if (fin is { Periods.Count: > 0 } && publishedPeriods is not null)
@@ -227,7 +273,7 @@ public sealed partial class ImportPipeline(
             var ids = new Dictionary<string, string>();
             if (pay.Count > 0)
             {
-                var insiders = await edgar.GetInsidersAsync(c.Sec.Cik, ct);
+                var insiders = await InsidersAsync(edgar, c.Sec.Cik, predecessor, ct);
                 foreach (var name in pay.Select(p => p.Name).DistinctBy(PersonId))
                 {
                     var match = InsiderMatcher.Match(name, insiders);
@@ -259,13 +305,23 @@ public sealed partial class ImportPipeline(
         publisher.Publish(Market, outcome.Companies, outcome.Locations, outcome.Financials, outcome.Pay, outcome.People.Values.ToList(),
             Compensation.NewHireReader.LinkByUniqueName(outcome.NewExecutives, outcome.People.Keys),
             "SEC EDGAR: company submissions, XBRL company facts, DEF 14A summary compensation tables, insider (Form 3/4/5) owner lists. ZIP centroids: US Census Gazetteer. ZIP names: GeoNames (CC-BY 4.0).",
-            string.Join("; ", o.Regions.Select(r => r.Name)), outcome.WorkerPay);
+            string.Join("; ", o.Regions.Select(r => r.Name)), outcome.WorkerPay, Publishing.RemovalReview.Reasons(outcome.Excluded));
         var zips = await geo.WriteZipTableAsync(ct);
         await WriteReportAsync(outcome, zips, parsedProxies, ct);
 
         logger.LogInformation("Done: {Companies} companies, {Periods} financial periods, {Pay} pay rows for {People} people → {Path} ({Requests} network requests)",
             outcome.Companies.Count, outcome.Financials.Count, outcome.Pay.Count, outcome.People.Count, publisher.DatabasePath, client.NetworkRequests);
         return 0;
+    }
+
+    /// <summary>
+    /// The company's insiders, with its old filer's when it took over from one: the new list starts empty, and without a
+    /// match a person would get a new id, and so a second page.
+    /// </summary>
+    internal static async Task<IReadOnlyList<SecInsider>> InsidersAsync(IEdgarService edgar, long cik, long? predecessor, CancellationToken ct)
+    {
+        var insiders = await edgar.GetInsidersAsync(cik, ct);
+        return predecessor is not { } old ? insiders : insiders.Concat(await edgar.GetInsidersAsync(old, ct)).DistinctBy(i => i.Cik).ToList();
     }
 
     /// <summary>This importer's partition of the database: SEC filers (US, Canada, Australia, New Zealand).</summary>

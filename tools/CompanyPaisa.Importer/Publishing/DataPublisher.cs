@@ -20,10 +20,13 @@ public sealed class DataPublisher(IOptions<ImporterOptions> options, RepoPaths p
     /// <param name="market">The importer run's market id: "sec" (US, Canada, Australia…), "uk", "eu".</param>
     /// <param name="source">Where the figures come from, stored with the market's metadata.</param>
     /// <param name="region">The areas covered, for the metadata.</param>
+    /// <param name="reasons">Why companies were left out, by id: the published ones among them are logged with it.</param>
     public void Publish(string market, IReadOnlyList<Company> companies, IReadOnlyList<CompanyLocation> locations,
         IReadOnlyList<FinancialPeriod> financials, IReadOnlyList<ExecutiveCompensation> pay, IReadOnlyList<Person> people,
-        IReadOnlyList<NewExecutive> newExecutives, string source, string region, IReadOnlyList<WorkerPay>? workerPay = null)
+        IReadOnlyList<NewExecutive> newExecutives, string source, string region, IReadOnlyList<WorkerPay>? workerPay = null,
+        IReadOnlyDictionary<string, string>? reasons = null)
     {
+        var removed = Removed(market, companies, financials, reasons ?? new Dictionary<string, string>());
         var now = DateTime.UtcNow;
         var meta = new Dictionary<string, string>
         {
@@ -47,7 +50,24 @@ public sealed class DataPublisher(IOptions<ImporterOptions> options, RepoPaths p
         SqliteDataStore.ReplaceMarket(DatabasePath, market, data, meta);
         logger.LogInformation("Published market '{Market}' ({Companies} companies, {Periods} periods, {Pay} pay rows) to {Path}, checked with the API's rules, in {Seconds:0.0}s",
             market, companies.Count, financials.Count, pay.Count, DatabasePath, watch.Elapsed.TotalSeconds);
+        RemovalReview.Append(paths.Resolve(RemovalReview.LogPath), DateOnly.FromDateTime(now), market, removed);
         PublishCorrections();
+    }
+
+    /// <summary>The published companies this import would drop; throws when there are too many to be true.</summary>
+    private List<RemovedCompany> Removed(string market, IReadOnlyList<Company> companies, IReadOnlyList<FinancialPeriod> financials,
+        IReadOnlyDictionary<string, string> reasons)
+    {
+        if (!File.Exists(DatabasePath)) return [];
+        SqliteDataStore.Upgrade(DatabasePath);
+        var data = SqliteDataStore.Read(DatabasePath, DateTimeOffset.UtcNow);
+        var published = data.Companies.Where(c => c.Market == market).ToList();
+        var removed = RemovalReview.Compare(published, data.Financials, companies, financials, reasons);
+        foreach (var r in removed) logger.LogInformation("Removed from '{Market}': {Id} {Name}: {Reason}", market, r.CompanyId, r.Name, r.Reason);
+        var o = options.Value.Output;
+        return RemovalReview.Refusal(removed, published.Count, o.MaxUnreadRemovals, o.MaxRemovedPercent) is { } refusal
+            ? throw new InvalidOperationException($"Market '{market}' wasn't published. {refusal}")
+            : removed;
     }
 
     /// <summary>Copies data/curated/financial-corrections.csv into the database (also run on its own: --corrections).</summary>

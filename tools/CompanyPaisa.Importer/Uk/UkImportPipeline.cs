@@ -178,7 +178,8 @@ public sealed partial class UkImportPipeline(IOptions<ImporterOptions> options, 
         UkConstituents.Write(listPath, matched.Where(m => !addedTickers.Contains(m.Ticker)));
 
         publisher.Publish(Market, companies, locations, periods, pay, people.Values.ToList(), [],
-            "ESEF annual reports via filings.xbrl.org; headquarters from GLEIF; postcode districts from GeoNames.", "United Kingdom");
+            "ESEF annual reports via filings.xbrl.org; headquarters from GLEIF; postcode districts from GeoNames.", "United Kingdom",
+            reasons: Publishing.RemovalReview.Reasons(excluded, ".L"));
         var districts = await postcodes.WriteTableAsync(paths.Resolve(_o.PostcodeTableOutput), ct);
         await WriteReportAsync(companies.Count, periods.Count, pay.Count, payRowsVerified, people.Count, reportsRead, districts, included, excluded, warnings, client.NetworkRequests, ct);
         _log.LogInformation("Done: {Companies} UK companies, {Periods} years of figures, {Pay} pay rows for {People} directors → {Path}",

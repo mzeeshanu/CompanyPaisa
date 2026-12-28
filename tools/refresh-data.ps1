@@ -48,7 +48,7 @@ $dataFiles = @(
     'data/reference/us-zip-centroids.csv', 'data/reference/ca-postal-areas.csv', 'data/reference/uk-postcode-districts.csv',
     'data/curated/uk-ftse350.csv', 'data/curated/uk-main-market.csv', 'data/validation-report.md', 'data/edgar-crosscheck.md',
     'data/curated/anz-companies.csv', 'data/import-report-anz.md',
-    'data/reference/company-categories.csv', 'data/audit-worklist.csv'
+    'data/reference/company-categories.csv', 'data/audit-worklist.csv', 'data/removed-companies.csv'
 )
 
 try {

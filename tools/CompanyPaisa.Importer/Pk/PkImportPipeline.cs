@@ -163,7 +163,7 @@ public sealed partial class PkImportPipeline(IOptions<ImporterOptions> options, 
 
         publisher.Publish(Market, companies, locations, periods, pay, people.Values.ToList(), [],
             "Company list and profiles from the Pakistan Stock Exchange (dps.psx.com.pk); figures read from each company's annual report; towns and postcodes from GeoNames.",
-            "Pakistan");
+            "Pakistan", reasons: Publishing.RemovalReview.Reasons(excluded));
         var codes = await places.WriteTableAsync(paths.Resolve(_o.PostcodeTableOutput), ct);
         await WriteReportAsync(symbols.Count, companies.Count, periods.Count, pay.Count, codes, included, excluded, warnings, client.NetworkRequests, ct);
         _log.LogInformation("Done: {Companies} Pakistani companies, {Periods} years of figures, {Pay} chief executives' pay → {Path}",

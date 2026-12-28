@@ -94,7 +94,7 @@ public sealed partial class AnzImportPipeline(IOptions<ImporterOptions> options,
         foreach (var f in results.OrderBy(r => r.Listing.Exchange).ThenBy(r => r.Listing.Ticker, StringComparer.Ordinal))
         {
             var l = f.Listing;
-            var companyId = l.Ticker + (l.Exchange == "NZX" ? ".NZ" : ".AX");
+            var companyId = IdOf(l);
             var label = $"{companyId} {l.Name}";
             if (elsewhere.GetValueOrDefault(NameKey(l.Name)) is { } other) { excluded.Add($"{label}: already shown from its {other}"); continue; }
             if (f.Problem is not null) { excluded.Add($"{label}: {f.Problem}"); continue; }
@@ -151,14 +151,50 @@ public sealed partial class AnzImportPipeline(IOptions<ImporterOptions> options,
                 $"| {companyId} | {l.Name} | {city} ({placeSource}) | {Money(main.Revenue, main.Currency)} | {years.Keys.Min()}–{years.Keys.Max()} | [{(main.Source == "4E" ? "4E" : "report")}]({latest.Link.Url}) |")));
         }
 
+        KeepPublished(listings, cutoff, companies, locations, periods, excluded, warnings);
         publisher.Publish(Market, companies, locations, periods, [], [], [],
             "Company list from Wikidata and Wikipedia; figures read from each company's annual report on its own website; headquarters from GLEIF, the reports or Wikidata; postcodes from GeoNames.",
-            "Australia, New Zealand");
+            "Australia, New Zealand", reasons: Publishing.RemovalReview.Reasons(excluded));
         await WriteReportAsync(listings.Count, companies.Count, periods.Count, included, excluded, warnings, ct);
         _log.LogInformation("Done: {Companies} Australian and New Zealand companies, {Periods} years of figures → {Path}",
             companies.Count, periods.Count, publisher.DatabasePath);
         return 0;
     }
+
+    /// <summary>
+    /// A company still on the list whose report couldn't be found or read this time keeps its published figures, until they
+    /// are as old as a report would have to be to be left out. Company websites change often: in December 2026 seven
+    /// companies went for this alone, Woolworths among them (CP-206).
+    /// </summary>
+    private void KeepPublished(IReadOnlyList<AnzListing> listings, DateOnly cutoff, List<Company> companies, List<CompanyLocation> locations,
+        List<FinancialPeriod> periods, List<string> excluded, List<string> warnings)
+    {
+        if (!File.Exists(publisher.DatabasePath)) return;
+        var data = CompanyPaisa.Data.Sqlite.SqliteDataStore.Read(publisher.DatabasePath, DateTimeOffset.UtcNow, withFilingFigures: false);
+        var kept = ToKeep(data.Companies.Where(c => c.Market == Market), listings.Select(IdOf), companies.Select(c => c.CompanyId),
+            Publishing.RemovalReview.Reasons(excluded), cutoff);
+        foreach (var (c, reason) in kept)
+        {
+            companies.Add(c);
+            locations.AddRange(data.Locations.Where(l => l.CompanyId == c.CompanyId));
+            periods.AddRange(data.Financials.Where(p => p.CompanyId == c.CompanyId));
+            excluded.RemoveAll(e => e.StartsWith(c.CompanyId + " ", StringComparison.OrdinalIgnoreCase));
+            warnings.Add($"{c.CompanyId} {c.Name}: kept from the last import (figures to {c.AsOfDate:yyyy-MM-dd}): {reason}");
+        }
+        if (kept.Count > 0) _log.LogInformation("Kept {Count} published companies whose report couldn't be read this time", kept.Count);
+    }
+
+    internal static List<(Company Company, string Reason)> ToKeep(IEnumerable<Company> published, IEnumerable<string> listed, IEnumerable<string> read,
+        IReadOnlyDictionary<string, string> reasons, DateOnly cutoff)
+    {
+        var onTheList = listed.ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var done = read.ToHashSet(StringComparer.OrdinalIgnoreCase);
+        return published.Where(c => onTheList.Contains(c.CompanyId) && !done.Contains(c.CompanyId) && c.AsOfDate >= cutoff
+                && reasons.TryGetValue(c.CompanyId, out var reason) && Publishing.RemovalReview.IsUnread(reason))
+            .Select(c => (c, reasons[c.CompanyId])).ToList();
+    }
+
+    private static string IdOf(AnzListing l) => l.Ticker + (l.Exchange == "NZX" ? ".NZ" : ".AX");
 
     // ---- One company ---------------------------------------------------------------------------------------------
 
@@ -196,6 +232,9 @@ public sealed partial class AnzImportPipeline(IOptions<ImporterOptions> options,
         if (File.Exists(file) && DateTime.UtcNow - File.GetLastWriteTimeUtc(file) < TimeSpan.FromDays(_o.SiteCacheDays))
             return JsonSerializer.Deserialize<List<ReportLink>>(await File.ReadAllTextAsync(file, ct)) ?? [];
         var links = await new ReportFinder(http).FindAsync(l.Website, ct);
+        // A website that gave nothing today says less than the links it gave before.
+        if (links.Count == 0 && File.Exists(file) && JsonSerializer.Deserialize<List<ReportLink>>(await File.ReadAllTextAsync(file, ct)) is { Count: > 0 } earlier)
+            return earlier;
         Directory.CreateDirectory(Path.GetDirectoryName(file)!);
         await File.WriteAllTextAsync(file, JsonSerializer.Serialize(links), ct);
         return links;

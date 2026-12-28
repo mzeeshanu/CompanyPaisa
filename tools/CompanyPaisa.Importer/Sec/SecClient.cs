@@ -51,7 +51,7 @@ public sealed class SecClient : ISecClient, IDisposable
         // Redirects are followed by hand, so the identity is chosen again for every host (see IdentityFor).
         _http = new HttpClient(new HttpClientHandler { AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate, AllowAutoRedirect = false })
         {
-            Timeout = TimeSpan.FromSeconds(300)   // UK annual reports can be 30 MB+
+            Timeout = TimeSpan.FromSeconds(settings.TimeoutSeconds)
         };
         _http.DefaultRequestHeaders.AcceptEncoding.ParseAdd("gzip, deflate");
     }
@@ -74,7 +74,7 @@ public sealed class SecClient : ISecClient, IDisposable
             if (fresh) return Unpack(await File.ReadAllBytesAsync(file, ct));
         }
 
-        for (var attempt = 1; attempt <= 5; attempt++)
+        for (var attempt = 1; attempt <= _options.MaxAttempts; attempt++)
         {
             await WaitForSlotAsync(ct);
             Interlocked.Increment(ref _requests);
@@ -95,12 +95,12 @@ public sealed class SecClient : ISecClient, IDisposable
                     await File.WriteAllBytesAsync(file, _options.CompressCache ? Pack(bytes) : bytes, ct);
                 return bytes;
             }
-            catch (HttpRequestException ex) when (attempt < 5)
+            catch (HttpRequestException ex) when (attempt < _options.MaxAttempts)
             {
                 _logger.LogWarning("Request to {Url} failed ({Message}); retrying", url, ex.Message);
                 await Task.Delay(TimeSpan.FromSeconds(attempt * 2), ct);
             }
-            catch (TaskCanceledException) when (!ct.IsCancellationRequested && attempt < 5)
+            catch (TaskCanceledException) when (!ct.IsCancellationRequested && attempt < _options.MaxAttempts)
             {
                 _logger.LogWarning("Request to {Url} timed out; retrying", url);
             }
