@@ -195,7 +195,11 @@ That is about 440 MB with the workers' files (11 MB a copy) of R2's free 10 GB. 
 
 4. Deploy. The first backup is made about two minutes after the start, whatever the hour.
 
-**Restore:**
+**A server without its data** (new, or its volume was lost) does this by itself for `database` and `files`: before it opens
+them, it puts back the newest backup that opens. Its log says `wasn't there: restored from the backup of …`. If it can't read any,
+it doesn't start. `ops` and `analytics` are restored by hand.
+
+**Restore by hand:**
 
 1. Cloudflare → R2 → `companypaisa-backups` → the folder → download the newest `yyyy-MM-dd.db.gz`
    (it is saved as `database_yyyy-MM-dd.db.gz`). Tried 2026-12-24: identical to the site's database in all 14 tables.

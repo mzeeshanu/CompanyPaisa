@@ -5,6 +5,9 @@ namespace CompanyPaisa.Agent;
 /// </summary>
 public static class RepositoryJobs
 {
+    /// <summary>The refresh of 2 December 2026 took 4 h 16 min, and it has a step more since; the limit is only for one that hangs.</summary>
+    internal const int FullRefreshTimeoutSeconds = 10 * 3600;
+
     public static IReadOnlyList<CatalogJob> Create(SendDataJob sendData) =>
     [
         new CatalogJob
@@ -35,7 +38,7 @@ public static class RepositoryJobs
             Description = "Imports SEC/UK/EU/ANZ, runs EdgarTools, enriches, validates (--strict), and publishes only if validation passes.",
             ConcurrencyGroup = "sec",
             DefaultSchedule = "0 3 1 * *",
-            TimeoutSeconds = 14400,
+            TimeoutSeconds = FullRefreshTimeoutSeconds,
             AllowedOptions =
             [
                 new JobOptionSpec("noPush", "Dry-run (commit only, no git push)", ["false", "true"], "false"),

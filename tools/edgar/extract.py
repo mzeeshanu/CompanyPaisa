@@ -23,7 +23,8 @@ import sys
 import time
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[2]
+# The folder that holds data/: the repository, or the worker's data folder (the importer goes by the same variable).
+ROOT = Path(os.environ.get("COMPANYPAISA_DATA_ROOT") or Path(__file__).resolve().parent.parent.parent)
 ANNUAL_FORMS = ("10-K", "10-KT", "20-F", "40-F")
 SCHEMA = 2  # raise when the JSON gains a field, so every company is read again
 TOTAL_LABEL = re.compile(r"^total\b.*\b(revenues?|sales)\b", re.I)
@@ -43,7 +44,9 @@ def sec_identity(settings: Path) -> str:
                     return found
         return None
 
-    identity = find(json.loads(settings.read_text(encoding="utf-8-sig"))) if settings.exists() else None
+    identity = os.environ.get("Importer__Sec__UserAgent")  # the worker's setting
+    if not identity and settings.exists():
+        identity = find(json.loads(settings.read_text(encoding="utf-8-sig")))
     if not identity:
         sys.exit(f"No Sec:UserAgent in {settings}: the SEC requires a name and contact email on every request.")
     return identity
@@ -160,9 +163,9 @@ def read_statement(filing) -> list[dict]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--db", type=Path, default=REPO / "data" / "companypaisa.db")
-    parser.add_argument("--out", type=Path, default=REPO / "data" / "cache" / "edgar")
-    parser.add_argument("--settings", type=Path, default=REPO / "tools" / "CompanyPaisa.Importer" / "appsettings.Local.json")
+    parser.add_argument("--db", type=Path, default=ROOT / "data" / "companypaisa.db")
+    parser.add_argument("--out", type=Path, default=ROOT / "data" / "cache" / "edgar")
+    parser.add_argument("--settings", type=Path, default=ROOT / "tools" / "CompanyPaisa.Importer" / "appsettings.Local.json")
     parser.add_argument("--tickers", help="comma-separated company ids, for a quick look at a few")
     parser.add_argument("--limit", type=int, help="stop after this many companies")
     parser.add_argument("--force", action="store_true", help="read every company again, even if its report hasn't changed")
@@ -173,7 +176,7 @@ def main() -> int:
     # Half the SEC's 10 requests a second: the importer and EdgarTools never run at the same time, but stay polite.
     os.environ.setdefault("EDGAR_RATE_LIMIT_PER_SEC", "5")
     # EdgarTools' own download cache sits with the importer's (data/cache, not committed).
-    os.environ.setdefault("EDGAR_LOCAL_DATA_DIR", str(REPO / "data" / "cache" / "edgartools"))
+    os.environ.setdefault("EDGAR_LOCAL_DATA_DIR", str(ROOT / "data" / "cache" / "edgartools"))
     only_talk_to_the_sec()
     import edgar
     from edgar import Company, set_identity

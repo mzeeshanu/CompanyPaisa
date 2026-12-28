@@ -88,6 +88,39 @@ public sealed class DatabaseBackupTests : IDisposable
     }
 
     [Fact]
+    public async Task An_empty_disk_gets_the_newest_backup_that_opens()
+    {
+        await Backup(_store).RunAsync();
+        await _store.TryAddAsync("main/2026-12-25.db.gz", new byte[] { 1 });   // damaged
+        var lost = Path.Combine(_folder.Path, "new", "volume", "live.db");
+        var restore = Restore(new BackupSource("main", lost, RestoreWhenMissing: true), new BackupSource("none", lost + ".none", RestoreWhenMissing: true),
+            new BackupSource("main", lost + ".not-asked"));
+        await restore.RunAsync();
+        Assert.Equal([lost], Directory.GetFiles(Path.GetDirectoryName(lost)!));
+        using (var db = new SqliteConnection($"Data Source={lost};Pooling=False"))
+        {
+            db.Open();
+            using var cmd = db.CreateCommand();
+            cmd.CommandText = "SELECT group_concat(name) FROM facts";
+            Assert.Equal("a,b", cmd.ExecuteScalar());
+        }
+        await File.WriteAllTextAsync(lost, "mine");
+        await restore.RunAsync();
+        Assert.Equal("mine", await File.ReadAllTextAsync(lost));
+    }
+
+    [Fact]
+    public async Task It_doesnt_start_empty_when_every_backup_is_damaged()
+    {
+        await _store.TryAddAsync("main/2026-12-25.db.gz", new byte[] { 1 });
+        var lost = Path.Combine(_folder.Path, "volume", "live.db");
+        await Assert.ThrowsAsync<InvalidDataException>(() => Restore(new BackupSource("main", lost, RestoreWhenMissing: true)).RunAsync());
+        Assert.Empty(Directory.GetFiles(Path.GetDirectoryName(lost)!));
+    }
+
+    private DatabaseRestore Restore(params BackupSource[] sources) => new(_store, sources, NullLogger<DatabaseRestore>.Instance);
+
+    [Fact]
     public void Kept_over_a_year_seven_days_four_weeks_six_months()
     {
         // Day by day, as it really goes: what was removed can't come back.

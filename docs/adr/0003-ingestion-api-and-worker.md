@@ -208,7 +208,8 @@ Jobs publish through one port, `IDataSetPublisher`, with two adapters: today's l
   no page failed during an update; 2,500 pages were identical.
 - **One pull request per stage**, not one for the whole epic: each has to be live before the next can start. This is an
   exception to `development-workflow.md`.
-- **First start:** if the volume has no database, the server fills it from the image; after stage D, from the newest R2 copy.
+- **First start:** if the volume has no database, the server fills it from the newest R2 copy, or from the image when there is none.
+  Built 27 December 2026 (`DatabaseRestore`), for the workers' files too.
 
 ## Cost
 
@@ -303,7 +304,7 @@ Off by default (`Ingestion:Enabled`); the addresses don't exist until it is on. 
   no difference in any table from what the nightly job had published. `data/cache/edgar` was copied in by hand.
 - **Don't switch it on before stage D.** Until then `send-data` makes the server the same as `main` every day, and would undo
   what a worker published.
-- **Still to do:** the monthly refresh and the annual reports (they need the bundled Python), and running as a service. Two PCs taking turns (CP-180) and encrypted keys are built, below.
+- **Still to do:** running as a service. The monthly refresh, two PCs taking turns (CP-180) and encrypted keys are built, below.
 
 ## As built: the server's files (CP-179)
 
@@ -341,6 +342,16 @@ Off by default (`Ingestion:Enabled`); the addresses don't exist until it is on. 
 - **A key that can't be decrypted** counts as missing: the agent says so in its log and runs its schedule without the console.
 - **Consequences:** a new PC, a reset of the Windows password by an administrator, or going back to an older agent needs new keys.
   So does moving to the service, which has an account of its own: its setup (CP-172) has to take the connection code again.
+
+## As built: the monthly refresh in the worker (CP-171)
+
+- **Python comes along:** publishing the worker copies the pinned environment of `tools/edgar/run.ps1` and the Python it was made
+  with into `edgar/` (`tools/edgar/bundle.ps1`, 256 MB). It loads nothing from outside that folder, so the PC needs no Python.
+- **Same steps and order as `refresh-data.ps1`,** with one strict check at the end instead of one before the salaries. Without
+  Pakistan, as there.
+- **`edgar-annual-reports`** fills the server's `annual-reports` if it ever has none. It changes no figures itself.
+- **Time limit 10 hours,** for today's agent too. It was 4 hours, and the refresh of 2 December took 4 h 16 min outside the agent: the
+  first one run by the agent, on 31 December, would have been stopped before it published.
 
 ## As built: two PCs take turns (CP-180)
 

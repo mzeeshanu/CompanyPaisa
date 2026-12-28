@@ -30,11 +30,15 @@ public static class BackupRegistration
         {
             var ingestion = sp.GetRequiredService<IOptions<IngestionOptions>>().Value;
             var published = ingestion.Enabled || sp.GetRequiredService<IOptions<DataSourceOptions>>().Value.Provider == DataSourceProvider.Published;
-            return new BackupSource("database", Resolve(sp.GetRequiredService<IFilePathResolver>(), published ? ingestion.DatabasePath : configuration["DataSource:Sqlite:Path"]), ReplacedWhole: true);
+            return new BackupSource("database", Resolve(sp.GetRequiredService<IFilePathResolver>(), published ? ingestion.DatabasePath : configuration["DataSource:Sqlite:Path"]), ReplacedWhole: true, RestoreWhenMissing: published);
         });
         // What jobs found and would need again; there once a worker has sent something.
-        services.AddSingleton(sp => new BackupSource("files", Resolve(sp.GetRequiredService<IFilePathResolver>(), sp.GetRequiredService<IOptions<IngestionOptions>>().Value.DatabasePath) is { Length: > 0 } path
-            ? SqliteFileStore.PathFor(path) : ""));
+        services.AddSingleton(sp =>
+        {
+            var ingestion = sp.GetRequiredService<IOptions<IngestionOptions>>().Value;
+            return new BackupSource("files", Resolve(sp.GetRequiredService<IFilePathResolver>(), ingestion.DatabasePath) is { Length: > 0 } path
+                ? SqliteFileStore.PathFor(path) : "", RestoreWhenMissing: ingestion.Enabled);
+        });
         services.AddSingleton(sp => new BackupSource("ops", Resolve(sp.GetRequiredService<IFilePathResolver>(), sp.GetRequiredService<IOptions<OpsOptions>>().Value.DbPath), RemoveAgentKeys));
         if (string.Equals(configuration["Analytics:Provider"], "Sqlite", StringComparison.OrdinalIgnoreCase))
             services.AddSingleton(sp => new BackupSource("analytics", Resolve(sp.GetRequiredService<IFilePathResolver>(), configuration["Analytics:SqlitePath"])));
