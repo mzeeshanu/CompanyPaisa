@@ -18,6 +18,9 @@ public interface IEdgarService
     /// <summary>CIK for a ticker (for curated companies headquartered elsewhere).</summary>
     Task<long?> FindCikByTickerAsync(string ticker, CancellationToken ct);
 
+    /// <summary>The first ticker the SEC's ticker file gives a filer.</summary>
+    Task<string?> FindTickerAsync(long cik, CancellationToken ct);
+
     /// <summary>Company record plus filings reaching back to <paramref name="filingsSince"/>.</summary>
     Task<SecCompany?> GetCompanyAsync(long cik, DateOnly filingsSince, CancellationToken ct, bool refresh = false);
 
@@ -107,11 +110,18 @@ public sealed class EdgarService(ISecClient client, IOptions<ImporterOptions> op
         return _tickers!.TryGetValue(ticker, out var cik) ? cik : null;
     }
 
+    public async Task<string?> FindTickerAsync(long cik, CancellationToken ct)
+    {
+        await LoadTickersAsync(ct);
+        return _listings!.TryGetValue(cik, out var listing) ? listing.Ticker : null;
+    }
+
     /// <summary>The SEC's ticker file: ticker → CIK, and each CIK's primary (first-listed) ticker and exchange.</summary>
     private async Task LoadTickersAsync(CancellationToken ct)
     {
         if (_tickers is not null) return;
-        var json = await client.GetStringAsync("https://www.sec.gov/files/company_tickers_exchange.json", CachePolicy.Index, ct) ?? "{}";
+        var json = await client.GetStringAsync("https://www.sec.gov/files/company_tickers_exchange.json", CachePolicy.Index, ct)
+                   ?? throw new InvalidOperationException("The SEC's ticker file couldn't be read; without it every company would look delisted.");
         using var doc = JsonDocument.Parse(json);
         _tickers = new(StringComparer.OrdinalIgnoreCase);
         _listings = [];

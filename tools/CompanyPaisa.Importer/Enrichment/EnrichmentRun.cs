@@ -96,7 +96,7 @@ public sealed class EnrichmentRun(IOptions<ImporterOptions> options, RepoPaths p
         using var exchangeClient = new SecClient(new SecOptions
         {
             UserAgent = "Mozilla/5.0 (compatible; CompanyPaisa)", MaxRequestsPerSecond = 2, CacheDirectory = Path.Combine(_o.CacheDirectory, "categories"),
-            IndexCacheHours = 24 * 20, CompressCache = true
+            IndexCacheHours = 24 * 20, CompressCache = true, TimeoutSeconds = 60, MaxAttempts = 3
         }, paths, loggers.CreateLogger<SecClient>());
         var finder = new CategoryFinder(exchangeClient, paths.Resolve(_o.EuCacheDirectory), _log);
         var pakistanAsOf = SqliteDataStore.Markets(paths.Resolve(options.Value.Output.DatabasePath)).GetValueOrDefault("pk")?.GetValueOrDefault("as_of_date") is { } pk
@@ -146,10 +146,17 @@ public sealed class EnrichmentRun(IOptions<ImporterOptions> options, RepoPaths p
     {
         using var wikidataClient = new SecClient(new SecOptions
         {
-            UserAgent = CareersFinder.UserAgent, MaxRequestsPerSecond = 1, CacheDirectory = _o.CacheDirectory, IndexCacheHours = 24 * 7, CompressCache = true
+            UserAgent = CareersFinder.UserAgent, MaxRequestsPerSecond = 1, CacheDirectory = _o.CacheDirectory, IndexCacheHours = 24 * 7, CompressCache = true,
+            TimeoutSeconds = 120, MaxAttempts = 3
         }, paths, loggers.CreateLogger<SecClient>());
         var finder = new WebsiteFinder(wikidataClient, _o.WikidataSparql);
-        await finder.LoadAsync(ct);
+        try { await finder.LoadAsync(ct); }
+        catch (Exception ex) when (ex is HttpRequestException || (ex is TaskCanceledException && !ct.IsCancellationRequested))
+        {
+            // Websites already found stay; only companies without one wait for the next run.
+            _log.LogWarning("Wikidata doesn't answer ({Message}); no new websites from it this run", ex.Message);
+            notes.Add("Wikidata didn't answer: no new websites from it this run.");
+        }
         var leis = CuratedLeis();
         var since = DateOnly.FromDateTime(DateTime.UtcNow).AddYears(-3);
         int fromWikidata = 0, fromFilings = 0, done = 0;

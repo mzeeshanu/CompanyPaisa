@@ -29,7 +29,7 @@ public static class JobFiles
     /// <summary>What the console shows about the data.</summary>
     public static IReadOnlyList<WorkerFile> Reports(string folder) =>
     [
-        .. new[] { "validation-report.md", "edgar-crosscheck.md", "audit-worklist.csv", "import-report.md", "import-report-uk.md", "import-report-eu.md",
+        .. new[] { "validation-report.md", "edgar-crosscheck.md", "audit-worklist.csv", "removed-companies.csv", "import-report.md", "import-report-uk.md", "import-report-eu.md",
             "import-report-anz.md", "import-report-enrichment.md", "import-report-salaries.md", "import-report-postings.md" }
             .Select(name => new WorkerFile(name, Path.Combine(folder, "data", name)))
     ];

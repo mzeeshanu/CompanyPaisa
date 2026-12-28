@@ -24,6 +24,10 @@ namespace CompanyPaisa.Importer.Enrichment;
 /// </summary>
 public sealed partial class CategoryFinder(ISecClient client, string euCacheDirectory, ILogger log)
 {
+    private readonly SkippingClient _client = new(client, log);
+    /// <summary>Exchanges whose website couldn't be read this time: their companies keep last month's category.</summary>
+    private readonly List<string> _unread = [];
+
     public const string LseInstruments = "https://docs.londonstockexchange.com/reports/instruments/Instrument%20list.xlsx";
     public const string NasdaqNordicList = "https://api.nasdaq.com/api/nordic/screener/shares?category={1}&tableonly=false&market={0}";
     public const string NasdaqNordicSummary = "https://api.nasdaq.com/api/nordic/instruments/{0}/summary?assetClass=SHARES";
@@ -85,6 +89,7 @@ public sealed partial class CategoryFinder(ISecClient client, string euCacheDire
                 Scheme = "PSX", Name = c.Industry!, Source = "Pakistan Stock Exchange", CheckedOn = pakistanAsOf ?? today
             };
 
+        if (_unread.Count > 0) notes.Add($"Couldn't be read, so last month's categories stay: {string.Join(", ", _unread)}.");
         if (missed.Count > 0) notes.Add($"Not on the exchange's list ({missed.Count}): {string.Join(", ", missed.Order())}.");
         return found;
     }
@@ -95,8 +100,8 @@ public sealed partial class CategoryFinder(ISecClient client, string euCacheDire
         DateOnly today, List<string> notes, CancellationToken ct)
     {
         if (companies.Count == 0) return;
-        var bytes = await client.GetBytesAsync(LseInstruments, CachePolicy.Index, ct);
-        if (bytes is null) { log.LogWarning("LSE instrument list unavailable; London categories kept from the last run"); return; }
+        var bytes = await _client.GetBytesAsync(LseInstruments, CachePolicy.Index, ct);
+        if (bytes is null) { Unread("London Stock Exchange"); return; }
         var (rows, asOf) = ReadLse(bytes);
         notes.Add($"London Stock Exchange instrument list as at {asOf?.ToString("d MMMM yyyy", CultureInfo.InvariantCulture) ?? "?"}: {rows.Count} shares.");
         foreach (var c in companies)
@@ -147,7 +152,7 @@ public sealed partial class CategoryFinder(ISecClient client, string euCacheDire
         var byIsin = new Dictionary<string, (string Industry, string OrderbookId, string Isin)>(StringComparer.OrdinalIgnoreCase);
         foreach (var category in new[] { "MAIN_MARKET", "FIRST_NORTH" })
         {
-            var json = await client.GetStringAsync(string.Format(CultureInfo.InvariantCulture, NasdaqNordicList, market, category), CachePolicy.Index, ct);
+            var json = await _client.GetStringAsync(string.Format(CultureInfo.InvariantCulture, NasdaqNordicList, market, category), CachePolicy.Index, ct);
             foreach (var r in NordicRows(json))
             {
                 listed.TryAdd(Compact(r.Symbol), (r.Sector, r.OrderbookId, r.Isin));
@@ -157,13 +162,17 @@ public sealed partial class CategoryFinder(ISecClient client, string euCacheDire
                 if (r.Isin != "") byIsin.TryAdd(r.Isin, (r.Sector, r.OrderbookId, r.Isin));
             }
         }
+        if (listed.Count == 0) { Unread(exchange); return; }
         var isins = OpenFigiIsins(suffix);
         foreach (var c in companies)
         {
             var ticker = Strip(c.Ticker, suffix);
             if (!listed.TryGetValue(Compact(ticker), out var row) &&
                 !(isins.TryGetValue(ticker, out var isin) && byIsin.TryGetValue(isin, out row))) { missed.Add(c.CompanyId); continue; }
-            var summary = await client.GetStringAsync(string.Format(CultureInfo.InvariantCulture, NasdaqNordicSummary, row.OrderbookId), CachePolicy.Index, ct);
+            var address = string.Format(CultureInfo.InvariantCulture, NasdaqNordicSummary, row.OrderbookId);
+            var summary = await _client.GetStringAsync(address, CachePolicy.Index, ct);
+            // Without the summary the category would lose its code: last month's is better.
+            if (summary is null && _client.IsSilent(address)) { Unread(exchange); return; }
             var (code, superSector) = NordicSummary(summary);
             found[c.CompanyId] = Icb(exchange, row.Industry, superSector, code, null, today);
         }
@@ -194,8 +203,8 @@ public sealed partial class CategoryFinder(ISecClient client, string euCacheDire
         DateOnly today, CancellationToken ct)
     {
         if (companies.Count == 0) return;
-        var bytes = await client.GetBytesAsync(NasdaqBalticList, CachePolicy.Index, ct);
-        if (bytes is null) return;
+        var bytes = await _client.GetBytesAsync(NasdaqBalticList, CachePolicy.Index, ct);
+        if (bytes is null) { Unread("Nasdaq Baltic"); return; }
         var rows = new Dictionary<string, (string Industry, string SuperSector)>(StringComparer.OrdinalIgnoreCase);
         using (var book = new XLWorkbook(new MemoryStream(bytes)))
         {
@@ -222,7 +231,7 @@ public sealed partial class CategoryFinder(ISecClient client, string euCacheDire
         var isins = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         foreach (var suffix in companies.Select(c => Suffix(c.Ticker)).Distinct())
             foreach (var (t, i) in OpenFigiIsins(suffix)) isins.TryAdd(t + suffix, i);
-        var listed = EuronextRows(await client.GetStringAsync(EuronextList, CachePolicy.Index, ct)).ToList();
+        var listed = EuronextRows(await _client.GetStringAsync(EuronextList, CachePolicy.Index, ct)).ToList();
         var done = 0;
         foreach (var c in companies)
         {
@@ -238,9 +247,10 @@ public sealed partial class CategoryFinder(ISecClient client, string euCacheDire
             var first = row.Market is { } m && MicOf(m) is { } own ? [own] : Array.Empty<string>();
             foreach (var mic in first.Concat(EuronextMics[c.Exchange]).Concat(AnyEuronext).Distinct())
             {
-                var html = await client.GetStringAsync(string.Format(CultureInfo.InvariantCulture, EuronextIcb, isin, mic), CachePolicy.Index, ct);
+                var html = await _client.GetStringAsync(string.Format(CultureInfo.InvariantCulture, EuronextIcb, isin, mic), CachePolicy.Index, ct);
                 if ((levels = ReadEuronext(html)) is not null) break;
             }
+            if (levels is null && _client.IsSilent(EuronextIcb)) { Unread("Euronext"); return; }
             if (levels is null) { missed.Add(c.CompanyId); continue; }
             var (code, name) = levels.Subsector ?? levels.Sector ?? levels.SuperSector!.Value;
             found[c.CompanyId] = new IndustryClassification
@@ -285,8 +295,8 @@ public sealed partial class CategoryFinder(ISecClient client, string euCacheDire
         DateOnly today, CancellationToken ct)
     {
         if (companies.Count == 0) return;
-        var csv = await client.GetStringAsync(AsxList, CachePolicy.Index, ct);
-        if (csv is null) return;
+        var csv = await _client.GetStringAsync(AsxList, CachePolicy.Index, ct);
+        if (csv is null) { Unread("ASX"); return; }
         var rows = Csv.Parse(csv).Where(r => r.Count >= 3).ToDictionary(r => r[1].Trim(), r => r[2].Trim(), StringComparer.OrdinalIgnoreCase);
         foreach (var c in companies)
         {
@@ -306,9 +316,9 @@ public sealed partial class CategoryFinder(ISecClient client, string euCacheDire
     {
         if (companies.Count == 0) return;
         var names = new Dictionary<string, (string Sector, string Subsector)>();
-        var sectorsJson = await client.GetStringAsync(BmeSectors, CachePolicy.Index, ct);
-        var listJson = await client.GetStringAsync(BmeCompanies, CachePolicy.Index, ct);
-        if (sectorsJson is null || listJson is null) return;
+        var sectorsJson = await _client.GetStringAsync(BmeSectors, CachePolicy.Index, ct);
+        var listJson = await _client.GetStringAsync(BmeCompanies, CachePolicy.Index, ct);
+        if (sectorsJson is null || listJson is null) { Unread("Bolsa de Madrid"); return; }
         using (var doc = JsonDocument.Parse(sectorsJson))
             foreach (var sector in doc.RootElement.GetProperty("data").EnumerateArray())
                 foreach (var sub in sector.GetProperty("subsectors").EnumerateArray())
@@ -330,6 +340,12 @@ public sealed partial class CategoryFinder(ISecClient client, string euCacheDire
     }
 
     // ---- Helpers ---------------------------------------------------------------------------------------------------
+
+    private void Unread(string exchange)
+    {
+        log.LogWarning("{Exchange}: categories couldn't be read; last month's stay", exchange);
+        _unread.Add(exchange);
+    }
 
     /// <summary>An ICB classification from names (and a code where the exchange gives one).</summary>
     internal static IndustryClassification Icb(string source, string? industry, string? superSector, string? code, string? finer, DateOnly checkedOn)

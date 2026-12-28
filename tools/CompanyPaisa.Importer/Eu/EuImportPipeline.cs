@@ -99,7 +99,7 @@ public sealed class EuImportPipeline(IOptions<ImporterOptions> options, RepoPath
 
         publisher.Publish(Market, companies, locations, periods, [], [], [],
             "ESEF annual reports via filings.xbrl.org; tickers via GLEIF ISINs and OpenFIGI; headquarters from GLEIF; postcodes from GeoNames.",
-            string.Join(", ", _o.Countries.Select(c => c.Name)));
+            string.Join(", ", _o.Countries.Select(c => c.Name)), reasons: Publishing.RemovalReview.Reasons(excluded));
         var codes = await postcodes.WriteTableAsync(paths.Resolve(_o.PostcodeTableOutput), ct);
         await WriteReportAsync(companies.Count, periods.Count, codes, included, excluded, warnings, client.NetworkRequests, ct);
         _log.LogInformation("Done: {Companies} European companies, {Periods} years of figures → {Path}",

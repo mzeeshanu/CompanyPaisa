@@ -45,6 +45,15 @@ public sealed class DailySecFeed(
 
         // 1. Map every published SEC company's CIK -> CompanyId.
         var knownCiks = SqliteDataStore.ReadMarketCiks(database, ImportPipeline.Market);
+        // A company with a new filer ID is read under that one, whichever of the two filed.
+        var predecessors = await SuccessorLinks.FindAsync(edgar, o.Sec.Predecessors, knownCiks, new DateOnly(DateTime.UtcNow.Year - o.History.Years - 1, 1, 1), ct);
+        var successors = new Dictionary<long, long>();
+        foreach (var (current, old) in predecessors)
+        {
+            if (!knownCiks.Remove(old, out var id) && !knownCiks.ContainsKey(current)) continue;
+            if (id is not null) knownCiks.TryAdd(current, id);
+            successors[old] = current;
+        }
         logger.LogInformation("Daily SEC feed: {Count} published SEC companies indexed; scanning last {Days} day(s) of EDGAR daily indexes",
             knownCiks.Count, lookbackDays);
 
@@ -78,9 +87,10 @@ public sealed class DailySecFeed(
             daysFound++;
             foreach (var entry in DailyIndexParser.Parse(content))
             {
-                if (!knownCiks.ContainsKey(entry.Cik)) continue;
-                if (!matchedByCik.TryGetValue(entry.Cik, out var forms))
-                    matchedByCik[entry.Cik] = forms = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                var filer = successors.GetValueOrDefault(entry.Cik, entry.Cik);
+                if (!knownCiks.ContainsKey(filer)) continue;
+                if (!matchedByCik.TryGetValue(filer, out var forms))
+                    matchedByCik[filer] = forms = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
                 forms.Add(entry.Form);
             }
         }
@@ -134,7 +144,7 @@ public sealed class DailySecFeed(
             var facts = await edgar.GetCompanyFactsAsync(cik, ct, refresh: true);
             var statement = statements.GetValueOrDefault(cik);
             var fin = facts is null ? null : financials.Extract(ticker, cik, facts, o.History.Years, statement);
-            var predecessor = o.Sec.Predecessors.TryGetValue(cik, out var oldCik) ? oldCik : (long?)null;
+            var predecessor = predecessors.TryGetValue(cik, out var oldCik) ? oldCik : (long?)null;
             if (predecessor is { } pc && await edgar.GetCompanyFactsAsync(pc, ct) is { } oldFacts)
                 fin = PredecessorFiler.Merge(fin, financials.Extract(ticker, pc, oldFacts, o.History.Years, statements.GetValueOrDefault(pc)), pc, o.History.Years);
             if (fin is { Periods.Count: > 0 })
@@ -156,7 +166,7 @@ public sealed class DailySecFeed(
             var ids = new Dictionary<string, string>();
             if (payResult.Rows.Count > 0)
             {
-                var insiders = await edgar.GetInsidersAsync(cik, ct);
+                var insiders = await ImportPipeline.InsidersAsync(edgar, cik, predecessor, ct);
                 foreach (var name in payResult.Rows.Select(p => p.Name).DistinctBy(ImportPipeline.PersonId))
                 {
                     var match = InsiderMatcher.Match(name, insiders);

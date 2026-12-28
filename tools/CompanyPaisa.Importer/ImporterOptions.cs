@@ -53,6 +53,10 @@ public sealed class SecOptions
     public bool CompressCache { get; set; } = true;
     /// <summary>Re-download cached responses older than this (filings themselves never change; indexes do).</summary>
     [Range(0, 8760)] public int IndexCacheHours { get; set; } = 24;
+    /// <summary>How long one try may take. UK annual reports can be 30 MB+; small lists need far less.</summary>
+    [Range(5, 3600)] public int TimeoutSeconds { get; set; } = 300;
+    /// <summary>Tries before giving up on an address.</summary>
+    [Range(1, 10)] public int MaxAttempts { get; set; } = 5;
     /// <summary>
     /// New SEC filer ID → the ID it replaced, for companies reorganised under a new holding company (the new ID's company
     /// facts start from nothing). The old filer's history and pay fill what the new one doesn't have yet.
@@ -156,4 +160,8 @@ public sealed class OutputOptions
         ["sec"] = "data/companypaisa.xlsx", ["uk"] = "data/companypaisa-uk.xlsx", ["eu"] = "data/companypaisa-eu.xlsx"
     };
     public string ReportPath { get; set; } = "data/import-report.md";
+    /// <summary>An import stops when it would drop more published companies than this only because their source couldn't be read.</summary>
+    [Range(0, 10_000)] public int MaxUnreadRemovals { get; set; } = 5;
+    /// <summary>An import stops when more than this share of a market would go (new tickers aren't counted; ten may always go).</summary>
+    [Range(0, 100)] public double MaxRemovedPercent { get; set; } = 2;
 }

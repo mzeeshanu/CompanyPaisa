@@ -47,6 +47,7 @@ public sealed partial class SummaryCompensationTableParser : ICompensationParser
         CompParseResult? best = null;
         var bestScore = 0m;
         List<List<GridCell>>? headings = null;
+        var problems = new List<string>();
         foreach (var t in Tables(html))
         {
             // Cheap pre-check before building the grid.
@@ -64,6 +65,8 @@ public sealed partial class SummaryCompensationTableParser : ICompensationParser
             if (!hasHeadings) grid = [.. above!, .. grid];
             var (result, standard) = ParseTable(grid, surnames);
             if (result is null) continue;
+            // A table that gives no one's pay is no answer: the page's text may still hold it, and if not, the reason is told.
+            if (result.Rows.Count == 0) { problems.AddRange(result.Warnings); continue; }
             // The larger table wins, with a head start for one that has the Summary Compensation Table's own "All Other
             // Compensation" column: JPMorgan's proxy first prints its own "performance year" table (salary, cash, RSUs,
             // PSUs) with 16 rows to the real table's 14. Only a head start: a real table whose long header hides that
@@ -71,7 +74,7 @@ public sealed partial class SummaryCompensationTableParser : ICompensationParser
             var score = result.Rows.Count * (standard ? 1.5m : 1m);
             if (best is null || score > bestScore) (best, bestScore) = (result, score);
         }
-        return best ?? FromText(html) ?? FromNamedText(html) ?? new CompParseResult([], [TableHeading().IsMatch(html) ? NotReadable : NoTable]);
+        return best ?? FromText(html) ?? FromNamedText(html) ?? new CompParseResult([], [TableHeading().IsMatch(html) ? NotReadable : NoTable, .. problems]);
     }
 
     /// <summary>Every table, and the innermost one where a table only lays out the page around it (CubeSmart).</summary>
