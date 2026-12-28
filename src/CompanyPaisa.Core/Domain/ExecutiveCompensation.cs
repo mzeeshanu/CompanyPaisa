@@ -14,5 +14,14 @@ public sealed record ExecutiveCompensation
     public decimal StockAwards { get; init; }
     public decimal Other { get; init; }
     public decimal Total { get; init; }
+
+    // The parts of the two columns above that hold more than one kind of pay. Null = not known: the filing's table wasn't
+    // read in parts, or its parts don't add up to its total. Zero = the table says nothing was paid.
+    /// <summary>Cash paid under an incentive plan ("non-equity incentive plan compensation"), part of <see cref="Other"/>. Most large companies' yearly bonus.</summary>
+    public decimal? CashIncentive { get; init; }
+    /// <summary>Growth of the pension and above-market interest on deferred pay, part of <see cref="Other"/>. Not money received.</summary>
+    public decimal? PensionGrowth { get; init; }
+    /// <summary>Share options, part of <see cref="StockAwards"/>.</summary>
+    public decimal? OptionAwards { get; init; }
     public string? SourceFiling { get; init; }
 }
