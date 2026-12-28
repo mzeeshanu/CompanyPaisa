@@ -289,6 +289,7 @@ public sealed partial class ImportPipeline(
                 {
                     CompanyId = ticker, PersonId = personId, ExecutiveName = row.Name, Title = row.Title, Year = row.Year,
                     Salary = row.Salary, Bonus = row.Bonus, StockAwards = row.StockAwards, Other = row.Other, Total = row.Total,
+                    CashIncentive = row.CashIncentive, PensionGrowth = row.PensionGrowth, OptionAwards = row.OptionAwards,
                     SourceFiling = row.Source
                 });
             }
@@ -327,7 +328,8 @@ public sealed partial class ImportPipeline(
     /// <summary>This importer's partition of the database: SEC filers (US, Canada, Australia, New Zealand).</summary>
     public const string Market = "sec";
 
-    internal sealed record PayRow(string Name, string Title, int Year, decimal Salary, decimal Bonus, decimal StockAwards, decimal Other, decimal Total, string Source);
+    internal sealed record PayRow(string Name, string Title, int Year, decimal Salary, decimal Bonus, decimal StockAwards, decimal Other, decimal Total, string Source,
+        decimal? CashIncentive = null, decimal? PensionGrowth = null, decimal? OptionAwards = null);
 
     /// <summary>Pay rows for one company, and how they fared against the CEO totals the proxies tag (pay versus performance).</summary>
     internal sealed record PayResult(List<PayRow> Rows, int Proxies, List<string> Warnings, int Verified, int Corrected, int Dropped, int Unmatched,
@@ -376,7 +378,8 @@ public sealed partial class ImportPipeline(
             var parsed = result.Rows.Except(impossible).ToList();
             if (parsed.Count > 0 && parsed.All(r => r.Total < 25_000) && parsed.Any(r => r.Total > 0))
             {
-                parsed = parsed.Select(r => r with { Salary = r.Salary * 1000, Bonus = r.Bonus * 1000, StockAwards = r.StockAwards * 1000, Other = r.Other * 1000, Total = r.Total * 1000 }).ToList();
+                parsed = parsed.Select(r => r with { Salary = r.Salary * 1000, Bonus = r.Bonus * 1000, StockAwards = r.StockAwards * 1000, Other = r.Other * 1000, Total = r.Total * 1000,
+                    CashIncentive = r.CashIncentive * 1000, PensionGrowth = r.PensionGrowth * 1000, OptionAwards = r.OptionAwards * 1000 }).ToList();
                 warnings.Add($"proxy {proxy.FilingDate}: table read as thousands of dollars (every total was under $25,000)");
             }
             // Rows that can't be a person's pay: negative amounts, salary above the total, a label or company in the name
@@ -391,7 +394,8 @@ public sealed partial class ImportPipeline(
                 covered.Add(r.Year);
                 // Newer proxies win: they're read first, so only add what's missing.
                 rows.TryAdd((PersonId(r.Name), r.Year),
-                    new PayRow(r.Name, r.Title, r.Year, r.Salary, r.Bonus, r.StockAwards, r.Other, r.Total, proxy.Url(sec.Cik)));
+                    new PayRow(r.Name, r.Title, r.Year, r.Salary, r.Bonus, r.StockAwards, r.Other, r.Total, proxy.Url(sec.Cik),
+                        r.CashIncentive, r.PensionGrowth, r.OptionAwards));
             }
         }
         var (verified, corrected, dropped, unmatched) = CheckAgainstPayVersusPerformance(rows, pvp.Values, warnings);
@@ -451,7 +455,7 @@ public sealed partial class ImportPipeline(
                 var other = row.Other + (f.Total - row.Total);
                 if (other >= 0)
                 {
-                    rows[key] = row with { Total = f.Total, Other = other };
+                    rows[key] = row with { Total = f.Total, Other = other, CashIncentive = null, PensionGrowth = null, OptionAwards = null };
                     corrected++;
                     warnings.Add($"{row.Name} {row.Year}: table read total {row.Total:N0}; the filing tags the CEO's total as {f.Total:N0} — corrected");
                 }

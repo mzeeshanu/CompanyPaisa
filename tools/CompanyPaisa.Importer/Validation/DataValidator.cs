@@ -212,11 +212,19 @@ public static class DataValidator
             data.Pay.Where(p => p.Total > 0 && Math.Abs(p.Salary + p.Bonus + p.StockAwards + p.Other - p.Total) > 0.05m * p.Total)
                 .Select(p => $"{Name(p.CompanyId)} {p.ExecutiveName} {p.Year}: pieces {p.Salary + p.Bonus + p.StockAwards + p.Other:N0} vs total {p.Total:N0}"));
 
+        Check("Pay", "A part bigger than its column", Severity.Error,
+            "The cash incentive and pension growth are parts of 'other', and options are part of 'stock': a part can't be more than the whole (1% of the total allowed for rounding).",
+            data.Pay.Where(p => p.CashIncentive + p.PensionGrowth > p.Other + Math.Max(2, p.Total * 0.01m) || p.OptionAwards > p.StockAwards + Math.Max(2, p.Total * 0.01m))
+                .Select(p => $"{Name(p.CompanyId)} {p.ExecutiveName} {p.Year}: cash incentive {p.CashIncentive:N0} and pension {p.PensionGrowth:N0} of {p.Other:N0}; options {p.OptionAwards:N0} of {p.StockAwards:N0}"));
+
         // ---------------- Tallies ----------------
+        var marketOf = data.Companies.ToDictionary(c => c.CompanyId, c => c.Market ?? "?", StringComparer.OrdinalIgnoreCase);
         var withPay = data.Pay.Select(p => p.CompanyId).ToHashSet(StringComparer.OrdinalIgnoreCase);
         var tallies = new List<Tally>
         {
             Count("Companies by country", data.Companies.Select(c => CountryOf(hqs.GetValueOrDefault(c.CompanyId), c) ?? "?")),
+            Count("Pay rows with cash and share parts known, by market", data.Pay.Where(p => p.CashIncentive is not null).Select(p => marketOf.GetValueOrDefault(p.CompanyId, "?"))),
+            Count("Pay rows by market", data.Pay.Select(p => marketOf.GetValueOrDefault(p.CompanyId, "?"))),
             Count("Companies by exchange", data.Companies.Select(c => c.Exchange)),
             Count("Companies by reporting currency", data.Companies.Select(c => c.Currency)),
             Count("Companies by sector", data.Companies.Select(c => c.Sector)),

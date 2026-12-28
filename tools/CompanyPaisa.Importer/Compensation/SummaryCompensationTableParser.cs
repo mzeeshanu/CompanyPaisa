@@ -5,7 +5,9 @@ using CompanyPaisa.Core.Services;
 namespace CompanyPaisa.Importer.Compensation;
 
 /// <summary>One row of a proxy statement's Summary Compensation Table.</summary>
-public sealed record CompRow(string Name, string Title, int Year, decimal Salary, decimal Bonus, decimal StockAwards, decimal Other, decimal Total, bool ComponentsVerified);
+public sealed record CompRow(string Name, string Title, int Year, decimal Salary, decimal Bonus, decimal StockAwards, decimal Other, decimal Total, bool ComponentsVerified,
+    // Null when the table doesn't say, or its parts don't add up to its total.
+    decimal? CashIncentive = null, decimal? PensionGrowth = null, decimal? OptionAwards = null);
 
 public interface ICompensationParser
 {
@@ -29,6 +31,13 @@ public sealed partial class SummaryCompensationTableParser : ICompensationParser
     [GeneratedRegex(@"((?:[A-Z]\.\s?)+[A-Z][A-Za-z'\-]+(?:,? (?:Jr|Sr)\.| I{2,3})?|[A-Z][a-z]+(?: [A-Z]\.)? [A-Z][A-Za-z'\-]+(?:,? (?:Jr|Sr)\.| I{2,3})?)$")]
     private static partial Regex TextName();
 
+    [GeneratedRegex(@"^(incentive|(incentive )?plan) compensation\b(?! earnings)")]
+    private static partial Regex EndOfIncentiveHeading();
+    [GeneratedRegex(@"\b(share|equity)[- ]+based (compensation )?award")]
+    private static partial Regex ShareBased();
+    [GeneratedRegex(@"^(compensation )?earnings\b")]
+    private static partial Regex EndOfPensionHeading();
+
     /// <summary>Stands in for a person whose full name isn't known.</summary>
     private const string Unknown = "?";
 
@@ -37,7 +46,7 @@ public sealed partial class SummaryCompensationTableParser : ICompensationParser
     /// <summary>A proxy for a merger or a special meeting has no pay table.</summary>
     internal const string NoTable = "no Summary Compensation Table in this proxy";
 
-    private enum Col { Name, Year, Salary, Bonus, Stock, StockSubtotal, Option, NonEquity, Pension, Other, Total, Ignore, Extra }
+    private enum Col { Name, Year, Salary, Bonus, Stock, StockSubtotal, Option, StockAndOption, NonEquity, Pension, Other, Total, Ignore, Extra }
 
     private sealed record Span(int Start, int End, Col Kind);
 
@@ -187,7 +196,7 @@ public sealed partial class SummaryCompensationTableParser : ICompensationParser
             var salary = v[Col.Salary];
             var bonus = v.GetValueOrDefault(Col.Bonus);
             if (total <= 0 || Math.Abs(salary + bonus + stock + other - total) > Math.Max(2, total * 0.001m)) continue;
-            rows.Add(new CompRow(name, title, year, salary, bonus, stock, other, total, true));
+            rows.Add(WithParts(new CompRow(name, title, year, salary, bonus, stock, other, total, true), v));
         }
         if (rows.Count > 0 && name is not null) rows = Retitle(rows, name, title!);
         return rows.Count == 0 ? null : new CompParseResult(rows, warnings);
@@ -268,7 +277,7 @@ public sealed partial class SummaryCompensationTableParser : ICompensationParser
         amounts = amounts.Select((s, i) => i > firstTotal ? s with { Kind = Col.Extra } : s).ToList();
         // Stock awards split into sub-columns with their own subtotal: use the subtotal only.
         if (amounts.Any(s => s.Kind == Col.StockSubtotal))
-            amounts = amounts.Where(s => s.Kind != Col.Stock).Select(s => s.Kind == Col.StockSubtotal ? s with { Kind = Col.Stock } : s).ToList();
+            amounts = amounts.Where(s => s.Kind is not (Col.Stock or Col.StockAndOption)).Select(s => s.Kind == Col.StockSubtotal ? s with { Kind = Col.Stock } : s).ToList();
 
         // "All Other Compensation": a column only Item 402's table has (JPMorgan's own table and pay-ratio tables don't).
         var standard = amounts.Any(a => a.Kind == Col.Other);
@@ -450,7 +459,8 @@ public sealed partial class SummaryCompensationTableParser : ICompensationParser
         if (total <= 0) return null;
         var salary = v.GetValueOrDefault(Col.Salary);
         var bonus = v.GetValueOrDefault(Col.Bonus);
-        var stock = v.GetValueOrDefault(Col.Stock) + v.GetValueOrDefault(Col.Option);
+        var together = v.GetValueOrDefault(Col.StockAndOption);
+        var stock = v.GetValueOrDefault(Col.Stock) + v.GetValueOrDefault(Col.Option) + together;
         var other = v.GetValueOrDefault(Col.NonEquity) + v.GetValueOrDefault(Col.Pension) + v.GetValueOrDefault(Col.Other);
         var sum = salary + bonus + stock + other;
         var verified = Math.Abs(sum - total) <= Math.Max(2, total * 0.01m);
@@ -461,7 +471,19 @@ public sealed partial class SummaryCompensationTableParser : ICompensationParser
             if (sum > total) { stock = Math.Max(0, Math.Min(stock, total - salary - bonus)); if (salary + bonus > total) { salary = Math.Min(salary, total); bonus = 0; stock = 0; } }
             other = Math.Max(0, total - salary - bonus - stock);
         }
-        return new CompRow(name, title, year, salary, bonus, stock, other, total, verified);
+        return WithParts(new CompRow(name, title, year, salary, bonus, stock, other, total, verified), v);
+    }
+
+    /// <summary>
+    /// The parts, where they can be trusted one by one: not when the row doesn't add up to its total, or when a part is more
+    /// than the column that holds it (awards taken back when someone leaves are printed as negative amounts).
+    /// </summary>
+    private static CompRow WithParts(CompRow row, Dictionary<Col, decimal> v)
+    {
+        var (incentive, pension, options) = (v.GetValueOrDefault(Col.NonEquity), v.GetValueOrDefault(Col.Pension), v.GetValueOrDefault(Col.Option));
+        var rounding = Math.Max(2, row.Total * 0.01m);
+        if (!row.ComponentsVerified || incentive < 0 || options < 0 || incentive + pension > row.Other + rounding || options > row.StockAwards + rounding) return row;
+        return row with { CashIncentive = incentive, PensionGrowth = pension, OptionAwards = v.GetValueOrDefault(Col.StockAndOption) == 0 ? options : null };
     }
 
     internal static (string Name, string Title) SplitNameAndTitle(string raw)
@@ -583,16 +605,25 @@ public sealed partial class SummaryCompensationTableParser : ICompensationParser
         return y >= 0 && row.Skip(y + 1).Any(c => ParseAmount(c.Text) is > 1000);
     }
 
+    /// <summary>"Stock option awards" are options; "Stock and option awards" may be either.</summary>
+    private static bool OnlyOptions(string h)
+    {
+        var rest = h.Replace("stock option", "option");
+        return !new[] { "stock", "share award", "equity award", "unit award", "rsu", "restricted", "psu" }.Any(rest.Contains);
+    }
+
     private static Col Classify(string header)
     {
         var h = LetterFootnote().Replace(header, " ").ToLowerInvariant().Trim();   // IBM's "Name and principal position (a) Year (b)"
         if (YearHeader().IsMatch(h.Trim()) || h.EndsWith(" year", StringComparison.Ordinal) && !h.Contains("salary")) return Col.Year;
         if (h.Contains("name") || h.Contains("principal position")) return Col.Name;
         if (h.Contains("total target")) return Col.Ignore;   // Ruger's own table of targets, not what was paid
+        // PepsiCo prints its incentive plan's yearly and long-term payouts with their own total, before the real one.
+        if (h.Contains("payout")) return h.Contains("total") && !h.Contains("subtotal") ? Col.NonEquity : Col.Ignore;
         if (h.StartsWith("total", StringComparison.Ordinal)) return Col.Total;   // "Total ($)", "Total With All Cancelled Stock Awards"
         var isStock = h.Contains("stock") || h.Contains("share award") || h.Contains("equity award") || h.Contains("unit award") || h.Contains("rsu") || h.Contains("restricted") || h.Contains("psu");
         var isTotal = h.Contains(" total");
-        if (isStock && !h.Contains("non-equity") && !h.Contains("nonequity")) return isTotal ? Col.StockSubtotal : Col.Stock;
+        if (isStock && !h.Contains("non-equity") && !h.Contains("nonequity")) return isTotal ? Col.StockSubtotal : !h.Contains("option") ? Col.Stock : OnlyOptions(h) ? Col.Option : Col.StockAndOption;
         if (isTotal) return h.Contains("salary") ? Col.Salary : Col.Total;
         if (h.Contains("salary")) return Col.Salary;
         if (h.Contains("non-equity") || h.Contains("nonequity") || h.Contains("non equity") || h.Contains("incentive plan")) return Col.NonEquity;
@@ -600,6 +631,13 @@ public sealed partial class SummaryCompensationTableParser : ICompensationParser
         if (h.Contains("bonus")) return Col.Bonus;
         if (h.Contains("pension") || h.Contains("deferred")) return Col.Pension;
         if (h.Contains("other")) return Col.Other;
+        if (ShareBased().IsMatch(h)) return Col.Stock;   // COPT, UniFirst, Waste Connections
+        if (h.StartsWith("awards", StringComparison.Ordinal)) return Col.StockAndOption;   // JBG Smith's "Share" is on a line of its own
+        if (h.Contains("sar award") || h.Contains("appreciation right")) return Col.Option;   // Marriott
+        // The end of a heading printed over more lines than are read: "(Non-Equity) (Incentive) Plan Compensation",
+        // "(Change in Pension Value and Nonqualified Deferred) Compensation Earnings" (Coca-Cola, Deere, AbbVie).
+        if (EndOfIncentiveHeading().IsMatch(h)) return Col.NonEquity;
+        if (EndOfPensionHeading().IsMatch(h)) return Col.Pension;
         return Col.Ignore;
     }
 
