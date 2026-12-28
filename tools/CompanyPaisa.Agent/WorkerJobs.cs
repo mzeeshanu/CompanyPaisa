@@ -4,7 +4,7 @@ namespace CompanyPaisa.Agent;
 
 /// <summary>
 /// The jobs of a worker without the source code. Same ids, schedules and options as <see cref="RepositoryJobs"/>, so the ops
-/// console sees no difference. Still missing: the monthly refresh and the annual reports, which need Python (CP-171).
+/// console sees no difference.
 /// </summary>
 public static class WorkerJobs
 {
@@ -24,6 +24,22 @@ public static class WorkerJobs
                 [new("lookbackDays", "Lookback window (days)", ["1", "3", "7"], "3"), new("dryRun", "Dry-run (download and check, publish nothing)", YesNo, "false")],
                 o => [["--daily-sec", "--days", o["lookbackDays"], .. o["dryRun"] == "true" ? ["--dry-run"] : Array.Empty<string>()]],
                 o => o["dryRun"] == "true" ? JobOutput.Nothing : JobOutput.Everything),
+            // The steps of tools/refresh-data.ps1, in its order: the annual reports are read for the company list the first
+            // import wrote, and the SEC market is imported again to use them. One check at the end covers all of it.
+            Job("full-refresh-pipeline", "Full Monthly Refresh Pipeline",
+                "Imports SEC/UK/EU/ANZ, reads the annual reports, enriches, refreshes salaries and job ads, and publishes what changed if every strict check passes.",
+                RepositoryJobs.FullRefreshTimeoutSeconds, "0 3 1 * *",
+                [new("noPush", "Dry-run (do everything, publish nothing)", YesNo, "false")],
+                _ =>
+                [
+                    ["--market", "sec", "--market", "uk", "--market", "eu", "--market", "anz", "--refresh-lists"], ImporterJobs.ReadAnnualReports,
+                    ["--market", "sec"], ["--joining-dates"], ["--enrich"], ["--salaries"], ["--postings"], Check
+                ],
+                o => o["noPush"] == "true" ? JobOutput.Nothing : JobOutput.Everything),
+            // Changes no figures by itself: the next SEC import uses what it read.
+            Job("edgar-annual-reports", "EdgarTools Annual Reports",
+                "Reads newest SEC annual reports via EdgarTools (one SEC client at a time).",
+                RepositoryJobs.FullRefreshTimeoutSeconds, null, [], _ => [ImporterJobs.ReadAnnualReports]),
             Job("import-market", "Import Single Market",
                 "Imports one market (SEC, UK, EU, or ANZ), checks the data and publishes what changed.",
                 14400, null,

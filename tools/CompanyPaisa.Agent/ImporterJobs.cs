@@ -6,11 +6,13 @@ namespace CompanyPaisa.Agent;
 /// <param name="Importer">The importer that comes with the worker.</param>
 /// <param name="ShippedData">The hand-kept and reference lists that come with the worker.</param>
 /// <param name="SecUserAgent">Who the SEC is told is calling; it requires a contact address.</param>
-public sealed record ImporterSettings(string Importer, string ShippedData, string SecUserAgent)
+/// <param name="AnnualReportReader">The folder with the annual-report reader and its own Python (tools/edgar/bundle.ps1).</param>
+public sealed record ImporterSettings(string Importer, string ShippedData, string SecUserAgent, string AnnualReportReader)
 {
     public static ImporterSettings From(AgentOptions options) => new(
         Path.Combine(AppContext.BaseDirectory, "importer", OperatingSystem.IsWindows() ? "CompanyPaisa.Importer.exe" : "CompanyPaisa.Importer"),
-        Path.Combine(AppContext.BaseDirectory, "shipped", "data"), options.SecUserAgent);
+        Path.Combine(AppContext.BaseDirectory, "shipped", "data"), options.SecUserAgent,
+        Path.Combine(AppContext.BaseDirectory, "edgar"));
 }
 
 /// <summary>Runs a program in a folder, with extra environment variables, and returns its exit code.</summary>
@@ -34,9 +36,12 @@ public enum JobOutput
 /// </summary>
 public sealed class ImporterJobs(IPublishedData published, IWorkerFiles files, ImporterSettings settings, RunProgram? run = null)
 {
+    /// <summary>The one step that isn't the importer's: EdgarTools reads each company's newest annual report (<see cref="JobFiles.AnnualReports"/>).</summary>
+    public static readonly IReadOnlyList<string> ReadAnnualReports = ["annual-reports"];
+
     private readonly RunProgram _run = run ?? ChildProcess.RunAsync;
 
-    /// <param name="steps">The importer's arguments, one entry per run.</param>
+    /// <param name="steps">The importer's arguments, one entry per run, or <see cref="ReadAnnualReports"/>.</param>
     public async Task<string> RunAsync(string jobId, JobContext job, IReadOnlyList<IReadOnlyList<string>> steps, JobOutput output, CancellationToken ct)
     {
         if (!settings.SecUserAgent.Contains('@'))
@@ -49,7 +54,7 @@ public sealed class ImporterJobs(IPublishedData published, IWorkerFiles files, I
             Prepare(job.Folder);
             var annualReports = Path.Combine(job.Folder, JobFiles.AnnualReports);
             if (output == JobOutput.Everything && steps.Any(ReadsSecFigures) && !(Directory.Exists(annualReports) && Directory.EnumerateFiles(annualReports, "*.json").Any()))
-                throw new InvalidOperationException($"{annualReports} is empty and the server doesn't have the annual reports' figures either: without them this would publish other numbers.");
+                throw new InvalidOperationException($"{annualReports} is empty and the server doesn't have the annual reports' figures either: without them this would publish other numbers. The job edgar-annual-reports reads them.");
             var database = Path.Combine(job.Folder, "data", "companypaisa.db");
             var revision = await published.DownloadAsync(database, job.Log, ct);
             job.Log($"Working on revision {revision}.");
@@ -57,7 +62,7 @@ public sealed class ImporterJobs(IPublishedData published, IWorkerFiles files, I
             PublishResult? result = null;
             try
             {
-                foreach (var step in steps) await ImportAsync(job, step, ct);
+                foreach (var step in steps) await RunStepAsync(job, step, ct);
                 if (output == JobOutput.Everything) result = await published.PublishAsync(database, revision, jobId, job.Log, ct);
             }
             // Another PC published meanwhile. Again from its version; what was downloaded is still in the cache.
@@ -86,13 +91,18 @@ public sealed class ImporterJobs(IPublishedData published, IWorkerFiles files, I
 
     private static bool ReadsSecFigures(IReadOnlyList<string> step) => step.Contains("--daily-sec") || step is ["--market", "sec", ..];
 
-    private async Task ImportAsync(JobContext job, IReadOnlyList<string> arguments, CancellationToken ct)
+    private async Task RunStepAsync(JobContext job, IReadOnlyList<string> arguments, CancellationToken ct)
     {
         var name = string.Join(' ', arguments);
         job.Log($"== {name}");
         var environment = new Dictionary<string, string> { ["COMPANYPAISA_DATA_ROOT"] = job.Folder, ["Importer__Sec__UserAgent"] = settings.SecUserAgent };
-        var exitCode = await _run(new JobCommandSpec(settings.Importer, arguments), job.Folder, job.Log, ct, environment);
-        if (exitCode != 0) throw new InvalidOperationException($"The importer ({name}) ended with code {exitCode}. Nothing was published.");
+        // -I and -B: nothing outside its folder is loaded, and nothing is written there. -u: its progress shows as it happens.
+        var command = ReferenceEquals(arguments, ReadAnnualReports)
+            ? new JobCommandSpec(Path.Combine(settings.AnnualReportReader, "python", "python.exe"),
+                ["-I", "-B", "-u", "-X", "utf8", Path.Combine(settings.AnnualReportReader, "extract.py")])
+            : new JobCommandSpec(settings.Importer, arguments);
+        var exitCode = await _run(command, job.Folder, job.Log, ct, environment);
+        if (exitCode != 0) throw new InvalidOperationException($"The step {name} ended with code {exitCode}. Nothing was published.");
     }
 
     /// <summary>Puts the shipped lists in the data folder, without touching the ones earlier runs have added to.</summary>

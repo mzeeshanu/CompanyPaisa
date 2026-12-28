@@ -5,7 +5,13 @@
 .DESCRIPTION
       powershell -ExecutionPolicy Bypass -File tools\install-agent.ps1 -SigningKey "<key>"    # first time
       powershell -ExecutionPolicy Bypass -File tools\install-agent.ps1                        # update; keeps its settings
+      powershell -ExecutionPolicy Bypass -File tools\install-agent.ps1 -DataFolder "F:\CompanyPaisa-data"
+      powershell -ExecutionPolicy Bypass -File tools\install-agent.ps1 -DataFolder ""         # back to the repository's scripts
       powershell -ExecutionPolicy Bypass -File tools\install-agent.ps1 -Uninstall
+
+  With a data folder the agent is the worker of ADR 0003: its jobs need no source code, work in that folder and publish
+  through the ingestion API. Only once the site reads that database (DataSource:Provider "Published"): the other mode's
+  send-data makes it equal to main again.
 
   The agent runs as you, only while you're signed in, so no Windows password is stored. Windows starts it again if it
   stops. A run missed while the PC was off, or you were signed out, runs once when the agent is back.
@@ -21,6 +27,7 @@ param(
     [string]$SigningKey,
     [string]$CfAccessClientId,
     [string]$CfAccessClientSecret,
+    [string]$DataFolder,
     [string]$InstallDir = (Join-Path $env:LOCALAPPDATA 'CompanyPaisa\agent'),
     [switch]$Uninstall
 )
@@ -53,8 +60,11 @@ if ($Uninstall) {
 }
 
 Stop-Agent
+# Once a worker, always built as one: its .NET files would confuse the smaller build in the same folder. DataFolder decides the mode.
+$build = @('-c', 'Release', '-o', $InstallDir)
+if ($DataFolder -or (Test-Path (Join-Path $InstallDir 'importer'))) { $build += '-r', 'win-x64', '-p:Worker=true' }
 Write-Host "Publishing CompanyPaisa.Agent to $InstallDir ..."
-dotnet publish (Join-Path $repo 'tools\CompanyPaisa.Agent\CompanyPaisa.Agent.csproj') -c Release -o $InstallDir
+dotnet publish (Join-Path $repo 'tools\CompanyPaisa.Agent\CompanyPaisa.Agent.csproj') @build
 if ($LASTEXITCODE -ne 0) { throw "The build failed (exit code $LASTEXITCODE); the agent is stopped." }
 
 # Settings: what's there already stays, unless it was passed this time.
@@ -64,10 +74,16 @@ if (Test-Path $configPath) {
     $saved = (Get-Content $configPath -Raw | ConvertFrom-Json).Agent
     if ($saved) { foreach ($p in $saved.PSObject.Properties) { $agent[$p.Name] = $p.Value } }
 }
-foreach ($key in 'ControlPlaneUrl', 'SigningKey', 'CfAccessClientId', 'CfAccessClientSecret') {
+foreach ($key in 'ControlPlaneUrl', 'SigningKey', 'CfAccessClientId', 'CfAccessClientSecret', 'DataFolder') {
     if ($PSBoundParameters.ContainsKey($key)) { $agent[$key] = $PSBoundParameters[$key] }
 }
 $agent['RepoRoot'] = $repo
+if ($agent['DataFolder'] -and -not $agent['SecUserAgent']) {
+    # The importer's own setting on this PC: who the SEC is told is calling.
+    $importer = Join-Path $repo 'tools\CompanyPaisa.Importer\appsettings.Local.json'
+    if (Test-Path $importer) { $agent['SecUserAgent'] = (Get-Content $importer -Raw | ConvertFrom-Json).Importer.Sec.UserAgent }
+    if (-not $agent['SecUserAgent']) { Write-Warning "Agent:SecUserAgent is empty in $configPath; the SEC jobs won't run without it." }
+}
 @{ Agent = $agent } | ConvertTo-Json -Depth 4 | Set-Content -Path $configPath -Encoding utf8
 
 $user = "$env:USERDOMAIN\$env:USERNAME"
