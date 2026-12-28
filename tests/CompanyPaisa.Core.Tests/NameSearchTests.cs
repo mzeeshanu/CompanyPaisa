@@ -31,6 +31,27 @@ public class NameSearchTests
         return (repo, index);
     }
 
+    [Fact]
+    public async Task The_start_of_a_place_finds_it_states_before_cities()
+    {
+        var (repo, index) = Build();
+        repo.Locations[0] = repo.Locations[0] with { City = "Utica", State = "NY" };
+
+        Assert.Equal(["Utah", "Utica, NY"], (await index.SearchAsync("uta", 5, true)).PlacesLike!.Concat((await index.SearchAsync("uti", 5, true)).PlacesLike!).Select(p => p.Label));
+        Assert.Empty((await index.SearchAsync("ut", 5, true)).PlacesLike!);   // too short to guess
+    }
+
+    [Theory]
+    [InlineData("nvidai", "NVIDIA Corporation")]        // swapped letters, one word of a longer name
+    [InlineData("bank of amrica", "Bank of America Corp")]
+    [InlineData("tim coook", "Tim Cook")]
+    [InlineData("califronia", "California")]
+    [InlineData("nvidia", null)]                        // found, so nothing to suggest
+    [InlineData("novq", null)]                          // too short
+    [InlineData("zzzzzzzz", null)]
+    public async Task A_slip_in_a_name_suggests_the_closest_one(string query, string? expected) =>
+        Assert.Equal(expected, (await Build().Index.SearchAsync(query, 5, includeExecutives: true)).DidYouMean);
+
     [Theory]
     [InlineData("nvda", "NVDA")]              // ticker
     [InlineData("nvidia", "NVDA")]            // name, any case

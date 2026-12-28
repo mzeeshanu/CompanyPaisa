@@ -174,6 +174,8 @@ public sealed class FeatureOptions : Dictionary<string, bool>
     public bool IsEnabled(string feature) => TryGetValue(feature, out var on) && on;
     /// <summary>The Executive moves page is part of Executives: off when either is.</summary>
     public bool ShowsMoves() => IsEnabled("Executives") && IsEnabled("ExecutiveMoves");
+    /// <summary>Executive pay in cash and shares, on Money Flows. Off when Executives is.</summary>
+    public bool ShowsPayMix() => IsEnabled("Executives") && IsEnabled("ExecutivePayMix");
 }
 
 internal static class UiOptionsExtensions

@@ -5,6 +5,7 @@ using CompanyPaisa.Core;
 using CompanyPaisa.Core.Features.Companies;
 using CompanyPaisa.Core.Features.ExecutiveMoves;
 using CompanyPaisa.Core.Features.Executives;
+using CompanyPaisa.Core.Features.PayMix;
 using CompanyPaisa.Core.Features.Reference;
 using CompanyPaisa.Core.Features.Reports;
 using CompanyPaisa.Core.Features.Salaries;
@@ -138,6 +139,16 @@ public static class V1Endpoints
             .WithSummary("Companies that announced 3 or more leaders hired from outside within 12 (or 6) months.")
             .WithDescription("From appointments companies announced to the SEC (8-K Item 5.02). People promoted from inside are listed but not counted. Example: ?months=6")
             .Produces<NewTeamsResponse>();
+
+        v1.MapGet("/executives/pay-mix", async (string? near, double? radiusMiles, string? company, string? person, string? sector, string? role, int? page, int? pageSize,
+                IServiceRequestor requestor, IOptionsMonitor<FeatureOptions> features, CancellationToken ct) =>
+                features.CurrentValue.ShowsPayMix()
+                    ? Results.Ok(await requestor.SendAsync(new GetPayMixQuery(near, radiusMiles, company, person, sector, ParseEnum<ExecutiveRole>(role, "role"), page, pageSize), ct))
+                    : Results.NotFound())
+            .WithName("GetPayMix")
+            .WithSummary("How much of executives' pay is cash and how much is shares and options, for a country, state, city, ZIP code, company or person.")
+            .WithDescription("In US dollars, each person's latest year. A place means the company's head office. Shares and options are at their value on the day they were promised. Examples: ?near=utah  ·  ?near=84101&radiusMiles=50&role=Ceo  ·  ?company=AAPL")
+            .Produces<PayMixResponse>();
 
         v1.MapGet("/executives/{personId}", async (string personId, IServiceRequestor requestor, IOptionsMonitor<FeatureOptions> features, CancellationToken ct) =>
                 features.CurrentValue.IsEnabled("Executives")

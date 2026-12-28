@@ -30,6 +30,7 @@ public static class DependencyInjection
         services.TryAddSingleton<INameSearchIndex, NameSearchIndex>();
         services.TryAddSingleton<ICompanyStatsIndex, CompanyStatsIndex>();
         services.TryAddSingleton<Features.ExecutiveMoves.MovesIndex>();
+        services.TryAddSingleton<Features.PayMix.PayMixIndex>();
         // Analytics are off unless the host registers a real tracker (the website does; the last registration wins).
         services.TryAddSingleton<IAnalyticsTracker, NullAnalyticsTracker>();
 

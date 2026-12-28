@@ -232,7 +232,7 @@ export interface NameSearchCompany {
   ttmRevenue: number; currency: string;
 }
 export interface NameSearchExecutive { personId: string; name: string; title: string; company: CompanyRef; latestYear: number; latestTotalPay: number }
-export interface NameSearchResponse { query: string; companies: NameSearchCompany[]; executives: NameSearchExecutive[]; places?: NameSearchPlace[] | null }
+export interface NameSearchResponse { query: string; companies: NameSearchCompany[]; executives: NameSearchExecutive[]; places?: NameSearchPlace[] | null; placesLike?: NameSearchPlace[] | null; didYouMean?: string | null }
 
 /** A place the search text names: a country / state / province (`region` set) or a city; `place` goes in the search address. */
 export interface NameSearchPlace { label: string; place: string; region: Region | null }
@@ -254,6 +254,24 @@ export interface NewLeader {
 }
 export interface NewTeam { company: CompanyRef; hired: number; months: number; leaders: NewLeader[] }
 export interface NewTeamsResponse { companies: NewTeam[]; total: number; page: number; pageSize: number; withinMonths: number; since: string | null }
+
+// ---------- executive pay in cash and shares (/stories) ----------
+
+/** US dollars, whole. Shares and options are at their value on the day they were promised. */
+export interface PayMix { salary: number; cashIncentives: number; shares: number; options: number; other: number; cash: number; equity: number; total: number }
+export type PayMixKind = 'Region' | 'City' | 'PostalCode' | 'Company' | 'Person';
+export interface PayMixCompany { ticker: string; name: string; place: string }
+export interface PayMixPerson { personId: string; name: string; title: string; year: number; company: PayMixCompany; pay: PayMix }
+export interface PayMixScope {
+  kind: PayMixKind; key: string | null; name: string; inSentence: string; radiusMiles: number | null;
+  company: PayMixCompany | null; person: PayMixPerson | null; state: { key: string; name: string; equityShare: number | null } | null;
+}
+export interface PayMixResponse {
+  scope: PayMixScope; people: number; companies: number; leftOut: number; typical: PayMix | null; typicalPeople: number; everyone: PayMix;
+  largest: number; largestAbove: number; everyoneElse: PayMix | null; fromYear: number; highestPaid: PayMixPerson[]; page: number; pageSize: number;
+  placesAre: PayMixKind; places: { key: string; name: string; people: number; companies: number; typical: PayMix; isThis: boolean }[];
+  nearby: { company: PayMixCompany; distanceMiles: number; pay: PayMix }[];
+}
 
 // ---------- macro reports (/stories) ----------
 

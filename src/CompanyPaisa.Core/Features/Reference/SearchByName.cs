@@ -37,7 +37,13 @@ public sealed class SearchByNameHandler(INameSearchIndex index, IGeoLocator geo)
     public async Task<NameSearchResponse> HandleAsync(SearchByNameQuery q, CancellationToken ct)
     {
         var found = await index.SearchAsync(q.Query, q.Limit ?? SearchByNameQuery.DefaultLimit, q.IncludeExecutives, ct);
-        return found with { Places = await PlacesAsync(q.Query.Trim(), ct) };
+        var places = await PlacesAsync(q.Query.Trim(), ct);
+        return found with
+        {
+            Places = places,
+            PlacesLike = found.PlacesLike?.Where(p => places.All(named => named.Place != p.Place)).ToList(),
+            DidYouMean = places.Count > 0 ? null : found.DidYouMean
+        };
     }
 
     private async Task<IReadOnlyList<NameSearchPlaceDto>> PlacesAsync(string text, CancellationToken ct)

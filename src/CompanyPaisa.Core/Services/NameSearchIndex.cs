@@ -32,7 +32,10 @@ public sealed class NameSearchIndex : INameSearchIndex
 
     private sealed record CompanyEntry(NameSearchCompanyDto Dto, string Ticker, string TickerBase, string Name, string[] Words, decimal WeightUsd);
     private sealed record PersonEntry(NameSearchExecutiveDto Dto, string Name, string[] Words, decimal WeightUsd);
-    private sealed record Built(IReadOnlyList<CompanyEntry> Companies, IReadOnlyList<PersonEntry> People);
+    private sealed record Built(IReadOnlyList<CompanyEntry> Companies, IReadOnlyList<PersonEntry> People, IReadOnlyList<PlaceEntry> Places);
+    private sealed record PlaceEntry(NameSearchPlaceDto Dto, string Name);
+
+    private const int PlacesShown = 3;
 
     public async Task<NameSearchResponse> SearchAsync(string query, int limit, bool includeExecutives, CancellationToken ct = default)
     {
@@ -54,7 +57,47 @@ public sealed class NameSearchIndex : INameSearchIndex
             .OrderByDescending(x => x.score).ThenByDescending(x => x.p.WeightUsd).ThenBy(x => x.p.Name, StringComparer.Ordinal)
             .Take(limit).Select(x => x.p.Dto).ToList();
 
-        return new NameSearchResponse(query.Trim(), companies, people);
+        var places = q.Length < 3 ? [] : index.Places.Where(p => p.Name.StartsWith(q, StringComparison.Ordinal)).Take(PlacesShown).Select(p => p.Dto).ToList();
+        var closest = companies.Count + people.Count + places.Count > 0 ? null : Closest(index, q, words.Length, includeExecutives);
+        return new NameSearchResponse(query.Trim(), companies, people, PlacesLike: places, DidYouMean: closest);
+    }
+
+    /// <summary>The name one slip away from the text (two in a longer one), or null. Text shorter than five letters is too short to guess from.</summary>
+    private static string? Closest(Built index, string q, int wordCount, bool includeExecutives)
+    {
+        if (q.Length < 5 || q.Any(char.IsDigit)) return null;
+        var most = q.Length >= 9 ? 2 : 1;
+        var names = index.Places.Select(p => (p.Name, Shown: p.Dto.Label))
+            .Concat(index.Companies.OrderByDescending(c => c.WeightUsd).Select(c => (c.Name, Shown: c.Dto.Name)));
+        if (includeExecutives) names = names.Concat(index.People.OrderByDescending(p => p.WeightUsd).Select(p => (p.Name, Shown: p.Dto.Name)));
+
+        string? best = null;
+        foreach (var (name, shown) in names)
+        {
+            // As many words as were typed: "microsfot" is held against "microsoft", not "microsoft corp".
+            var start = string.Join(' ', name.Split(' ').Take(wordCount));
+            if (Math.Abs(start.Length - q.Length) > most) continue;
+            var slips = Slips(q, start);
+            if (slips > most) continue;
+            (best, most) = (shown, slips - 1);   // only something closer still replaces it
+            if (most < 1) break;
+        }
+        return best;
+    }
+
+    /// <summary>Letters added, missing, wrong or swapped with their neighbour between two texts.</summary>
+    private static int Slips(string a, string b)
+    {
+        var d = new int[a.Length + 1, b.Length + 1];
+        for (var i = 0; i <= a.Length; i++) d[i, 0] = i;
+        for (var j = 0; j <= b.Length; j++) d[0, j] = j;
+        for (var i = 1; i <= a.Length; i++)
+            for (var j = 1; j <= b.Length; j++)
+            {
+                d[i, j] = Math.Min(Math.Min(d[i - 1, j], d[i, j - 1]) + 1, d[i - 1, j - 1] + (a[i - 1] == b[j - 1] ? 0 : 1));
+                if (i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]) d[i, j] = Math.Min(d[i, j], d[i - 2, j - 2] + 1);
+            }
+        return d[a.Length, b.Length];
     }
 
     private static int ScoreCompany(CompanyEntry c, string q, string[] words, string upper)
@@ -108,7 +151,13 @@ public sealed class NameSearchIndex : INameSearchIndex
             })
             .ToList();
 
-        return new Built(companies, people);
+        var regions = Regions.All.Select(r => new PlaceEntry(new(r.Name, r.Slug, r.ToDto()), Normalize(r.Name))).OrderBy(p => p.Name, StringComparer.Ordinal);
+        var cities = companies.Where(c => c.Dto is { City.Length: > 0, State.Length: > 0 })
+            .GroupBy(c => $"{c.Dto.City}, {c.Dto.State}", StringComparer.OrdinalIgnoreCase)
+            .OrderByDescending(g => g.Count()).ThenBy(g => g.Key, StringComparer.Ordinal)
+            .Select(g => new PlaceEntry(new(g.First().Dto.City + ", " + g.First().Dto.State, g.Key, null), Normalize(g.First().Dto.City!)));
+
+        return new Built(companies, people, [.. regions, .. cities]);
     }
 
     /// <summary>"Société Générale S.A." → "societe generale s a"; "AT&amp;T" → "at t".</summary>

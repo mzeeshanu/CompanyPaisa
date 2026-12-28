@@ -209,6 +209,20 @@ public class SitePagesTests(SitePagesFactory factory) : IClassFixture<SitePagesF
         Assert.Equal(HttpStatusCode.BadRequest, (await factory.CreateClient().GetAsync(path)).StatusCode);
 
     [Fact]
+    public async Task The_pay_mix_answers_only_when_switched_on()
+    {
+        const string path = "/api/v1/executives/pay-mix";
+        Assert.Equal(HttpStatusCode.NotFound, (await factory.CreateClient().GetAsync(path)).StatusCode);
+
+        using var on = factory.WithWebHostBuilder(b => b.UseSetting("Features:ExecutivePayMix", "true"));
+        var http = on.CreateClient();
+        Assert.Equal(HttpStatusCode.OK, (await http.GetAsync(path)).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await http.GetAsync(path + "?near=84043&radiusMiles=50&role=Ceo")).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await http.GetAsync(path + "?company=NOPE")).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await http.GetAsync(path + "?near=utah&company=LFVN")).StatusCode);
+    }
+
+    [Fact]
     public async Task The_sitemap_lists_areas_companies_and_executives()
     {
         var http = factory.CreateClient();
