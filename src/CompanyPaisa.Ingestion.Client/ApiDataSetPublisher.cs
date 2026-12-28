@@ -97,7 +97,8 @@ public sealed class ApiDataSetPublisher(IIngestionApi api, PublisherSettings set
     private string? LocalRevision()
     {
         if (!File.Exists(Published)) return null;
-        try { return DataSetState.Revision(Published); }
+        // The site upgrades its file without a new revision, so a copy in another layout is as good as none (CP-208).
+        try { return DataSetState.HasCurrentLayout(Published) ? DataSetState.Revision(Published) : null; }
         catch (Microsoft.Data.Sqlite.SqliteException) { return null; }   // damaged: download it again
     }
 

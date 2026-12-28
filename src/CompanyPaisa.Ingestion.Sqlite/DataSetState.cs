@@ -1,3 +1,4 @@
+using CompanyPaisa.Data.Sqlite;
 using System.Globalization;
 using System.Text.Json;
 using CompanyPaisa.Ingestion;
@@ -18,6 +19,13 @@ public static class DataSetState
     {
         using var db = Sql.Open(path, readOnly: true);
         return Revision(db);
+    }
+
+    /// <summary>Whether the file has the database layout this version writes.</summary>
+    public static bool HasCurrentLayout(string path)
+    {
+        using var db = Sql.Open(path, readOnly: true);
+        return Sql.Number(db, "PRAGMA user_version") == SqliteDataStore.SchemaVersion;
     }
 
     internal static string? Revision(SqliteConnection db) =>

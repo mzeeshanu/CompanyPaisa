@@ -199,6 +199,22 @@ public sealed class IngestionApiTests : IDisposable
         Assert.Equal(["published.db"], Directory.GetFiles(Path.Combine(_folder, "worker")).Select(Path.GetFileName));
     }
 
+    /// <summary>CP-208: a new layout on the site doesn't change the revision, so the revision alone can't tell the kept copy is out of date.</summary>
+    [Fact]
+    public async Task A_kept_copy_in_an_older_layout_is_downloaded_again()
+    {
+        using var factory = new Factory(_folder, "Development", enabled: true);
+        var (publisher, line) = Worker(factory, await KeyAsync(factory.CreateClient()));
+        var one = Database("one.db", "UPDATE companies SET name = 'Renamed' WHERE company_id = 'C1'");
+        var first = await publisher.PublishAsync(one, "test", _ => { });
+        Execute(Path.Combine(_folder, "worker", "published.db"), $"PRAGMA user_version = {CompanyPaisa.Data.Sqlite.SqliteDataStore.SchemaVersion - 1}");
+
+        line.Calls.Clear();
+        var again = await publisher.PublishAsync(one, "test", _ => { });
+        Assert.Equal((first.Revision, 0), (again.Revision, again.Changes));
+        Assert.Equal(2, line.Calls.Count);   // the status, then the download
+    }
+
     [Fact]
     public async Task Work_from_an_older_revision_is_refused_instead_of_undoing_the_newer_one()
     {
