@@ -4,6 +4,7 @@ import type { CompanyFlow, MacroComparison, ReportsOverview } from '../api/types
 import { money } from '../lib/format';
 import { companyPath, Link, personPath, searchPath } from '../lib/router';
 import { titled } from '../lib/title';
+import { PayMixSection } from './PayMixSection';
 
 const HOURS_PER_YEAR = 365.25 * 24;
 const SECONDS_PER_YEAR = 365.25 * 86400;
@@ -20,11 +21,12 @@ function fmtHumanDuration(hours: number): string {
 /**
  * Editorial Money Flows & Fun Facts page (/stories):
  * 01. Making vs. Spending (Sankey flow)
- * 02. Bigger Than a Country (States, Cities & Companies vs. World Bank GDPs)
- * 03. One Year of Your Work (Executive & Company pace vs. typical US worker)
- * 04. Quiet Fun Facts
+ * 02. Executive pay in cash and in shares (when switched on; the next ones move down)
+ * 03. Bigger Than a Country (States, Cities & Companies vs. World Bank GDPs)
+ * 04. One Year of Your Work (Executive & Company pace vs. typical US worker)
+ * 05. Quiet Fun Facts
  */
-export function StoriesPage({ onLoaded }: { onLoaded: (about: string) => void }) {
+export function StoriesPage({ onLoaded, showPayMix }: { onLoaded: (about: string) => void; showPayMix: boolean }) {
   const [data, setData] = useState<ReportsOverview | null>(null);
   const [error, setError] = useState('');
   const [flowTarget, setFlowTarget] = useState<string>('all');
@@ -88,6 +90,7 @@ export function StoriesPage({ onLoaded }: { onLoaded: (about: string) => void })
       : data.companyVsCountry;
   const macroMax = Math.max(1, ...macroRows.flatMap(r => [r.revenueUsd, r.countryGdpUsd]));
 
+  const chapter = (n: number) => `0${showPayMix ? n : n - 1}`;
   const topCo = data.topCompanies[0];
   const topExecs = data.topExecutives.slice(0, 3);
 
@@ -97,7 +100,7 @@ export function StoriesPage({ onLoaded }: { onLoaded: (about: string) => void })
         <p className="eyebrow">CompanyPaisa · Money Stories</p>
         <h1>The scale of corporate money, made human.</h1>
         <p className="stories-lede">
-          Four quiet perspectives built from {data.totalCompanies.toLocaleString()} public companies’ official filings —
+          {showPayMix ? 'Five' : 'Four'} quiet perspectives built from {data.totalCompanies.toLocaleString()} public companies’ official filings —
           where the money flows, how states and cities rival nations, and what it looks like next to a typical paycheck.
         </p>
       </section>
@@ -149,11 +152,13 @@ export function StoriesPage({ onLoaded }: { onLoaded: (about: string) => void })
         </div>
       </section>
 
-      {/* CHAPTER 2: BIGGER THAN A COUNTRY */}
+      {showPayMix && <PayMixSection chapter="02" />}
+
+      {/* BIGGER THAN A COUNTRY */}
       <section className="stories-sec">
         <div className="stories-head">
           <div>
-            <p className="subh">02 · Scale of Places</p>
+            <p className="subh">{chapter(3)} · Scale of Places</p>
             <h2>States, cities &amp; companies vs. countries</h2>
             <p className="stories-sub">Combined public-company revenue matched against {data.gdpSource}.</p>
           </div>
@@ -198,11 +203,11 @@ export function StoriesPage({ onLoaded }: { onLoaded: (about: string) => void })
         </div>
       </section>
 
-      {/* CHAPTER 3: ONE YEAR OF YOUR WORK */}
+      {/* ONE YEAR OF YOUR WORK */}
       <section className="stories-sec">
         <div className="stories-head">
           <div>
-            <p className="subh">03 · Human Scale</p>
+            <p className="subh">{chapter(4)} · Human Scale</p>
             <h2>One year of your work, in corporate time</h2>
             <p className="stories-sub">
               Starts at the typical {data.usMedianWorker.description} ({money(data.usMedianWorker.annualPayUsd, 'USD')}/yr, {data.usMedianWorker.source}) — slide to any annual income.
@@ -263,12 +268,12 @@ export function StoriesPage({ onLoaded }: { onLoaded: (about: string) => void })
         </div>
       </section>
 
-      {/* CHAPTER 4: FUN FACTS */}
+      {/* FUN FACTS */}
       {data.funFacts.length > 0 && (
         <section className="stories-sec">
           <div className="stories-head">
             <div>
-              <p className="subh">04 · Highlights</p>
+              <p className="subh">{chapter(5)} · Highlights</p>
               <h2>Quiet fun facts from the filings</h2>
             </div>
           </div>

@@ -1044,3 +1044,41 @@ a.peer-name:hover b{text-decoration:underline;text-underline-offset:3px}
   .mv-end b{font-size:15px}
 }
 @media(max-width:520px){.mv-tools .sel-wrap{flex:1 1 140px}.mv-tools .sel-wrap select{width:100%}}
+
+/* ---------- executive pay: cash and shares (/stories) ---------- */
+.sankey-svg.slim{min-width:0}
+#executive-pay{scroll-margin-top:84px}
+.pay-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;position:relative;z-index:6}
+.pay-tools .namesearch{flex:1 1 340px;max-width:520px}
+.pay-tools .namesearch input{height:44px;padding:0 42px;font-size:14.5px}
+.pay-tools .ns-ico{left:16px;top:14px;width:16px;height:16px;color:var(--dim)}
+.pay-tools .ns-list{left:0;right:auto;width:min(520px,calc(100vw - 24px))}
+.pay-tools input::-webkit-search-cancel-button{appearance:none}
+.pay-tools .ns-opt{cursor:pointer}
+.ns-clear{position:absolute;right:6px;top:6px;width:32px;height:32px;border:0;border-radius:50%;background:none;color:var(--dim);font-size:19px;line-height:1;cursor:pointer}
+.ns-clear:hover{background:var(--track)}
+.pay-tag{border:0;gap:8px;cursor:pointer;max-width:100%}
+.pay-tag span{overflow:hidden;text-overflow:ellipsis}
+.pay-tag i{font:400 17px/1 var(--body)}
+.pay-none{margin:0;color:var(--dim)}
+.pay-list{gap:10px}
+.pay-row{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) 84px;gap:18px;width:calc(100% + 16px);border:0;background:none;text-align:left;cursor:pointer;font:inherit}
+.pay-row[aria-pressed=true]{background:var(--accent-soft)}
+.pay-row .num{text-align:right;font-size:13px;color:var(--dim)}
+.pay-row .similar-who b{font-size:13.5px}
+.mix{display:flex;gap:2px;height:8px;border-radius:999px;overflow:hidden;background:var(--track)}
+.mix i{display:block;height:100%}
+.i-c{background:var(--s3)}
+.i-e{background:var(--s1)}
+.i-r{background:var(--s4)}
+.pay-legend i{width:9px;height:9px;border-radius:50%}
+.pay-about{font-size:13px;color:var(--dim);line-height:1.55}
+.pay-about summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.pay-about ul{margin:8px 0 0;padding-left:18px}
+@media(max-width:720px){
+  .pay-tools .namesearch{flex:1 1 100%;max-width:none}
+  .pay-tools .sel-wrap{flex:1 1 130px}
+  .pay-tools .sel-wrap select{width:100%}
+  .pay-row{grid-template-columns:minmax(0,1fr) auto;gap:7px 12px}
+  .pay-row .mix{grid-column:1/-1;grid-row:2}
+}

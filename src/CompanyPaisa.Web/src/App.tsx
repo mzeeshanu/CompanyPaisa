@@ -517,7 +517,7 @@ export default function App() {
 
         {route.kind === 'stories' && (
           <>
-            <Suspense fallback={pageLoading}><StoriesPage onLoaded={setPageAbout} /></Suspense>
+            <Suspense fallback={pageLoading}><StoriesPage onLoaded={setPageAbout} showPayMix={showExecutives && features.ExecutivePayMix === true} /></Suspense>
             {footer}
           </>
         )}
