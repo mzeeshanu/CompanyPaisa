@@ -1,11 +1,11 @@
-# European import report — 2026-12-02 11:13 UTC
+# European import report — 2026-12-28 00:35 UTC
 
 Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belgium, Austria, Luxembourg, Lithuania, Slovenia — companies with shares on the home exchange that file ESEF annual reports. Financials only (no executives). Sources: filings.xbrl.org, GLEIF, OpenFIGI, GeoNames.
 
-- Companies included: **1287**
-- Years of figures: 6820
+- Companies included: **1289**
+- Years of figures: 6837
 - Postcodes written: 79695
-- Network requests this run: 2036
+- Network requests this run: 2065
 
 | Country | Area | Companies |
 |---|---|---|
@@ -23,7 +23,7 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | France | Rest of France | 50 |
 | France | Lyon | 8 |
 | Italy | Rest of Italy | 67 |
-| Italy | Milan | 57 |
+| Italy | Milan | 58 |
 | Italy | Rome | 18 |
 | Italy | Turin | 5 |
 | Lithuania | Vilnius | 11 |
@@ -34,7 +34,7 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | Netherlands | Rotterdam–The Hague | 11 |
 | Netherlands | Eindhoven | 5 |
 | Norway | Oslo | 95 |
-| Norway | Rest of Norway | 41 |
+| Norway | Rest of Norway | 42 |
 | Norway | Bergen | 8 |
 | Norway | Stavanger | 7 |
 | Slovenia | Slovenia | 9 |
@@ -71,7 +71,7 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | ALTOU.PA | Touax SCA - Sgtr - Cite - Sgt - Cmte - Taf - Slm Touage Investissements Reunies | Puteaux | €198.5M | 2019–2024 |
 | AMUN.PA | Amundi | Paris | €3.20B | 2020–2025 |
 | ANTIN.PA | Antin Infrastructure Partners | Paris | €292.5M | 2020–2025 |
-| ARAMI.PA | Aramis Group | Arcueil | €2.38B | 2021–2025 |
+| ARAMI.PA | Aramis Group | Arcueil | €2.25B | 2021–2026 |
 | AREIT.PA | Altareit | Paris | €2.44B | 2019–2024 |
 | ARG.PA | Argan | Neuilly-sur-Seine | €212.0M | 2022–2025 |
 | ASY.PA | Assystem | Courbevoie | €656.6M | 2020–2025 |
@@ -107,7 +107,7 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | CROS.PA | Crosswood | Paris | €73K | 2020–2025 |
 | CS.PA | AXA | Paris | €91.14B | 2019–2025 |
 | CVX.PA | Carvolix | Aix-En-Provence | €0K | 2020–2025 |
-| DBG.PA | Derichebourg | Paris | €3.34B | 2021–2025 |
+| DBG.PA | Derichebourg | Paris | €4.17B | 2021–2026 |
 | DBV.PA | Dbv Technologies | Chatillon | $5.6M | 2020–2025 |
 | DEEZR.PA | Deezer | Paris | €534.0M | 2021–2025 |
 | DG.PA | Vinci | Nanterre | €75.37B | 2021–2025 |
@@ -119,7 +119,7 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | EFG.PA | Eagle Football Group | Decines-Charpieu | €143.3M | 2021–2026 |
 | EKI.PA | Ekinops | Lannion | €105.0M | 2021–2025 |
 | EL.PA | Essilorluxottica | Charenton-Le-Pont | €26.51B | 2020–2024 |
-| ELIOR.PA | Elior Group | Courbevoie | €6.15B | 2021–2025 |
+| ELIOR.PA | Elior Group | Courbevoie | €6.13B | 2021–2026 |
 | ELIS.PA | Elis | Puteaux | €4.80B | 2020–2025 |
 | EMEIS.PA | Emeis | Puteaux | €5.90B | 2020–2025 |
 | EN.PA | Bouygues | Paris | €56.75B | 2020–2024 |
@@ -139,7 +139,7 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | FREY.PA | Frey | Bezannes | €231.4M | 2023–2025 |
 | GAM.PA | Gaumont | Neuilly-Sur-Seine | €150.3M | 2022–2025 |
 | GBT.PA | Guerbet | Villepinte | €786.4M | 2020–2025 |
-| GDS.PA | Ramsay Generale De Sante | Paris | €5.38B | 2021–2026 |
+| GDS.PA | Ramsay Generale De Sante | Saint-Ouen-Sur-Seine | €5.38B | 2021–2026 |
 | GET.PA | Getlink S.E. | Paris | €1.61B | 2021–2024 |
 | GLE.PA | Societe Generale | Paris | €43.63B | 2020–2025 |
 | GLO.PA | Gl Events | Lyon | €1.72B | 2020–2025 |
@@ -323,7 +323,7 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | WHA.AS | Wereldhave N.V. | Amsterdam | €215.9M | 2020–2025 |
 | WKL.AS | Wolters Kluwer N.V. | Alphen aan den Rijn | €6.13B | 2020–2025 |
 
-## Included — Italy (147)
+## Included — Italy (148)
 
 | Ticker | Company | City | Latest revenue | Years |
 |---|---|---|---|---|
@@ -342,6 +342,7 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | BAMI.MI | Banco Bpm Societa' Per Azioni | Milano | €5.27B | 2020–2025 |
 | BAN.MI | Basic Net S.p.A. | Torino | €348.3M | 2021–2025 |
 | BC.MI | Brunello Cucinelli S.p.A. | Corciano | €1.28B | 2020–2024 |
+| BDB.MI | Banco Di Desio E Della Brianza Societa' Per Azioni | Desio | €449.4M | 2023–2025 |
 | BEC.MI | B&C Speakers S.p.A. | Bagno A Ripoli | €99.1M | 2023–2025 |
 | BFF.MI | Bff Bank S.p.A. | Milano | €459.8M | 2021–2025 |
 | BFG.MI | B.F. S.p.A. | Jolanda Di Savoia | €1.63B | 2020–2025 |
@@ -915,7 +916,7 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | CBRAIN.CO | Cbrain A/S | København | DKK 251.3M | 2020–2025 |
 | CEMAT.CO | Cemat A/S | København Ø | DKK 164.7M | 2020–2025 |
 | CHEMM.CO | Chemometec A/S | Allerød | DKK 511.1M | 2021–2026 |
-| COLOB.CO | Coloplast A/S | Dageløkke | DKK 27.87B | 2020–2025 |
+| COLOB.CO | Coloplast A/S | Dageløkke | DKK 28.94B | 2020–2026 |
 | COLUM.CO | Columbus A/S | Nordhavn | DKK 1.58B | 2019–2025 |
 | CPHCAPST.CO | Copenhagen Capital A/S | Hellerup | DKK 58.4M | 2021–2025 |
 | DANSKE.CO | Danske Bank A/S | København V | DKK 63.02B | 2023–2024 |
@@ -927,10 +928,10 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | ESG.CO | Ennogie Solar Group A/S | Herning | DKK 52.8M | 2020–2025 |
 | FED.CO | Fast Ejendom Danmark A/S | Brøndby | DKK 108.7M | 2024–2025 |
 | FFARMS.CO | Firstfarms A/S | Billund | DKK 379.2M | 2021–2025 |
-| FLS.CO | Flsmidth & Co. A/S | Valby | DKK 14.61B | 2023–2025 |
+| FLS.CO | Flsmidth & Co. A/S | Copenhagen | DKK 14.61B | 2023–2025 |
 | FLUGB.CO | Flügger group A/S | Rødovre | DKK 2.31B | 2020–2026 |
 | FYNBK.CO | Fynske Bank A/S | Odense M | DKK 388.6M | 2023–2024 |
-| GABR.CO | Gabriel Holding A/S | Aalborg | DKK 516.0M | 2021–2025 |
+| GABR.CO | Gabriel Holding A/S | Aalborg | DKK 538.7M | 2021–2026 |
 | GERHSP.CO | German High Street Properties A/S | Charlottenlund | €5.0M | 2020–2025 |
 | GJ.CO | Glunz & Jensen Holding A/S | Ringsted | DKK 143.6M | 2021–2025 |
 | GMAB.CO | Genmab A/S | Valby | $3.72B | 2024–2025 |
@@ -953,7 +954,7 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | MTHH.CO | MT Højgaard Holding A/S | Copenhagen | DKK 10.23B | 2020–2025 |
 | NETC.CO | Netcompany Group A/S | København K | DKK 7.89B | 2020–2025 |
 | NEWCAP.CO | Newcap Holding A/S | København Ø | €12.0M | 2025–2025 |
-| NKT.CO | Nkt A/S | Brøndby | €3.57B | 2020–2025 |
+| NKT.CO | Nkt A/S | København | €3.57B | 2020–2025 |
 | NNIT.CO | Nnit A/S | København S | DKK 1.79B | 2020–2025 |
 | NORTHM.CO | North Media A/S | Søborg | DKK 1.30B | 2019–2025 |
 | NSISB.CO | Novozymes A/S | Bagsvaerd | €4.16B | 2023–2025 |
@@ -1071,7 +1072,7 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | WITH.HE | WithSecure Oyj | Helsinki | €116.0M | 2019–2024 |
 | YIT.HE | YIT Oyj | Helsinki | €1.76B | 2019–2025 |
 
-## Included — Norway (151)
+## Included — Norway (152)
 
 | Ticker | Company | City | Latest revenue | Years |
 |---|---|---|---|---|
@@ -1203,6 +1204,7 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | SOAG.OL | Sparebank 1 Østfold Akershus | Moss | NOK 1.36B | 2020–2024 |
 | SOFF.OL | Solstad Offshore Asa | Skudeneshavn | $290.4M | 2024–2025 |
 | SOMA.OL | Solstad Maritime Asa | Skudeneshavn | $590.4M | 2024–2025 |
+| SPOL.OL | Sparebank 1 Østlandet | Hamar | NOK 7.65B | 2021–2025 |
 | STB.OL | Storebrand Asa | Lysaker | NOK 14.59B | 2020–2025 |
 | STECH.OL | Soiltech As | Sandnes | NOK 400.8M | 2023–2025 |
 | STRO.OL | Strongpoint Asa | Rælingen | NOK 1.36B | 2020–2025 |
@@ -1257,7 +1259,7 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | EVS.BR | Evs Broadcast Equipment | Seraing | €198.0M | 2020–2024 |
 | FAGR.BR | Fagron | Nazareth-De Pinte | €872.0M | 2020–2024 |
 | FLOB.BR | SA Floridienne NV | Waterloo | €725.9M | 2020–2025 |
-| FLUX.BR | Fluxys Belgium | Bruxelles | €592.8M | 2020–2023 |
+| FLUX.BR | Fluxys Belgium | Bruxelles | €650.5M | 2020–2025 |
 | FOU.BR | Fountain SA | Braine-L'alleud | €30.3M | 2020–2025 |
 | GBLB.BR | Groupe Bruxelles Lambert - Groep Brussel Lambert | Brussels | €6.20B | 2020–2024 |
 | GIMB.BR | Gimv | Antwerpen | €33.6M | 2020–2025 |
@@ -1320,7 +1322,7 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | DOC.VI | DO & CO Aktiengesellschaft | Wien | €2.46B | 2020–2026 |
 | EBS.VI | Erste Group Bank AG | Wien | €13.69B | 2019–2025 |
 | ETS.VI | EuroTeleSites AG | Wien | €280.2M | 2024–2025 |
-| EVN.VI | Evn AG | Maria Enzersdorf | €3.00B | 2020–2025 |
+| EVN.VI | Evn AG | Maria Enzersdorf | €3.12B | 2020–2026 |
 | FAA.VI | Fabasoft AG | Linz | €90.0M | 2020–2026 |
 | FACC.VI | Facc AG | Ried im Innkreis | €984.4M | 2020–2025 |
 | FKA.VI | Frauenthal Holding AG | Wien | €790.4M | 2019–2025 |
@@ -1380,7 +1382,7 @@ Scope: France, Netherlands, Italy, Spain, Sweden, Denmark, Finland, Norway, Belg
 | NTU1L.VS | Akcinė bendrovė "Novaturas" | Kaunas | €200.9M | 2022–2024 |
 | ROE1L.VS | AB Artea bankas | Šiauliai | €223.3M | 2020–2025 |
 | RSU1L.VS | Akcinė bendrovė "ROKIŠKIO SŪRIS" | Rokiškio | €402.7M | 2020–2025 |
-| VBL1L.VS | Akcinė bendrovė "VILNIAUS BALDAI" | Vilnius | €104.2M | 2021–2025 |
+| VBL1L.VS | Akcinė bendrovė "VILNIAUS BALDAI" | Vilnius | €111.0M | 2021–2026 |
 | VLP1L.VS | Ab "Vilkyškių Pieninė" | Vilkyškiai | €286.9M | 2020–2025 |
 | ZMP1L.VS | Akcinė bendrovė "ŽEMAITIJOS PIENAS" | Telšiai | €340.3M | 2020–2025 |
 

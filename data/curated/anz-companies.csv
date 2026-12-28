@@ -106,7 +106,7 @@ ASX,CQR,Charter Hall Retail REIT,Real Estate,,,Q109625720,,,
 ASX,CSC,Capstone Copper,Materials,https://capstonecopper.com/,,Q135643389,,,
 ASX,CSL,CSL,Healthcare,http://www.csl.com.au/,529900ECSECK5ZDQTE14,Q908265,Melbourne,-37.81417,144.96306
 ASX,CSR,CSR Limited,,http://www.csr.com.au,549300TOGR54OMW2T093,Q5014246,North Ryde,-33.79556,151.12194
-ASX,CSV,CSG Limited,Print,http://www.csg.com.au/,,Q5014097,Brisbane,-27.46778,153.02778
+ASX,CSV,CSG Limited,print,http://www.csg.com.au/,,Q5014097,Brisbane,-27.46778,153.02778
 ASX,CTD,Corporate Travel Management,Consumer Discretionary,,529900NSAKXFXS5XED26,Q109625721,,,
 ASX,CTM,CENTAURUS METALS LIMITED,,https://www.centaurus.com.au/,,Q25419186,,,
 ASX,CTT,Cettire,e-commerce,https://www.cettire.com/,,Q111181873,Melbourne,-37.81417,144.96306
@@ -302,7 +302,7 @@ ASX,REH,Reece Group,Industrials,https://group.reece.com/,,Q29025524,Melbourne,-3
 ASX,REX,Rex Airlines,commercial aviation,http://www.rex.com.au,,Q788906,Mascot,-33.93167,151.19278
 ASX,RGN,Region Group,Real Estate,,,,,,
 ASX,RHC,Ramsay Health Care,Healthcare,http://www.ramsayhealth.com/,,Q17054333,Sydney,-33.86778,151.21
-ASX,RIO,Rio Tinto,Materials,https://www.riotinto.com/,,Q821293,London,51.50722,-0.1275
+ASX,RIO,Rio Tinto,Materials,http://www.riotinto.com/australia-9559.aspx,529900X2VMAQT2PE0V24,Q30338747,Melbourne,-37.81417,144.96306
 ASX,RKN,Reckon,information technology,http://www.reckon.com/,,Q22908178,,,
 ASX,RMD,ResMed,Healthcare,http://www.resmed.com/,,Q7314903,San Diego,32.715,-117.1625
 ASX,RMS,Ramelius Resources,Materials,,254900E44AIGW7KKNR98,Q109627115,,,
@@ -514,7 +514,7 @@ NZX,SML,Synlait,dairy industry,https://www.synlait.com/,,Q7662490,Dunsandel,-43.
 NZX,SMW,SMW Group,,,,,,,
 NZX,SNC,Southern Charter Financial Group,,,,,,,
 NZX,SPG,Stride Property & Stride Investment Management,,https://www.strideproperty.co.nz/,,Q109608705,Auckland Central,-36.847,174.765
-NZX,SPK,Spark New Zealand,telecommunications industry,https://www.spark.co.nz/,529900HUN51H3Y7QBB66,Q1549526,Auckland,-36.84917,174.76528
+NZX,SPK,Spark New Zealand,mobile phone industry,https://www.spark.co.nz/,529900HUN51H3Y7QBB66,Q1549526,Auckland,-36.84917,174.76528
 NZX,SPN,South Port New Zealand,,,,,,,
 NZX,SPY,Smartpay Holdings,,,,,,,
 NZX,STU,Steel & Tube,,http://www.steelandtube.co.nz/,,Q24998551,,,
@@ -529,7 +529,7 @@ NZX,TLT,Tilt Renewables,energy industry,http://www.tiltrenewables.com/,,Q2902570
 NZX,TPW,Trustpower,energy industry,https://www.manawaenergy.co.nz/,,Q2456640,Tauranga,-37.68583,176.16667
 NZX,TRA,Turners Automotive Group,,,,,,,
 NZX,TRU,TruScreen Limited,,,,,,,
-NZX,TWR,Tower Insurance,,http://www.tower.co.nz/,,Q17067545,Auckland,-36.84917,174.76528
+NZX,TWR,Tower Insurance,,https://www.tower.co.nz/,,Q17067545,Auckland,-36.84917,174.76528
 NZX,VCT,Vector,energy industry,https://www.vector.co.nz/,,Q7917807,Auckland,-36.84917,174.76528
 NZX,VGL,Vista Group International,film industry,http://www.vistagroup.co.nz/,,Q7936439,Auckland,-36.84917,174.76528
 NZX,VHP,Vital Healthcare Property Trust,,,,,,,

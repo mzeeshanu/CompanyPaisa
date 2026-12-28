@@ -1,5 +1,18 @@
 area,check,level,company_id,finding
+Companies,No industry classification,warning,ANN.AX,ANN.AX (Ansell): ASX
+Companies,No industry classification,warning,BDB.MI,BDB.MI (Banco Di Desio E Della Brianza Societa' Per Azioni): Borsa Italiana
+Companies,No industry classification,warning,SHV.AX,SHV.AX (Select Harvests): ASX
+Companies,No industry classification,warning,SPOL.OL,SPOL.OL (Sparebank 1 Østlandet): Oslo Børs
+Companies,No industry classification,warning,TZL.AX,TZL.AX (TZ Limited): ASX
+Financials,Profit far bigger than revenue,warning,CNNE,"CNNE (Cannae Holdings, Inc.) FY 2020: revenue 585.7M, net income 1.79bn"
+Financials,Revenue jumps 10× in a year,warning,FENC,FENC (Fennec Pharmaceuticals Inc.): FY 2022 1.5M → FY 2023 21.3M
+Financials,Revenue jumps 10× in a year,warning,SGRX,SGRX (Sangrix Inc.): FY 2021 80.5M → FY 2022 6.3M
+Financials,Revenue jumps 10× in a year,warning,XTIA,"XTIA (XTI Aerospace, Inc.): FY 2016 53.2M → FY 2017 3.9M"
 Financials,"Annual figures missing, quarters only",warning,CLYD,"CLYD (Clywedog Therapeutics Holdings, Inc.)"
+Financials,"Annual figures missing, quarters only",warning,GBC,GBC (Georgia Banking Co Inc)
+Financials,"Annual figures missing, quarters only",warning,LYCA,"LYCA (Lycia Therapeutics, Inc.)"
+Financials,"Annual figures missing, quarters only",warning,NACB,"NACB (National Capital Bancorp, Inc.)"
+Pay,Very large total,warning,BMNR,"BMNR (Bitmine Immersion Technologies, Inc.) Thomas J. Lee 2026: 188.1M"
 EdgarTools,Revenue differs from the annual report,warning,MGEE,"MGEE (Mge Energy Inc) FY 2025: ours 743.7M, 10-K 211.4M"
 EdgarTools,Revenue differs from the annual report,warning,MGEE,"MGEE (Mge Energy Inc) FY 2024: ours 676.9M, 10-K 178.6M"
 EdgarTools,Revenue differs from the annual report,warning,MGEE,"MGEE (Mge Energy Inc) FY 2023: ours 690.4M, 10-K 200.0M"
@@ -12,8 +25,30 @@ EdgarTools,Revenue differs from the annual report,warning,HBIA,"HBIA (Hills Banc
 EdgarTools,Revenue differs from the annual report,warning,HBIA,"HBIA (Hills Bancorporation) FY 2024: ours 142.6M, 10-K 28.2M"
 EdgarTools,Revenue differs from the annual report,warning,MCBS,"MCBS (MetroCity Bankshares, Inc.) FY 2023: ours 119.7M, 10-K 7.6M"
 EdgarTools,Revenue differs from the annual report,warning,BHRB,"BHRB (Burke & Herbert Financial Services Corp.) FY 2023: ours 111.7M, 10-K 5.4M"
+EdgarTools,Revenue differs from the annual report,warning,OBMT,"OBMT (Opportunity Bancorp, Inc.) FY 2025: ours 91.6M, 10-K 31.0M"
+EdgarTools,Revenue differs from the annual report,warning,OBMT,"OBMT (Opportunity Bancorp, Inc.) FY 2024: ours 81.2M, 10-K 27.2M"
 EdgarTools,Revenue differs from the annual report,warning,BVFL,"BVFL (BV Financial, Inc.) FY 2025: ours 39.6M, 10-K 1.2M"
 EdgarTools,Revenue differs from the annual report,warning,BVFL,"BVFL (BV Financial, Inc.) FY 2024: ours 37.7M, 10-K 1.1M"
+EdgarTools,Net income differs from the annual report,warning,B,"B (Barrick Mining Corp) FY 2025: ours 4.99bn, 40-F 7.15bn"
+EdgarTools,Net income differs from the annual report,warning,BHP,"BHP (BHP Group Ltd) FY 2025: ours 9.02bn, 20-F 11.14bn"
+EdgarTools,Net income differs from the annual report,warning,BHP,"BHP (BHP Group Ltd) FY 2024: ours 7.90bn, 20-F 9.60bn"
+EdgarTools,Net income differs from the annual report,warning,B,"B (Barrick Mining Corp) FY 2024: ours 2.14bn, 40-F 3.09bn"
+EdgarTools,Net income differs from the annual report,warning,BEPC,"BEPC (Brookfield Renewable Corp) FY 2023: ours -181.0M, 20-F 308.0M"
+EdgarTools,Net income differs from the annual report,warning,TSAT,"TSAT (Telesat Corp) FY 2023: ours 157.1M, 20-F 583.3M"
+EdgarTools,Net income differs from the annual report,warning,TSAT,"TSAT (Telesat Corp) FY 2025: ours -155.4M, 20-F -530.2M"
+EdgarTools,Net income differs from the annual report,warning,TU,"TU (Telus Corp) FY 2025: ours 1.11bn, 40-F 777.0M"
+EdgarTools,Net income differs from the annual report,warning,TECK,"TECK (Teck Resources Ltd) FY 2025: ours 1.40bn, 40-F 1.07bn"
+EdgarTools,Net income differs from the annual report,warning,BEPC,"BEPC (Brookfield Renewable Corp) FY 2024: ours 236.0M, 20-F 433.0M"
+EdgarTools,Net income differs from the annual report,warning,TSAT,"TSAT (Telesat Corp) FY 2024: ours -87.7M, 20-F -302.5M"
 EdgarTools,Net income differs from the annual report,warning,VRM,"VRM (Vroom, Inc.) FY 2024: ours -165.1M, 10-K -53.1M"
+EdgarTools,Net income differs from the annual report,warning,TECK,"TECK (Teck Resources Ltd) FY 2024: ours 406.0M, 40-F 283.0M"
 EdgarTools,Net income differs from the annual report,warning,AREC,"AREC (American Resources Corp) FY 2025: ours -1.2M, 10-K 55.4M"
+EdgarTools,Net income differs from the annual report,warning,AAUC,"AAUC (Allied Gold Corp) FY 2025: ours -51.8M, 40-F 3.3M"
+EdgarTools,Net income differs from the annual report,warning,RMTX,"RMTX (Remix Therapeutics, Inc.) FY 2025: ours -73.7M, 10-K -45.5M"
+EdgarTools,Net income differs from the annual report,warning,SVM,"SVM (Silvercorp Metals Inc) FY 2025: ours 58.2M, 40-F 78.8M"
+EdgarTools,Net income differs from the annual report,warning,CTXR,"CTXR (Citius Pharmaceuticals, Inc.) FY 2026: ours -48.2M, 10-K -63.7M"
+EdgarTools,Net income differs from the annual report,warning,TAC,"TAC (Transalta Corp) FY 2025: ours -138.0M, 40-F -158.0M"
+EdgarTools,Net income differs from the annual report,warning,HBM,"HBM (Hudbay Minerals Inc.) FY 2024: ours 76.7M, 40-F 67.8M"
 EdgarTools,Net income differs from the annual report,warning,BAFN,"BAFN (BayFirst Financial Corp.) FY 2024: ours 10.2M, 10-K 12.6M"
+EdgarTools,Net income differs from the annual report,warning,AZ,"AZ (A2z Cust2mate Solutions Corp.) FY 2024: ours -17.0M, 20-F -19.3M"
+EdgarTools,Net income differs from the annual report,warning,AZ,"AZ (A2z Cust2mate Solutions Corp.) FY 2023: ours -16.1M, 20-F -18.1M"

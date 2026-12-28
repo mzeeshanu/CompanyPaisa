@@ -11,6 +11,7 @@ AAOI-HQ,"13139 Jess Pirtle Blvd, Sugar Land, TX 77478",29.637089,-95.613848,us-c
 AAON-HQ,"2425 South Yukon Ave., Tulsa, OK 74107",36.128721,-96.015997,us-census
 AAP-HQ,"4200 Six Forks Road, Raleigh, NC 27609",35.836092,-78.639914,us-census
 AARD-HQ,"4370 La Jolla Village Drive Suite 1050, San Diego, CA 92122",32.873444,-117.210973,us-census
+AASE-HQ,"1120 N. Town Center Dr #160, Las Vegas, NV 89144",36.182635,-115.311300,us-census
 AAT-HQ,"3420 Carmel Mountain Road Suite 100, San Diego, CA 92121",32.917076,-117.236049,us-census
 ABAT-HQ,"100 Washington Street Suite 100, Reno, NV 89503",39.523969,-119.821955,us-census
 ABCB-HQ,"3490 Piedmont Rd Suite 1550, Atlanta, GA 30305",33.849787,-84.377351,us-census
@@ -32,6 +33,7 @@ AC5.MI-HQ,"VIA CANOVA, 3, Monza, IT 20900",45.584439,9.286089,openstreetmap
 ACA-HQ,"500 N. Akard Sreet Suite 400, Dallas, TX 75201",32.783715,-96.800396,us-census
 ACA.PA-HQ,"12 PLACE DES ETATS UNIS, Montrouge, FR 92120",48.817764,2.315889,openstreetmap
 ACB-HQ,"2207 90B Street Sw, Edmonton, AB T6X 1V8",53.411762,-113.480179,openstreetmap
+ACCH-HQ,"4435 Waterfront Drive Suite 300, Glen Allen, VA",37.658940,-77.579055,us-census
 ACCS-HQ,"1 Glenwood Ave. Suite 1001, Raleigh, NC 27603",35.780776,-78.647637,us-census
 ACDC-HQ,"333 Shops Boulevard Suite 301, Willow Park, TX 76087",32.744840,-97.659762,us-census
 ACE.MI-HQ,"PIAZZALE OSTIENSE 2, Rome, IT 00154",41.875231,12.483910,openstreetmap
@@ -118,6 +120,7 @@ AHCO-HQ,"555 East North Lane Suite 5075, Conshohocken, PA 19428",40.075015,-75.2
 AHR-HQ,"18191 Von Karman Avenue Suite 300, Irvine, CA 92612",33.678018,-117.852363,us-census
 AHRT-HQ,"4605 Columbus Street, Virginia Beach, VA 23462",36.840891,-76.135293,us-census
 AHT-HQ,"14185 Dallas Parkway Suite 1100, Dallas, TX 75254",32.939254,-96.822316,us-census
+AHTR-HQ,"14185 Dallas Parkway Suite 1100, Dallas, TX 75254",32.939255,-96.822318,us-census
 AI-HQ,"1400 Seaport Blvd, Redwood City, CA 94063",37.513102,-122.205118,us-census
 AI.MC-HQ,"General Díaz Porlier 49, Madrid, ES 28001",40.429366,-3.676971,openstreetmap
 AI.PA-HQ,"75 QUAI D'ORSAY, Paris, FR 75007",48.862233,2.304713,openstreetmap
@@ -129,7 +132,7 @@ AIFC-HQ,"325 E. Warm Springs Road Suite 102, Las Vegas, NV 89119",36.056883,-115
 AIFF-HQ,"1100 Military Road, Kenmore, NY 14217",42.961883,-78.888756,us-census
 AIG-HQ,"1271 Ave Of The Americas Fl 37, New York, NY 10020",40.760328,-73.980201,us-census
 AIMD-HQ,"3050 Post Oak Blvd, Suite 510-T80, Houston, TX 77056",29.734242,-95.460640,us-census
-AIN-HQ,"216 Airport Drive, Rochester, NH 03867",43.285478,-70.926118,us-census
+AIN-HQ,"325 Corporate Drive Ste. 401, Portsmouth, NH 03801",43.070848,-70.797730,us-census
 AIOT-HQ,"123 Tice Blvd., Woodcliff Lake, NJ 07677",41.043269,-74.076414,us-census
 AIP-HQ,"900 E. Hamilton Ave, Suite 300, Campbell, CA 95008",37.294174,-121.935537,us-census
 AIR-HQ,"1100 N Wood Dale Rd, Wood Dale, IL 60191",41.985583,-87.979982,us-census
@@ -242,6 +245,7 @@ ANA.MC-HQ,"Avenida de la Gran Via de Hortaleza 3, Madrid, ES 28033",40.466912,-3
 ANAB-HQ,"10770 Wateridge Circle, Suite 210, San Diego, CA 92121",32.900076,-117.209967,us-census
 ANDG-HQ,"333 Bush St Ste 1700, San Francisco, CA 94104",37.790817,-122.403114,us-census
 ANE.MC-HQ,"Avenida de la Gran Via de Hortaleza 1, Madrid, ES 28033",40.466798,-3.655330,openstreetmap
+ANET-HQ,"5250 Patrick Henry Drive, Santa Clara, CA",37.406528,-121.984417,us-census
 ANG-PD-HQ,"1201 Louisiana Street, Suite 2900, Houston, TX 77002",29.756948,-95.368681,us-census
 ANGI-HQ,"555 West 18Th Street, New York, NY 10011",40.745097,-74.007298,us-census
 ANGX-HQ,"295 W Center Street, Provo, UT 84601",40.233635,-111.663836,us-census
@@ -252,6 +256,7 @@ ANTIN.PA-HQ,"374 RUE SAINT-HONORE, Paris, FR 75001",48.867357,2.326714,openstree
 ANTO.L-HQ,"103 Mount Street, London, UK W1K 2TJ",51.509709,-0.150075,openstreetmap
 ANVS-HQ,"101 Lindenwood Drive, Suite 225, Malvern, PA 19355",40.049576,-75.525237,us-census
 ANY-HQ,"243 Tresser Blvd, 17Th Floor, Stamford, CT 06901",41.051362,-73.535993,us-census
+AOMC-HQ,"205 S. Hoover Blvd. Suite 210, Tampa, FL 33609",27.941395,-82.534622,us-census
 AORT-HQ,"1655 Roberts Boulevard N W, Kennesaw, GA 30144",34.004227,-84.594604,us-census
 AOS-HQ,"11270 West Park Place, Milwaukee, WI 53224",43.150798,-88.053157,us-census
 AOSL-HQ,"475 Oakmead Parkway, Sunnyvale, CA 94085",37.383478,-121.988411,us-census
@@ -388,6 +393,7 @@ AVTX-HQ,"1500 Liberty Ridge Drive Suite 321, Wayne, PA 19087",40.071537,-75.4660
 AVTX.AS-HQ,"Zekeringstraat 29, Amsterdam, NL 1014BV",52.395969,4.852220,openstreetmap
 AVX-HQ,"215 S. Olive Avenue Suite 201, West Palm Beach, FL 33401",26.712086,-80.051995,us-census
 AVY-HQ,"8080 Norton Parkway, Mentor, OH 44060",41.648092,-81.351100,us-census
+AVZO-HQ,"12707 High Bluff Drive Suite 200, San Diego, CA 92130",32.948933,-117.240465,us-census
 AWI-HQ,"2500 Columbia Ave, Lancaster, PA 17603",40.039920,-76.372338,us-census
 AWR-HQ,"630 E Foothill Blvd, San Dimas, CA 91773",34.122610,-117.795741,us-census
 AWRE-HQ,"76 Blanchard Road, Burlington, MA 01803",42.478679,-71.202526,us-census
@@ -478,6 +484,7 @@ BFC-HQ,"402 North Eighth Street, Manitowoc, WI 54220",44.095511,-87.657848,us-ce
 BFF.MI-HQ,"VIALE SCARAMPO LODOVICO, 15, Milano, IT 20148",45.481622,9.149188,openstreetmap
 BFG.MI-HQ,"VIA CAVICCHINI, 2, Jolanda Di Savoia, IT 44037",44.883394,11.976885,openstreetmap
 BFIT.AS-HQ,"Wegalaan 60, Hoofddorp, NL 2132JC",52.293117,4.707550,openstreetmap
+BFLR-HQ,"700 South Rosemary Avenue Suite 204, West Palm Beach, FL 33401",26.707377,-80.057121,us-census
 BFRG-HQ,"325 Ellington Blvd. Unit 317, Gaithersburg, MD 20878",39.114037,-77.206186,us-census
 BFS-HQ,"7501 Wisconsin Avenue Suite 1500, Bethesda, MD 20814",38.984817,-77.094156,us-census
 BFST-HQ,"500 Laurel Street Suite 101, Baton Rouge, LA 70801",30.450386,-91.185824,us-census
@@ -696,7 +703,7 @@ CARR-HQ,"13995 Pasteur Boulevard, Palm Beach Gardens, FL 33418",26.882231,-80.12
 CART-HQ,"50 Beale Street, Suite 600, San Francisco, CA 94105",37.791749,-122.396658,us-census
 CARV-HQ,"75 W 125Th St, New York, NY 10027",40.807476,-73.944625,us-census
 CASH-HQ,"5501 South Broadband Lane P O Box 1307, Sioux Falls, SD 57108",43.497813,-96.787278,us-census
-CASH.MC-HQ,"C/ Santa Sabina 8, Madrid, ES 28007",40.404042,-3.669357,openstreetmap
+CASH.MC-HQ,"Santa Sabina 8, Madrid, ES 28007",40.404042,-3.669357,openstreetmap
 CASK-HQ,"1300 Main St, Atchison, KS 66002",39.560853,-95.134456,us-census
 CASS-HQ,"12444 Powerscourt Drive, St. Louis, MO 63131",38.606886,-90.450204,us-census
 CAST-HQ,"6901 Tpc Drive Suite 200, Orlando, FL 32801",28.463856,-81.296579,us-census
@@ -741,7 +748,7 @@ CCSI-HQ,"700 S. Flower Street Legal Dept - 15Th Floor, Los Angeles, CA 90017",34
 CD-HQ,"1330 Avenue Of The Americas, Fl 33,, New York, NY 10019",40.762318,-73.978570,us-census
 CDE-HQ,"200 South Wacker Drive Suite 2100, Chicago, IL 60606",41.879292,-87.637030,us-census
 CDFF.L-HQ,"56 Station Road, Egham, UK TW20 9LF",51.430207,-0.547833,openstreetmap
-CDIO-HQ,"311 W. Superior Street Suite 444, Chicago, IL 60645",41.895509,-87.636194,us-census
+CDIO-HQ,"321 North Clark Street Suite 1525, Chicago, IL",41.888123,-87.630960,us-census
 CDIX-HQ,"710 East Main Street, Lexington, KY 40502",38.035978,-84.485414,us-census
 CDLX-HQ,"675 Ponce De Leon Avenue, Ne Suite 4100, Atlanta, GA 30308",33.773273,-84.365183,us-census
 CDNL-HQ,"100 E. Six Forks Road, #300, Raleigh, NC 27609",35.823224,-78.632295,us-census
@@ -822,7 +829,7 @@ CL-HQ,"300 Park Ave, New York, NY 10022",40.756806,-73.974342,us-census
 CLAR-HQ,"2084 East 3900 South, Salt Lake City, UT 84124",40.687020,-111.831270,us-census
 CLB-HQ,"6316 Windfern Road, Houston, TX 77040",29.860943,-95.537252,us-census
 CLBK-HQ,"19-01 Route 208 North, Fair Lawn, NJ 07410",40.940431,-74.127490,us-census
-CLDI-HQ,"4475 Executive Drive Suite 200, San Diego, CA 92121",32.875243,-117.210525,us-census
+CLDI-HQ,"5580 Morehouse Drive Suite 120, San Diego, CA",32.894684,-117.198180,us-census
 CLDT-HQ,"1475 Centrepark Blvd Suite 300, West Palm Beach, FL",26.694438,-80.073544,us-census
 CLDX-HQ,"53 Frontage Road Suite 220, Hampton, NJ 08827",40.635583,-74.976451,us-census
 CLE.MI-HQ,"VIA MARCO BURIGOZZO, 5, Milano, IT 20122",45.453354,9.185494,openstreetmap
@@ -842,7 +849,7 @@ CLPT-HQ,"120 S. Sierra Avenue Suite 100, Solana Beach, CA 92075",32.991040,-117.
 CLRO-HQ,"7533 S Center View Ct #5311, West Jordan, UT 84084",40.615031,-111.984290,us-census
 CLSK-HQ,"10624 S. Eastern Ave. Suite A - 638, Henderson, NV 89052",35.998757,-115.104116,us-census
 CLST-HQ,"235 N. Court Street, Opelousas, LA 70570",30.535583,-92.082620,us-census
-CLW-HQ,"601 West Riverside Avenue Suite 1100, Spokane, WA 99201",47.657880,-117.421163,us-census
+CLW-HQ,"601 West Riverside Avenue Suite 300, Spokane, WA",47.657882,-117.421160,us-census
 CLX-HQ,"The Clorox Company 1221 Broadway, Oakland, CA 94612",37.803166,-122.272071,us-census
 CLYD-HQ,"8 The Green, Suite 8666, Dover, DE 19901",39.155877,-75.524441,us-census
 CMB.MI-HQ,"VIA SERENISSIMA, 9, Brescia, IT 25135",45.519532,10.284961,openstreetmap
@@ -866,7 +873,7 @@ CMTL-HQ,"305 N 54Th Street, Chandler, AZ 85226",33.307172,-111.967314,us-census
 CNA-HQ,"Cna 151 N. Franklin, Chicago, IL 60606",41.885415,-87.635302,us-census
 CNC-HQ,"7700 Forsyth Blvd., St Louis, MO 63105",38.649854,-90.334174,us-census
 CNDT-HQ,"100 Campus Drive, Florham Park, NJ 07932",40.783300,-74.430251,us-census
-CNE.L-HQ,"50 Lothian Road, Edinburgh, UK EH3 9BY",55.947600,-3.206858,openstreetmap
+CNE.L-HQ,"Quartermile Two, 2 Lister Square, Edinburgh, UK EH3 9GL",55.943802,-3.193388,openstreetmap
 CNK-HQ,"3900 Dallas Parkway, Plano, TX 75093",33.050173,-96.829345,us-census
 CNM-HQ,"1830 Craig Park Court, St. Louis, MO 63146",38.693268,-90.442196,us-census
 CNMD-HQ,"11311 Concept Boulevard, Largo, FL 33773",27.874973,-82.759192,us-census
@@ -908,6 +915,7 @@ CON-HQ,"5080 Spectrum Drive Suite 1200W, Addison, TX 75001",32.955543,-96.823029
 COO-HQ,"6101 Bollinger Canyon Road Suite 500, San Ramon, CA 94583",37.762513,-121.957160,us-census
 COOK-HQ,"533 South 400 West, Salt Lake City, UT 84101",40.757737,-111.902452,us-census
 COP-HQ,"925 N. Eldridge Parkway, Houston, TX 77079",29.783294,-95.617754,us-census
+COPR-HQ,"800 W. Main St, Ste 1460, Boise, ID 83702",43.615707,-116.203501,us-census
 COR-HQ,"1 West First Avenue, Conshohocken, PA 19428",40.069374,-75.312638,us-census
 CORZ-HQ,"838 Walker Road Suite 21-2105, Dover, DE 19904",39.169921,-75.543860,us-census
 COSO-HQ,"400 Galleria Pkwy Suite 1900, Atlanta, GA 30339",33.883763,-84.463975,us-census
@@ -949,6 +957,7 @@ CRL.MI-HQ,"VIA DELL'INDUSTRIA, 11, Brugine, IT 35020",45.308575,11.993992,openst
 CRM-HQ,"Salesforce Tower 415 Mission Street 3Rd Fl, San Francisco, CA 94105",37.790294,-122.396800,us-census
 CRMD-HQ,"389 Interpace Pkwy, Suite 450, Parsippany, NJ 07054",40.870084,-74.450625,us-census
 CRMT-HQ,"1805 North 2Nd Street Suite 401, Rogers, AR 72756",36.349335,-94.116307,us-census
+CRMTQ-HQ,"1805 North 2Nd Street Suite 401, Rogers, AR 72756",36.349334,-94.116305,us-census
 CROS.PA-HQ,"8 RUE DE SEZE, Paris, FR 75009",48.870269,2.327182,openstreetmap
 CRS-HQ,"Bny Mellon Building 1735 Market Street, 15Th Fl, Philadelphia, PA 19103",39.953100,-75.168996,us-census
 CRSR-HQ,"115 N. Mccarthy Boulevard, Milpitas, CA 95035",37.426737,-121.924243,us-census
@@ -1081,7 +1090,7 @@ DFDV-HQ,"6401 Congress Ave Ste 250, Boca Raton, FL 33487",26.402209,-80.102474,u
 DFH-HQ,"14701 Philips Highway Suite 300, Jacksonville, FL 32256",30.114114,-81.488342,us-census
 DFIN-HQ,"391 Steel Way, Lancaster, PA 17601",40.066679,-76.323708,us-census
 DFLI-HQ,"12915 Old Virginia Road, Reno,, NV 89521",39.419550,-119.752859,us-census
-DFNS-HQ,"575 Fifth Avenue, 14Th Floor, New York, NY 10017",40.756576,-73.978534,us-census
+DFNS-HQ,"1345 Avenue Of The Americas, 2Nd Floor, New York, NY 10105",40.762666,-73.978489,us-census
 DG-HQ,"100 Mission Ridge, Goodlettsville, TN 37072",36.310916,-86.696679,us-census
 DG.PA-HQ,"1973 BOULEVARD DE LA DÉFENSE, Nanterre, FR 92000",48.897104,2.226632,openstreetmap
 DGE.L-HQ,"16 Great Marlborough Street, London, UK W1F 7HS",51.514725,-0.139181,openstreetmap
@@ -1546,6 +1555,7 @@ GAIA-HQ,"833 West Boulder Road Bldg G, Louisville, CO 80027",39.986983,-105.1573
 GAM.PA-HQ,"30 AVENUE CHARLES DE GAULLE, Neuilly-Sur-Seine, FR 92200",48.879541,2.278003,openstreetmap
 GANX-HQ,"4800 Hampden Lane Suite 200, Bethesda, MD 20814",38.982675,-77.094803,us-census
 GATX-HQ,"233 South Wacker Drive, Chicago, IL 60606",41.878916,-87.636603,us-census
+GBC-HQ,"1776 Peachtree Street Nw Suite 300, Atlanta, GA",33.802697,-84.393018,us-census
 GBCI-HQ,"49 Commons Loop, Kalispell, MT 59901",48.219784,-114.329073,us-census
 GBCS-HQ,"8480 E. Orchard Road Suite 4900, Greenwood Village, CO 80111",39.609256,-104.891252,us-census
 GBFH-HQ,"9115 W. Russell Rd., Suite 110, Las Vegas, NV 89148",36.085093,-115.290580,us-census
@@ -1563,7 +1573,7 @@ GD-HQ,"11011 Sunset Hills Rd, Reston, VA 20190",38.947084,-77.326124,us-census
 GDDY-HQ,"100 S. Mill Ave Suite 1600, Tempe, AZ 85281",33.429429,-111.940100,us-census
 GDOT-HQ,"1675 N. Freedom Blvd (200 West) Building 1, Provo, UT 84604",40.257448,-111.661872,us-census
 GDRX-HQ,"2701 Olympic Boulevard, Santa Monica, CA 90404",34.028709,-118.467519,us-census
-GDS.PA-HQ,"39 RUE MSTISLAV ROSTROPOVITCH, Paris, FR 75017",48.889915,2.312281,openstreetmap
+GDS.PA-HQ,"67 RUE ARAGO, Saint-Ouen-Sur-Seine, FR 93400",48.902397,2.323634,openstreetmap
 GDYN-HQ,"6101 Bollinger Canyon Road Suite 465, San Ramon, CA 94583",37.762513,-121.957160,us-census
 GE-HQ,"1 Neumann Way, Evendale, OH 45215",39.246714,-84.446369,us-census
 GEF-HQ,"425 Winter Road, Delaware, OH 43015",40.227467,-83.048519,us-census
@@ -1838,7 +1848,7 @@ ICFI-HQ,"1902 Reston Metro Plaza, Reston, VA 20190",38.949046,-77.337960,us-cens
 ICHR-HQ,"3185 Laurelview Ct., Fremont, CA 94538",37.472071,-121.938548,us-census
 ICL.KA-HQ,"39 Empress Road, Lahore, PK 53100",31.562878,74.335266,openstreetmap
 ICON.L-HQ,"Mappin House, 4 Winsley Street, London, UK W1W 8HF",51.516046,-0.138279,openstreetmap
-ICR-PA-HQ,"2901 Butterfield Road, Oak Brook, IL 60523",41.843926,-87.988252,us-census
+ICR-PA-HQ,"3050 Highland Parkway, 6Th Floor, Downers Grove, IL 60515",41.830625,-88.010889,us-census
 ICU-HQ,"3513 Brighton Blvd Suite 410, Denver, CO 80216",39.770501,-104.978713,us-census
 ICUI-HQ,"951 Calle Amanecer, San Clemente, CA 92763",33.450934,-117.603382,us-census
 IDA-HQ,"1221 West Idaho Street, Boise, ID 83702",43.618876,-116.207776,us-census
@@ -1907,7 +1917,7 @@ INN-HQ,"13215 Bee Cave Parkway Suite B-300, Austin, TX 78738",30.312243,-97.9438
 INNV-HQ,"8950 E. Lowry Boulevard, Denver, CO 80230",39.723991,-104.883925,us-census
 INO-HQ,"660 W. Germantown Pike Suite 110, Plymouth Meeting, PA 19462",40.120233,-75.287263,us-census
 INOD-HQ,"55 Challenger Road Suite 202, Ridgefield Park, NJ 07660",40.847353,-74.013832,us-census
-INRE-HQ,"2901 Butterfield Road, Oak Brook, IL 60523",41.843926,-87.988252,us-census
+INRE-HQ,"3050 Highland Parkway, 6Th Floor, Downers Grove, IL 60515",41.830625,-88.010889,us-census
 INSE-HQ,"250 West 57Th Street, Suite 415, New York,, NY 10107",40.766387,-73.982250,us-census
 INSG-HQ,"9710 Scranton Road Suite 200, San Diego, CA 92121",32.896795,-117.202864,us-census
 INSM-HQ,"700 US Highway 202/206, Bridgewater, NJ 08807",40.574696,-74.658434,us-census
@@ -2147,7 +2157,7 @@ LFMD-HQ,"236 Fifth Avenue Suite 400, New York, NY 10001",40.744289,-73.987670,us
 LFST-HQ,"4800 N. Scottsdale Road Suite 2500, Scottsdale, AZ 85251",33.509339,-111.926140,us-census
 LFTO-HQ,"555 Bryant Street, Suite 133, Palo Alto, CA 94301",37.445402,-122.160699,us-census
 LFUS-HQ,"6133 North River Road Suite 500, Rosemont, IL 60018",41.988299,-87.860239,us-census
-LGCY-HQ,"31625 Deportola Road, Suite 200, Temecula, CA 92592",33.482942,-117.106913,us-census
+LGCY-HQ,"701 W Avenue K Suite 123, Lancaster, CA 93534",34.674952,-118.143544,us-census
 LGEN.L-HQ,"One Coleman Street, London, UK EC2R 5AA",51.517089,-0.089650,openstreetmap
 LGIH-HQ,"1450 Lake Robbins Drive, Suite 430, The Woodlands, TX 77380",30.161334,-95.456094,us-census
 LGL-HQ,"3100 Clarendon Blvd Suite 1200, Arlington, VA 22201",38.886918,-77.094956,us-census
@@ -2250,6 +2260,7 @@ LXEO-HQ,"345 Park Avenue South Floor 6, New York, NY 10010",40.741493,-73.985325
 LXRX-HQ,"2445 Technology Forest Blvd. Suite 1100, The Woodlands, TX 77381",30.174788,-95.473902,us-census
 LXU-HQ,"3503 Nw 63Rd Street Suite 500, Oklahoma City, OK 73116",35.536809,-97.579339,us-census
 LYB-HQ,"2800 Post Oak Blvd Suite 5100, Houston, TX 77056",29.737872,-95.460731,us-census
+LYCA-HQ,"400 East Jamie Court, Suite 200, South San Francisco, CA 94080",37.649107,-122.387189,us-census
 LYEL-HQ,"201 Haskins Way, South San Francisco, CA 94080",37.650216,-122.387180,us-census
 LYFT-HQ,"185 Berry Street, Suite 400, San Francisco, CA 94107",37.776025,-122.392947,us-census
 LYNX-HQ,"2021 Mckinney Avenue, Suite 1200, Dallas, TX 75201",32.790956,-96.803557,us-census
@@ -2322,7 +2333,7 @@ MET-HQ,"200 Park Avenue, New York, NY 10166",40.754131,-73.976305,us-census
 MET.MI-HQ,"VIA RUGABELLA, 17, Milano, IT 20122",45.458717,9.188784,openstreetmap
 METC-HQ,"250 West Main Street Suite 1800, Lexington, KY 40507",38.047794,-84.498686,us-census
 MFIN-HQ,"667 Madison Avenue 22Nd Floor, New York, NY 10065",40.764766,-73.970468,us-census
-MFP-HQ,"1400 Toastmaster Drive, Elgin, IL 60120",42.062597,-88.246128,us-census
+MFP-HQ,"10275 W. Higgins Rd. Suite 300, Rosemont, IL 60018",41.997898,-87.883352,us-census
 MG-HQ,"195 Clarksville Road, Princeton Junction, NJ 08550",40.296681,-74.646162,us-census
 MGEE-HQ,"133 South Blair Street Po Box 1231, Madison, WI 53701",43.076945,-89.376533,us-census
 MGLD-HQ,"120 Calle Iglesia, Unit B, San Clemente, CA 92672",33.448660,-117.592213,us-census
@@ -2454,6 +2465,7 @@ MUR-HQ,"9805 Katy Fwy Suite G-200, Houston, TX 77024",29.783788,-95.536014,us-ce
 MVBF-HQ,"301 Virginia Avenue, Fairmont, WV 26554",39.480075,-80.145866,us-census
 MVC.MC-HQ,"PUERTO DE SOMPORT 23 1, Madrid, ES 28050",40.495329,-3.668265,openstreetmap
 MVIS-HQ,"2603 Discovery Dr Suite 100, Orlando, FL 32826",28.582252,-81.191566,us-census
+MVST-HQ,"2929 Briarpark Drive Suite 400, Houston, TX 77042",29.734258,-95.548880,us-census
 MWA-HQ,"1200 Abernathy Rd, Ne Suite 1200, Atlanta, GA 30328",33.933241,-84.352901,us-census
 MWH-HQ,"16680 West Bernardo Drive, San Diego, CA 92127",33.014609,-117.083268,us-census
 MWYN-HQ,"2955 Main Street, Ste 100A, Irvine, CA 92614",33.679571,-117.836727,us-census
@@ -2471,6 +2483,7 @@ MYSE-HQ,"65 Church Street Suite 230, New Brunswick, NJ 08901",40.496122,-74.4432
 MZTI-HQ,"380 Polaris Parkway, Westerville, OH 43082",40.145897,-82.941571,us-census
 N91.L-HQ,"55 Gresham Street, London, UK EC2V 7EL",51.515856,-0.094112,openstreetmap
 NABL-HQ,"1209 Orange Street, Wilmington, DE 19801",39.747978,-75.547855,us-census
+NACB-HQ,"8607 Westwood Center Dr. Suite 440, Tysons Corner, VA 22182",38.928985,-77.245870,us-census
 NAGE-HQ,"10900 Wilshire Blvd Suite 600, Los Angeles, CA 90024",34.058686,-118.444010,us-census
 NAI.AS-HQ,"Herengracht 474, Amsterdam, NL 1017CA",52.365131,4.891430,openstreetmap
 NAII-HQ,"1535 Faraday Avenue, Carlsbad, CA 92008",33.136847,-117.295120,us-census
@@ -2522,7 +2535,7 @@ NG-HQ,"201 South Main Suite 400, Salt Lake City, UT 84111",40.764942,-111.891018
 NG.L-HQ,"1-3 Strand, London, UK WC2N 5EH",51.507874,-0.126725,openstreetmap
 NGL-HQ,"6120 S. Yale Suite 1300, Tulsa, OK 74136",36.073964,-95.922225,us-census
 NGNE-HQ,"535 W 24Th Street 5Th Floor, New York, NY 10011",40.748884,-74.004790,us-census
-NGS-HQ,"404 Veterans Airpark Lane Suite 300, Midland, TX 79705",32.035832,-102.087428,us-census
+NGS-HQ,"601 State Street Suite 400, Southlake, TX 76092",32.947369,-97.132088,us-census
 NGVC-HQ,"Natural Grocers By Vitamin Cottage, Inc. 3609 S. Wadsworth Blvd., 5Th Floor, Lakewood, CO 80235",39.648489,-105.081486,us-census
 NGVT-HQ,"4920 O'hear Avenue Suite 400, North Charleston, SC 29405",32.883943,-79.975630,us-census
 NHC-HQ,"100 E. Vine St, Murfreesboro, TN 37130",35.844870,-86.391529,us-census
@@ -2654,6 +2667,7 @@ OAK-PA-HQ,"333 South Grand Avenue 28Th Floor, Los Angeles, CA 90071",34.052703,-
 OBAI-HQ,"292 Newbury Street, No. 485, Boston, MA 02115",42.349016,-71.084503,us-census
 OBIO-HQ,"150 Union Square Drive, New Hope, PA 18938",40.364818,-74.953970,us-census
 OBK-HQ,"500 S Service Road East, Ruston, LA 71270",32.539760,-92.631944,us-census
+OBMT-HQ,"1400 Prospect Ave. P.O. Box 4999, Helena, MT 59604",46.591149,-112.016551,us-census
 OBT-HQ,"212 Dolson Avenue, Middletown, NY 10940",41.427129,-74.427275,us-census
 OBX-HQ,"1030 Massachusetts Avenue, Cambridge, MA 02138",42.369701,-71.112397,us-census
 OC-HQ,"One Owens Corning Parkway, Toledo, OH 43659",41.647611,-83.535064,us-census
@@ -2672,7 +2686,7 @@ OFG-HQ,"254 Mu?Oz Rivera Avenue, San Juan, PR 00918",18.465544,-66.097025,us-cen
 OFIX-HQ,"3451 Plano Parkway, Lewisville, TX 75056",33.068610,-96.864535,us-census
 OFLX-HQ,"451 Creamery Way, Exton, PA 19341",40.018740,-75.656418,us-census
 OFRM-HQ,"2111 San Pablo Avenue, Suite 2216, Berkeley, CA 94702",37.867732,-122.291578,us-census
-OGEN-HQ,"9015 Town Center Parkway Suite 143, Lakewood Ranch, FL 34202",27.393458,-82.445931,us-census
+OGEN-HQ,"1990 Main Street Suite 750, Sarasota, FL 34236",27.336405,-82.531219,us-census
 OGN-HQ,"30 Hudson Street Fl 33, Jersey City, NJ 07302",40.712772,-74.034695,us-census
 OHI-HQ,"303 International Circle, Suite 200, Hunt Valley, MD 21030",39.498941,-76.665434,us-census
 OHLA.MC-HQ,"PASEO DE LA CASTELLANA 259 D, Madrid, ES 28046",40.479104,-3.686821,openstreetmap
@@ -2939,7 +2953,7 @@ PRLB-HQ,"5540 Pioneer Creek, Maple Plain, MN 55359",45.012544,-93.664624,us-cens
 PRM-HQ,"201 North Tryon Street, Suite 2025, Charlotte, NC 28202",35.228076,-80.841937,us-census
 PRME-HQ,"60 First St., Cambridge, MA 02141",42.369217,-71.077170,us-census
 PRO.MI-HQ,"VIA CERVA, 28, Milano, IT 20122",45.465075,9.199390,openstreetmap
-PROK-HQ,"2000 Frontis Plaza Blvd. Suite 250, Winston-Salem, NC 27103",36.062378,-80.305052,us-census
+PROK-HQ,"3929 Westpoint Blvd. Suite G, Winston-Salem, NC",36.038804,-80.324641,us-census
 PROP-HQ,"55 Waugh Drive Suite 400, Houston, TX 77007",29.767562,-95.398052,us-census
 PROV-HQ,"3756 Central Ave, Riverside, CA 92506",33.953478,-117.395362,us-census
 PRPL-HQ,"4100 N. Chapel Ridge Rd Suite 200, Lehi, UT 84043",40.440253,-111.892698,us-census
@@ -3065,7 +3079,7 @@ REFR-HQ,"240 Crossways Park Dr, Woodbury, NY 11797",40.808278,-73.482542,us-cens
 REG-HQ,"One Independent Drive Suite 114, Jacksonville, FL 32202",30.325114,-81.657529,us-census
 REGN-HQ,"777 Old Saw Mill River Road, Tarrytown, NY 10591",41.080203,-73.844150,us-census
 REI-HQ,"1725 Hughes Landing Blvd. Suite 900, The Woodlands, TX 77380",30.172862,-95.466296,us-census
-REKR-HQ,"7172 Columbia Gateway Drive Suite 400, Columbia, MD 21046",39.178364,-76.807069,us-census
+REKR-HQ,"8161 Maple Lawn Boulevard Suite 100, Fulton, MD 20759",39.149465,-76.904430,us-census
 REL.L-HQ,"1-3 Strand, London, UK WC2N 5JR",51.507874,-0.126725,openstreetmap
 RELY-HQ,"Remitly Global, Inc. 401 Union Street, Suite 1000, Seattle, WA 98101",47.609202,-122.335662,us-census
 RENT-HQ,"10 Jay St, Brooklyn, NY 11201",40.704506,-73.986635,us-census
@@ -3284,6 +3298,7 @@ SGMT-HQ,"950 Tower Lane Ste 1500, Foster City, CA 94404",37.558093,-122.277116,u
 SGO.PA-HQ,"TOUR SAINT-GOBAIN, 12 PLACE DE L'IRIS, Courbevoie, FR 92400",48.889776,2.249396,openstreetmap
 SGRO.L-HQ,"1 New Burlington Place, London, UK W1S 2HR",51.512147,-0.140477,openstreetmap
 SGRP-HQ,"110 East Boulevard Suite 1600, Charlotte, NC 28203",35.212331,-80.858570,us-census
+SGRX-HQ,"240 Richmond St. West, Toronto, ON M5V 1V6",43.649754,-79.388907,openstreetmap
 SGRY-HQ,"340 Seven Springs Way Suite 600, Brentwood, TN",36.040887,-86.768346,us-census
 SGU-HQ,"9 West Broad Street Suite 310, Stamford, CT 06902",41.055630,-73.544173,us-census
 SHAK-HQ,"225 Varick Street Suite 301, New York, NY 10014",40.728914,-74.005341,us-census
@@ -3427,7 +3442,7 @@ SRRK-HQ,"301 Binney Street 3Rd Floor, Cambridge, MA 02142",42.366618,-71.088248,
 SRTA-HQ,"666 Third Avenue 25Th Floor, New York, NY 10017",40.751290,-73.974157,us-census
 SRTM-HQ,"1420 Celebration Blvd Ste 200, Celebration, FL 34747",28.312070,-81.562252,us-census
 SRTS-HQ,"851 Broken Sound Parkway Nw Suite 215, Boca Raton, FL 33487",26.398756,-80.104123,us-census
-SRXH-HQ,"801 US Highway 1, North Palm Beach, FL 33408",26.821263,-80.059440,us-census
+SRXH-HQ,"625 E. Twiggs Street Suite 1000, Tampa, FL 33602",27.950074,-82.455806,us-census
 SRZN-HQ,"171 Oyster Point Blvd Suite 400, South San Francisco, CA 94080",37.662379,-122.395257,us-census
 SSB-HQ,"1101 First Street South, Suite 202, Winter Haven, FL 33880",28.011236,-81.726843,us-census
 SSD-HQ,"5956 W Las Positas Blvd, Pleasanton, CA 94588",37.681983,-121.901928,us-census
@@ -3438,6 +3453,7 @@ SSP-HQ,"312 Walnut Street, Cininnati, OH 45202",39.099142,-84.510727,us-census
 SST-HQ,"4235 Redwood Avenue, Marina Del Rey, CA 90066",33.989144,-118.438626,us-census
 SSTI-HQ,"39300 Civic Center Drive, Suite 300, Fremont, CA 94538",37.555437,-121.978174,us-census
 SSTK-HQ,"350 Fifth Avenue 20Th Floor, New York, NY 10118",40.747849,-73.985077,us-census
+SSTO-HQ,"4235 Redwood Avenue, Marina Del Rey, CA 90066",33.989143,-118.438627,us-census
 SSYS-HQ,"7665 Commerce Way, Eden Prairie, MN 55344",44.864602,-93.464895,us-census
 STAA-HQ,"1911 Walker Ave, Monrovia, CA 91016",34.130268,-118.000323,us-census
 STAG-HQ,"One Federal Street 23Rd Floor, Boston, MA 02110",42.356792,-71.056659,us-census
@@ -3469,13 +3485,14 @@ STWD-HQ,"2340 Collins Avenue Suite 700, Miami Beach, FL 33139",25.799094,-80.127
 STXS-HQ,"710 N Tucker Blvd Ste 110, St.Louis, MO 63101",38.632527,-90.196346,us-census
 STZ-HQ,"50 East Broad Street, Rochester, NY 14614",43.154769,-77.608265,us-census
 SUI-HQ,"27777 Franklin Road Suite 300, Southfield, MI 48034",42.491605,-83.297443,us-census
-SUIG-HQ,"1907 Wayzata Boulevard Suite 205, Wayzata, MN 55391",44.971371,-93.488468,us-census
+SUIG-HQ,"4040 Ne 2Nd Avenue The Moore Building Office #302 3Rd Floor, Miami, FL 33137",25.813735,-80.191467,us-census
 SUJA-HQ,"3831 Ocean Ranch Blvd., Oceanside, CA 92056",33.211126,-117.309169,us-census
 SUN-HQ,"8111 Westchester Dr., Suite 400 Suite 600, Dallas, TX 75225",32.861465,-96.806566,us-census
 SUNB-HQ,"1799 Innovation Point, Fort Mill, SC 29715",35.030125,-80.959474,us-census
 SUNC-HQ,"8111 Westchester Drive Suite 400, Dallas, TX 75225",32.861465,-96.806566,us-census
 SUNE-HQ,"171 Remington Boulevard, Ronkonkoma, NY 11779",40.791888,-73.134532,us-census
 SUNS-HQ,"525 Okeechobee Blvd., Suite 1650, West Palm Beach, FL 33401",26.705650,-80.056093,us-census
+SUPA-HQ,"2450 Colorado Ave Ste 100E, Santa Monica, CA 90404",34.029515,-118.472460,us-census
 SUPN-HQ,"9715 Key West Avenue, Rockville, MD 20850",39.103780,-77.205477,us-census
 SURG-HQ,"3124 Brother Blvd Suite 104, Bartlett, TN 38133",35.208437,-89.814599,us-census
 SVC-HQ,"C/O The Rmr Group Two Newton Pl., 255 Wash. St., Ste. 300, Newton, MA 02458",42.357214,-71.185744,us-census
@@ -3515,7 +3532,7 @@ TACT-HQ,"One Hamden Center 2319 Whitney Avenue, Suite 3B, Hamden, CT 06518",41.3
 TALO-HQ,"333 Clay Street Suite 3300, Houston, TX 77002",29.757586,-95.372617,us-census
 TAOX-HQ,"1185 Avenue Of The Americas, 3Rd Floor, New York, NY 10036",40.757580,-73.982201,us-census
 TARA-HQ,"345 Park Avenue South 3Rd Floor, New York, NY 10010",40.741493,-73.985325,us-census
-TARS-HQ,"15440 Laguna Canyon Road, Irvine, CA 92618",33.668023,-117.759677,us-census
+TARS-HQ,"17700 Laguna Canyon Road Floor 4, Irvine, CA",33.645742,-117.765881,us-census
 TASK-HQ,"1650 Independence Drive, New Braunfels, TX 78132",29.718329,-98.158201,us-census
 TATE.L-HQ,"5 Marble Arch, London, UK W1H 7EJ",51.513825,-0.160004,openstreetmap
 TAYD-HQ,"90 Taylor Dr, North Tonawanda, NY 14120",43.027871,-78.883528,us-census
@@ -3630,6 +3647,7 @@ TRGP-HQ,"811 Louisiana Street Suite 2100, Houston, TX 77002",29.759862,-95.36638
 TRI-HQ,"19 Duncan Street, Toronto, ON M5H 3H1",43.648121,-79.388504,openstreetmap
 TRIO.AS-HQ,"Hoofdstraat 10a, Driebergen-Rijsenburg, NL 3972LA",52.063450,5.259372,openstreetmap
 TRIP-HQ,"400 1St Avenue, Needham, MA 02494",42.298291,-71.220299,us-census
+TRLN-HQ,"500 Arsenal Street, Watertown, MA 02472",42.363259,-71.160825,us-census
 TRLV-HQ,"3494 Martin Hurst Road, Tallahassee, FL 32312",30.505958,-84.255109,us-census
 TRMB-HQ,"10368 Westmoor Dr, Westminster, CO 80021",39.899232,-105.118350,us-census
 TRMK-HQ,"248 E Capitol St P O Box 291, Jackson, MS 39201",32.299942,-90.185128,us-census
@@ -3652,6 +3670,7 @@ TRV-HQ,"385 Washington St, Saint Paul, MN 55102",44.945183,-93.097677,us-census
 TSBK-HQ,"624 Simpson Ave, Hoquiam, WA 98550",46.978456,-123.886078,us-census
 TSCO-HQ,"5401 Virginia Way, Brentwood, TN 37027",36.033359,-86.812349,us-census
 TSEOQ-HQ,"440 East Swedesford Road Suite 301, Wayne, PA 19087",40.075136,-75.425031,us-census
+TSGB-HQ,"276 5Th Avenue Suite 704 #739, New York, NY 10001",40.745509,-73.986781,us-census
 TSHA-HQ,"3000 Pegasus Park Drive Suite 1430, Dallas, TX 75247",32.811422,-96.860962,us-census
 TSN-HQ,"2200 W. Don Tyson Parkway, Springdale, AR",36.152868,-94.153160,us-census
 TSNDF-HQ,"3610 Mavis Road, Mississauga, ON L5B 4A7",43.577377,-79.650661,openstreetmap

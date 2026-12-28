@@ -1,17 +1,17 @@
 # Job salaries import report
 
-Generated 2026-12-02 12:31 UTC by `--salaries`. Source: US Department of Labor, H-1B labor condition applications (disclosure data), decisions 2024-10-01 to 2026-09-30.
+Generated 2026-12-28 02:45 UTC by `--salaries`. Source: US Department of Labor, H-1B labor condition applications (disclosure data), decisions 2024-10-01 to 2026-09-30.
 
 | | |
 |---|---|
-| US-listed companies | 4,880 (4,026 with a tax id from the SEC) |
+| US-listed companies | 4,868 (4,014 with a tax id from the SEC) |
 | Filings read | 5,241,604 |
-| Certified, full-time | 1,161,990 |
-| Matched to a company | 317,591 (ein 148,926, alias 64,776, subsidiary 60,056, name 43,833) |
+| Certified, full-time | 1,162,005 |
+| Matched to a company | 317,509 (ein 148,637, alias 64,776, subsidiary 60,047, name 44,049) |
 | Left out: implausible yearly salary | 270 |
-| Companies with job salaries | 710 |
-| Job titles (at least 3 filings) | 10,616 |
-| Work-place rows | 15,448 |
+| Companies with job salaries | 708 |
+| Job titles (at least 3 filings) | 10,613 |
+| Work-place rows | 15,445 |
 
 ## Files
 

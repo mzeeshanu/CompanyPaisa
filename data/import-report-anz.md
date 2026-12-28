@@ -1,22 +1,22 @@
-# Australia / New Zealand import report — 2026-12-02 11:14 UTC
+# Australia / New Zealand import report — 2026-12-28 00:54 UTC
 
 Scope: ASX and NZX companies known to Wikidata or in Wikipedia's S&P/ASX 200 and NZX tables, whose latest annual report could be found on their own website and read. Financials only. The exchanges' own websites aren't used (their terms don't allow automated access). Sources: Wikidata, Wikipedia, companies' websites, GLEIF, GeoNames.
 
 - Companies looked for: 540
-- Companies included: **87**
-- Years of figures: 225
+- Companies included: **83**
+- Years of figures: 212
 
 | Country | Area | Companies |
 |---|---|---|
-| Australia | Sydney | 25 |
-| Australia | Melbourne | 17 |
+| Australia | Sydney | 24 |
+| Australia | Melbourne | 18 |
 | Australia | Perth | 15 |
-| Australia | Rest of Australia | 11 |
-| Australia | Brisbane | 8 |
+| Australia | Rest of Australia | 9 |
+| Australia | Brisbane | 7 |
 | New Zealand | Rest of New Zealand | 6 |
-| New Zealand | Auckland | 5 |
+| New Zealand | Auckland | 4 |
 
-## Included — Australia (76)
+## Included — Australia (73)
 
 | Ticker | Company | City (placed from) | Latest revenue | Years | Source |
 |---|---|---|---|---|---|
@@ -26,10 +26,9 @@ Scope: ASX and NZX companies known to Wikidata or in Wikipedia's S&P/ASX 200 and
 | AMA.AX | AMA GROUP LIMITED | Melbourne (LEI) | A$1.04B | 2024–2026 | [report](https://amagroupltd.com/wp-content/uploads/2026/08/FY26-Annual-Report.pdf) |
 | AMI.AX | AURELIA METALS LIMITED | Brisbane City (LEI) | A$480.2M | 2024–2026 | [report](https://aureliametals.com/wp-content/uploads/2026/10/ANNUAL-REPORT-2026-WEB-FINAL-1.pdf) |
 | AMP.AX | AMP | Sydney (LEI) | A$2.81B | 2023–2025 | [report](https://www.amp.com.au/content/dam/corporate/shareholdercentre/files/reports/2026/AMP_Annual%20Report%202025%20FINAL.pdf) |
-| APE.AX | Eagers Automotive | Brisbane (report) | A$13.05B | 2024–2025 | [report](https://web-assets.cdn.dealersolutions.com.au/modular.multisite.dealer.solutions/wp-content/uploads/sites/2892/2026/04/3055521.pdf) |
-| AVG.AX | Australian Vintage | Adelaide (report) | A$257.6M | 2024–2026 | [report](https://avlwines.com.au/wp-content/uploads/AVL-2026-Annual-Report.pdf) |
+| ANN.AX | Ansell | Melbourne (Wikidata) | US$2.00B | 2023–2025 | [4E](https://investor.ansell.com/FormBuilder/_Resource/_module/WEtAsUy_jk6Kmk_vOw9f5g/docs/reports/Ansell_AR_2025.pdf) |
+| AVG.AX | Australian Vintage | Adelaide (report) | A$257.6M | 2024–2026 | [report](https://avlwines.com.au/wp-content/uploads/AVL-2026-Annual-Report-web-version.pdf) |
 | AZJ.AX | Aurizon | Brisbane (report) | A$4.17B | 2024–2026 | [report](https://media.aurizon.com.au/-/media/files/investors/reports-and-webcasts/2026/full-year-results/aurizon-annual-report-2026.pdf) |
-| BEN.AX | Bendigo & Adelaide Bank | Greater Bendigo (report) | A$1.99B | 2024–2026 | [report](https://www.bendigobank.com.au/globalassets/documents/bendigoadelaide/investorcentre/results-and-reporting/annual-reviews/2026-annual-financial-report.pdf) |
 | BGA.AX | Bega Cheese | Snowy Monaro (report) | A$3.77B | 2025–2026 | [report](https://begagroup.com.au/wp-content/uploads/2026/09/163232_Bega_AR26_FA-Interactive.pdf) |
 | BLX.AX | Beacon Lighting | Mulgrave (Wikidata) | A$340.0M | 2026–2026 | [4E](https://yourir.info/ezapi/announcements/0945b6fb445248a5/3A699967/BLX_Appendix_4E_June_2026.pdf) |
 | BPT.AX | Beach Energy | Adelaide (report) | A$1.92B | 2024–2026 | [report](https://beachenergy.com.au/wp-content/uploads/2026/08/BPT_2026_Beach_Energy_Ltd_Annual_Report.pdf) |
@@ -42,7 +41,7 @@ Scope: ASX and NZX companies known to Wikidata or in Wikipedia's S&P/ASX 200 and
 | CMW.AX | Cromwell Property Group | Brisbane (report) | A$180.8M | 2024–2026 | [report](https://www.cromwellpropertygroup.com/wp-content/uploads/sites/3/2026/08/2026-Annual-Report.pdf) |
 | CNI.AX | Centuria Capital Group | Sydney (report) | A$152.6M | 2025–2026 | [report](https://centuria.com.au/wp-content/uploads/2026/09/COF-2026-Annual-Report.pdf) |
 | COL.AX | Coles Group | Melbourne (report) | A$44.35B | 2022–2025 | [report](https://www.colesgroup.com.au/FormBuilder/_Resource/_module/ir5sKeTxxEOndzdh00hWJw/file/Annual_Report_Print_2025.pdf) |
-| CUV.AX | Clinuvel Pharmaceuticals (Australia) | Melbourne (report) | A$94.0M | 2024–2026 | [4E](https://www.clinuvel.com/wp-content/uploads/2026/08/20260827-clinuvel-digital-appendix-4e-annual-report.pdf) |
+| CUV.AX | Clinuvel Pharmaceuticals (Australia) | Melbourne (report) | A$94.0M | 2025–2026 | [4E](https://www.clinuvel.com/wp-content/uploads/2026/08/20260827-clinuvel-digital-appendix-4e-annual-report.pdf) |
 | CVL.AX | Civmec | Cockburn (report) | A$903.0M | 2023–2026 | [report](https://civmec.com.au/wp-content/uploads/2026/08/3.-Report-of-the-Directors-and-Financial-Statements-FY26-1.pdf) |
 | DDR.AX | Dicker Data | Sydney (LEI) | A$2.28B | 2025–2025 | [4E](https://www.dickerdata.com.au/hubfs/Dicker%20Data/Investors/Announcement/2026/3030477.pdf) |
 | DOW.AX | Downer Group | Sydney (Wikidata) | A$9.74B | 2016–2026 | [report](https://downergroup.com/wp-content/uploads/sites/4/2026/10/AnnualReport_2026.pdf) |
@@ -51,7 +50,6 @@ Scope: ASX and NZX companies known to Wikidata or in Wikipedia's S&P/ASX 200 and
 | EOS.AX | Electro Optic Systems Holdings | Canberra (report) | A$128.5M | 2024–2025 | [report](https://res.cloudinary.com/investorhub/raw/upload/v1776387356/leaf-prod/236/documents/EOS_2025_Annual_Report_jbkfj5.pdf) |
 | ERA.AX | Energy Resources of Australia | Darwin (report) | A$58.9M | 2023–2025 | [report](https://www.energyres.com.au/uploads/2025-Annual-Report-web.pdf) |
 | GEM.AX | G8 Education | Gold Coast (report) | A$948.2M | 2023–2025 | [report](https://g8education.edu.au/wp-content/uploads/2026/03/g8_annual-report-2025-high-res.pdf) |
-| GNC.AX | GrainCorp | Sydney (report) | A$7.31B | 2023–2025 | [report](https://www.graincorp.com.au/wp-content/uploads/2025/11/GrainCorp-Annual-Report-2025.pdf) |
 | GUD.AX | G.U.D. HOLDINGS LIMITED | Melbourne (LEI) | A$1.02B | 2024–2026 | [report](https://amotiv.com/uploads/documents/888/Annual-Report-2026-&-Appendix-4E.pdf) |
 | IRE.AX | IRESS | Melbourne (Wikidata) | A$600.8M | 2023–2024 | [report](https://www.iress.com/media/documents/IRESS_Annual_Report_2024.pdf) |
 | JMS.AX | JUPITER MINES LIMITED. | Perth (report) | A$9.3M | 2024–2026 | [report](https://www.jupitermines.com/cproot/1361/3/20260930-Jupiter-Mines-Annual-Report-2026-Final.pdf) |
@@ -61,68 +59,66 @@ Scope: ASX and NZX companies known to Wikidata or in Wikipedia's S&P/ASX 200 and
 | MGX.AX | MOUNT GIBSON IRON LIMITED | Perth (LEI) | A$220.8M | 2026–2026 | [4E](https://www.mgx.com.au/wp-content/uploads/2026/08/Combined-Appendix-4E-and-FY26-Financial-Report-for-lodgement-20Aug26.pdf) |
 | MLX.AX | METALS X LIMITED | Perth (LEI) | A$218.8M | 2023–2024 | [report](https://www.metalsx.com.au/wp-content/uploads/2025/02/2857091.pdf) |
 | MME.AX | MoneyMe | Sydney (report) | A$218.7M | 2025–2026 | [report](https://investors.moneyme.com.au/FormBuilder/_Resource/_module/97gyKB3QKE2GPtoH0CRNvg/files/MoneyMe_2026_Annual_Report.pdf) |
-| MND.AX | Monadelphous Group | Victoria Park (LEI) | A$2.80B | 2024–2026 | [report](https://www.monadelphous.com.au/media/5885279/261019-2026-annual-report.pdf) |
+| MND.AX | Monadelphous Group | Victoria Park (LEI) | A$2.80B | 2025–2026 | [report](https://www.monadelphous.com.au/media/5885279/261019-2026-annual-report.pdf) |
 | MPL.AX | Medibank | Melbourne (report) | A$8.65B | 2024–2026 | [report](https://www.medibank.com.au/content/dam/retail/about-assets/pdfs/investor-centre/annual-reports/Medibank_Group_%20Annual_Report_2026.pdf) |
 | NAB.AX | National Australia Bank | Melbourne (LEI) | A$22.24B | 2024–2026 | [report](https://www.nab.com.au/content/dam/nab/documents/reports/corporate/2026-annual-report.pdf) |
 | NEC.AX | Nine Entertainment Co. | Sydney (report) | A$2.20B | 2026–2026 | [4E](https://www.nineforbrands.com.au/wp-content/uploads/2026/08/Annual-Report-4E.pdf) |
 | NGI.AX | Navigator Global Investments | Toowong (LEI) | US$417.7M | 2025–2026 | [report](https://cdn.prod.website-files.com/62e0236ec6ce300ddd4fd302/6a8b8222c1ce9ade02b42dbe_20260824-NGI-2026%20Annual%20Report.pdf) |
 | NSX.AX | National Stock Exchange Of Australia Limited | Noosa (report) | A$4.8M | 2025–2026 | [report](https://www.nsx.com.au/ftp/news/021745679.PDF) |
 | NWH.AX | NRW Holdings | Perth (report) | A$4.29B | 2024–2026 | [report](https://nrw.com.au/wp-content/uploads/2026/10/Annual-Report-2026_Final.pdf) |
-| NXL.AX | Nuix | Sydney (Wikidata) | A$121.2M | 2023–2025 | [report](https://www.nuix.com/sites/default/files/2026-02/Annual%20Financial%20Report.pdf) |
+| NXL.AX | Nuix | Sydney (Wikidata) | A$263.2M | 2024–2026 | [report](https://www.nuix.com/globalassets/global/announcements--reports/00-nuix-2026-annual-report.pdf) |
 | PDN.AX | Paladin Energy | Perth (report) | US$304.3M | 2025–2026 | [report](https://www.paladinenergy.com/wp-content/uploads/2026/08/61340285.pdf) |
 | PLY.AX | PlaySide Studios | Melbourne (report) | A$54.9M | 2025–2026 | [report](https://investor.playsidestudios.com/wp-content/uploads/2026/10/FY26-App-4E.pdf) |
-| PME.AX | Pro Medicus | Melbourne (report) | A$213.0M | 2024–2025 | [report](https://www.promed.com.au/wp-content/uploads/2025/10/Pro-Medicus-Limited-Annual-Report-2025.pdf) |
+| PME.AX | Pro Medicus | Sydney (report) | A$261.7M | 2024–2026 | [report](https://www.promed.com.au/wp-content/uploads/2026/11/bd-ProMedicus-Annual-Report-TEXT_2026_PRA.pdf) |
 | PNW.AX | Pacific Star Network | Richmond (Wikidata) | A$110.2M | 2023–2025 | [report](https://www.sportsentertainmentnetwork.com.au/s/SEG-Financial-Report-30-June-2025-Copy_opt-3g7e.pdf) |
 | PPC.AX | Peet | Perth (report) | A$414.8M | 2023–2025 | [report](https://www.peet.com.au/wp-content/uploads/2025/10/24.10.25-2025-Annual-Report.pdf) |
-| PPT.AX | Perpetual | Sydney (LEI) | A$1.16B | 2025–2026 | [report](https://www.perpetual.com.au/4a4b7b/globalassets/_au-site-media/01-documents/04-group/01-shareholders/annual-reports/fy26/fy26-full-year-statutory-accounts.pdf) |
-| PRU.AX | Perseus Mining | Subiaco (LEI) | A$1.48B | 2025–2026 | [report](https://perseusmining.com/wp-content/uploads/2026/08/Annual-Report-2026.pdf) |
+| PRU.AX | Perseus Mining | Perth (LEI) | A$1.48B | 2025–2026 | [report](https://perseusmining.com/wp-content/uploads/2026/08/Annual-Report-2026.pdf) |
 | QUB.AX | Qube Holdings | Sydney (report) | A$4.17B | 2023–2025 | [4E](https://qube.com.au/wp-content/uploads/2025/08/Appendix-4E-and-2025-Annual-Report.pdf) |
 | RHC.AX | Ramsay Health Care | Sydney (Wikidata) | A$18.71B | 2025–2026 | [report](https://www.ramsayhealth.com/globalassets/global/investor-centre/investor-centre-pdfs/2026-rhc-annual-report.pdf) |
 | RRL.AX | Regis Resources | Subiaco (LEI) | A$2.35B | 2025–2026 | [report](https://www.regisresources.com.au/wp-content/uploads/2026/08/Appendix-4E-and-Annual-Report-2026.pdf) |
 | SBM.AX | St Barbara | Perth (report) | A$3.6M | 2024–2026 | [report](https://stbarbara.com.au/wp-content/uploads/2026/10/2026.10.16_-asx_2026-annual-report.pdf) |
 | SFR.AX | Sandfire Resources | West Perth (LEI) | A$1.65B | 2024–2026 | [report](https://www.sandfire.com.au/wp-content/uploads/2026/08/Sandfire-FY26-Annual-Report.pdf) |
 | SGR.AX | The Star Entertainment Group | Brisbane (report) | A$1.31B | 2026–2026 | [4E](https://www.starentertainmentgroup.com.au/wp-content/uploads/2026/08/31-08-2026-Appendix-4E-FY26-Annual-Report.pdf) |
+| SHV.AX | Select Harvests | Melbourne (report) | A$398.9M | 2025–2026 | [report](https://www.selectharvests.com.au/wp-content/uploads/2026/11/SHL_AR2026_web_v4.pdf) |
 | SOL.AX | Soul Patts | Sydney (report) | A$1.87B | 2025–2026 | [report](https://www.datocms-assets.com/104850/1790201949-annual-report-2026.pdf) |
 | STO.AX | Santos | Adelaide (LEI) | US$4.94B | 2023–2024 | [4E](https://www.santos.com/wp-content/uploads/2026/02/Appendix-4E-and-2025-Annual-Report.pdf) |
 | SUL.AX | Super Retail Group | Moreton Bay (report) | A$4.20B | 2025–2026 | [report](https://superretailgroup.com.au/wp-content/uploads/2026/08/3105232.pdf) |
-| SVW.AX | Seven Group Holdings | Sydney (report) | A$10.59B | 2024–2026 | [4E](https://sghl.com.au/assets/Financial-Results/2026/SGH-ASX-FY26-Appendix-4E-11-August-2026.pdf) |
 | TCL.AX | Transurban | Melbourne (Wikidata) | A$3.90B | 2025–2026 | [4E](https://www.transurban.com/content/dam/investor-centre/01/FY26-Appendix4E.pdf) |
 | TLS.AX | Telstra | Melbourne (LEI) | A$22.94B | 2024–2026 | [report](https://www.telstra.com.au/content/dam/tcom/about-us/investors/pdf-g/telstra-annual-report-2026-spread.pdf) |
 | TPG.AX | TPG Telecom | Sydney (report) | A$5.04B | 2023–2025 | [report](https://www.tpgtelecom.com.au/sites/default/files/2026-03/TPG-Telecom-2025-Annual-Report_f3.pdf) |
+| TZL.AX | TZ Limited | Sydney (report) | A$10.4M | 2024–2025 | [report](https://tz.net/wp-content/uploads/2025/09/tz-2025-AnnualReport.pdf) |
 | UNI.AX | Universal Store | Brisbane (report) | A$376.1M | 2024–2026 | [report](https://investors.universalstore.com/FormBuilder/_Resource/_module/kDoOu0DskU6ZpLPAu7hPWQ/file/reports/UNI_Appendix_4E_AR2026.pdf) |
 | WBT.AX | Weebit Nano | Melbourne (report) | A$15.3M | 2025–2026 | [report](https://investors.weebit-nano.com/site/pdf/073727f7-e95b-4f5c-af21-fac321cd4208/Platform/ListPage/Appendix-4E-2026-Annual-Report.pdf) |
 | WES.AX | Wesfarmers | Perth (LEI) | A$47.27B | 2025–2026 | [report](https://www.wesfarmers.com.au/docs/default-source/reports/2026-annual-report.pdf) |
 | WHC.AX | Whitehaven Coal | Sydney (report) | A$5.83B | 2025–2025 | [4E](https://whitehavencoal.com.au/wp-content/uploads/2025/08/WHC_FY25_Appendix_4E_and_Annual_Financial_Report.pdf) |
 | WOR.AX | Worley | Sydney (report) | A$10.68B | 2025–2026 | [report](https://www.worley.com/-/media/files/worley/investors/results-and-presentations/2026/wor-annual-report-2026.pdf) |
-| WOW.AX | Woolworths Group | Parramatta (report) | A$71.54B | 2024–2026 | [report](https://www.woolworthsgroup.com.au/content/dam/wwg/investors/reports/f26/Woolworths%20Group%202026%20Annual%20Report.pdf) |
 | WTC.AX | Wisetech Global | Sydney (LEI) | US$1.40B | 2024–2026 | [report](https://www.wisetechglobal.com/media/4o1lj2yf/wisetech-global-2026-annual-report.pdf) |
 
-## Included — New Zealand (11)
+## Included — New Zealand (10)
 
 | Ticker | Company | City (placed from) | Latest revenue | Years | Source |
 |---|---|---|---|---|---|
 | AIR.NZ | Air New Zealand | Newton (report) | NZ$7.02B | 2024–2026 | [report](https://p-airnz.com/cms/assets/PDFs/airnz-2026-annual-report.pdf) |
 | BLT.NZ | Blis Technologies | Waverley (report) | NZ$15.0M | 2024–2026 | [report](https://blis.co.nz/wp-content/uploads/2026/05/BLIS059_Annual-Report-2026_Final.pdf) |
-| FPH.NZ | Fisher & Paykel Healthcare | East Tamaki (report) | NZ$2.31B | 2024–2026 | [report](https://resources.fphcare.com/content/fph-fy26-full-year-report.pdf) |
 | KPG.NZ | Kiwi Property | Auckland (Wikidata) | NZ$263.7M | 2023–2025 | [report](https://storage.googleapis.com/kp-corporate-production-web-assets/public/document-feed/Kiwi-Property-Annual-Report-2025.pdf) |
 | MFT.NZ | Mainfreight | Auckland (Wikidata) | NZ$5.38B | 2024–2026 | [report](https://www.mainfreight.com/getContentAsset/9f6d081f-03d5-4e1d-a2be-992dd1ca826c/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/Mainfreight-2026-Annual-Report.pdf) |
-| NZK.NZ | NZ King Salmon Investments | Stoke (report) | NZ$211.0M | 2022–2025 | [report](https://www.kingsalmon.co.nz/wp-content/uploads/2025/03/New-Zealand-King-Salmon-Annual-Report-FY25.pdf) |
+| NZK.NZ | NZ King Salmon Investments | Stoke (report) | NZ$211.4M | 2024–2026 | [report](https://www.kingsalmon.co.nz/wp-content/uploads/2026/11/2.-NZK-Annual-Report-FY26.pdf) |
 | PEB.NZ | Pacific Edge Limited | Dunedin (Wikidata) | NZ$11.5M | 2024–2026 | [report](https://www.pacificedgedx.com/assets/Investor-Files/Annual-Reports/PEB-Annual-Report-2026.pdf) |
 | RYM.NZ | Ryman Healthcare | Christchurch (LEI) | NZ$855.6M | 2023–2026 | [report](https://www.rymanhealthcare.co.nz/hubfs/Investor%20Centre/Annual%20and%20interim%20reports/Ryman%20Healthcare%20Limited%20-%20FY26%20Annual%20Report.pdf) |
 | SML.NZ | Synlait | Dunsandel (Wikidata) | NZ$1.83B | 2024–2025 | [report](https://www.synlait.com/wp-content/uploads/2025/09/Annual-Report-2025.pdf) |
 | SUM.NZ | Summerset Group | Mount Victoria (report) | NZ$361.8M | 2021–2025 | [report](https://assets.ctfassets.net/hjeh5mvg3dxz/2jnhMVUuNIqYJjtLrjEUYY/a8d205014126db0536258770f8e75cee/Summerset_Annual_Report_2025.pdf) |
 | VGL.NZ | Vista Group International | Auckland (report) | NZ$164.3M | 2023–2025 | [report](https://cdn.prod.website-files.com/60d2aec2a563f9d361b2c9ec/6a05439cfe6031b4b005bebe_69a0a32b8626c402b1c86ab7_2025%20Annual%20Report.pdf) |
 
-## Excluded (453)
+## Excluded (457)
 
-- no annual report found on its website: 228
+- no annual report found on its website: 234
 - no website known …: 142
-- no revenue and profit read from its report …: 52
+- no revenue and profit read from its report …: 51
 - already shown from its US filings …: 14
-- no address found: 5
-- latest report found is for … …: 5
-- headquarters … not in Australia or not placed: 3
+- no address found: 6
+- latest report found is for … …: 4
 - already shown from its home market …: 3
+- headquarters … not in Australia or not placed: 2
 - headquartered outside Australia and New Zealand …: 1
 
 - 360.AX Life360: already shown from its US filings (LIF)
@@ -143,7 +139,7 @@ Scope: ASX and NZX companies known to Wikidata or in Wikipedia's S&P/ASX 200 and
 - AFI.AX Australian Foundation Investment Company: no annual report found on its website
 - AFI.NZ Australian Foundation Investment Company: no website known (add one in data/curated/anz-companies.csv)
 - AFT.NZ AFT Pharmaceuticals: no website known (add one in data/curated/anz-companies.csv)
-- AGG.AX AngloGold Ashanti: no revenue and profit read from its report (layout not recognised)
+- AGG.AX AngloGold Ashanti: no annual report found on its website
 - AGI.AX AINSWORTH GAME TECHNOLOGY LIMITED: no annual report found on its website
 - AGL.AX AGL Energy: no annual report found on its website
 - AGL.NZ Accordant Group: no website known (add one in data/curated/anz-companies.csv)
@@ -157,10 +153,10 @@ Scope: ASX and NZX companies known to Wikidata or in Wikipedia's S&P/ASX 200 and
 - ALQ.AX ALS: no annual report found on its website
 - ALX.AX Atlas Arteria: no address found
 - AMC.AX Amcor: no revenue and profit read from its report (layout not recognised)
-- ANN.AX Ansell: no annual report found on its website
 - ANZ.AX Australia & New Zealand Banking Group: no annual report found on its website
 - APA.AX APA Group: no annual report found on its website
 - APA.NZ The Asia Pacific Trust: no website known (add one in data/curated/anz-companies.csv)
+- APE.AX Eagers Automotive: no annual report found on its website
 - API.AX Australian Pharmaceutical Industries: no annual report found on its website
 - APL.NZ Asset Plus: no website known (add one in data/curated/anz-companies.csv)
 - APT.AX Afterpay: no annual report found on its website
@@ -168,7 +164,7 @@ Scope: ASX and NZX companies known to Wikidata or in Wikipedia's S&P/ASX 200 and
 - APX.AX Appen: no revenue and profit read from its report (layout not recognised)
 - ARB.AX ARB Corporation: no website known (add one in data/curated/anz-companies.csv)
 - ARB.NZ ArborGen Holdings: no website known (add one in data/curated/anz-companies.csv)
-- ARG.AX Argo Investments: no revenue and profit read from its report (layout not recognised)
+- ARG.AX Argo Investments: no annual report found on its website
 - ARG.NZ Argosy Property: no website known (add one in data/curated/anz-companies.csv)
 - ARI.AX Arrium: no annual report found on its website
 - ART.AX Airtasker: no annual report found on its website
@@ -176,7 +172,7 @@ Scope: ASX and NZX companies known to Wikidata or in Wikipedia's S&P/ASX 200 and
 - ARV.NZ Arvida Group: no website known (add one in data/curated/anz-companies.csv)
 - ASB.AX Austal: no annual report found on its website
 - ASK.AX Abacus Storage King: no website known (add one in data/curated/anz-companies.csv)
-- AST.AX AusNet Services: no revenue and profit read from its report (layout not recognised)
+- AST.AX AusNet Services: no annual report found on its website
 - ASX.AX ASX: no annual report found on its website
 - ATB.AX Asian Development Bank: no revenue and profit read from its report (layout not recognised)
 - ATM.AX Aneka Tambang: no annual report found on its website
@@ -186,6 +182,7 @@ Scope: ASX and NZX companies known to Wikidata or in Wikipedia's S&P/ASX 200 and
 - AXE.AX ARCHER MATERIALS LIMITED: no revenue and profit read from its report (layout not recognised)
 - BAP.AX Bapcor: no annual report found on its website
 - BBN.AX Baby Bunting: no annual report found on its website
+- BEN.AX Bendigo & Adelaide Bank: no annual report found on its website
 - BFG.NZ Burger Fuel: no annual report found on its website
 - BFL.AX BSP Financial Group: no website known (add one in data/curated/anz-companies.csv)
 - BGI.NZ Blackwell Global Holdings: no website known (add one in data/curated/anz-companies.csv)
@@ -194,7 +191,7 @@ Scope: ASX and NZX companies known to Wikidata or in Wikipedia's S&P/ASX 200 and
 - BHP.AX BHP: already shown from its US filings (BHP)
 - BIT.NZ The Bankers Investment Trust plc: no website known (add one in data/curated/anz-companies.csv)
 - BKG.AX Booktopia: no annual report found on its website
-- BKW.AX Brickworks Limited: latest report found is for FY2024 (not recent)
+- BKW.AX Brickworks Limited: no annual report found on its website
 - BLD.AX Boral: no annual report found on its website
 - BMN.AX BANNERMAN ENERGY LTD: no annual report found on its website
 - BOE.AX Boss Energy Ltd: no annual report found on its website
@@ -267,7 +264,7 @@ Scope: ASX and NZX companies known to Wikidata or in Wikipedia's S&P/ASX 200 and
 - EMR.AX Emerald Resources: no website known (add one in data/curated/anz-companies.csv)
 - ENS.NZ Enprise Group: no website known (add one in data/curated/anz-companies.csv)
 - ERD.NZ Eroad: no website known (add one in data/curated/anz-companies.csv)
-- EVN.AX Evolution Mining: no annual report found on its website
+- EVN.AX Evolution Mining: no revenue and profit read from its report (layout not recognised)
 - EVO.NZ Evolve Education Group: no website known (add one in data/curated/anz-companies.csv)
 - EVT.AX EVT: no annual report found on its website
 - FBU.NZ Fletcher Building: no annual report found on its website
@@ -279,6 +276,7 @@ Scope: ASX and NZX companies known to Wikidata or in Wikipedia's S&P/ASX 200 and
 - FLN.AX freelancer.com: no annual report found on its website
 - FLT.AX Flight Centre Travel Group: no revenue and profit read from its report (layout not recognised)
 - FMG.AX Fortescue: no annual report found on its website
+- FPH.NZ Fisher & Paykel Healthcare: no annual report found on its website
 - FPR.AX FleetPartners Group: no annual report found on its website
 - FRE.AX Freshtel: no annual report found on its website
 - FRE.NZ Freightways: no website known (add one in data/curated/anz-companies.csv)
@@ -296,6 +294,7 @@ Scope: ASX and NZX companies known to Wikidata or in Wikipedia's S&P/ASX 200 and
 - GLN.AX GALAN LITHIUM LIMITED: no annual report found on its website
 - GMD.AX Genesis Minerals: no annual report found on its website
 - GMG.AX Goodman Group: no annual report found on its website
+- GNC.AX GrainCorp: no address found
 - GNE.NZ Genesis Energy Limited: no annual report found on its website
 - GNX.AX Genex Power: no revenue and profit read from its report (layout not recognised)
 - GOZ.AX GROWTHPOINT PROPERTIES AUSTRALIA: no annual report found on its website
@@ -335,7 +334,7 @@ Scope: ASX and NZX companies known to Wikidata or in Wikipedia's S&P/ASX 200 and
 - IMD.AX IMDEX: no website known (add one in data/curated/anz-companies.csv)
 - IMM.AX Immutep: already shown from its US filings (IMMP)
 - IMU.AX Imugene: no annual report found on its website
-- ING.AX Inghams Enterprises: no annual report found on its website
+- ING.AX Inghams Enterprises: no revenue and profit read from its report (layout not recognised)
 - INM.AX Iron Mountain Incorporated: no annual report found on its website
 - IPD.AX Impedimed (Australia): no annual report found on its website
 - IPL.AX Incitec Pivot: no annual report found on its website
@@ -370,7 +369,7 @@ Scope: ASX and NZX companies known to Wikidata or in Wikipedia's S&P/ASX 200 and
 - MCY.NZ Mercury Energy: no revenue and profit read from its report (layout not recognised)
 - MEE.NZ Me Today: no website known (add one in data/curated/anz-companies.csv)
 - MEL.NZ Meridian Energy: no revenue and profit read from its report (layout not recognised)
-- MFB.NZ My Food Bag: no annual report found on its website
+- MFB.NZ My Food Bag: no revenue and profit read from its report (layout not recognised)
 - MFF.AX MFF Capital Investments: no website known (add one in data/curated/anz-companies.csv)
 - MFG.AX Magellan Financial Group: no annual report found on its website
 - MGR.AX Mirvac: no revenue and profit read from its report (layout not recognised)
@@ -441,6 +440,7 @@ Scope: ASX and NZX companies known to Wikidata or in Wikipedia's S&P/ASX 200 and
 - PNI.AX Pinnacle Investment Management: no website known (add one in data/curated/anz-companies.csv)
 - POT.NZ Port of Tauranga: no revenue and profit read from its report (layout not recognised)
 - PPH.NZ Pushpay Holdings: no annual report found on its website
+- PPT.AX Perpetual: no revenue and profit read from its report (layout not recognised)
 - PRN.AX Perenti: no website known (add one in data/curated/anz-companies.csv)
 - PTM.AX Platinum Asset Management: no annual report found on its website
 - PWR.AX Peter Warren Automotive: no annual report found on its website
@@ -462,7 +462,7 @@ Scope: ASX and NZX companies known to Wikidata or in Wikipedia's S&P/ASX 200 and
 - REX.AX Rex Airlines: no annual report found on its website
 - RGN.AX Region Group: no website known (add one in data/curated/anz-companies.csv)
 - RIO.AX Rio Tinto: already shown from its home market (RIO.L)
-- RKN.AX Reckon: no revenue and profit read from its report (layout not recognised)
+- RKN.AX Reckon: no annual report found on its website
 - RMD.AX ResMed: already shown from its US filings (RMD)
 - RMS.AX Ramelius Resources: no website known (add one in data/curated/anz-companies.csv)
 - RSG.AX Resolute Mining: no annual report found on its website
@@ -485,11 +485,10 @@ Scope: ASX and NZX companies known to Wikidata or in Wikipedia's S&P/ASX 200 and
 - SGP.AX Stockland: no annual report found on its website
 - SHJ.AX Shine Lawyers: no annual report found on its website
 - SHL.AX Sonic Healthcare: no annual report found on its website
-- SHV.AX Select Harvests: no revenue and profit read from its report (layout not recognised)
 - SHZ.AX Shinhan Bank: no annual report found on its website
 - SIG.AX Sigma Healthcare: no annual report found on its website
 - SKC.NZ SkyCity Entertainment Group: no annual report found on its website
-- SKI.AX Spark Infrastructure: no revenue and profit read from its report (layout not recognised)
+- SKI.AX Spark Infrastructure: no annual report found on its website
 - SKL.NZ Skellerup: no annual report found on its website
 - SKO.NZ Serko: no website known (add one in data/curated/anz-companies.csv)
 - SKT.NZ Sky Network Television: no annual report found on its website
@@ -509,6 +508,7 @@ Scope: ASX and NZX companies known to Wikidata or in Wikipedia's S&P/ASX 200 and
 - ST1.AX Spirit Technology Solutions: no annual report found on its website
 - STU.NZ Steel & Tube: no revenue and profit read from its report (the report link answered 404)
 - SUN.AX Suncorp: no annual report found on its website
+- SVW.AX Seven Group Holdings: no annual report found on its website
 - SXL.AX Seven Media Group: no annual report found on its website
 - SXY.AX Senex Energy Limited: no annual report found on its website
 - SYA.AX SAYONA MINING LIMITED: no annual report found on its website
@@ -531,19 +531,18 @@ Scope: ASX and NZX companies known to Wikidata or in Wikipedia's S&P/ASX 200 and
 - TPW.NZ Trustpower: no annual report found on its website
 - TRA.NZ Turners Automotive Group: no website known (add one in data/curated/anz-companies.csv)
 - TRU.NZ TruScreen Limited: no website known (add one in data/curated/anz-companies.csv)
-- TTS.AX Tatts Group: headquarters (Queensland) not in Australia or not placed
+- TTS.AX Tatts Group: no annual report found on its website
 - TUA.AX Tuas: no website known (add one in data/curated/anz-companies.csv)
 - TWE.AX Treasury Wine Estates: no annual report found on its website
 - TWR.NZ Tower Insurance: no revenue and profit read from its report (layout not recognised)
 - TYR.AX Tyro Payments: no annual report found on its website
-- TZL.AX TZ Limited: no annual report found on its website
 - URW.AX Unibail Rodamco Westfield: no annual report found on its website
 - VAH.AX Virgin Australia Regional Airlines: no annual report found on its website
 - VAR.AX Variscan Mines Limited: no annual report found on its website
 - VAU.AX Vault Minerals: no website known (add one in data/curated/anz-companies.csv)
 - VCT.NZ Vector: no revenue and profit read from its report (layout not recognised)
 - VCX.AX Vicinity Centres: no annual report found on its website
-- VEA.AX Viva Energy: no annual report found on its website
+- VEA.AX Viva Energy: no revenue and profit read from its report (layout not recognised)
 - VGN.AX Virgin Australia Holdings: no annual report found on its website
 - VHP.NZ Vital Healthcare Property Trust: no website known (add one in data/curated/anz-companies.csv)
 - VNL.AX Vinyl Group Ltd: no annual report found on its website
@@ -566,6 +565,7 @@ Scope: ASX and NZX companies known to Wikidata or in Wikipedia's S&P/ASX 200 and
 - WHS.NZ The Warehouse Group: no revenue and profit read from its report (layout not recognised)
 - WIN.NZ Winton Land: no website known (add one in data/curated/anz-companies.csv)
 - WLE.AX WAM Leaders: no website known (add one in data/curated/anz-companies.csv)
+- WOW.AX Woolworths Group: no annual report found on its website
 - WPG.AX WPG Resources Ltd: no annual report found on its website
 - XAO.AX All Ordinaries: no annual report found on its website
 - XFL.AX S&P/ASX 50: no annual report found on its website
@@ -581,6 +581,7 @@ Scope: ASX and NZX companies known to Wikidata or in Wikipedia's S&P/ASX 200 and
 
 ## Needs review
 
+- ANN.AX Ansell: figures from the Appendix 4E summary only (the statement wasn't read)
 - BLX.AX Beacon Lighting: figures from the Appendix 4E summary only (the statement wasn't read)
 - BRN.AX BRAINCHIP HOLDINGS LTD: revenue changes more than 20× between FY2022 and FY2023 — check the unit
 - BRN.AX BRAINCHIP HOLDINGS LTD: figures from the Appendix 4E summary only (the statement wasn't read)
@@ -593,6 +594,5 @@ Scope: ASX and NZX companies known to Wikidata or in Wikipedia's S&P/ASX 200 and
 - QUB.AX Qube Holdings: figures from the Appendix 4E summary only (the statement wasn't read)
 - SGR.AX The Star Entertainment Group: figures from the Appendix 4E summary only (the statement wasn't read)
 - STO.AX Santos: figures from the Appendix 4E summary only (the statement wasn't read)
-- SVW.AX Seven Group Holdings: figures from the Appendix 4E summary only (the statement wasn't read)
 - TCL.AX Transurban: figures from the Appendix 4E summary only (the statement wasn't read)
 - WHC.AX Whitehaven Coal: figures from the Appendix 4E summary only (the statement wasn't read)
