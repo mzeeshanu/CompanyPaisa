@@ -15,6 +15,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="..\..\data\curated\related-companies.csv" LogicalName="related-companies.csv" />
+    <EmbeddedResource Include="..\..\data\curated\tax-rules-us.json" LogicalName="tax-rules-us.json" />
     <ProjectReference Include="..\CompanyPaisa.Contracts\CompanyPaisa.Contracts.csproj" />
   </ItemGroup>
 

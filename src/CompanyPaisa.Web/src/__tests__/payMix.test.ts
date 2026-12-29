@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import type { NameSearchResponse } from '../api/types';
-import { flowSides, payQuery, phrasePick, readPayView, readPhrase, searchPicks, zipPick } from '../lib/payMix';
+import type { NameSearchResponse, PayMix, PayMixResponse } from '../api/types';
+import { amountAt, change, exampleOf, flowSides, positionOf, payQuery, phrasePick, readPayView, readPhrase, searchPicks, zipPick } from '../lib/payMix';
 
 describe('executive pay chapter', () => {
   it('keeps the view in the address, and leaves out what was not chosen', () => {
@@ -32,6 +32,21 @@ describe('executive pay chapter', () => {
     expect(searchPicks(r('coi'))[0].label).toBe('Coin, IA');
     const started = { ...r('coi'), places: [], placesLike: r('coi').places };   // only the start of a city: after the companies
     expect(searchPicks(started).map(p => p.label)).toEqual(['Coinbase', 'Coin, IA']);
+  });
+
+  it('starts the tax example at the typical executive, never at a named person', () => {
+    const pay = (cash: number, equity: number): PayMix => ({ salary: cash, cashIncentives: 0, shares: equity, options: 0, other: 0, cash, equity, total: cash + equity });
+    const d = (kind: string, typical: PayMix | null, home: PayMix | null) =>
+      ({ scope: { kind, inSentence: 'in Utah', state: home && { key: 'utah', name: 'Utah', typical: home } }, typical }) as unknown as PayMixResponse;
+    expect(exampleOf(d('Region', pay(800_000, 900_000), null))).toMatchObject({ amount: 900_000, cash: 800_000 });
+    expect(exampleOf(d('Person', pay(15e6, 57e6), pay(800_000, 900_000)))).toEqual({ amount: 900_000, cash: 800_000, from: 'What a typical executive in Utah was promised in shares and options.' });
+    expect(exampleOf(d('Company', pay(15e6, 57e6), null))).toEqual({ amount: 500_000, cash: 500_000, from: '' });
+  });
+
+  it('moves the amount in round steps', () => {
+    expect([0, 40, 100].map(amountAt)).toEqual([100_000, 1_000_000, 32_000_000]);
+    expect([100_000, 1_000_000, 99e6].map(positionOf)).toEqual([0, 40, 100]);
+    expect([50, 0, -20].map(change)).toEqual(['+50%', '0%', '−20%']);
   });
 
   it('draws only the parts that were paid', () => {

@@ -1071,6 +1071,11 @@ a.peer-name:hover b{text-decoration:underline;text-underline-offset:3px}
 .i-c{background:var(--s3)}
 .i-e{background:var(--s1)}
 .i-r{background:var(--s4)}
+.i-t{background:var(--flat)}
+.human-col .mix{height:10px;margin:2px 0}
+.tax-knobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px;align-items:start}
+.tax-knobs .fine{margin:0}
+@media(max-width:860px){.tax-knobs{grid-template-columns:1fr}}
 .pay-legend i{width:9px;height:9px;border-radius:50%}
 .pay-about{font-size:13px;color:var(--dim);line-height:1.55}
 .pay-about summary{cursor:pointer;font-weight:700;color:var(--accent)}

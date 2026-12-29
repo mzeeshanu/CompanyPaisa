@@ -16,11 +16,14 @@ public sealed record PayMixDto(decimal Salary, decimal CashIncentives, decimal S
 /// <param name="Key">Asks for the same place again (?near=); null for a company or person.</param>
 /// <param name="Name">"Utah", "Salt Lake City, UT", "84101", "Apple Inc.", "Tim Cook".</param>
 /// <param name="InSentence">"in Utah", "within 25 miles of 84101", "at Apple Inc.".</param>
-/// <param name="State">The company's or person's home state or country, with the typical executive's share of pay in equity there.</param>
+/// <param name="State">The company's or person's home state or country, with the typical executive's pay there.</param>
+/// <param name="Country">"US": the country it lies in.</param>
+/// <param name="StateCode">"UT": the one US state it lies in; null for a country.</param>
 public sealed record PayMixScopeDto(PayMixScopeKind Kind, string? Key, string Name, string InSentence, double? RadiusMiles,
-    PayMixCompanyDto? Company = null, PayMixPersonDto? Person = null, PayMixStateDto? State = null);
+    PayMixCompanyDto? Company = null, PayMixPersonDto? Person = null, PayMixStateDto? State = null, string? Country = null, string? StateCode = null);
 
-public sealed record PayMixStateDto(string Key, string Name, decimal? EquityShare);
+/// <param name="Typical">The typical executive's pay there; null with fewer than 5 companies.</param>
+public sealed record PayMixStateDto(string Key, string Name, PayMixDto? Typical);
 
 /// <param name="Place">"Austin, TX": the head office, and the key that asks for that city.</param>
 public sealed record PayMixCompanyDto(string Ticker, string Name, string Place);

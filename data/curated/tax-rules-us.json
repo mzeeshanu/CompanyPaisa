@@ -1,0 +1,73 @@
+{
+  "//": "Tax on pay in the US, for a single person (CP-200). Every figure is from the tax authority's own publication named beside it; see docs/tax-rules.md. A new year is a new set of figures here, checked against new sources.",
+  "taxYear": 2026,
+  "readOn": "2026-12-28",
+  "federal": {
+    "standardDeduction": 16100,
+    "brackets": [[0, 0.10], [12400, 0.12], [50400, 0.22], [105700, 0.24], [201775, 0.32], [256225, 0.35], [640600, 0.37]],
+    "longTermGains": [[0, 0], [49450, 0.15], [545500, 0.20]],
+    "socialSecurity": { "rate": 0.062, "upTo": 184500 },
+    "medicare": [[0, 0.0145], [200000, 0.0235]],
+    "investmentIncome": { "rate": 0.038, "over": 200000 },
+    "sources": [
+      { "name": "IRS Rev. Proc. 2025-32 (2026 rates, standard deduction, long-term gains)", "url": "https://www.irs.gov/irb/2025-45_IRB" },
+      { "name": "IRS Publication 15 for 2026 (Social Security and Medicare)", "url": "https://www.irs.gov/pub/irs-prior/p15--2026.pdf" },
+      { "name": "IRS Topic 559 (tax on investment income)", "url": "https://www.irs.gov/taxtopics/tc559" },
+      { "name": "IRS Publication 525 (when shares and options count as pay)", "url": "https://www.irs.gov/publications/p525" }
+    ]
+  },
+  "states": [
+    {
+      "code": "CA",
+      "//": "The Legislative Analyst gives the 1, 2 and 12.3% steps, the extra 1% above $1 million (13.3%) and the 9.3% rate; the withholding tables give every threshold, at 1.1 times each rate. These are the thresholds of the 2026 withholding tables. The payroll rate is State Disability Insurance, on all wages.",
+      "brackets": [[0, 0.01], [11079, 0.02], [26264, 0.04], [41452, 0.06], [57542, 0.08], [72724, 0.093], [371479, 0.103], [445771, 0.113], [742953, 0.123], [1000000, 0.133]],
+      "payrollRate": 0.013,
+      "sources": [
+        { "name": "California EDD, 2026 withholding schedules", "url": "https://edd.ca.gov/siteassets/files/pdf_pub_ctr/26methb.pdf" },
+        { "name": "California Legislative Analyst, 2026 (tax rates)", "url": "https://lao.ca.gov/reports/2026/5170/Comparing_Options_to_Raise_and_Lower_Taxes_032426.pdf" },
+        { "name": "California EDD, disability insurance rate", "url": "https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de3395.pdf" }
+      ]
+    },
+    { "code": "CO", "brackets": [[0, 0.044]], "sources": [{ "name": "Colorado Legislative Council, 2026 ballot booklet (current rate)", "url": "https://content.leg.colorado.gov/sites/default/files/2026-bluebook-english-accessible.pdf" }] },
+    { "code": "FL", "brackets": [], "sources": [{ "name": "Florida Department of Revenue (no income tax for individuals)", "url": "https://floridarevenue.com/faq/Pages/FAQDetails.aspx?FAQID=1307" }] },
+    { "code": "GA", "brackets": [[0, 0.0499]], "sources": [{ "name": "Georgia Department of Revenue, 2026 employer's guide", "url": "https://dor.georgia.gov/document/document/2026-employers-tax-guide-updated-september-2026/download" }] },
+    { "code": "IL", "brackets": [[0, 0.0495]], "sources": [{ "name": "Illinois Department of Revenue, income tax rates", "url": "https://tax.illinois.gov/research/taxrates/income.html" }] },
+    {
+      "code": "MA",
+      "//": "The law sets the extra 4% on income above $1 million, adjusted for prices each year; the 2026 amount is from the Department of Revenue's rates page.",
+      "brackets": [[0, 0.05], [1107750, 0.09]],
+      "sources": [
+        { "name": "Massachusetts Department of Revenue, tax rates", "url": "https://www.mass.gov/info-details/massachusetts-tax-rates" },
+        { "name": "Massachusetts General Laws, chapter 62, section 4", "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter62/Section4" }
+      ]
+    },
+    { "code": "NC", "brackets": [[0, 0.0399]], "sources": [{ "name": "North Carolina Department of Revenue, tax rate schedules", "url": "https://www.ncdor.gov/taxes-forms/individual-income-tax/tax-rate-schedules" }] },
+    {
+      "code": "NJ",
+      "brackets": [[0, 0.014], [20000, 0.0175], [35000, 0.035], [40000, 0.05525], [75000, 0.0637], [500000, 0.0897], [1000000, 0.1075]],
+      "sources": [{ "name": "New Jersey Division of Taxation, rate schedules (2020 and after)", "url": "https://www.nj.gov/treasury/taxation/pdf/current/njtaxratesch.pdf" }]
+    },
+    {
+      "code": "NY",
+      "//": "Above $107,650 New York takes back the benefit of the lower rates, step by step over $50,000 of income; above $25 million all of it is taxed at the top rate at once. New York City's own tax isn't included.",
+      "brackets": [[0, 0.039], [8500, 0.044], [11700, 0.0515], [13900, 0.054], [80650, 0.059], [215400, 0.0685], [1077550, 0.0965], [5000000, 0.103], [25000000, 0.109]],
+      "takeBack": { "from": 107650, "over": 50000 },
+      "sources": [{ "name": "New York State, 2026 estimated tax instructions (IT-2105-I)", "url": "https://www.tax.ny.gov/pdf/current_forms/it/it2105i.pdf" }]
+    },
+    { "code": "PA", "brackets": [[0, 0.0307]], "sources": [{ "name": "Pennsylvania Department of Revenue, tax rates", "url": "https://www.pa.gov/agencies/revenue/resources/tax-rates" }] },
+    { "code": "TX", "brackets": [], "sources": [{ "name": "Texas Constitution, article 8, section 24-a (no income tax on individuals)", "url": "https://statutes.capitol.texas.gov/docviewer/?docName=CN.8.24-a.htm" }] },
+    { "code": "UT", "brackets": [[0, 0.0445]], "sources": [{ "name": "Utah Code 59-10-104", "url": "https://le.utah.gov/xcode/Title59/Chapter10/C59-10-S104_2026050620260506.html" }] },
+    { "code": "VA", "brackets": [[0, 0.02], [3000, 0.03], [5000, 0.05], [17000, 0.0575]], "sources": [{ "name": "Code of Virginia 58.1-320", "url": "https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-320/" }] },
+    {
+      "code": "WA",
+      "//": "No tax on pay in 2026, but one on long-term gains above a yearly allowance.",
+      "brackets": [],
+      "gains": { "allowance": 290000, "brackets": [[0, 0.07], [1000000, 0.099]] },
+      "sources": [
+        { "name": "Washington Department of Revenue, income tax", "url": "https://dor.wa.gov/taxes-rates/income-tax" },
+        { "name": "Washington Department of Revenue, capital gains tax", "url": "https://dor.wa.gov/taxes-rates/other-taxes/capital-gains-tax" },
+        { "name": "Washington Department of Revenue, 2026 allowance", "url": "https://dor.wa.gov/node/151401#Amount" }
+      ]
+    }
+  ]
+}

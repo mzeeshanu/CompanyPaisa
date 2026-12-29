@@ -105,6 +105,10 @@ public class PayMixTests
 
         Assert.Equal(1, (await Ask(new("utah"))).People);
         Assert.Equal(1, (await Ask(new("Lehi, UT"))).People);
+        foreach (var q in new GetPayMixQuery[] { new("utah"), new("Lehi, UT"), new("84043"), new(Company: "NEAR"), new(Person: "n") })
+            Assert.Equal(("US", "UT"), ((await Ask(q)).Scope.Country, (await Ask(q)).Scope.StateCode));
+        Assert.Equal(("US", null), ((await Ask(new())).Scope.Country, (await Ask(new())).Scope.StateCode));
+        Assert.Equal(("CA", null), ((await Ask(new("ontario"))).Scope.Country, (await Ask(new("ontario"))).Scope.StateCode));
         var zip = await Ask(new("84043"));
         Assert.Equal(("within 25 miles of 84043", 1), (zip.Scope.InSentence, zip.People));
         var wide = await Ask(new("84043", RadiusMiles: 100));
@@ -125,8 +129,8 @@ public class PayMixTests
         Assert.Equal(["Texas"], (await Ask(new())).Places.Select(p => p.Name));
         Assert.Equal(["Austin, TX", "Lehi, UT"], (await Ask(new("Lehi, UT"))).Places.Select(p => p.Name));
         var person = await Ask(new(Person: "t1"));
-        Assert.Equal(("Texas", 0.75m), (person.Scope.State!.Name, person.Scope.State.EquityShare));
-        Assert.Null((await Ask(new(Company: "A"))).Scope.State!.EquityShare);
+        Assert.Equal(("Texas", new PayMixDto(100, 0, 300, 0, 0)), (person.Scope.State!.Name, person.Scope.State.Typical));
+        Assert.Null((await Ask(new(Company: "A"))).Scope.State!.Typical);
     }
 
     [Fact]

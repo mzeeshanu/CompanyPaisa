@@ -75,18 +75,23 @@ public sealed class GetPayMixHandler(PayMixIndex index, IGeoLocator geo, IDistan
     {
         var text = string.IsNullOrWhiteSpace(q.Near) ? "US" : q.Near.Trim();
         if (Regions.Find(text) is { } region)
-            return new(new(PayMixScopeKind.Region, region.Slug, region.Name, $"in {region.InSentence}", null),
+            return new(new(PayMixScopeKind.Region, region.Slug, region.Name, $"in {region.InSentence}", null, Country: region.Country, StateCode: UsState(region.Code)),
                 c => c.Country == region.Country && (region.State is null || c.StateKey == region.Code), Country: region.Country, State: region.State is null ? null : region.Code);
 
         var hit = await geo.LookupAsync(text, ct) ?? throw new NotFoundException($"We couldn't find '{text}'. Try a state, a city ('Dallas' or 'Portland, OR') or a ZIP code.");
         var city = $"{hit.City}, {hit.State}";
+        var state = UsState("US-" + hit.State);
+        var country = state is null ? null : "US";
         if (hit.PostalCode is null && q.RadiusMiles is null)
-            return new(new(PayMixScopeKind.City, city, city, $"in {hit.City}", null), c => IsIn(c, hit), hit.Point);
+            return new(new(PayMixScopeKind.City, city, city, $"in {hit.City}", null, Country: country, StateCode: state), c => IsIn(c, hit), hit.Point);
         var miles = q.RadiusMiles ?? GetPayMixQuery.DefaultRadius;
         var (kind, name) = hit.PostalCode is { } code ? (PayMixScopeKind.PostalCode, code) : (PayMixScopeKind.City, city);
-        return new(new(kind, hit.PostalCode is null ? city : text, name, string.Create(CultureInfo.InvariantCulture, $"within {miles:0.#} miles of {(hit.PostalCode is null ? hit.City : name)}"), miles),
+        return new(new(kind, hit.PostalCode is null ? city : text, name, string.Create(CultureInfo.InvariantCulture, $"within {miles:0.#} miles of {(hit.PostalCode is null ? hit.City : name)}"), miles, Country: country, StateCode: state),
             c => distance.DistanceMiles(hit.Point, c.HeadOffice.Point) <= miles, hit.Point);
     }
+
+    /// <summary>"US-UT" → "UT"; null for anything that isn't a US state.</summary>
+    private static string? UsState(string code) => code.StartsWith("US-", StringComparison.Ordinal) && Regions.FromCode(code) is not null ? code[3..] : null;
 
     private static bool IsIn(PaidCompany c, GeoLookupResult hit) =>
         c.HeadOffice.City.Equals(hit.City, StringComparison.OrdinalIgnoreCase) && c.HeadOffice.State.Equals(hit.State, StringComparison.OrdinalIgnoreCase);
@@ -114,7 +119,7 @@ public sealed class GetPayMixHandler(PayMixIndex index, IGeoLocator geo, IDistan
         var rows = data.People.Where(p => p.PersonId.Equals(id, StringComparison.OrdinalIgnoreCase)).ToList();
         var person = rows.Find(p => p.Counts) ?? throw new NotFoundException($"No recent pay for an executive with id '{id}'.");
         var colleagues = AtCompany(data, person.At);
-        return Answer(data, new(PayMixScopeKind.Person, null, person.Name, $"for {person.Name}", null, person.At.ToDto(), person.Pay is null ? null : person.ToDto(), State(data, person.At)),
+        return Answer(data, new(PayMixScopeKind.Person, null, person.Name, $"for {person.Name}", null, person.At.ToDto(), person.Pay is null ? null : person.ToDto(), State(data, person.At), person.At.Country, UsState(person.At.StateKey)),
             person.Pay is null ? [] : [person], person.Pay is null ? 1 : 0, 1, GetPayMixQuery.MaxPageSize, PayMixScopeKind.Region, [], []) with { HighestPaid = [.. colleagues.Select(p => p.ToDto())] };
     }
 
@@ -123,7 +128,7 @@ public sealed class GetPayMixHandler(PayMixIndex index, IGeoLocator geo, IDistan
         var company = data.Companies.GetValueOrDefault(ticker) ?? data.Companies.Values.FirstOrDefault(c => c.Company.Ticker.Equals(ticker, StringComparison.OrdinalIgnoreCase))
             ?? throw new NotFoundException($"No company with ticker '{ticker}'.");
         var known = AtCompany(data, company);
-        return Answer(data, new(PayMixScopeKind.Company, null, company.Company.Name, $"at {company.Company.Name}", null, company.ToDto(), null, State(data, company)),
+        return Answer(data, new(PayMixScopeKind.Company, null, company.Company.Name, $"at {company.Company.Name}", null, company.ToDto(), null, State(data, company), company.Country, UsState(company.StateKey)),
             known, data.People.Count(p => p.At == company && p.Pay is null), 1, GetPayMixQuery.MaxPageSize, PayMixScopeKind.Region, [], []);
     }
 
@@ -136,7 +141,7 @@ public sealed class GetPayMixHandler(PayMixIndex index, IGeoLocator geo, IDistan
         if (Regions.FromCode(company.StateKey) is not { } region) return null;
         var there = data.People.Where(p => p.Counts && p.Pay is not null && p.At.StateKey == company.StateKey).ToList();
         var enough = there.Select(p => p.At).Distinct().Count() >= GetPayMixQuery.MinCompanies;
-        return new(region.Slug, region.Name, enough ? EquityShare(Typical(there).Pay!) : null);
+        return new(region.Slug, region.Name, enough ? Typical(there).Pay : null);
     }
 
     private static PayMixResponse Answer(PayMixData data, PayMixScopeDto scope, List<PaidPerson> known, int leftOut, int page, int pageSize,
