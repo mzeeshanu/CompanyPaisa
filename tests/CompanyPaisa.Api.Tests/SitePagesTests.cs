@@ -212,7 +212,9 @@ public class SitePagesTests(SitePagesFactory factory) : IClassFixture<SitePagesF
     public async Task The_pay_mix_answers_only_when_switched_on()
     {
         const string path = "/api/v1/executives/pay-mix";
+        const string tax = "/api/v1/executives/share-tax";
         Assert.Equal(HttpStatusCode.NotFound, (await factory.CreateClient().GetAsync(path)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await factory.CreateClient().GetAsync(tax + "?amount=1000")).StatusCode);
 
         using var on = factory.WithWebHostBuilder(b => b.UseSetting("Features:ExecutivePayMix", "true"));
         var http = on.CreateClient();
@@ -220,6 +222,8 @@ public class SitePagesTests(SitePagesFactory factory) : IClassFixture<SitePagesF
         Assert.Equal(HttpStatusCode.OK, (await http.GetAsync(path + "?near=84043&radiusMiles=50&role=Ceo")).StatusCode);
         Assert.Equal(HttpStatusCode.NotFound, (await http.GetAsync(path + "?company=NOPE")).StatusCode);
         Assert.Equal(HttpStatusCode.BadRequest, (await http.GetAsync(path + "?near=utah&company=LFVN")).StatusCode);
+        Assert.Contains("\"taxYear\":2026", await http.GetStringAsync(tax + "?amount=1000000&otherCash=500000&state=UT&afterChange=0.5"));
+        Assert.Equal(HttpStatusCode.BadRequest, (await http.GetAsync(tax + "?amount=1000&state=ZZ")).StatusCode);
     }
 
     [Fact]

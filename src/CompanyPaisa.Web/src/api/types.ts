@@ -264,13 +264,21 @@ export interface PayMixCompany { ticker: string; name: string; place: string }
 export interface PayMixPerson { personId: string; name: string; title: string; year: number; company: PayMixCompany; pay: PayMix }
 export interface PayMixScope {
   kind: PayMixKind; key: string | null; name: string; inSentence: string; radiusMiles: number | null;
-  company: PayMixCompany | null; person: PayMixPerson | null; state: { key: string; name: string; equityShare: number | null } | null;
+  company: PayMixCompany | null; person: PayMixPerson | null; state: { key: string; name: string; typical: PayMix | null } | null; country: string | null; stateCode: string | null;
 }
 export interface PayMixResponse {
   scope: PayMixScope; people: number; companies: number; leftOut: number; typical: PayMix | null; typicalPeople: number; everyone: PayMix;
   largest: number; largestAbove: number; everyoneElse: PayMix | null; fromYear: number; highestPaid: PayMixPerson[]; page: number; pageSize: number;
   placesAre: PayMixKind; places: { key: string; name: string; people: number; companies: number; typical: PayMix; isThis: boolean }[];
   nearby: { company: PayMixCompany; distanceMiles: number; pay: PayMix }[];
+}
+
+export interface TaxState { code: string; name: string }
+export interface TaxedPay { value: number; tax: number; kept: number; taxShare: number }
+/** The same amount in cash or in shares after US tax: an example, never a named person's bill. */
+export interface ShareTaxResponse {
+  taxYear: number; amount: number; otherCash: number; state: TaxState | null; states: TaxState[];
+  cash: TaxedPay; received: TaxedPay; sold: { gain: number; tax: number; kept: number; taxShare: number }; sources: { name: string; url: string }[];
 }
 
 // ---------- macro reports (/stories) ----------

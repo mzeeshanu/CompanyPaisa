@@ -1,4 +1,4 @@
-import type { NameSearchPlace, NameSearchResponse, PayMix } from '../api/types';
+import type { NameSearchPlace, NameSearchResponse, PayMix, PayMixResponse } from '../api/types';
 
 /**
  * What the executive pay chapter shows, as its address says it: /stories?pay=utah&role=ceo, /stories?pay=84101&miles=50,
@@ -120,3 +120,23 @@ export function flowSides(p: PayMix, narrow: boolean): [FlowPart[], FlowPart[]] 
     ].filter(some),
   ];
 }
+
+/** Where the tax example starts: the typical executive of the place, or of a company's or person's home state (never the person's own pay). */
+export function exampleOf(d: PayMixResponse): { amount: number; cash: number; from: string } {
+  const single = d.scope.kind === 'Company' || d.scope.kind === 'Person';
+  const typical = single ? d.scope.state?.typical : d.typical;
+  if (!typical || typical.equity <= 0) return { amount: 500_000, cash: typical?.cash ?? 500_000, from: '' };
+  const amount = Math.max(100_000, typical.equity);
+  return { amount, cash: typical.cash, from: amount > typical.equity ? '' : `What a typical executive ${single ? `in ${d.scope.state!.name}` : d.scope.inSentence} was promised in shares and options.` };
+}
+
+/** The amount slider runs from $100K to about $30M, each step the same percentage more, on round amounts. */
+export function amountAt(position: number): number {
+  const x = 10 ** (5 + (position / 100) * 2.5);
+  const step = 10 ** (Math.floor(Math.log10(x) + 1e-9) - 1);
+  return Math.round(x / step) * step;
+}
+export const positionOf = (amount: number) => Math.round(Math.min(100, Math.max(0, ((Math.log10(amount) - 5) / 2.5) * 100)));
+
+/** 50 → "+50%", -20 → "−20%". */
+export const change = (percentage: number) => `${percentage > 0 ? '+' : percentage < 0 ? '−' : ''}${Math.abs(percentage)}%`;

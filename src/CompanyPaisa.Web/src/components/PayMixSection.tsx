@@ -8,6 +8,7 @@ import {
   type PayPick, type PayScope, type PayView,
 } from '../lib/payMix';
 import { companyPath, Link, personPath, replaceAddress, storiesPath } from '../lib/router';
+import { ShareTaxSection } from './ShareTaxSection';
 
 const NARROW = '(max-width:720px)';
 function useNarrow(): boolean {
@@ -138,6 +139,7 @@ export function PayMixSection({ chapter }: { chapter: string }) {
       </section>
 
       {data && !error && data.people > 0 && <Lists data={data} go={go} loading={loading} onMore={() => load(data.page + 1)} current={view.person} />}
+      {data && !error && data.people > 0 && data.scope.country === 'US' && <ShareTaxSection data={data} />}
     </>
   );
 }
@@ -176,7 +178,7 @@ function Figures({ data: d, view, everyone, without, onWithout, go }: {
             : company ? <><Link className="linkbtn" to={companyPath(company.ticker)}>{company.name}</Link> in {place} paid its {plural(d.people, 'named executive', 'named executives')} {split}.</>
               : all ? <>Executives {d.scope.inSentence}{sector} were paid <Num>{money(pay.total)}</Num>: <Num>{percent(share(pay.cash, pay.total))}</Num> in cash and <Num>{percent(share(pay.equity, pay.total))}</Num> in shares and options.</>
                 : <>A typical {who} {d.scope.inSentence}{sector} gets {split}.</>}
-          {company && state?.equityShare != null && <> Shares and options are <Num>{percent(share(pay.equity, pay.total))}</Num> of it; for a typical executive in {state.name} they are <Num>{percent(state.equityShare)}</Num>.</>}
+          {company && state?.typical && <> Shares and options are <Num>{percent(share(pay.equity, pay.total))}</Num> of it; for a typical executive in {state.name} they are <Num>{percent(share(state.typical.equity, state.typical.total))}</Num>.</>}
           {!company && d.companies < 5 && ' With so few companies, one person’s pay can move these figures a lot.'}
         </p>
         {all && !company && d.everyoneElse && (

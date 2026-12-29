@@ -1,7 +1,7 @@
 import type {
   ClientConfig, CompanyDetail, CompanyInsights, RoleFilter, CompanySort, DataMeta, ExecutiveDetail, ExecutiveSort, ExecutivesNearResponse,
   ExecutivesResponse, FinancialsResponse, GeoLookup, JobSalariesResponse, NameSearchResponse, NearbyResponse, PeriodType, ProblemDetails,
-  NewTeamsResponse, PayMixResponse, ReportsOverview, ShortStaysResponse, SalariesNearResponse, SalarySort, SalarySourceFilter,
+  NewTeamsResponse, PayMixResponse, ReportsOverview, ShareTaxResponse, ShortStaysResponse, SalariesNearResponse, SalarySort, SalarySourceFilter,
 } from './types';
 
 /** Error carrying the API's problem details; `message` is safe to show to users. */
@@ -106,6 +106,8 @@ export const api = {
   newTeams: (q: { months: number; page?: number }, signal?: AbortSignal) => get<NewTeamsResponse>('/executives/moves/new-teams', q, signal),
   payMix: (q: { near?: string; radiusMiles?: number | null; company?: string; person?: string; sector?: string; role?: string; page?: number }, signal?: AbortSignal) =>
     get<PayMixResponse>('/executives/pay-mix', q, signal),
+  shareTax: (q: { amount: number; otherCash: number; state?: string; beforeChange: number; afterChange: number }, signal?: AbortSignal) =>
+    get<ShareTaxResponse>('/executives/share-tax', q, signal),
   reportsOverview: () => get<ReportsOverview>('/reports/overview'),
 };
 

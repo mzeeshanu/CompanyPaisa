@@ -10,6 +10,7 @@ using CompanyPaisa.Core.Features.Reference;
 using CompanyPaisa.Core.Features.Reports;
 using CompanyPaisa.Core.Features.Salaries;
 using CompanyPaisa.Core.Features.Search;
+using CompanyPaisa.Core.Features.ShareTax;
 using CompanyPaisa.Core.Messaging;
 using CompanyPaisa.Core.Options;
 using Microsoft.Extensions.Options;
@@ -149,6 +150,16 @@ public static class V1Endpoints
             .WithSummary("How much of executives' pay is cash and how much is shares and options, for a country, state, city, ZIP code, company or person.")
             .WithDescription("In US dollars, each person's latest year. A place means the company's head office. Shares and options are at their value on the day they were promised. Examples: ?near=utah  ·  ?near=84101&radiusMiles=50&role=Ceo  ·  ?company=AAPL")
             .Produces<PayMixResponse>();
+
+        v1.MapGet("/executives/share-tax", async (decimal amount, decimal? otherCash, string? state, decimal? beforeChange, decimal? afterChange,
+                IServiceRequestor requestor, IOptionsMonitor<FeatureOptions> features, CancellationToken ct) =>
+                features.CurrentValue.ShowsPayMix()
+                    ? Results.Ok(await requestor.SendAsync(new CompareShareTaxQuery(amount, otherCash ?? 0, state, beforeChange ?? 0, afterChange ?? 0), ct))
+                    : Results.NotFound())
+            .WithName("CompareShareTax")
+            .WithSummary("An example of US tax on the same amount paid in cash or in shares: federal tax for a single person, plus one state's.")
+            .WithDescription("In US dollars. A price change is a fraction: 0.5 is up 50%. General information, not tax advice. Example: ?amount=1000000&otherCash=800000&state=UT&afterChange=0.5")
+            .Produces<ShareTaxResponse>();
 
         v1.MapGet("/executives/{personId}", async (string personId, IServiceRequestor requestor, IOptionsMonitor<FeatureOptions> features, CancellationToken ct) =>
                 features.CurrentValue.IsEnabled("Executives")
