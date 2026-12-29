@@ -23,5 +23,12 @@ public sealed record ExecutiveCompensation
     public decimal? PensionGrowth { get; init; }
     /// <summary>Share options, part of <see cref="StockAwards"/>.</summary>
     public decimal? OptionAwards { get; init; }
+
+    // What equity brought in this year, whenever it was promised (CP-199). Never part of the total above, and never added to it:
+    // the same shares were counted there in the year they were promised. Null = not known, zero = nothing.
+    /// <summary>The gain on the share options used in the year, before tax.</summary>
+    public decimal? OptionsExercised { get; init; }
+    /// <summary>The value of the shares that became theirs in the year, on that day, before tax.</summary>
+    public decimal? StockVested { get; init; }
     public string? SourceFiling { get; init; }
 }

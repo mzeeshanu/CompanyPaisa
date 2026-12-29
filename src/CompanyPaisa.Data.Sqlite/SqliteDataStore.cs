@@ -20,9 +20,10 @@ public static class SqliteDataStore
     /// job_salaries.source (visa filings or job ads) and .url. 5: companies.class_* (the industry classification the
     /// company's exchange or the SEC publishes). 6: new_executives.origin, .previous_employer and .background (hired from outside
     /// or promoted, read from the announcement), and joining_dates (written whole by --joining-dates). 7:
-    /// executive_compensation.cash_incentive, .pension_growth and .option_awards (parts of other and stock_awards; null = not known). An older file is upgraded in place when an importer writes to it.
+    /// executive_compensation.cash_incentive, .pension_growth and .option_awards (parts of other and stock_awards; null = not known). 8:
+    /// executive_compensation.options_exercised and .stock_vested (received from equity in the year; null = not known). An older file is upgraded in place when an importer writes to it.
     /// </remarks>
-    public const int SchemaVersion = 7;
+    public const int SchemaVersion = 8;
 
     // Amounts are NUMERIC: whole numbers (nearly all of them) are stored as compact integers, fractions (EPS) as REAL.
     // No per-market indexes: replacing a market scans each table once, which takes well under a second.
@@ -47,7 +48,8 @@ public static class SqliteDataStore
             company_id TEXT NOT NULL, market TEXT NOT NULL, person_id TEXT NOT NULL, exec_name TEXT NOT NULL, title TEXT NOT NULL,
             year INTEGER NOT NULL, salary NUMERIC NOT NULL, bonus NUMERIC NOT NULL, stock_awards NUMERIC NOT NULL, other NUMERIC NOT NULL,
             total NUMERIC NOT NULL, filing_id INTEGER REFERENCES filings(id),
-            cash_incentive NUMERIC, pension_growth NUMERIC, option_awards NUMERIC);
+            cash_incentive NUMERIC, pension_growth NUMERIC, option_awards NUMERIC,
+            options_exercised NUMERIC, stock_vested NUMERIC);
         CREATE TABLE IF NOT EXISTS people (
             person_id TEXT NOT NULL COLLATE NOCASE, market TEXT NOT NULL, name TEXT NOT NULL, sec_cik TEXT,
             PRIMARY KEY (person_id, market));
@@ -286,11 +288,11 @@ public static class SqliteDataStore
                             Run(cmd, f.CompanyId, f.PeriodType.ToString(), f.FiscalYear, f.FiscalQuarter, f.Revenue, f.NetIncome, f.OperatingIncome, f.Eps, FilingId(f.SourceFiling));
 
                     using (var cmd = Command(db, """
-                        INSERT INTO executive_compensation (company_id, market, person_id, exec_name, title, year, salary, bonus, stock_awards, other, total, filing_id, cash_incentive, pension_growth, option_awards)
-                        VALUES ($0, $market, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
-                        """, market, 14))
+                        INSERT INTO executive_compensation (company_id, market, person_id, exec_name, title, year, salary, bonus, stock_awards, other, total, filing_id, cash_incentive, pension_growth, option_awards, options_exercised, stock_vested)
+                        VALUES ($0, $market, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)
+                        """, market, 16))
                         foreach (var e in pay)
-                            Run(cmd, e.CompanyId, e.PersonId, e.ExecutiveName, e.Title, e.Year, e.Salary, e.Bonus, e.StockAwards, e.Other, e.Total, FilingId(e.SourceFiling), e.CashIncentive, e.PensionGrowth, e.OptionAwards);
+                            Run(cmd, e.CompanyId, e.PersonId, e.ExecutiveName, e.Title, e.Year, e.Salary, e.Bonus, e.StockAwards, e.Other, e.Total, FilingId(e.SourceFiling), e.CashIncentive, e.PensionGrowth, e.OptionAwards, e.OptionsExercised, e.StockVested);
 
                     using (var cmd = Command(db, "INSERT OR REPLACE INTO people (person_id, market, name, sec_cik) VALUES ($0, $market, $1, $2)", market, 3))
                         foreach (var p in people) Run(cmd, p.PersonId, p.Name, p.SecCik);
@@ -423,7 +425,7 @@ public static class SqliteDataStore
     private static void Prepare(SqliteConnection db, string path)
     {
         var version = Convert.ToInt32(Scalar(db, "PRAGMA user_version"), CultureInfo.InvariantCulture);
-        if (version is not (0 or 1 or 2 or 3 or 4 or 5 or 6) && version != SchemaVersion)
+        if (version is not (0 or 1 or 2 or 3 or 4 or 5 or 6 or 7) && version != SchemaVersion)
             throw new InvalidOperationException($"'{path}' uses database layout {version}, this code writes {SchemaVersion}. " +
                                                 "Rebuild it: delete the file and run every importer (or --migrate-xlsx).");
         Execute(db, Schema);
@@ -438,12 +440,14 @@ public static class SqliteDataStore
         // Added by presence: a file from before appointments were collected got the whole table just above.
         foreach (var column in OriginColumns.Where(c => !HasColumn(db, "new_executives", c)))
             Execute(db, $"ALTER TABLE new_executives ADD COLUMN {column} TEXT");
-        foreach (var column in PayPartColumns.Where(c => !HasColumn(db, "executive_compensation", c)))
+        foreach (var column in PayPartColumns.Concat(ReceivedColumns).Where(c => !HasColumn(db, "executive_compensation", c)))
             Execute(db, $"ALTER TABLE executive_compensation ADD COLUMN {column} NUMERIC");
         Execute(db, $"PRAGMA user_version = {SchemaVersion}");
     }
 
     private static readonly string[] PayPartColumns = ["cash_incentive", "pension_growth", "option_awards"];
+
+    private static readonly string[] ReceivedColumns = ["options_exercised", "stock_vested"];
 
     private static readonly string[] OriginColumns = ["origin", "previous_employer", "background"];
 
@@ -611,7 +615,7 @@ public static class SqliteDataStore
         if (!File.Exists(path)) throw new FileNotFoundException($"Database not found at '{path}'. Check DataSource:Sqlite:Path in appsettings.", path);
         using var db = Open(path, readOnly: true);
         var version = Convert.ToInt32(Scalar(db, "PRAGMA user_version"), CultureInfo.InvariantCulture);
-        // The layout before this one only lacks the pay parts, and is read without them: the site can start on data the
+        // The layout before this one only lacks what was received from equity, and is read without them: the site can start on data the
         // importers haven't written to since.
         if (version is not (SchemaVersion or SchemaVersion - 1))
             throw new DataLoadException(path, [$"Database layout {version}; this version of the site reads layout {SchemaVersion}. Re-run the importers."]);
@@ -655,7 +659,7 @@ public static class SqliteDataStore
             FiscalQuarter = r.IsDBNull(3) ? null : r.GetInt32(3), Revenue = Money(r, 4)!.Value, NetIncome = Money(r, 5)!.Value,
             OperatingIncome = Money(r, 6), Eps = Money(r, 7), SourceFiling = Filing(r, 8)
         });
-        var parts = version == SchemaVersion ? string.Join(", ", PayPartColumns) : "NULL, NULL, NULL";
+        var parts = string.Join(", ", version == SchemaVersion ? PayPartColumns.Concat(ReceivedColumns) : PayPartColumns.Append("NULL, NULL"));
         var pay = Query(db, $"""
             SELECT company_id, person_id, exec_name, title, year, salary, bonus, stock_awards, other, total, filing_id, {parts}
             FROM executive_compensation ORDER BY company_id, person_id, year
@@ -665,7 +669,8 @@ public static class SqliteDataStore
             // the site); it needs them raw first, to spot a neighbour's name that ran into the cell.
             CompanyId = pool.Of(r.GetString(0)), PersonId = pool.Of(r.GetString(1)), ExecutiveName = pool.Of(r.GetString(2)), Title = pool.Of(r.GetString(3)), Year = r.GetInt32(4),
             Salary = Money(r, 5)!.Value, Bonus = Money(r, 6)!.Value, StockAwards = Money(r, 7)!.Value, Other = Money(r, 8)!.Value,
-            Total = Money(r, 9)!.Value, SourceFiling = Filing(r, 10), CashIncentive = Money(r, 11), PensionGrowth = Money(r, 12), OptionAwards = Money(r, 13)
+            Total = Money(r, 9)!.Value, SourceFiling = Filing(r, 10), CashIncentive = Money(r, 11), PensionGrowth = Money(r, 12), OptionAwards = Money(r, 13),
+            OptionsExercised = Money(r, 14), StockVested = Money(r, 15)
         });
         // Files written before appointments were collected have no such table.
         var appointments = Convert.ToInt64(Scalar(db, "SELECT count(*) FROM sqlite_master WHERE type = 'table' AND name = 'new_executives'"), CultureInfo.InvariantCulture) == 0
@@ -812,11 +817,11 @@ public static class SqliteDataStore
                 Run(cmd, f.CompanyId, f.PeriodType.ToString(), f.FiscalYear, f.FiscalQuarter, f.Revenue, f.NetIncome, f.OperatingIncome, f.Eps, FilingId(f.SourceFiling));
 
         using (var cmd = Command(db, """
-            INSERT INTO executive_compensation (company_id, market, person_id, exec_name, title, year, salary, bonus, stock_awards, other, total, filing_id, cash_incentive, pension_growth, option_awards)
-            VALUES ($0, $market, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
-            """, market, 14))
+            INSERT INTO executive_compensation (company_id, market, person_id, exec_name, title, year, salary, bonus, stock_awards, other, total, filing_id, cash_incentive, pension_growth, option_awards, options_exercised, stock_vested)
+            VALUES ($0, $market, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)
+            """, market, 16))
             foreach (var e in data.Pay)
-                Run(cmd, e.CompanyId, e.PersonId, e.ExecutiveName, e.Title, e.Year, e.Salary, e.Bonus, e.StockAwards, e.Other, e.Total, FilingId(e.SourceFiling), e.CashIncentive, e.PensionGrowth, e.OptionAwards);
+                Run(cmd, e.CompanyId, e.PersonId, e.ExecutiveName, e.Title, e.Year, e.Salary, e.Bonus, e.StockAwards, e.Other, e.Total, FilingId(e.SourceFiling), e.CashIncentive, e.PensionGrowth, e.OptionAwards, e.OptionsExercised, e.StockVested);
 
         using (var cmd = Command(db, "INSERT OR IGNORE INTO people (person_id, market, name, sec_cik) VALUES ($0, $market, $1, $2)", market, 3))
             foreach (var p in data.People) Run(cmd, p.PersonId, p.Name, p.SecCik);

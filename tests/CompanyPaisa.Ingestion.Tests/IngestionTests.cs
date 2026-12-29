@@ -264,15 +264,15 @@ public sealed class IngestionTests : IDisposable
         await Refused(RefusalCode.TooLarge, batch);
     }
 
-    /// <summary>CP-198: the site's file gets the new columns when the new version starts, and a worker without them leaves them alone.</summary>
+    /// <summary>CP-198, CP-199: the site's file gets the new columns when the new version starts, and a worker without them leaves them alone.</summary>
     [Fact]
-    public async Task A_file_from_before_the_pay_parts_is_upgraded_and_takes_batches_from_both_layouts()
+    public async Task A_file_from_before_the_newest_columns_is_upgraded_and_takes_batches_from_both_layouts()
     {
-        const string back = "ALTER TABLE executive_compensation DROP COLUMN cash_incentive; ALTER TABLE executive_compensation DROP COLUMN pension_growth; ALTER TABLE executive_compensation DROP COLUMN option_awards; PRAGMA user_version = 6";
+        const string back = "ALTER TABLE executive_compensation DROP COLUMN options_exercised; ALTER TABLE executive_compensation DROP COLUMN stock_vested; PRAGMA user_version = 7";
         using (var db = Connect(_seed)) Run(db, back);
         await _ingestor.CurrentRevisionAsync();   // the first request after the new version starts
 
-        var (before, after) = await Work(db => Run(db, "UPDATE executive_compensation SET other = 500, cash_incentive = 300, pension_growth = 0, option_awards = 0 WHERE company_id = 'C1'"));
+        var (before, after) = await Work(db => Run(db, "UPDATE executive_compensation SET options_exercised = 300, stock_vested = 0 WHERE company_id = 'C1'"));
         Assert.True((await Send(Batch(before, after))).Changed);
 
         var (oldBefore, oldAfter) = await Work(db => Run(db, "UPDATE executive_compensation SET title = 'CEO' WHERE company_id = 'C1'"));
@@ -280,8 +280,8 @@ public sealed class IngestionTests : IDisposable
         Assert.True((await Send(Batch(oldBefore, oldAfter))).Changed);
 
         var pay = SqliteDataStore.Read(_live, Now).Pay.Single(p => p.CompanyId == "C1");
-        Assert.Equal((300m, 0m, 0m), (pay.CashIncentive, pay.PensionGrowth, pay.OptionAwards));
-        Assert.Null(SqliteDataStore.Read(_live, Now).Pay.Single(p => p.CompanyId == "C2").CashIncentive);
+        Assert.Equal((300m, 0m), (pay.OptionsExercised, pay.StockVested));
+        Assert.Null(SqliteDataStore.Read(_live, Now).Pay.Single(p => p.CompanyId == "C2").OptionsExercised);
     }
 
     // ---- Helpers ---------------------------------------------------------------------------------------------------

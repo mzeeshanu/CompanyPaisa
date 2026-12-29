@@ -290,6 +290,7 @@ public sealed partial class ImportPipeline(
                     CompanyId = ticker, PersonId = personId, ExecutiveName = row.Name, Title = row.Title, Year = row.Year,
                     Salary = row.Salary, Bonus = row.Bonus, StockAwards = row.StockAwards, Other = row.Other, Total = row.Total,
                     CashIncentive = row.CashIncentive, PensionGrowth = row.PensionGrowth, OptionAwards = row.OptionAwards,
+                    OptionsExercised = row.OptionsExercised, StockVested = row.StockVested,
                     SourceFiling = row.Source
                 });
             }
@@ -329,7 +330,7 @@ public sealed partial class ImportPipeline(
     public const string Market = "sec";
 
     internal sealed record PayRow(string Name, string Title, int Year, decimal Salary, decimal Bonus, decimal StockAwards, decimal Other, decimal Total, string Source,
-        decimal? CashIncentive = null, decimal? PensionGrowth = null, decimal? OptionAwards = null);
+        decimal? CashIncentive = null, decimal? PensionGrowth = null, decimal? OptionAwards = null, decimal? OptionsExercised = null, decimal? StockVested = null);
 
     /// <summary>Pay rows for one company, and how they fared against the CEO totals the proxies tag (pay versus performance).</summary>
     internal sealed record PayResult(List<PayRow> Rows, int Proxies, List<string> Warnings, int Verified, int Corrected, int Dropped, int Unmatched,
@@ -350,6 +351,7 @@ public sealed partial class ImportPipeline(
         var read = 0;
         var covered = new HashSet<int>();
         var ratios = new List<(int Year, Compensation.PayRatio Ratio, string Source)>();
+        var received = new Dictionary<(string Person, int Year), EquityReceived>();
 
         foreach (var proxy in proxies)
         {
@@ -376,6 +378,7 @@ public sealed partial class ImportPipeline(
 
             // A table printed "in thousands" reads as a $689 CEO: when every total is that small, scale the whole table.
             var parsed = result.Rows.Except(impossible).ToList();
+            ReadReceived(html, parsed, received);
             if (parsed.Count > 0 && parsed.All(r => r.Total < 25_000) && parsed.Any(r => r.Total > 0))
             {
                 parsed = parsed.Select(r => r with { Salary = r.Salary * 1000, Bonus = r.Bonus * 1000, StockAwards = r.StockAwards * 1000, Other = r.Other * 1000, Total = r.Total * 1000,
@@ -398,9 +401,22 @@ public sealed partial class ImportPipeline(
                         r.CashIncentive, r.PensionGrowth, r.OptionAwards));
             }
         }
+        // Each proxy gives this for its newest year only, while the pay of that year may come from a later proxy.
+        foreach (var (key, r) in received)
+            if (rows.TryGetValue(key, out var row)) rows[key] = row with { OptionsExercised = r.OptionsExercised, StockVested = r.StockVested };
         var (verified, corrected, dropped, unmatched) = CheckAgainstPayVersusPerformance(rows, pvp.Values, warnings);
         return new PayResult(rows.Values.OrderBy(r => r.Name).ThenBy(r => r.Year).ToList(), read, warnings, verified, corrected, dropped, unmatched,
             ratios.OrderBy(r => r.Year).ToList());
+    }
+
+    /// <summary>What the people in the pay table's newest year received from options and shares (CP-199).</summary>
+    private static void ReadReceived(string html, IReadOnlyList<CompRow> table, Dictionary<(string Person, int Year), EquityReceived> received)
+    {
+        // Printed in thousands: the other table may or may not be, so it isn't guessed at.
+        if (table.Count == 0 || table.All(r => r.Total < 25_000)) return;
+        var year = table.Max(r => r.Year);
+        foreach (var r in EquityReceivedReader.Read(html, table.Where(r => r.Year == year).Select(r => r.Name).ToList()))
+            received.TryAdd((PersonId(r.Name), year), r);
     }
 
     /// <summary>

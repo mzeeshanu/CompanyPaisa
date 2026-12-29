@@ -287,7 +287,8 @@ point at it by `filing_id`, with `https://www.sec.gov/Archives/edgar/data/` stor
 `data_version`, `as_of_date`, `source`, `region`). Every row has a `market` column: `sec`, `uk`, `eu`, `pk` or `anz`, the importer run
 that wrote it. Publishing a market works on a copy, deletes and re-inserts that market's rows, reads the copy back with the
 API's own rules, and only then replaces the file — a failed import leaves the old file untouched. `PRAGMA user_version` is
-the layout version (7 since `executive_compensation.cash_incentive` and `.pension_growth`, parts of `other`, and `.option_awards`,
+the layout version (8 since `executive_compensation.options_exercised` and `.stock_vested`, what equity brought in during the year,
+which is never part of `total`: empty when not known; 7 since `executive_compensation.cash_incentive` and `.pension_growth`, parts of `other`, and `.option_awards`,
 part of `stock_awards`: empty when the filing doesn't say or its parts don't add up; 4 since `job_salaries.source` and `.url`; 3 added `worker_pay`, `job_salaries` and `extras`; 2 added
 `companies.careers_url`; an importer
 upgrades an older file in place); the API also reads the layout before (without the new columns) and refuses any

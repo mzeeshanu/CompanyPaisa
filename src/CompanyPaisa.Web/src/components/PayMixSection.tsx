@@ -8,6 +8,7 @@ import {
   type PayPick, type PayScope, type PayView,
 } from '../lib/payMix';
 import { companyPath, Link, personPath, replaceAddress, storiesPath } from '../lib/router';
+import { PayReceivedSection } from './PayReceivedSection';
 import { ShareTaxSection } from './ShareTaxSection';
 
 const NARROW = '(max-width:720px)';
@@ -139,6 +140,7 @@ export function PayMixSection({ chapter }: { chapter: string }) {
       </section>
 
       {data && !error && data.people > 0 && <Lists data={data} go={go} loading={loading} onMore={() => load(data.page + 1)} current={view.person} />}
+      {data && !error && data.received && <PayReceivedSection data={data} onPerson={person => go({ person }, {}, true)} />}
       {data && !error && data.people > 0 && data.scope.country === 'US' && <ShareTaxSection data={data} />}
     </>
   );
@@ -198,7 +200,7 @@ function Figures({ data: d, view, everyone, without, onWithout, go }: {
           <li>Executives named in US companies’ pay tables, usually about five per company. Each person’s latest year, {d.fromYear} or later, in US dollars.</li>
           <li>{d.leftOut > 0 && !person ? `${plural(d.leftOut, 'executive', 'executives')} here ${d.leftOut === 1 ? 'is' : 'are'} left out, because the parts of their pay aren’t given or don’t add up.` : 'Pay whose parts aren’t given or don’t add up is left out.'}</li>
           <li>A place is where the company has its head office. Filings don’t say where an executive lives or pays tax.</li>
-          <li>Shares and options are at their reported value on the day they were promised, not what they turned out to be worth.</li>
+          <li>Shares and options are at their reported value on the day they were promised, not what they turned out to be worth. What was received later is shown apart and is never part of these figures.</li>
         </ul>
       </details>
     </>

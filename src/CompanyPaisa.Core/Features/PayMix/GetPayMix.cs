@@ -24,6 +24,7 @@ public sealed record GetPayMixQuery(string? Near = null, double? RadiusMiles = n
     public const int MinCompanies = 5;
     public const int PlacesShown = 8;
     public const int NearbyShown = 20;
+    public const int MostReceivedShown = 5;
     /// <summary>US dollars.</summary>
     public const decimal LargestAbove = 100_000_000;
 
@@ -151,7 +152,22 @@ public sealed class GetPayMixHandler(PayMixIndex index, IGeoLocator geo, IDistan
         var rest = known.Where(p => p.Pay!.Total <= GetPayMixQuery.LargestAbove).ToList();
         return new(scope, known.Count, known.Select(p => p.At).Distinct().Count(), leftOut, typical, count, Add(known),
             known.Count - rest.Count, GetPayMixQuery.LargestAbove, rest.Count == known.Count || rest.Count == 0 ? null : Add(rest), data.FromYear,
-            [.. known.Skip((page - 1) * pageSize).Take(pageSize).Select(p => p.ToDto())], page, pageSize, placesAre, places, nearby);
+            [.. known.Skip((page - 1) * pageSize).Take(pageSize).Select(p => p.ToDto())], page, pageSize, placesAre, places, nearby, Received(known));
+    }
+
+    /// <summary>Medians: a founder's options from ten years ago would decide any average.</summary>
+    private static PayMixReceivedDto? Received(List<PaidPerson> known)
+    {
+        var both = known.Where(p => p.Received is not null).ToList();
+        if (both.Count == 0) return null;
+        return new(both.Count, Middle(both.Select(p => p.Pay!.Equity)), Middle(both.Select(p => p.Received!.Total)), both.Count(p => p.Received!.Total > p.Pay!.Equity),
+            [.. both.Where(p => p.Received!.Total > 0).OrderByDescending(p => p.Received!.Total).ThenBy(p => p.PersonId, StringComparer.Ordinal).Take(GetPayMixQuery.MostReceivedShown).Select(p => p.ToDto())]);
+
+        static decimal Middle(IEnumerable<decimal> values)
+        {
+            var sorted = values.Order().ToList();
+            return Math.Round((sorted[(sorted.Count - 1) / 2] + sorted[sorted.Count / 2]) / 2);
+        }
     }
 
     /// <summary>The average of the middle fifth by total pay: one person's odd mix, or a giant award, doesn't decide it.</summary>

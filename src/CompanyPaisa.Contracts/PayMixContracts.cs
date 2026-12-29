@@ -28,7 +28,22 @@ public sealed record PayMixStateDto(string Key, string Name, PayMixDto? Typical)
 /// <param name="Place">"Austin, TX": the head office, and the key that asks for that city.</param>
 public sealed record PayMixCompanyDto(string Ticker, string Name, string Place);
 
-public sealed record PayMixPersonDto(string PersonId, string Name, string Title, int Year, PayMixCompanyDto Company, PayMixDto Pay);
+public sealed record PayMixPersonDto(string PersonId, string Name, string Title, int Year, PayMixCompanyDto Company, PayMixDto Pay, PayReceivedDto? Received = null);
+
+/// <summary>What equity brought in during the year, before tax, whenever it was promised. Not part of the year's pay: those shares were counted when promised.</summary>
+/// <param name="Shares">Shares that became theirs, at that day's price.</param>
+/// <param name="Options">The gain on options they used.</param>
+public sealed record PayReceivedDto(decimal Shares, decimal Options)
+{
+    public decimal Total => Shares + Options;
+}
+
+/// <summary>Equity promised and equity received in the same year, for the executives whose filing gives both.</summary>
+/// <param name="Promised">The middle executive's shares and options promised; half were promised more.</param>
+/// <param name="Received">The middle executive's shares and options received; half received more.</param>
+/// <param name="ReceivedMore">How many received more than they were promised that year.</param>
+/// <param name="Most">Who received the most.</param>
+public sealed record PayMixReceivedDto(int People, decimal Promised, decimal Received, int ReceivedMore, IReadOnlyList<PayMixPersonDto> Most);
 
 /// <summary>A state or city beside the others: its typical executive.</summary>
 public sealed record PayMixPlaceDto(string Key, string Name, int People, int Companies, PayMixDto Typical, bool IsThis);
@@ -45,7 +60,8 @@ public sealed record PayMixNearbyDto(PayMixCompanyDto Company, double DistanceMi
 /// <param name="EveryoneElse">Everyone added up without them; null when there are none, or nobody else.</param>
 /// <param name="FromYear">The oldest year counted.</param>
 /// <param name="Places">States or cities to compare with, by how much of the typical executive's pay is equity. Only places with enough companies.</param>
+/// <param name="Received">Null when no filing here says what was received; smaller companies may leave it out.</param>
 /// <param name="PlacesAre">Region or City; what <paramref name="Places"/> lists.</param>
 public sealed record PayMixResponse(PayMixScopeDto Scope, int People, int Companies, int LeftOut, PayMixDto? Typical, int TypicalPeople, PayMixDto Everyone,
     int Largest, decimal LargestAbove, PayMixDto? EveryoneElse, int FromYear, IReadOnlyList<PayMixPersonDto> HighestPaid, int Page, int PageSize,
-    PayMixScopeKind PlacesAre, IReadOnlyList<PayMixPlaceDto> Places, IReadOnlyList<PayMixNearbyDto> Nearby);
+    PayMixScopeKind PlacesAre, IReadOnlyList<PayMixPlaceDto> Places, IReadOnlyList<PayMixNearbyDto> Nearby, PayMixReceivedDto? Received = null);

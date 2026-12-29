@@ -101,23 +101,23 @@ public class PayPartsTests
         var year = new FinancialPeriod { CompanyId = "AAA", PeriodType = PeriodType.Annual, FiscalYear = 2025, Revenue = 10, NetIncome = 1 };
         var person = new Person { PersonId = "jane-smith", Name = "Jane Smith" };
         var pay = new ExecutiveCompensation { CompanyId = "AAA", PersonId = "jane-smith", ExecutiveName = "Jane Smith", Title = "CEO", Year = 2025, Salary = 200_000, StockAwards = 450_000, Other = 350_000, Total = 1_000_000,
-            CashIncentive = 220_000, PensionGrowth = 0, OptionAwards = 150_000 };
+            CashIncentive = 220_000, PensionGrowth = 0, OptionAwards = 150_000, OptionsExercised = 7_000_000, StockVested = 0 };
         SqliteDataStore.ReplaceMarket(path, "sec", new CompanyData([company], [home], [year], [pay], [person], new DataSetMetadata("1", new DateOnly(2026, 12, 27), false, DateTimeOffset.UtcNow)), new Dictionary<string, string> { ["data_version"] = "1" });
 
         var stored = Assert.Single(SqliteDataStore.Read(path, DateTimeOffset.UtcNow).Pay);
-        Assert.Equal((220_000m, 0m, 150_000m), (stored.CashIncentive, stored.PensionGrowth, stored.OptionAwards));
+        Assert.Equal((220_000m, 0m, 150_000m, 7_000_000m, 0m), (stored.CashIncentive, stored.PensionGrowth, stored.OptionAwards, stored.OptionsExercised, stored.StockVested));
 
         using (var db = new SqliteConnection($"Data Source={path};Pooling=False"))
         {
             db.Open();
             using var cmd = db.CreateCommand();
-            cmd.CommandText = "ALTER TABLE executive_compensation DROP COLUMN cash_incentive; ALTER TABLE executive_compensation DROP COLUMN pension_growth; ALTER TABLE executive_compensation DROP COLUMN option_awards; PRAGMA user_version = 6";
+            cmd.CommandText = "ALTER TABLE executive_compensation DROP COLUMN options_exercised; ALTER TABLE executive_compensation DROP COLUMN stock_vested; PRAGMA user_version = 7";
             cmd.ExecuteNonQuery();
         }
         for (var i = 0; i < 2; i++)
         {
             var old = Assert.Single(SqliteDataStore.Read(path, DateTimeOffset.UtcNow).Pay);
-            Assert.Equal((1_000_000m, null, null, null), (old.Total, old.CashIncentive, old.PensionGrowth, old.OptionAwards));
+            Assert.Equal((1_000_000m, 220_000m, null, null), (old.Total, old.CashIncentive, old.OptionsExercised, old.StockVested));
             SqliteDataStore.Upgrade(path);   // the second time round it's read in the new layout
         }
     }

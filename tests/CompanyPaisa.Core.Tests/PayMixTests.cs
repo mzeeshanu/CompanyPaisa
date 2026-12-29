@@ -16,12 +16,13 @@ public class PayMixTests
         _repo.Locations.Add(new CompanyLocation { LocationId = ticker, CompanyId = ticker, Type = LocationType.Headquarters, Label = "HQ", City = city, State = state, Point = new GeoPoint(lat, -111) });
     }
 
-    private void Pay(string person, string company, decimal salary, decimal shares = 0, decimal options = 0, decimal incentive = 0, decimal other = 0, int year = 2025, string title = "Officer", bool split = true) =>
+    private void Pay(string person, string company, decimal salary, decimal shares = 0, decimal options = 0, decimal incentive = 0, decimal other = 0, int year = 2025, string title = "Officer", bool split = true, decimal? vested = null, decimal? used = null) =>
         _repo.Executives.Add(new ExecutiveCompensation
         {
             CompanyId = company, PersonId = person, ExecutiveName = "Person " + person, Title = title, Year = year,
             Salary = salary, StockAwards = shares + options, Other = incentive + other, Total = salary + shares + options + incentive + other,
-            CashIncentive = split ? incentive : null, PensionGrowth = split ? 0 : null, OptionAwards = split ? options : null
+            CashIncentive = split ? incentive : null, PensionGrowth = split ? 0 : null, OptionAwards = split ? options : null,
+            StockVested = vested, OptionsExercised = used
         });
 
     private Task<PayMixResponse> Ask(GetPayMixQuery q) => new GetPayMixHandler(
@@ -62,6 +63,28 @@ public class PayMixTests
         Assert.Equal((550m, 0m, 2), (mix.Typical!.Salary, mix.Typical.Shares, mix.TypicalPeople));   // the 5th and 6th of ten
         Assert.Equal((1, 4_500m), (mix.Largest, mix.EveryoneElse!.Total));
         Assert.Equal("giant", mix.HighestPaid[0].PersonId);
+    }
+
+    [Fact]
+    public async Task Received_stands_beside_promised_and_never_changes_the_pay()
+    {
+        Company("A", currency: "GBP");
+        Pay("1", "A", 100, shares: 400, vested: 800, used: 0);
+        Pay("2", "A", 100, shares: 100, vested: 40, used: 40);
+        Pay("3", "A", 100, shares: 200, vested: 0, used: 0);
+        Pay("half", "A", 100, shares: 999, vested: 5);          // the options couldn't be read: not everything they received
+        Pay("none", "A", 100, shares: 999);
+
+        var mix = await Ask(new("utah"));
+
+        Assert.Equal((5, 3), (mix.People, mix.Received!.People));
+        Assert.Equal((250m, 100m, 1), (mix.Received.Promised, mix.Received.Received, mix.Received.ReceivedMore));   // pounds in dollars, middle of three
+        Assert.Equal([("1", new PayReceivedDto(1000, 0)), ("2", new PayReceivedDto(50, 50))], mix.Received.Most.Select(p => (p.PersonId, p.Received!)));
+        Assert.Equal(5 * 125 + 500 + 125 + 250 + 2 * 1249, mix.Everyone.Total);   // the pay as it was, received or not
+
+        Company("B", state: "TX");
+        Pay("b", "B", 100);
+        Assert.Null((await Ask(new("texas"))).Received);
     }
 
     [Fact]

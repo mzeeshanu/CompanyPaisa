@@ -1072,6 +1072,13 @@ a.peer-name:hover b{text-decoration:underline;text-underline-offset:3px}
 .i-e{background:var(--s1)}
 .i-r{background:var(--s4)}
 .i-t{background:var(--flat)}
+.i-p{background:color-mix(in srgb,var(--s1) 38%,transparent)}
+.pay-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pay-bars{display:grid;gap:4px}
+.pay-bars .mix{height:7px}
+.pay-most{display:grid;gap:4px}
+.pay-most h3{margin:0 0 4px;font-size:13.5px}
+@media(max-width:720px){.pay-two{grid-template-columns:1fr}.pay-row .pay-bars{grid-column:1/-1;grid-row:2}}
 .human-col .mix{height:10px;margin:2px 0}
 .tax-knobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px;align-items:start}
 .tax-knobs .fine{margin:0}
@@ -1085,5 +1092,5 @@ a.peer-name:hover b{text-decoration:underline;text-underline-offset:3px}
   .pay-tools .sel-wrap{flex:1 1 130px}
   .pay-tools .sel-wrap select{width:100%}
   .pay-row{grid-template-columns:minmax(0,1fr) auto;gap:7px 12px}
-  .pay-row .mix{grid-column:1/-1;grid-row:2}
+  .pay-row>.mix{grid-column:1/-1;grid-row:2}
 }
