@@ -87,7 +87,34 @@ public static class IngestionEndpoints
             store.AppendAudit(auth.Actor ?? "operator", "human", OpsSecurity.ClientIp(http), "ingest:allow_removals", id, null, "ok");
             return Results.NoContent();
         });
+
+        // Also a person's: the revisions there are, and going back to one (CP-194).
+        group.MapGet("/revisions", async (HttpContext http, OpsSecurity security, IDataSetHistory history, CancellationToken ct) =>
+            await security.AuthenticateHumanAsync(http, ct) is { Ok: false } denied ? Denied(denied) : Results.Ok(await history.ListAsync(ct)));
+
+        group.MapPost("/revisions/{revision}/go-back", async (string revision, GoBackRequest request, HttpContext http, OpsSecurity security, OpsStore store,
+            IDataSetHistory history, CancellationToken ct) =>
+        {
+            var auth = await security.AuthenticateHumanAsync(http, ct);
+            if (!auth.Ok) return Denied(auth);
+            void Audit(string note, string outcome) => store.AppendAudit(auth.Actor ?? "operator", "human", OpsSecurity.ClientIp(http), "ingest:go_back", revision, note, outcome);
+            try
+            {
+                // Not the request's cancellation: once asked for, a closed tab mustn't decide.
+                if (await history.GoBackAsync(revision, request.Current ?? "", CancellationToken.None) is not { } next) return Results.NotFound();
+                Audit($"from {request.Current}, now revision {next}", "ok");
+                return Results.Ok(new { revision = next });
+            }
+            catch (BatchRefusedException ex)
+            {
+                Audit($"{ex.Code}: {ex.Message}", "denied");
+                return Refused(ex);
+            }
+        });
     }
+
+    /// <param name="Current">The revision the console showed as current.</param>
+    public sealed record GoBackRequest(string? Current);
 
     private static async Task<IResult> LeaseAsync<T>(string name, HttpContext http, OpsSecurity security,
         Func<T, (string? Token, string? Job, DateTimeOffset? Due)> parts, Func<string, T, IResult> handle, CancellationToken ct) where T : class

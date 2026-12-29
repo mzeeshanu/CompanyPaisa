@@ -22,6 +22,7 @@ public sealed class IngestionTests : IDisposable
     private readonly IngestionOptions _options;
     private readonly SqliteBatchJournal _journal;
     private readonly SqliteDataSetIngestor _ingestor;
+    private SqliteDataSetHistory _history = null!;   // of the newest site made
 
     // The same starting data for every test, written once.
     private static readonly Lazy<byte[]> Seed = new(() =>
@@ -256,6 +257,93 @@ public sealed class IngestionTests : IDisposable
     }
 
     [Fact]
+    public async Task Going_back_shows_the_older_data_under_a_new_number_and_can_be_undone()
+    {
+        var signal = new DataChangeSignal();
+        var (ingestor, site) = NewSite([], signal);
+        async Task<BatchResult> Rename(string name)
+        {
+            var (before, after) = await Work(db => Run(db, $"UPDATE companies SET name = '{name}' WHERE company_id = 'C1'"));
+            return await ingestor.ApplyAsync(Batch(before, after));
+        }
+        async Task<string> Shown() => (await site.GetCompanyAsync("C1"))!.Name;
+        var good = (await Rename("Good")).Revision;
+        var (oldBefore, oldAfter) = await Work(db => Run(db, "UPDATE financials SET revenue = 7"));
+        var bad = (await Rename("Bad")).Revision;
+
+        var list = await _history.ListAsync();
+        Assert.Equal([bad, good, list[2].Revision], list.Select(r => r.Revision));
+        Assert.Equal([true, false, false], list.Select(r => r.Current));
+        Assert.Equal(("test-job", 40L), (list[1].Job, list[1].Companies));
+        Assert.Null(list[2].PublishedAt);
+
+        var third = await _history.GoBackAsync(good, bad);
+        Assert.StartsWith("3-", third);
+        Assert.Equal("Good", await Shown());
+        Assert.Equal("Good", SqliteDataStore.Read(_live, Now).Companies.Single(c => c.CompanyId == "C1").Name);
+        list = await _history.ListAsync();
+        Assert.Equal([third, bad, good], list.Select(r => r.Revision));
+        Assert.Equal($"Went back to {good}", list[0].Job);
+        Assert.Equal("wentBack", _journal.Recent(1)[0].Outcome);
+
+        // Work that started before is refused, from the good data too; new work builds on what is shown now.
+        await Assert.ThrowsAsync<BatchRefusedException>(() => ingestor.ApplyAsync(Batch(oldBefore, oldAfter)));
+        Assert.StartsWith("4-", (await Rename("Next")).Revision);
+        Assert.StartsWith("5-", await _history.GoBackAsync(third!, await ingestor.CurrentRevisionAsync()));
+        Assert.Equal("Good", await Shown());
+    }
+
+    [Fact]
+    public async Task Going_back_is_refused_when_the_data_moved_on_or_the_revision_is_gone()
+    {
+        var (before, after) = await Work(db => Run(db, "UPDATE financials SET revenue = 1"));
+        var first = await _ingestor.CurrentRevisionAsync();
+        await Send(Batch(before, after));
+        var bytes = Hash(_live);
+
+        Assert.Equal(RefusalCode.StaleRevision, (await Assert.ThrowsAsync<BatchRefusedException>(() => _history.GoBackAsync(first, first))).Code);
+        var now = await _ingestor.CurrentRevisionAsync();
+        foreach (var unknown in new[] { "9-aaaaaaaa", "", "..", "../live", now }) Assert.Null(await _history.GoBackAsync(unknown, now));
+
+        // From a newer version of the site, after going back to an older one of those.
+        using (var db = Connect(Path.Combine(_live + ".revisions", first + ".db"))) Run(db, $"PRAGMA user_version = {SqliteDataStore.SchemaVersion + 1}");
+        Assert.Equal(RefusalCode.UnsupportedSchema, (await Assert.ThrowsAsync<BatchRefusedException>(() => _history.GoBackAsync(first, now))).Code);
+        Assert.Equal(bytes, Hash(_live));
+        Assert.False(File.Exists(_live + ".incoming"));
+    }
+
+    [Fact]
+    public async Task Going_back_to_data_the_site_cant_show_changes_nothing()
+    {
+        var (before, after) = await Work(db => Run(db, "UPDATE financials SET revenue = 1"));
+        var first = await _ingestor.CurrentRevisionAsync();
+        await Send(Batch(before, after));
+        var bytes = Hash(_live);
+        NewSite([new BrokenReader()]);
+        Assert.Equal(RefusalCode.ChecksFailed, (await Assert.ThrowsAsync<BatchRefusedException>(async () => await _history.GoBackAsync(first, await _ingestor.CurrentRevisionAsync()))).Code);
+        Assert.Equal(bytes, Hash(_live));
+    }
+
+    [Fact]
+    public async Task A_kept_revision_from_before_the_newest_layout_is_upgraded_and_half_written_ones_are_cleared()
+    {
+        var (before, after) = await Work(db => Run(db, "UPDATE financials SET revenue = 1"));
+        var first = await _ingestor.CurrentRevisionAsync();
+        await Send(Batch(before, after));
+        using (var db = Connect(Path.Combine(_live + ".revisions", first + ".db")))
+            Run(db, "ALTER TABLE executive_compensation DROP COLUMN options_exercised; ALTER TABLE executive_compensation DROP COLUMN stock_vested; PRAGMA user_version = 7");
+        var half = Path.Combine(_live + ".revisions", "7-half.db.incoming");
+        File.WriteAllText(half, "half");
+
+        var restarted = NewIngestor();
+        Assert.Equal(2, (await _history.ListAsync()).Count);
+        Assert.False(File.Exists(half));
+        Assert.NotNull(await _history.GoBackAsync(first, await restarted.CurrentRevisionAsync()));
+        Assert.True(DataSetState.HasCurrentLayout(_live));
+        Assert.All(SqliteDataStore.Read(_live, Now).Financials, f => Assert.Equal(1_000, f.Revenue));
+    }
+
+    [Fact]
     public async Task Too_much_unpacked_data_is_refused()
     {
         var batch = Write(await _ingestor.CurrentRevisionAsync(),
@@ -293,7 +381,9 @@ public sealed class IngestionTests : IDisposable
         var database = new PublishedDatabase(Options.Create(_options), new Paths(), new Clock(), NullLogger<PublishedDatabase>.Instance);
         var site = new PublishedCompanyRepository(database, new Clock(), signal ?? new DataChangeSignal(), NullLogger<PublishedCompanyRepository>.Instance);
         IPublishedDataReader[] readers = signal is null ? others : [site, .. others];
-        return (new SqliteDataSetIngestor(Options.Create(_options), database, new Clock(), _journal, readers, NullLogger<SqliteDataSetIngestor>.Instance), site);
+        var publication = new Publication(Options.Create(_options), database, readers);
+        _history = new SqliteDataSetHistory(database, publication, new Clock(), _journal, NullLogger<SqliteDataSetHistory>.Instance);
+        return (new SqliteDataSetIngestor(Options.Create(_options), database, publication, new Clock(), _journal, NullLogger<SqliteDataSetIngestor>.Instance), site);
     }
 
     [Fact]
