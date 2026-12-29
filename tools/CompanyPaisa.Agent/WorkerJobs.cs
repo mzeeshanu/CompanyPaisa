@@ -9,7 +9,7 @@ namespace CompanyPaisa.Agent;
 public static class WorkerJobs
 {
     // They all change the same copy of the database, and there is one SEC client at a time: on this PC, and with turns (CP-180) on all of them.
-    private const string OneAtATime = "sec";
+    internal const string OneAtATime = "sec";
     private static readonly IReadOnlyList<string> Check = ["--validate", "--strict"];
     private static readonly IReadOnlyList<string> YesNo = ["false", "true"];
 

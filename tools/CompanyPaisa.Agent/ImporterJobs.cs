@@ -52,6 +52,9 @@ public sealed class ImporterJobs(IPublishedData published, IWorkerFiles files, I
         {
             await files.FetchAsync(all, job.Log, ct);
             Prepare(job.Folder);
+            // An import without them would publish companies without their website, position or category.
+            if (output == JobOutput.Everything && JobFiles.FoundByJobs.Where(list => !File.Exists(Path.Combine(job.Folder, "data", list))).ToList() is { Count: > 0 } missing)
+                throw new InvalidOperationException($"Not here and not on the server: {string.Join(", ", missing)}. Put back the server's files from a backup first.");
             var annualReports = Path.Combine(job.Folder, JobFiles.AnnualReports);
             if (output == JobOutput.Everything && steps.Any(ReadsSecFigures) && !(Directory.Exists(annualReports) && Directory.EnumerateFiles(annualReports, "*.json").Any()))
                 throw new InvalidOperationException($"{annualReports} is empty and the server doesn't have the annual reports' figures either: without them this would publish other numbers. The job edgar-annual-reports reads them.");
@@ -80,6 +83,7 @@ public sealed class ImporterJobs(IPublishedData published, IWorkerFiles files, I
             }
 
             if (output != JobOutput.Nothing) await files.SaveAsync(output == JobOutput.Reports ? reports : all, job.Log, ct: ct);
+            if (output == JobOutput.Everything) ReportListsTheSiteLacks(job);
             return result switch
             {
                 null => $"Finished; nothing was published (revision {revision}).",
@@ -103,6 +107,16 @@ public sealed class ImporterJobs(IPublishedData published, IWorkerFiles files, I
             : new JobCommandSpec(settings.Importer, arguments);
         var exitCode = await _run(command, job.Folder, job.Log, ct, environment);
         if (exitCode != 0) throw new InvalidOperationException($"The step {name} ended with code {exitCode}. Nothing was published.");
+    }
+
+    private void ReportListsTheSiteLacks(JobContext job)
+    {
+        foreach (var list in JobFiles.ReadByTheSite)
+        {
+            string shipped = Path.Combine(settings.ShippedData, list), mine = Path.Combine(job.Folder, "data", list);
+            if (File.Exists(shipped) && File.Exists(mine) && !File.ReadAllBytes(shipped).AsSpan().SequenceEqual(File.ReadAllBytes(mine)))
+                job.Log($"{list} differs from the one in the source code. The site reads that one: commit {mine} to use the new places there.");
+        }
     }
 
     /// <summary>Puts the shipped lists in the data folder, without touching the ones earlier runs have added to.</summary>

@@ -55,6 +55,8 @@ data/cache/
 # Local analytics and ops control plane state (development)
 data/analytics/
 data/ops/
+# Which revision the local database was downloaded from (tools/data.ps1)
+data/companypaisa.db.origin
 # Personal settings (e.g. the SEC contact email)
 appsettings.Local.json
 

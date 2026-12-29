@@ -235,6 +235,56 @@ seconds of downtime each one has.
 | Railway is down | Batches wait on the PC; Cloudflare keeps serving the pages it has |
 | Two PCs | Leases stop double runs; the revision check protects the data even if a lease fails |
 
+## Stage D in detail: the database leaves git (CP-20)
+
+**Approved 29 December 2026** (Zee: "Approve the plan").
+
+**The switch already exists.** `tools/install-agent.ps1 -DataFolder <folder>` turns today's agent into the worker of CP-171: its jobs
+download the published data, change the copy, check it and publish through the ingestion API. `send-data` is not among them, so
+nothing makes the server equal to `main` any more. Visitors see an update when its job ends, about 9:35 pm instead of 1:00 am.
+
+| Step | What | When | Way back |
+|---|---|---|---|
+| 1 | Code for what is missing (below). Nothing changes yet | Before the switch | — |
+| 2 | Trial on Zee's PC, publishing nothing: a nightly update and a full refresh by the worker, compared with today's | After the refresh of 31 December is checked | — |
+| 3 | Switch Zee's agent to the worker. The copy in git stays, but stops changing | Zee's OK, once step 2 matches | Get the published data, commit it, then `-DataFolder ""` |
+| 4 | Take the database, found lists and reports out of git and the image; remove the old scripts and `send-data` | Zee's OK, after a week of good nightly updates | Restore from R2, or go back in the console |
+
+**Changes the rule above** that the git route runs for two weeks after stage C. Its purpose was a fresh copy to fall back on. The
+server now keeps its last versions (CP-194) and R2 has daily copies, both tried.
+
+**To build in step 1**
+
+- **A command to get and publish the data by hand,** for work done in the repository: reviews, corrections, the Pakistan import and
+  `Auditor publish`. It uses the publisher the jobs use, with the same strict checks, and refuses if the data moved on since it was
+  downloaded. The local `data/companypaisa.db` is then a download that git ignores.
+- **The site without a database in the image:** the server uses its volume, then R2. With neither it is unhealthy and says why, so
+  Railway doesn't put it live. In a fresh clone the message names both ways on: download the data, or use the sample workbook.
+- **The worker's names for the lists it fetches** can't come from the shipped files once those are gone from git.
+
+**Built 29 December 2026 (step 1):** `tools/data.ps1 get` and `publish` (`LocalData` in the agent), the message above, and the list names
+in `JobFiles`. A worker that finds one of the found lists neither here nor on the server refuses to publish. Tried locally with the full
+data: get in 5 s; one changed company checked, published and on the site in 56 s; work from an older revision refused; the site
+built without the database, lists and reports loaded all 5,964 companies from its own file.
+
+**What leaves git in step 4**
+
+| Leaves | Stays |
+|---|---|
+| `companypaisa.db` | Everything kept by hand: corrections, audit decisions, category overrides, related companies, offices, aliases, tax rules |
+| Lists jobs find: websites, positions, categories, job boards | Company lists in `data/curated`, as a start for a new server |
+| Import, validation and audit reports | Postcode tables: the site reads them from the image. A refresh that changes one says so, and it is committed by hand |
+| | The sample workbook |
+
+No overrides file is needed yet: on 29 December 2026 no row of the websites or job boards lists was marked as set by hand.
+
+**Downloads.** The worker needs its own cache: about 24 GB, copied to its data folder on E:, which has 2.7 TB free. Without the copy the
+first refresh would download it all again. This also takes the cache out of the OneDrive folder; the old one stays until Zee says otherwise.
+
+**The history stays as it is.** 34 versions of the database take 118 MB of the repository's 190 MB. Removing them means rewriting
+`main` and every old link to a commit, to save space that no longer grows. It wouldn't make the data private either: the
+repository has been public.
+
 ## Still open
 
 1. **Should the repository become private?** It holds the full database today. Stage D stops adding data, but the old
