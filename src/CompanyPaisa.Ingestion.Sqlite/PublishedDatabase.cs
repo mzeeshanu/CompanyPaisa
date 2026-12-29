@@ -27,6 +27,19 @@ public sealed class PublishedDatabase(IOptions<IngestionOptions> options, IFileP
     /// <summary>The folder of earlier versions.</summary>
     internal string Revisions => FilePath + ".revisions";
 
+    /// <summary>Ends the name of a revision that is still being written.</summary>
+    internal const string Unfinished = ".incoming";
+
+    internal string KeptFile(string revision) => Path.Combine(Revisions, revision + ".db");
+
+    /// <summary>The kept revisions, newest first.</summary>
+    internal IReadOnlyList<string> KeptFiles()
+    {
+        return Directory.Exists(Revisions) ? [.. Directory.GetFiles(Revisions, "*.db").OrderByDescending(Number)] : [];
+
+        static int Number(string path) => int.TryParse(Path.GetFileName(path).Split('-')[0], out var n) ? n : -1;
+    }
+
     /// <summary>Runs the work off the request's thread, with nothing else touching the file.</summary>
     internal async Task<T> Alone<T>(Func<T> work, CancellationToken ct)
     {
@@ -68,7 +81,7 @@ public sealed class PublishedDatabase(IOptions<IngestionOptions> options, IFileP
             {
                 _checked = false;
                 GC.Collect(GC.MaxGeneration, GCCollectionMode.Aggressive, blocking: true, compacting: true);
-                if (Directory.Exists(Revisions)) foreach (var old in Directory.GetFiles(Revisions, "*.db")) FileCache.Release(old);
+                foreach (var old in KeptFiles()) FileCache.Release(old);
             }
             FileCache.Release(FilePath);
         }
@@ -80,6 +93,7 @@ public sealed class PublishedDatabase(IOptions<IngestionOptions> options, IFileP
         if (_ready) return;
         Directory.CreateDirectory(Path.GetDirectoryName(FilePath)!);
         foreach (var left in Directory.GetFiles(Path.GetDirectoryName(FilePath)!, Path.GetFileName(FilePath) + ".*.snapshot")) File.Delete(left);
+        if (Directory.Exists(Revisions)) foreach (var left in Directory.GetFiles(Revisions, "*" + Unfinished)) File.Delete(left);
         if (File.Exists(FilePath) && IsPrepared()) { _ready = true; return; }
         // New, or from an older version of the site: prepared on a copy, like everything else.
         var source = File.Exists(FilePath) ? FilePath : paths.Resolve(options.Value.SeedPath);

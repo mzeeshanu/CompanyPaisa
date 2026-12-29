@@ -107,6 +107,11 @@ Zee allows that batch in the ops console. The December refresh removed 0.4% of t
 updates pass. The list of new executives covers the last 18 months, so rows leave it every month: only its shrinking counts.
 The nightly job's own, finer guard (CP-147) stays in the worker.
 
+**Going back (CP-194).** The console lists the kept revisions and can publish one again. It becomes a new revision with the older
+data: numbers never go back, so work that started from the data being left is refused, and workers download the new one like any
+other. The older file is upgraded and checked like a batch, and the data being left is kept, so going back can be undone. A
+revision is written under another name first, so a crash can't leave half of one.
+
 **Record.** Each batch: time, worker, job, rows added, changed, unchanged and removed, and the result. Shown in the console.
 
 ### The API
@@ -117,6 +122,7 @@ All under `/ops/ingest/v1`, described with OpenAPI:
 |---|---|
 | `GET /status` | Current revision, schema version, last batch per market |
 | `GET /snapshot` | The current database, compressed |
+| `GET /revisions`, `POST /revisions/{revision}/go-back` | The console, not a worker: the kept revisions, and going back to one |
 | `PUT /batches/{id}`, `GET /batches/{id}` | Send a batch; ask what became of one |
 | `GET /files`, `GET` and `PUT /files/{name}` | The worker's other files (Decision 5); a `PUT` names the version it replaces |
 | `POST /leases/{group}`, `POST /leases/{group}/release` | Permission to run a kind of job, so two PCs never run it together |

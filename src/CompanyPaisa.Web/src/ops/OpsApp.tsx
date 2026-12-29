@@ -189,6 +189,15 @@ interface OpsOverview {
   dataUpdates: DataUpdate[];
 }
 
+interface DataRevision {
+  revision: string;
+  current: boolean;
+  publishedAt: string | null;
+  job: string | null;
+  companies: number;
+  bytes: number;
+}
+
 interface DataUpdate {
   batchId: string;
   worker: string;
@@ -202,10 +211,15 @@ const UPDATE_RESULT: Record<string, string> = {
   applied: 'Applied',
   unchanged: 'Nothing new',
   repeated: 'Already applied',
+  wentBack: 'Went back',
   TooManyRemovals: 'Refused: removes a lot',
 };
 
 type Tab = 'jobs' | 'runs' | 'health' | 'confidence' | 'audit';
+
+function revisionDate(r: DataRevision): string {
+  return r.publishedAt ? new Date(r.publishedAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : 'the first copy';
+}
 
 function fmtAgo(iso?: string | null): string {
   if (!iso) return '—';
@@ -253,6 +267,7 @@ export default function OpsApp() {
   const [newAgentId, setNewAgentId] = useState('zee-pc');
   const [rotatedKey, setRotatedKey] = useState<{ agentId: string; plaintextKey: string } | null>(null);
   const [confidence, setConfidence] = useState<DataConfidence | null>(null);
+  const [revisions, setRevisions] = useState<DataRevision[] | null>(null);
   const [wlFilter, setWlFilter] = useState<'pending' | 'decided' | 'all'>('pending');
 
   useEffect(() => {
@@ -376,6 +391,44 @@ export default function OpsApp() {
     } catch (e) {
       showToast(e instanceof Error ? e.message : 'Could not allow the update.');
     } finally {
+      setBusy(false);
+    }
+  };
+
+  const fetchRevisions = useCallback(async () => {
+    const res = await fetch('/ops/ingest/v1/revisions', { credentials: 'same-origin' }).catch(() => null);
+    // The API is off: its address answers with the site's page.
+    const json = res?.ok && res.headers.get('content-type')?.includes('json');
+    setRevisions(json ? await res.json() : []);
+  }, []);
+
+  const lastUpdate = data?.dataUpdates[0]?.atUtc;
+  useEffect(() => {
+    if (tab === 'health') void fetchRevisions();
+  }, [tab, lastUpdate, fetchRevisions]);
+
+  const goBack = async (to: DataRevision) => {
+    const now = revisions?.find(r => r.current);
+    if (!now) return;
+    if (!window.confirm(`Show visitors the data of revision ${to.revision} (${revisionDate(to)}) instead of ${now.revision}?\n\n`
+      + `${now.revision} is kept, so you can return to it the same way.\n\n`
+      + 'The next "Send Data to the Ingestion API" makes the site the same as GitHub again. Pause that job first if the older data should stay.')) return;
+    setBusy(true);
+    try {
+      const res = await fetch(`/ops/ingest/v1/revisions/${encodeURIComponent(to.revision)}/go-back`, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ current: now.revision }),
+      });
+      const json = await res.json().catch(() => null);
+      if (!res.ok) throw new Error(json?.detail ?? `Could not go back (${res.status}). Nothing changed.`);
+      showToast(`The site now shows the data of ${to.revision}, as revision ${json.revision}.`);
+      await fetchOverview();
+    } catch (e) {
+      showToast(e instanceof Error ? e.message : 'Could not go back.');
+    } finally {
+      await fetchRevisions();
       setBusy(false);
     }
   };
@@ -785,6 +838,41 @@ export default function OpsApp() {
                           </tbody>
                         </table>
                       </div>
+                    )}
+                  </div>
+                  <div className="pane page-card">
+                    <h3>Go Back to Earlier Data</h3>
+                    {!revisions ? (
+                      <p className="ops-sub">Loading…</p>
+                    ) : revisions.length === 0 ? (
+                      <p className="ops-sub">Not available: the ingestion API is off or didn't answer.</p>
+                    ) : (
+                      <>
+                        <p className="ops-sub">The site keeps the last few versions of its data. Going back takes a few seconds and can be undone.</p>
+                        <div className="ops-table-wrap">
+                          <table className="ops-table">
+                            <thead>
+                              <tr><th>Revision</th><th>Published</th><th>By</th><th>Companies</th><th>Size</th><th /></tr>
+                            </thead>
+                            <tbody>
+                              {revisions.map(r => (
+                                <tr key={r.revision}>
+                                  <td className="num"><b>{r.revision}</b></td>
+                                  <td>{revisionDate(r)}</td>
+                                  <td>{r.job ?? '—'}</td>
+                                  <td className="num">{r.companies.toLocaleString()}</td>
+                                  <td className="num">{(r.bytes / 1048576).toFixed(0)} MB</td>
+                                  <td className="r">
+                                    {r.current ? <b>On the site now</b> : (
+                                      <button className="ops-btn" style={{ whiteSpace: 'nowrap' }} disabled={busy} onClick={() => void goBack(r)}>Go Back to This</button>
+                                    )}
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      </>
                     )}
                   </div>
                 </section>

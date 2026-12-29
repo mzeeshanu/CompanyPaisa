@@ -13,12 +13,11 @@ namespace CompanyPaisa.Ingestion.Sqlite;
 /// and only then does it take the file's place in one move. The file itself is never written to, so whatever goes wrong, and
 /// whenever, the last good data is still there.
 /// </summary>
-public sealed class SqliteDataSetIngestor(IOptions<IngestionOptions> options, PublishedDatabase database, IClock clock, IBatchJournal journal,
-    IEnumerable<IPublishedDataReader> readers, ILogger<SqliteDataSetIngestor> logger) : IDataSetIngestor
+public sealed class SqliteDataSetIngestor(IOptions<IngestionOptions> options, PublishedDatabase database, Publication publication, IClock clock,
+    IBatchJournal journal, ILogger<SqliteDataSetIngestor> logger) : IDataSetIngestor
 {
     private readonly IngestionOptions _o = options.Value;
     private readonly string _live = database.FilePath;
-    private readonly IReadOnlyList<IPublishedDataReader> _readers = [.. readers];
 
     private string Staging => database.Staging;
 
@@ -49,7 +48,7 @@ public sealed class SqliteDataSetIngestor(IOptions<IngestionOptions> options, Pu
         string? job = null;
         try
         {
-            if (_readers.Count > 0) await Task.Run(() => { foreach (var reader in _readers) reader.EnsureLoaded(); }, ct);
+            await publication.LoadReadersAsync(ct);
             var result = await database.Alone(() => Apply(batch, h => job = h.Job), ct);
             journal.Record(new BatchAttempt(batch.BatchId, batch.ContentHash, batch.Worker, job, clock.UtcNow,
                 result.Repeated ? "repeated" : result.Changed ? "applied" : "unchanged", result.Revision));
@@ -90,11 +89,7 @@ public sealed class SqliteDataSetIngestor(IOptions<IngestionOptions> options, Pu
         {
             File.Copy(_live, Staging, overwrite: true);
             var result = WriteStaging(batch, header, changes, current);
-            if (!result.Changed) return result;
-            var show = Check();
-            KeepRevision(current);
-            File.Move(Staging, _live, overwrite: true);
-            foreach (var swap in show) swap();
+            if (result.Changed) publication.Publish(current, "the batch");
             return result;
         }
         finally
@@ -156,33 +151,5 @@ public sealed class SqliteDataSetIngestor(IOptions<IngestionOptions> options, Pu
         if (companies > _o.MaxRemovedCompanies) tooMany.Add($"{companies:N0} companies");
         if (tooMany.Count > 0 && !journal.RemovalsAllowed(batch.BatchId, batch.ContentHash))
             throw new BatchRefusedException(RefusalCode.TooManyRemovals, $"The batch removes {string.Join(", ", tooMany)}. Allow it in the console if that is right.");
-    }
-
-    /// <summary>
-    /// The site must be able to load the result: the rules it applies when it starts. What was loaded for that is what the
-    /// site shows next, so an update is read once.
-    /// </summary>
-    private List<Action> Check()
-    {
-        try
-        {
-            var data = database.CheckStaging("the batch");
-            return _readers.Select(r => r.Prepare(data)).ToList();
-        }
-        catch (Exception ex) when (ex is DataLoadException or FormatException or InvalidCastException or ArgumentException or OverflowException or System.Text.Json.JsonException)
-        {
-            throw new BatchRefusedException(RefusalCode.ChecksFailed, ex.Message, ex);
-        }
-    }
-
-    private void KeepRevision(string revision)
-    {
-        if (_o.RevisionsKept == 0) return;
-        var folder = database.Revisions;
-        Directory.CreateDirectory(folder);
-        File.Copy(_live, Path.Combine(folder, $"{revision}.db"), overwrite: true);
-        foreach (var old in Directory.GetFiles(folder, "*.db").OrderByDescending(Number).Skip(_o.RevisionsKept)) File.Delete(old);
-
-        static int Number(string path) => int.TryParse(Path.GetFileName(path).Split('-')[0], out var n) ? n : -1;
     }
 }

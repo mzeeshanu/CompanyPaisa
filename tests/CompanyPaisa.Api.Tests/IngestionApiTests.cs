@@ -84,13 +84,15 @@ public sealed class IngestionApiTests : IDisposable
         foreach (var host in new[] { "companypaisa.com", "admin.companypaisa.com" })
             foreach (var (method, path) in new[] { (HttpMethod.Get, "status"), (HttpMethod.Get, "snapshot"), (HttpMethod.Get, $"batches/{Guid.NewGuid()}"),
                          (HttpMethod.Put, $"batches/{Guid.NewGuid()}"), (HttpMethod.Get, "files"), (HttpMethod.Get, "files/job-ads"),
-                         (HttpMethod.Put, "files/job-ads"), (HttpMethod.Post, "leases/sec"), (HttpMethod.Post, "leases/sec/release"), (HttpMethod.Post, $"batches/{Guid.NewGuid()}/allow-removals") })
+                         (HttpMethod.Put, "files/job-ads"), (HttpMethod.Post, "leases/sec"), (HttpMethod.Post, "leases/sec/release"), (HttpMethod.Post, $"batches/{Guid.NewGuid()}/allow-removals"),
+                         (HttpMethod.Get, "revisions"), (HttpMethod.Post, "revisions/1-aaaaaaaa/go-back") })
             {
                 using var request = new HttpRequestMessage(method, "/ops/ingest/v1/" + path);
                 request.Headers.Host = host;
+                if (path.EndsWith("go-back", StringComparison.Ordinal)) request.Content = JsonContent.Create(new { current = "1-aaaaaaaa" });
                 using var response = await client.SendAsync(request);
                 // On the console's host: a worker without a signature is unknown (401), a person without a sign-in not allowed (403).
-                var expected = host == "companypaisa.com" ? HttpStatusCode.NotFound : path.EndsWith("allow-removals", StringComparison.Ordinal) ? HttpStatusCode.Forbidden : HttpStatusCode.Unauthorized;
+                var expected = host == "companypaisa.com" ? HttpStatusCode.NotFound : path.EndsWith("allow-removals", StringComparison.Ordinal) || path.StartsWith("revisions", StringComparison.Ordinal) ? HttpStatusCode.Forbidden : HttpStatusCode.Unauthorized;
                 Assert.True(expected == response.StatusCode, $"{host} {method} {path}: {response.StatusCode}");
             }
     }
@@ -321,6 +323,36 @@ public sealed class IngestionApiTests : IDisposable
         Assert.Equal(HttpStatusCode.NoContent, allowed.StatusCode);
         Assert.False((await Update()).GetProperty("needsOk").GetBoolean());
         Assert.Equal(38, (await publisher.PublishAsync(few, "test", _ => { })).Tables["companies"].Removed);
+    }
+
+    [Fact]
+    public async Task A_person_goes_back_to_earlier_data_and_the_worker_builds_on_it()
+    {
+        using var factory = new Factory(_folder, "Development", enabled: true, ("DataSource:Provider", "Published"));
+        using var client = factory.CreateClient();
+        var publisher = Worker(factory, await KeyAsync(client)).Publisher;
+        await publisher.PublishAsync(Database("bad.db", "UPDATE companies SET name = 'Wrong' WHERE company_id = 'C1'"), "bad-job", _ => { });
+        Assert.True(await ShowsAsync(client, "Wrong"));
+
+        var list = await client.GetFromJsonAsync<List<DataSetRevision>>("/ops/ingest/v1/revisions");
+        Assert.Equal([(true, "bad-job"), (false, null)], list!.Select(r => (r.Current, r.Job)));
+        var (now, first) = (list![0].Revision, list[1].Revision);
+        using var gone = await client.PostAsJsonAsync("/ops/ingest/v1/revisions/9-aaaaaaaa/go-back", new { current = now });
+        Assert.Equal(HttpStatusCode.NotFound, gone.StatusCode);
+        using var stale = await client.PostAsJsonAsync($"/ops/ingest/v1/revisions/{first}/go-back", new { current = first });
+        Assert.Equal((HttpStatusCode.Conflict, "StaleRevision"), (stale.StatusCode, await CodeAsync(stale)));
+        Assert.True(await ShowsAsync(client, "Wrong"));
+
+        using var back = await client.PostAsJsonAsync($"/ops/ingest/v1/revisions/{first}/go-back", new { current = now });
+        Assert.Equal(HttpStatusCode.OK, back.StatusCode);
+        Assert.True(await ShowsAsync(client, "Company 1"));
+        var overview = await client.GetFromJsonAsync<JsonElement>("/ops/overview");
+        Assert.Equal("wentBack", overview.GetProperty("dataUpdates")[0].GetProperty("outcome").GetString());
+        Assert.Contains(overview.GetProperty("recentAudit").EnumerateArray(), a => a.ToString().Contains("ingest:go_back", StringComparison.Ordinal));
+
+        var next = await publisher.PublishAsync(Database("next.db", "UPDATE companies SET name = 'Right' WHERE company_id = 'C1'"), "next-job", _ => { });
+        Assert.StartsWith("3-", next.Revision);
+        Assert.True(await ShowsAsync(client, "Right"));
     }
 
     [Fact]
