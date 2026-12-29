@@ -261,7 +261,9 @@ export interface NewTeamsResponse { companies: NewTeam[]; total: number; page: n
 export interface PayMix { salary: number; cashIncentives: number; shares: number; options: number; other: number; cash: number; equity: number; total: number }
 export type PayMixKind = 'Region' | 'City' | 'PostalCode' | 'Company' | 'Person';
 export interface PayMixCompany { ticker: string; name: string; place: string }
-export interface PayMixPerson { personId: string; name: string; title: string; year: number; company: PayMixCompany; pay: PayMix }
+export interface PayMixPerson { personId: string; name: string; title: string; year: number; company: PayMixCompany; pay: PayMix; received: PayReceived | null }
+/** What equity brought in during the year, whenever it was promised; never part of `pay`. */
+export interface PayReceived { shares: number; options: number; total: number }
 export interface PayMixScope {
   kind: PayMixKind; key: string | null; name: string; inSentence: string; radiusMiles: number | null;
   company: PayMixCompany | null; person: PayMixPerson | null; state: { key: string; name: string; typical: PayMix | null } | null; country: string | null; stateCode: string | null;
@@ -271,6 +273,7 @@ export interface PayMixResponse {
   largest: number; largestAbove: number; everyoneElse: PayMix | null; fromYear: number; highestPaid: PayMixPerson[]; page: number; pageSize: number;
   placesAre: PayMixKind; places: { key: string; name: string; people: number; companies: number; typical: PayMix; isThis: boolean }[];
   nearby: { company: PayMixCompany; distanceMiles: number; pay: PayMix }[];
+  received: { people: number; promised: number; received: number; receivedMore: number; most: PayMixPerson[] } | null;
 }
 
 export interface TaxState { code: string; name: string }

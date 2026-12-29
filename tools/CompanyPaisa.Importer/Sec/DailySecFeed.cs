@@ -196,6 +196,7 @@ public sealed class DailySecFeed(
                     CompanyId = ticker, PersonId = personId, ExecutiveName = row.Name, Title = row.Title, Year = row.Year,
                     Salary = row.Salary, Bonus = row.Bonus, StockAwards = row.StockAwards, Other = row.Other, Total = row.Total,
                     CashIncentive = row.CashIncentive, PensionGrowth = row.PensionGrowth, OptionAwards = row.OptionAwards,
+                    OptionsExercised = row.OptionsExercised, StockVested = row.StockVested,
                     SourceFiling = row.Source
                 });
             }

@@ -217,6 +217,10 @@ public static class DataValidator
             data.Pay.Where(p => p.CashIncentive + p.PensionGrowth > p.Other + Math.Max(2, p.Total * 0.01m) || p.OptionAwards > p.StockAwards + Math.Max(2, p.Total * 0.01m))
                 .Select(p => $"{Name(p.CompanyId)} {p.ExecutiveName} {p.Year}: cash incentive {p.CashIncentive:N0} and pension {p.PensionGrowth:N0} of {p.Other:N0}; options {p.OptionAwards:N0} of {p.StockAwards:N0}"));
 
+        Check("Pay", "Received from equity below zero", Severity.Error,
+            "What someone got from options used or shares that became theirs can't be negative.",
+            data.Pay.Where(p => p.OptionsExercised < 0 || p.StockVested < 0).Select(p => $"{Name(p.CompanyId)} {p.ExecutiveName} {p.Year}: options {p.OptionsExercised:N0}, shares {p.StockVested:N0}"));
+
         // ---------------- Tallies ----------------
         var marketOf = data.Companies.ToDictionary(c => c.CompanyId, c => c.Market ?? "?", StringComparer.OrdinalIgnoreCase);
         var withPay = data.Pay.Select(p => p.CompanyId).ToHashSet(StringComparer.OrdinalIgnoreCase);
@@ -224,6 +228,7 @@ public static class DataValidator
         {
             Count("Companies by country", data.Companies.Select(c => CountryOf(hqs.GetValueOrDefault(c.CompanyId), c) ?? "?")),
             Count("Pay rows with cash and share parts known, by market", data.Pay.Where(p => p.CashIncentive is not null).Select(p => marketOf.GetValueOrDefault(p.CompanyId, "?"))),
+            Count("Pay rows with what was received from equity, by market", data.Pay.Where(p => p.OptionsExercised is not null || p.StockVested is not null).Select(p => marketOf.GetValueOrDefault(p.CompanyId, "?"))),
             Count("Pay rows by market", data.Pay.Select(p => marketOf.GetValueOrDefault(p.CompanyId, "?"))),
             Count("Companies by exchange", data.Companies.Select(c => c.Exchange)),
             Count("Companies by reporting currency", data.Companies.Select(c => c.Currency)),

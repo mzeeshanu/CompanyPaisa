@@ -87,7 +87,7 @@ public sealed partial class SummaryCompensationTableParser : ICompensationParser
     }
 
     /// <summary>Every table, and the innermost one where a table only lays out the page around it (CubeSmart).</summary>
-    private static IEnumerable<string> Tables(string html)
+    internal static IEnumerable<string> Tables(string html)
     {
         foreach (Match t in TablePattern().Matches(html))
         {
@@ -641,7 +641,7 @@ public sealed partial class SummaryCompensationTableParser : ICompensationParser
         return Col.Ignore;
     }
 
-    private static decimal? ParseAmount(string cell)
+    internal static decimal? ParseAmount(string cell)
     {
         if (Footnote().IsMatch(cell.Trim())) return null;
         // "16,200,061 (d)" / "1,000,000(1)" / "250,000*" — drop footnote markers glued to the number.

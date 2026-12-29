@@ -29,9 +29,9 @@ internal sealed class PaidCompany(Company company, CompanyLocation headOffice)
 
 /// <param name="Pay">In US dollars; null when the filing's parts aren't known.</param>
 /// <param name="Counts">Whether this is the row that stands for the person: someone two companies report is counted once.</param>
-internal sealed record PaidPerson(string PersonId, string Name, string Title, int Year, PaidCompany At, PayMixDto? Pay, bool Counts)
+internal sealed record PaidPerson(string PersonId, string Name, string Title, int Year, PaidCompany At, PayMixDto? Pay, bool Counts, PayReceivedDto? Received = null)
 {
-    public PayMixPersonDto ToDto() => new(PersonId, Name, Title, Year, At.ToDto(), Pay!);
+    public PayMixPersonDto ToDto() => new(PersonId, Name, Title, Year, At.ToDto(), Pay!, Received);
 }
 
 internal sealed record PayMixData(IReadOnlyList<PaidPerson> People, IReadOnlyDictionary<string, PaidCompany> Companies, int FromYear)
@@ -56,10 +56,15 @@ internal sealed record PayMixData(IReadOnlyList<PaidPerson> People, IReadOnlyDic
             // Two companies in one year: a parent and its subsidiary reporting the same pay, or a move. The larger, then the parent.
             var latest = rows.Where(r => r.Year == year).OrderByDescending(r => r.Total).ThenBy(r => r.CompanyId, StringComparer.Ordinal).ToList();
             people.AddRange(latest.Select((r, i) => new PaidPerson(r.PersonId, r.ExecutiveName, r.Title, r.Year, companies[r.CompanyId],
-                Split(r, companies[r.CompanyId].Company, fx), i == 0)));
+                Split(r, companies[r.CompanyId].Company, fx), i == 0, Received(r, companies[r.CompanyId].Company, fx))));
         }
         return new(people, companies, fromYear);
     }
+
+    /// <summary>Only with both parts known: one alone would look like everything they received.</summary>
+    private static PayReceivedDto? Received(ExecutiveCompensation r, Company c, ICurrencyConverter fx) =>
+        r is { OptionsExercised: { } options, StockVested: { } shares }
+            ? new(Math.Round(fx.ToUsd(shares, c.PayCurrency ?? c.Currency)), Math.Round(fx.ToUsd(options, c.PayCurrency ?? c.Currency))) : null;
 
     private static PayMixDto? Split(ExecutiveCompensation r, Company c, ICurrencyConverter fx)
     {
