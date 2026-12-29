@@ -17,6 +17,17 @@ public static class JobFiles
         "audit-decisions.csv", "category-overrides.csv", "financial-corrections.csv", "related-companies.csv", "utah-offices.csv", "employer-aliases.csv"
     };
 
+    /// <summary>Lists only jobs write. They leave git (CP-20), so they are named here and not found among the shipped ones.</summary>
+    public static readonly IReadOnlyList<string> FoundByJobs =
+        ["reference/company-categories.csv", "reference/company-sites.csv", "reference/geocoded-locations.csv", "reference/job-boards.csv"];
+
+    /// <summary>The site reads these from its own image, so what a job adds shows only after they are committed.</summary>
+    public static readonly IReadOnlyList<string> ReadByTheSite =
+    [
+        "reference/us-zip-centroids.csv", "reference/uk-postcode-districts.csv", "reference/ca-postal-areas.csv",
+        "reference/eu-postcodes.csv", "reference/anz-postcodes.csv", "reference/pk-postcodes.csv"
+    ];
+
     public static bool IsKeptByHand(string path) => KeptByHand.Contains(Path.GetFileName(path));
 
     /// <summary>In no other place than the PC that made them; git never had them.</summary>
@@ -30,14 +41,16 @@ public static class JobFiles
     public static IReadOnlyList<WorkerFile> Reports(string folder) =>
     [
         .. new[] { "validation-report.md", "edgar-crosscheck.md", "audit-worklist.csv", "removed-companies.csv", "import-report.md", "import-report-uk.md", "import-report-eu.md",
-            "import-report-anz.md", "import-report-enrichment.md", "import-report-salaries.md", "import-report-postings.md" }
+            "import-report-anz.md", "import-report-pk.md", "audit-report.md", "import-report-enrichment.md", "import-report-salaries.md", "import-report-postings.md" }
             .Select(name => new WorkerFile(name, Path.Combine(folder, "data", name)))
     ];
 
-    /// <param name="shippedData">The lists that came with the program say which there are.</param>
+    /// <summary>The ones that came with the program and those <see cref="FoundByJobs"/>.</summary>
     public static IReadOnlyList<WorkerFile> Lists(string folder, string shippedData) =>
     [
-        .. Directory.EnumerateFiles(shippedData, "*.csv", SearchOption.AllDirectories).Where(path => !IsKeptByHand(path)).Order(StringComparer.Ordinal)
-            .Select(path => new WorkerFile(Path.GetFileName(path), Path.Combine(folder, "data", Path.GetRelativePath(shippedData, path))))
+        .. new[] { "curated", "reference" }.Select(part => Path.Combine(shippedData, part)).Where(Directory.Exists).SelectMany(part => Directory.EnumerateFiles(part, "*.csv"))
+            .Where(path => !IsKeptByHand(path) && !path.EndsWith(".sample.csv", StringComparison.OrdinalIgnoreCase))
+            .Select(path => Path.GetRelativePath(shippedData, path).Replace('\\', '/')).Union(FoundByJobs, StringComparer.OrdinalIgnoreCase).Order(StringComparer.Ordinal)
+            .Select(path => new WorkerFile(Path.GetFileName(path), Path.Combine(folder, "data", path)))
     ];
 }

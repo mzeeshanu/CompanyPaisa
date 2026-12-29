@@ -97,6 +97,10 @@ public sealed class PublishedDatabase(IOptions<IngestionOptions> options, IFileP
         if (File.Exists(FilePath) && IsPrepared()) { _ready = true; return; }
         // New, or from an older version of the site: prepared on a copy, like everything else.
         var source = File.Exists(FilePath) ? FilePath : paths.Resolve(options.Value.SeedPath);
+        // Not an empty site instead: its backups would push out the good ones.
+        if (!File.Exists(source))
+            throw new FileNotFoundException($"There is no published database: '{FilePath}' is missing, no backup was put back, and there is none to start from at '{source}' (Ingestion:SeedPath). " +
+                "On the server, check that the volume is attached and Backups is on. On a PC, tools/data.ps1 get downloads it.", FilePath);
         try
         {
             File.Copy(source, Staging, overwrite: true);

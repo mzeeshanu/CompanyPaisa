@@ -18,6 +18,7 @@ public sealed class ImporterJobsTests : IDisposable
         _shipped = Path.Combine(_folder, "shipped");
         Ship("curated/financial-corrections.csv", "by hand");
         Ship("reference/company-sites.csv", "sites");
+        foreach (var list in JobFiles.FoundByJobs.Skip(2).Prepend(JobFiles.FoundByJobs[0])) Ship(list, "found");
         Directory.CreateDirectory(Mine("cache/edgar"));
         File.WriteAllText(Mine("cache/edgar/C1.json"), "{}");
     }
@@ -221,6 +222,34 @@ public sealed class ImporterJobsTests : IDisposable
 
         _files.OnFetch = () => File.WriteAllText(Mine("cache/edgar/C1.json"), "{}");   // the server has them
         await Run("daily-sec-feed");
+    }
+
+    [Fact]
+    public async Task Lists_only_jobs_write_dont_have_to_come_with_the_worker()
+    {
+        foreach (var list in JobFiles.FoundByJobs) File.Delete(Path.Combine(_shipped, list));
+        // Nowhere: publishing without them would take the companies' websites and positions off the site.
+        Assert.Contains("company-sites.csv", (await Assert.ThrowsAsync<InvalidOperationException>(() => Run("daily-sec-feed"))).Message);
+        Assert.Empty(_runs);
+
+        _files.OnFetch = () =>   // the server has them
+        {
+            Directory.CreateDirectory(Mine("reference"));
+            foreach (var list in JobFiles.FoundByJobs) File.WriteAllText(Mine(list), "found");
+        };
+        await Run("daily-sec-feed");
+        foreach (var list in JobFiles.FoundByJobs) Assert.Contains(Path.GetFileName(list), _files.Fetched);
+    }
+
+    [Fact]
+    public async Task New_postcodes_are_reported_because_the_site_has_its_own_copy()
+    {
+        Ship("reference/eu-postcodes.csv", "old");
+        await Run("daily-sec-feed");
+        Assert.DoesNotContain(_log, l => l.Contains("eu-postcodes"));
+        File.WriteAllText(Mine("reference/eu-postcodes.csv"), "old and new");
+        await Run("daily-sec-feed");
+        Assert.Contains(_log, l => l.Contains("eu-postcodes.csv differs"));
     }
 
     [Fact]

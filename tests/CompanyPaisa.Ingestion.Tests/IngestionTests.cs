@@ -77,6 +77,20 @@ public sealed class IngestionTests : IDisposable
     }
 
     [Fact]
+    public async Task Without_any_database_it_says_so_and_makes_none()
+    {
+        File.Delete(_seed);
+        var error = await Assert.ThrowsAsync<FileNotFoundException>(() => _ingestor.CurrentRevisionAsync());
+        Assert.Contains("volume", error.Message);
+        Assert.False(File.Exists(_live));
+
+        File.WriteAllBytes(_seed, Seed.Value);   // put back: no restart needed
+        Assert.StartsWith("0-", (await _ingestor.CurrentRevisionAsync()));
+        File.Delete(_seed);                      // only the first start needs it
+        Assert.StartsWith("0-", (await NewIngestor().CurrentRevisionAsync()));
+    }
+
+    [Fact]
     public async Task The_same_batch_twice_is_applied_once()
     {
         var (before, after) = await Work(db => Run(db, "UPDATE financials SET revenue = 999 WHERE company_id = 'C1'"));

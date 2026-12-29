@@ -612,7 +612,7 @@ public static class SqliteDataStore
     /// </remarks>
     public static CompanyData Read(string path, DateTimeOffset loadedAt, bool withFilingFigures = true)
     {
-        if (!File.Exists(path)) throw new FileNotFoundException($"Database not found at '{path}'. Check DataSource:Sqlite:Path in appsettings.", path);
+        if (!File.Exists(path)) throw new FileNotFoundException($"Database not found at '{path}'. tools/data.ps1 get downloads the published one, or set DataSource:Provider to Excel for the sample data.", path);
         using var db = Open(path, readOnly: true);
         var version = Convert.ToInt32(Scalar(db, "PRAGMA user_version"), CultureInfo.InvariantCulture);
         // The layout before this one only lacks what was received from equity, and is read without them: the site can start on data the

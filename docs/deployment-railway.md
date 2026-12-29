@@ -85,6 +85,21 @@ One Railway variable decides. Changing it redeploys the site: a few seconds' dow
 - An update that can't be loaded is refused, and the site keeps the data it has.
 - The nightly job commits at 9:30 pm; the update is sent at 1:00 am. With `Published`, visitors see it at 1:00 am.
 
+## Changing the data by hand
+
+For corrections, reviews and the Pakistan import, on a PC with the installed agent (it has the key):
+
+1. `tools\data.ps1 get` downloads the published database into `data/companypaisa.db`. It won't replace one that may hold unpublished
+   changes; `-Overwrite` does. `-Files` also gets the lists jobs find and the reports.
+2. Make the change.
+3. `tools\data.ps1 publish` runs the strict checks and sends what changed. Visitors see it at once. It is refused when the data moved
+   on since step 1: get it again and redo the change.
+
+Publishing works only once the agent has a data folder (ADR 0003, stage D, step 3). Until then the database is committed as before.
+
+**A site without any data** (nothing on the volume, no backup, no copy in the image) answers `/health` with 503 and names the
+cause in its log, so Railway keeps the version that was live.
+
 ## Visitor analytics (Postgres)
 
 The site records its own analytics (visits, areas searched, companies and executives opened, a few clicks) into a
