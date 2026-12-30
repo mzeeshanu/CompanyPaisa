@@ -39,6 +39,9 @@ public sealed class AgentOptions
     /// <summary>Holds a copy of the ingestion API's database (about 70 MB) between runs. Defaults to <c>ingestion</c> beside <c>agent.db</c>.</summary>
     public string IngestionFolder { get; set; } = "";
 
+    /// <summary>Blank, except for a worker that tries an installer beside the real one. Only one runs per PC and instance.</summary>
+    public string Instance { get; set; } = "";
+
     public int HeartbeatIntervalSeconds { get; set; } = 20;
     public int LogFlushIntervalSeconds { get; set; } = 3;
     public bool EnableScheduler { get; set; } = true;

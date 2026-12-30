@@ -228,7 +228,9 @@ public sealed record QueueCommandRequest(
     string? TargetRunId,
     Dictionary<string, string>? Options);
 
+/// <param name="ConnectionCode">The key with everything else a new PC's setup asks for, as one text to paste (CP-172).</param>
 public sealed record RotateAgentKeyResponse(
     string AgentId,
     string PlaintextKey,
-    DateTimeOffset RotatedUtc);
+    DateTimeOffset RotatedUtc,
+    string? ConnectionCode = null);

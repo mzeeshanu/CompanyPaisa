@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { InstallTab } from './InstallTab';
 
 interface JobOptionSpec {
   name: string;
@@ -215,7 +216,7 @@ const UPDATE_RESULT: Record<string, string> = {
   TooManyRemovals: 'Refused: removes a lot',
 };
 
-type Tab = 'jobs' | 'runs' | 'health' | 'confidence' | 'audit';
+type Tab = 'jobs' | 'runs' | 'health' | 'confidence' | 'install' | 'audit';
 
 function revisionDate(r: DataRevision): string {
   return r.publishedAt ? new Date(r.publishedAt).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : 'the first copy';
@@ -264,8 +265,7 @@ export default function OpsApp() {
   const [runModal, setRunModal] = useState<{ agentId: string; job: JobDefinition } | null>(null);
   const [runOptions, setRunOptions] = useState<Record<string, string>>({});
   const [toast, setToast] = useState('');
-  const [newAgentId, setNewAgentId] = useState('zee-pc');
-  const [rotatedKey, setRotatedKey] = useState<{ agentId: string; plaintextKey: string } | null>(null);
+  const [rotatedKey, setRotatedKey] = useState<{ agentId: string; plaintextKey: string; connectionCode?: string } | null>(null);
   const [confidence, setConfidence] = useState<DataConfidence | null>(null);
   const [revisions, setRevisions] = useState<DataRevision[] | null>(null);
   const [wlFilter, setWlFilter] = useState<'pending' | 'decided' | 'all'>('pending');
@@ -346,6 +346,8 @@ export default function OpsApp() {
 
   const rotateKey = async (agentId: string) => {
     if (!agentId.trim()) return;
+    if (data?.agentKeys.some(k => k.active && k.agentId === agentId.trim())
+      && !window.confirm(`${agentId.trim()} already has a key, which stops working at once. For another PC, use a new name. Replace the key?`)) return;
     setBusy(true);
     try {
       const res = await fetch(`/ops/agents/${encodeURIComponent(agentId.trim())}/keys/rotate`, {
@@ -354,8 +356,9 @@ export default function OpsApp() {
       });
       if (!res.ok) throw new Error(`Key rotation failed (${res.status})`);
       const json = await res.json();
-      setRotatedKey({ agentId: json.agentId, plaintextKey: json.plaintextKey });
+      setRotatedKey({ agentId: json.agentId, plaintextKey: json.plaintextKey, connectionCode: json.connectionCode });
       showToast(`Generated new signing key for ${json.agentId}. Copy it now — it is shown once.`);
+      setTab('install');   // where it is shown
       await fetchOverview();
     } catch (e) {
       showToast(e instanceof Error ? e.message : 'Could not rotate key.');
@@ -526,8 +529,11 @@ export default function OpsApp() {
                   <button className={`ops-tab${tab === 'confidence' ? ' active' : ''}`} onClick={() => setTab('confidence')}>
                     Data Confidence
                   </button>
+                  <button className={`ops-tab${tab === 'install' ? ' active' : ''}`} onClick={() => setTab('install')}>
+                    PCs &amp; Install
+                  </button>
                   <button className={`ops-tab${tab === 'audit' ? ' active' : ''}`} onClick={() => setTab('audit')}>
-                    Audit &amp; Keys
+                    Audit
                   </button>
                 </nav>
                 <span className="spacer" />
@@ -598,9 +604,9 @@ export default function OpsApp() {
                     <div className="pane page-card ops-empty">
                       <h2>No jobs agent connected yet</h2>
                       <p>
-                        Your Control Plane at <code>/ops</code> is live and ready. Generate an agent signing key under{' '}
-                        <button className="linkbtn" onClick={() => setTab('audit')}>Audit &amp; Keys</button>, then start{' '}
-                        <code>CompanyPaisa.Agent</code> on your PC to see scheduled jobs, run them on demand, and stream logs here.
+                        Install the worker on a PC from{' '}
+                        <button className="linkbtn" onClick={() => setTab('install')}>PCs &amp; Install</button>{' '}
+                        to see its scheduled jobs, run them on demand, and follow their logs here.
                       </p>
                     </div>
                   ) : (
@@ -998,53 +1004,17 @@ export default function OpsApp() {
                 </section>
               )}
 
-              {/* TAB 5: AUDIT & AGENT KEYS */}
+              {/* TAB 5: INSTALLING THE WORKER */}
+              {tab === 'install' && (
+                <InstallTab pcs={data.agents} keys={data.agentKeys} newKey={rotatedKey} busy={busy} onNewKey={rotateKey} onCancelKey={cancelKey} ago={fmtAgo} say={showToast} />
+              )}
+
+              {/* TAB 6: AUDIT */}
               {tab === 'audit' && (
                 <section className="ops-stack">
-                  <div className="pane page-card">
-                    <div className="ops-agent-head">
-                      <div>
-                        <h3>Provision or Rotate Agent Key</h3>
-                        <p className="ops-sub">
-                          Generates a fresh 256-bit HMAC signing key for an agent. Store it in the agent's local config.
-                        </p>
-                      </div>
-                      <button className="ops-btn" disabled={busy} onClick={() => void sendTestAlert()}>Send Test Alert</button>
-                    </div>
-                    <div className="ops-key-form">
-                      <input value={newAgentId} onChange={e => setNewAgentId(e.target.value)} placeholder="Agent ID (e.g. zee-pc)" />
-                      <button className="ops-btn primary-sm" disabled={busy || !newAgentId.trim()} onClick={() => void rotateKey(newAgentId)}>
-                        Generate / Rotate Key
-                      </button>
-                    </div>
-                    {rotatedKey && (
-                      <div className="ops-key-reveal">
-                        <b>New key for {rotatedKey.agentId} (copy now — shown once):</b>
-                        <code>{rotatedKey.plaintextKey}</code>
-                      </div>
-                    )}
-                    {data.agentKeys.length > 0 && (
-                      <div className="ops-table-wrap">
-                        <table className="ops-table">
-                          <thead>
-                            <tr><th>PC</th><th>Key</th><th className="r">Actions</th></tr>
-                          </thead>
-                          <tbody>
-                            {data.agentKeys.map(k => (
-                              <tr key={k.agentId}>
-                                <td><b>{k.agentId}</b></td>
-                                <td>{k.active ? 'Active, set' : 'Cancelled'} {fmtAgo(k.changedUtc)}</td>
-                                <td className="r">
-                                  {k.active && (
-                                    <button className="ops-btn" disabled={busy} onClick={() => void cancelKey(k.agentId)}>Cancel Key</button>
-                                  )}
-                                </td>
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
-                      </div>
-                    )}
+                  <div className="ops-agent-head">
+                    <p className="ops-sub">Who did what, and when. Keys are under <button className="linkbtn" onClick={() => setTab('install')}>PCs &amp; Install</button>.</p>
+                    <button className="ops-btn" disabled={busy} onClick={() => void sendTestAlert()}>Send Test Alert</button>
                   </div>
 
                   <div className="pane page-card">

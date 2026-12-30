@@ -19,14 +19,21 @@ public interface ISecretProtector
 /// Windows' own encryption (DPAPI) for the account the agent runs under: the same file is useless on another PC or to
 /// another account. It doesn't keep a secret from other programs that run as this account; nothing on the PC could.
 /// </summary>
+/// <param name="wholePc">
+/// For this PC instead of one account: setup writes the keys and the service, another account, reads them. Setup also lets
+/// only administrators and the service read the file.
+/// </param>
 [System.Runtime.Versioning.SupportedOSPlatform("windows")]
-public sealed class WindowsSecretProtector : ISecretProtector
+public sealed class WindowsSecretProtector(bool wholePc) : ISecretProtector
 {
+    public WindowsSecretProtector() : this(wholePc: false) { }
+
     public string Protect(string secret) =>
-        Convert.ToBase64String(ProtectedData.Protect(Encoding.UTF8.GetBytes(secret), null, DataProtectionScope.CurrentUser));
+        Convert.ToBase64String(ProtectedData.Protect(Encoding.UTF8.GetBytes(secret), null, wholePc ? DataProtectionScope.LocalMachine : DataProtectionScope.CurrentUser));
 
     public string Unprotect(string text)
     {
+        // The text itself says which of the two it was made for; Windows ignores the scope here.
         try
         {
             return Encoding.UTF8.GetString(ProtectedData.Unprotect(Convert.FromBase64String(text), null, DataProtectionScope.CurrentUser));
@@ -65,7 +72,7 @@ public sealed class ProtectedSettings(ISecretProtector? protector, ILogger<Prote
         }
         catch (CryptographicException) { }
         logger.LogError("Agent:{Key} was encrypted on another PC or for another Windows account, so it can't be read here. " +
-            "Get a new one (the signing key from the Ops Console, the Cloudflare secret from Cloudflare) and run tools/install-agent.ps1 with it.", key);
+            "Get a new one (the signing key from the Ops Console, the Cloudflare secret from Cloudflare) and install it again with them (CompanyPaisaSetup.exe, or tools/install-agent.ps1).", key);
         return "";
     }
 

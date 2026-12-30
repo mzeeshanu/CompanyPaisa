@@ -360,7 +360,7 @@ Off by default (`Ingestion:Enabled`); the addresses don't exist until it is on. 
   no difference in any table from what the nightly job had published. `data/cache/edgar` was copied in by hand.
 - **Don't switch it on before stage D.** Until then `send-data` makes the server the same as `main` every day, and would undo
   what a worker published.
-- **Still to do:** running as a service. The monthly refresh, two PCs taking turns (CP-180) and encrypted keys are built, below.
+- **All of it is built now,** below: the monthly refresh, two PCs taking turns (CP-180), encrypted keys, and running as a service (CP-172).
 
 ## As built: the server's files (CP-179)
 
@@ -422,3 +422,37 @@ Off by default (`Ingestion:Enabled`); the addresses don't exist until it is on. 
 - **After days off** the run that is due is the last one missed, not the first; otherwise it could look done.
 - Kept in `{DatabasePath}.leases`, so a deploy in the middle of a job changes nothing. No backup: it is worth nothing a day later.
 - Only for the worker without the source code. Today's agent doesn't ask, and there must be only one of it.
+
+## As built: the installer and the Windows service (CP-172, rest of CP-171)
+
+- **One file, `CompanyPaisaSetup-<version>.exe`,** with the worker, the importer, the lists and the annual-report reader in it.
+  Built by `tools/build-installer.ps1` with what the repository already needs: no installer product, nothing to license.
+- **Setup only asks and unpacks.** It is a small .NET Framework program, which every Windows 10 and 11 has. The work is
+  `CompanyPaisa.Agent.exe setup install` of the version it holds, so it is tested with the rest of the worker. Answers go in
+  over standard input: a command line can be read by every program on the PC.
+- **It asks three things:** the connection code, the contact email for the SEC, and the data folder. All are tried before
+  anything is installed: a signed request to the server, the free space (at least 5 GB; a note below 40), and that the folder is
+  on a disk of this PC and not in OneDrive. An update asks nothing and keeps the settings.
+- **The connection code** (`cp1.…`) holds the address, the PC's name and key, and the Cloudflare token when the server knows it
+  (`Ops__WorkerAccess__ClientId` and `ClientSecret`). Without those two, setup asks for the token. The console shows the code
+  once, where it makes a key. It is a secret. Setup refuses one that points to an address without https.
+- **A service under an account of its own,** `NT SERVICE\CompanyPaisaWorker`: no password, no administrator rights, nobody has to
+  be signed in. It may read its settings and change its data folder. Windows restarts it a minute after it stops by itself.
+- **Keys are encrypted for the PC** instead of one account, as setup writes them and the service reads them. Only
+  administrators and the service can open the file, `C:\ProgramData\CompanyPaisa\CompanyPaisaWorker\appsettings.Local.json`.
+- **Everything the worker makes is in the data folder:** downloads, `agent.db` with the run history, the copy of the database.
+- **Each version has a folder of its own** in `C:\Program Files\CompanyPaisa\CompanyPaisaWorker`. An update points the service to
+  the new one, waits until it has run for 10 seconds, and otherwise goes back to the version before it, with its settings. The
+  previous version stays; older ones are removed.
+- **It never stops a running job.** The worker holds a file (`job-running`) open while one runs, and setup refuses until it ends.
+- **The installer is private (CP-210).** It is in the backups' bucket and only comes out through the console, for somebody signed
+  in: no public link, no GitHub release. Each download is in the audit log. Uploading takes the sign-in too, not a PC's key, so a
+  lost PC can't leave a changed installer for the next one.
+- **It is stored in parts of 8 MB,** because Cloudflare takes no upload over 100 MB and the server shouldn't hold 157 MB in memory.
+  A version is offered only once all of it was read back with the right SHA-256, and never changes. The newest three are kept.
+- **One worker per PC still holds.** Setup stops when the sign-in task of `install-agent.ps1` is there.
+- **Removing it** (Installed apps) takes the key with it and leaves the data folder, unless asked. The key still has to be
+  cancelled in the console.
+- **Not signed:** Windows shows "Windows protected your PC" for a file downloaded with a browser; More info, Run anyway. A
+  certificate costs a few hundred dollars a year, for one user. The build prints the file's SHA-256 to compare.
+- **Trying a setup beside the real worker:** `/instance <name>` gives it a service, folders and settings of its own.
