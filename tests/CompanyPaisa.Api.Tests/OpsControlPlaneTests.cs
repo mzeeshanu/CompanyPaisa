@@ -67,6 +67,19 @@ public sealed class OpsControlPlaneTests
     }
 
     [Fact]
+    public async Task A_new_key_comes_with_a_connection_code_for_setup()
+    {
+        using var factory = new OpsFactory("Development");
+        using var configured = factory.WithWebHostBuilder(b => b.UseSetting("Ops:WorkerAccess:ClientId", "cf-id").UseSetting("Ops:WorkerAccess:ClientSecret", "cf-secret"));
+        using var client = configured.CreateClient();
+
+        var response = await client.PostAsync("/ops/agents/new-pc/keys/rotate", null);
+        var rotated = (await response.Content.ReadFromJsonAsync<RotateAgentKeyResponse>(JsonOpts))!;
+        var code = CompanyPaisa.Ingestion.ConnectionCode.Parse(rotated.ConnectionCode!);
+        Assert.Equal(("http://localhost", "new-pc", rotated.PlaintextKey, "cf-id", "cf-secret"), (code.Address, code.AgentId, code.SigningKey, code.AccessClientId, code.AccessClientSecret));
+    }
+
+    [Fact]
     public async Task AgentHeartbeat_HmacAuth_CatalogValidation_AndRunReporting_WorkEndToEnd()
     {
         using var factory = new OpsFactory("Development");

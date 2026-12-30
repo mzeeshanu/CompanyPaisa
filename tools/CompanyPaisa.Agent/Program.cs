@@ -1,15 +1,30 @@
 using CompanyPaisa.Agent;
+using CompanyPaisa.Agent.Setup;
 using CompanyPaisa.Ingestion;
 using CompanyPaisa.Ingestion.Client;
+using Microsoft.Extensions.Hosting.WindowsServices;
 using Microsoft.Extensions.Options;
+
+// CompanyPaisaSetup.exe runs this once the program is in its folder.
+if (args is ["setup", ..] && OperatingSystem.IsWindows()) return await SetupCommand.RunAsync(args[1..], Console.In, Console.WriteLine);
+
+// The installed worker keeps its settings outside its own folder, which every update replaces.
+var settingsFile = ProtectedSettings.FileName;
+if (args is ["--settings", var given, ..]) (settingsFile, args) = (Path.GetFullPath(given), args[2..]);
 
 // "data get" and "data publish" (tools/data.ps1) are one-off commands, beside the agent that is running.
 var command = args is ["data", _, ..] ? args[1..] : null;
 
-var builder = Host.CreateApplicationBuilder(command is null ? args : []);
+var asService = OperatingSystem.IsWindows() && WindowsServiceHelpers.IsWindowsService();
+var builder = Host.CreateApplicationBuilder(new HostApplicationBuilderSettings
+{
+    Args = command is null ? args : [],
+    ContentRootPath = asService ? AppContext.BaseDirectory : null   // Windows starts a service in System32
+});
+builder.Services.AddWindowsService();   // does nothing when it isn't one
 if (command is not null) builder.Logging.ClearProviders();   // it says itself what it does
 
-builder.Configuration.AddJsonFile(ProtectedSettings.FileName, optional: true, reloadOnChange: true);
+builder.Configuration.AddJsonFile(settingsFile, optional: true, reloadOnChange: true);
 builder.Services.Configure<AgentOptions>(builder.Configuration.GetSection(AgentOptions.SectionName));
 if (OperatingSystem.IsWindows()) builder.Services.AddSingleton<ISecretProtector, WindowsSecretProtector>();
 builder.Services.AddSingleton(services => new ProtectedSettings(services.GetService<ISecretProtector>(), services.GetRequiredService<ILogger<ProtectedSettings>>()));
@@ -60,13 +75,13 @@ if (command is not null)
             services.GetRequiredService<IOptions<AgentOptions>>().Value.HasDataFolder).RunAsync(command, Console.WriteLine, stop.Token);
     }
 }
-using var claim = SingleAgent.TryClaim(out var refusal);
+using var claim = SingleAgent.TryClaim(out var refusal, SingleAgent.NameFor(host.Services.GetRequiredService<IOptions<AgentOptions>>().Value.Instance));
 if (claim is null)
 {
     host.Services.GetRequiredService<ILogger<SingleAgent>>().LogError("{Reason}", refusal);
     host.Dispose();   // writes the log out
     return 1;
 }
-host.Services.GetRequiredService<ProtectedSettings>().Protect(Path.Combine(builder.Environment.ContentRootPath, ProtectedSettings.FileName));
+host.Services.GetRequiredService<ProtectedSettings>().Protect(Path.Combine(builder.Environment.ContentRootPath, settingsFile));
 await host.RunAsync();
 return 0;

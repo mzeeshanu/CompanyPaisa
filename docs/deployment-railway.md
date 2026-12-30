@@ -223,7 +223,7 @@ it doesn't start. `ops` and `analytics` are restored by hand.
    volume after the switch-over (`Ingestion:DatabasePath`), `Ops__DbPath` or `Analytics__SqlitePath`, with the site stopped.
 4. `files` holds what the jobs found and need again (annual-report figures, job-ad history, lists, reports). It goes
    beside the database, under the same name with `.files` added.
-5. After restoring `ops`, make a new key for each PC (Audit & Keys): the old ones are deliberately not in the backup.
+5. After restoring `ops`, make a new key for each PC (PCs & Install): the old ones are deliberately not in the backup.
 
 ## Who can use the API
 
@@ -342,3 +342,22 @@ dotnet publish src/CompanyPaisa.Api -c Release -o publish
 
 Then run `publish/CompanyPaisa.Api.dll` with `PORT=8099` and `ASPNETCORE_ENVIRONMENT=Production`.
 (`dotnet publish` without `-p:SkipSpaBuild=true` also builds the website into `publish/wwwroot`.)
+
+## Installing the worker on a PC
+
+All of it is under *PCs & Install* in the ops console, on the PC that gets the worker.
+
+1. **Download for Windows.** Only somebody signed in to the console can.
+2. Type a **new** name for the PC and copy its connection code. An existing name's key stops working at once.
+3. Run `CompanyPaisaSetup-<version>.exe` on the PC. Windows warns that it isn't signed: More info, Run anyway. Paste the code,
+   type the SEC contact email, choose a folder with 40 GB free outside OneDrive.
+4. The PC shows up in the console within a minute. Its first refresh downloads about 24 GB again.
+
+- **A new version:** on an up-to-date `main`, run `powershell -ExecutionPolicy Bypass -File tools\build-installer.ps1`, then
+  *Upload a new version* and pick the file from `artifacts\installer`. It holds no keys. The server keeps the newest three, in
+  the bucket of the backups, under `installers/`. It needs `Backups__Enabled`.
+- **Update:** run a newer setup; it asks nothing. It refuses while a job runs.
+- **Without a window:** `CompanyPaisaSetup.exe /quiet /settings answers.json /log setup.log`, with `connectionCode`, `contactEmail` and
+  `dataFolder` in the JSON file. Delete that file afterwards: it holds the key.
+- **To put the Cloudflare token in every code,** set `Ops__WorkerAccess__ClientId` and `Ops__WorkerAccess__ClientSecret` on Railway.
+- **A lost PC:** cancel its key in the console, and replace the Cloudflare token, which all PCs share.

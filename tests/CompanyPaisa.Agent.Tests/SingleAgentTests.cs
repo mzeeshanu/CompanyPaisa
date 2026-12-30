@@ -28,6 +28,6 @@ public class SingleAgentTests
     public void Running_as_system_is_refused()
     {
         Assert.Null(SingleAgent.TryClaim(out var refusal, _name, isSystem: true));
-        Assert.Contains("not SYSTEM", refusal);
+        Assert.Contains("not run as SYSTEM", refusal);
     }
 }

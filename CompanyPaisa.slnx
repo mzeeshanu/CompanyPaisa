@@ -38,5 +38,6 @@
     <Project Path="tools/CompanyPaisa.Extractor/CompanyPaisa.Extractor.csproj" />
     <Project Path="tools/CompanyPaisa.Importer/CompanyPaisa.Importer.csproj" />
     <Project Path="tools/CompanyPaisa.SampleData/CompanyPaisa.SampleData.csproj" />
+    <Project Path="tools/CompanyPaisa.Setup/CompanyPaisa.Setup.csproj" />
   </Folder>
 </Solution>

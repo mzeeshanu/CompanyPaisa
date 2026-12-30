@@ -52,6 +52,8 @@ public static class OpsEndpoints
             .ExcludeFromDescription()
             .AddEndpointFilter<OpsHostGateFilter>();
 
+        group.MapInstallers();
+
         // ---------- Console endpoints (human operator) ----------
 
         group.MapGet("/overview", async (
@@ -202,6 +204,8 @@ public static class OpsEndpoints
             HttpContext http,
             OpsSecurity security,
             OpsStore store,
+            IOptions<OpsOptions> options,
+            IHostEnvironment environment,
             CancellationToken ct) =>
         {
             var auth = await security.AuthenticateHumanAsync(http, ct);
@@ -212,7 +216,10 @@ public static class OpsEndpoints
 
             var rotated = store.RotateAgentKey(agentId.Trim());
             store.AppendAudit(auth.Actor ?? "operator", "human", OpsSecurity.ClientIp(http), "rotate_agent_key", rotated.AgentId, null, "ok");
-            return Results.Ok(rotated);
+            // Not from the request outside development: a code must never send a PC, and its key, somewhere else.
+            var address = environment.IsDevelopment() ? $"{http.Request.Scheme}://{http.Request.Host}" : $"https://{options.Value.Host}";
+            var access = options.Value.WorkerAccess;
+            return Results.Ok(rotated with { ConnectionCode = new ConnectionCode(address, rotated.AgentId, rotated.PlaintextKey, access.ClientId, access.ClientSecret).Encode() });
         });
 
         // ---------- Alerts (CP-73) ----------
@@ -439,7 +446,7 @@ public static class OpsEndpoints
         if (agents.Count == 0)
         {
             raw.Add(new OpsAlert("agent_none", "warn", "agent_offline", "No jobs agent connected yet",
-                "Rotate/create an agent key below and start CompanyPaisa.Agent on your PC to begin reporting jobs.", null));
+                "Install the worker on a PC from PCs & Install.", null));
         }
         else
         {

@@ -12,6 +12,9 @@ public sealed class SingleAgent : IDisposable
     /// <summary>Visible to every account and session on the PC.</summary>
     public const string DefaultName = @"Global\CompanyPaisaAgent";
 
+    /// <param name="instance"><see cref="AgentOptions.Instance"/>.</param>
+    public static string NameFor(string instance) => instance.Length == 0 ? DefaultName : $"{DefaultName}-{instance}";
+
     // The mutex existing is the claim; nobody waits on it. Windows removes it when the process ends, however it ends.
     private readonly Mutex _claim;
 
@@ -22,7 +25,7 @@ public sealed class SingleAgent : IDisposable
     {
         if (isSystem ?? RunsAsSystem())
         {
-            refusal = "The agent must run under your own Windows account, not SYSTEM (ADR 0001). Install it with tools/install-agent.ps1.";
+            refusal = "The agent must not run as SYSTEM (ADR 0001). Install it with CompanyPaisaSetup.exe or tools/install-agent.ps1.";
             return null;
         }
 

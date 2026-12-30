@@ -912,6 +912,15 @@ a.peer-name:hover b{text-decoration:underline;text-underline-offset:3px}
 .ops-key-form{display:flex;gap:10px;margin-top:12px;max-width:460px}
 .ops-key-form input{flex:1;height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--hair);background:var(--field);color:var(--ink);font:500 13px var(--mono)}
 .ops-key-reveal{margin-top:14px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--up) 12%,var(--field));border:1px solid color-mix(in srgb,var(--up) 45%,var(--hair));display:flex;flex-direction:column;gap:6px;font-size:13px}
+a.ops-btn{display:inline-flex;align-items:center;text-decoration:none}
+.ops-install-upload{display:flex;align-items:center;gap:12px;margin-top:12px}
+.ops-install-upload .ops-sub{margin:0}
+.ops-install h3{margin:0;font:600 18px var(--display)}
+.ops-install p{margin:6px 0 0}
+.ops-install .ops-agent-head{margin-bottom:6px}
+.ops-install-copy{align-self:flex-start}
+.ops-install-hash code{word-break:break-all;user-select:all}
+.ops-install-problem{color:var(--down);font-size:13px;font-weight:600}
 .ops-key-reveal code{font:600 13px var(--mono);word-break:break-all;user-select:all}
 .ops-modal{width:min(440px,calc(100vw - 32px));margin:auto;border-radius:22px;padding:22px 24px;background:color-mix(in srgb,var(--ground) 96%,transparent);display:flex;flex-direction:column;gap:14px}
 .ops-modal h3{margin:0;font:600 18px var(--display)}

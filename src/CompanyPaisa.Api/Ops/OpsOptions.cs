@@ -50,6 +50,12 @@ public sealed class OpsOptions
     /// <summary>Cloudflare Access JWT verification settings for human console requests.</summary>
     public CloudflareAccessOptions CloudflareAccess { get; set; } = new();
 
+    /// <summary>
+    /// The Cloudflare service token the PCs pass Access with, put in each connection code. Blank: setup asks for it instead.
+    /// Set it as a secret (<c>Ops__WorkerAccess__ClientId</c>, <c>Ops__WorkerAccess__ClientSecret</c>).
+    /// </summary>
+    public WorkerAccessOptions WorkerAccess { get; set; } = new();
+
     /// <summary>Optional bootstrap agent keys from environment variables (<c>Ops__BootstrapAgentKeys__zee-pc=...</c>).</summary>
     public Dictionary<string, string> BootstrapAgentKeys { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
@@ -85,6 +91,12 @@ public sealed class OpsOptions
         var colon = h.IndexOf(':');
         return colon > 0 ? h[..colon] : h;
     }
+}
+
+public sealed class WorkerAccessOptions
+{
+    public string ClientId { get; set; } = "";
+    public string ClientSecret { get; set; } = "";
 }
 
 public sealed class CloudflareAccessOptions

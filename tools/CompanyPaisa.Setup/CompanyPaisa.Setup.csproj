@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- CompanyPaisaSetup.exe (CP-172). On .NET Framework, which every Windows 10 and 11 has, so the program itself is tiny and
+       needs nothing installed first. It only asks, unpacks and shows: installing is "setup install" of the version it holds.
+       Payload is that version as a zip; without one it can still uninstall. tools/build-installer.ps1 builds both. -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AssemblyName>CompanyPaisaSetup</AssemblyName>
+    <AssemblyTitle>CompanyPaisa Worker setup</AssemblyTitle>
+    <RootNamespace>CompanyPaisa.Setup</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.Web.Extensions" />
+    <EmbeddedResource Include="$(Payload)" LogicalName="payload.zip" Condition="'$(Payload)' != ''" />
+  </ItemGroup>
+
+</Project>

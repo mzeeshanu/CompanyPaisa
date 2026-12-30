@@ -17,6 +17,8 @@ public sealed class JobRunner(
     private readonly ConcurrentDictionary<string, string> _runningByJob = new(StringComparer.Ordinal);
     private readonly ConcurrentDictionary<string, CancellationTokenSource> _activeRuns = new(StringComparer.Ordinal);
 
+    private readonly BusyMarker _busy = BusyMarker.Beside(options.Value.ResolveDbPath());
+
     public bool IsJobRunning(string jobId) => _runningByJob.ContainsKey(jobId);
 
     public bool TryCancelRun(string runId)
@@ -53,6 +55,7 @@ public sealed class JobRunner(
         DateTimeOffset? due,
         CancellationTokenSource runCts)
     {
+        using var busy = _busy.Job();   // setup leaves the worker alone meanwhile
         var startedUtc = DateTimeOffset.UtcNow;
         var folder = options.Value.ResolveFolder();
         var logLines = new List<string>();
