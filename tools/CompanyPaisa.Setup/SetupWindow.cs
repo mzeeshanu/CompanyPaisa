@@ -15,13 +15,17 @@ internal sealed class SetupWindow : Form
     private readonly Action<string> _log;
     private readonly TextBox _code = new() { Multiline = true, Height = 64, ScrollBars = ScrollBars.Vertical };
     private readonly TextBox _email = new(), _folder = new(), _accessId = new(), _accessSecret = new() { UseSystemPasswordChar = true };
-    private readonly TextBox _progress = new() { Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical, Height = 130, BackColor = SystemColors.Window };
-    private readonly CheckBox _deleteData = new() { AutoSize = true };
+    private readonly TextBox _progress = new() { Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical, Height = 130, Dock = DockStyle.Fill, BackColor = SystemColors.Window };
+    private readonly CheckBox _deleteData = new() { AutoSize = true }, _oldAgent = new() { AutoSize = true, Text = "Remove the old agent that starts when you sign in" };
     private readonly Button _go = new() { AutoSize = true, MinimumSize = new Size(110, 30) }, _close = new() { Text = "Close", AutoSize = true, MinimumSize = new Size(90, 30) };
+    private readonly Button _remove = new() { Text = "Remove…", AutoSize = true, MinimumSize = new Size(90, 30) };
     private readonly TableLayoutPanel _rows = new() { ColumnCount = 1, AutoSize = true, Padding = new Padding(20), Dock = DockStyle.Fill };
     private bool _busy;
 
     public bool Done { get; private set; }
+    /// <summary>Closed to remove the worker instead of updating it.</summary>
+    public bool WantsRemoval { get; private set; }
+    private readonly bool _mustReplace;
 
     public SetupWindow(Worker worker, bool uninstall, Action<string> log)
     {
@@ -64,6 +68,13 @@ internal sealed class SetupWindow : Form
             Field("Cloudflare client ID", _accessId, null, token);
             Field("Cloudflare client secret", _accessSecret, null, token);
             Add(token);
+            if (worker.OldAgent())
+            {
+                _mustReplace = !update;
+                _oldAgent.Margin = new Padding(0, 14, 0, 0);
+                Add(_oldAgent);
+                Note("A PC can have only one. It is put back if the worker doesn't start. Its settings and run history stay.");
+            }
         }
 
         _progress.Visible = false;
@@ -74,6 +85,11 @@ internal sealed class SetupWindow : Form
         var buttons = new FlowLayoutPanel { FlowDirection = FlowDirection.RightToLeft, AutoSize = true, Dock = DockStyle.Fill, Margin = new Padding(0, 14, 0, 0) };
         buttons.Controls.Add(_close);
         buttons.Controls.Add(_go);
+        if (update && !uninstall)
+        {
+            _remove.Click += (_, _) => { WantsRemoval = true; Close(); };
+            buttons.Controls.Add(_remove);
+        }
         Add(buttons);
         Controls.Add(_rows);
         AcceptButton = _go;
@@ -83,25 +99,27 @@ internal sealed class SetupWindow : Form
 
     private async Task GoAsync()
     {
+        if (_mustReplace && !_oldAgent.Checked) { Say("Tick \"" + _oldAgent.Text + "\" first."); return; }
         _busy = true;
         SetEnabled(false);
         _progress.Clear();
         var answers = new Dictionary<string, string>
         {
             ["connectionCode"] = _code.Text, ["contactEmail"] = _email.Text, ["dataFolder"] = _folder.Text,
-            ["accessClientId"] = _accessId.Text, ["accessClientSecret"] = _accessSecret.Text
+            ["accessClientId"] = _accessId.Text, ["accessClientSecret"] = _accessSecret.Text,
+            ["replaceOldAgent"] = _oldAgent.Checked ? "true" : "false"
         };
         var deleteData = _deleteData.Checked;
         try { Done = await Task.Run(() => _uninstall ? _worker.Uninstall(deleteData, Say) : _worker.Install(answers, Say)) == 0; }
         catch (Exception ex) { Say(ex.Message); }
         _busy = false;
-        if (Done) { _go.Visible = false; _close.Enabled = true; _close.Focus(); }
+        if (Done) { _go.Visible = _remove.Visible = false; _close.Enabled = true; _close.Focus(); }
         else SetEnabled(true);
     }
 
     private void SetEnabled(bool on)
     {
-        foreach (var box in new Control[] { _code, _email, _folder, _accessId, _accessSecret, _deleteData, _go, _close }) box.Enabled = on;
+        foreach (var box in new Control[] { _code, _email, _folder, _accessId, _accessSecret, _deleteData, _oldAgent, _go, _remove, _close }) box.Enabled = on;
     }
 
     private void Say(string line)

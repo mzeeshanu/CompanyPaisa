@@ -450,8 +450,10 @@ Off by default (`Ingestion:Enabled`); the addresses don't exist until it is on. 
   lost PC can't leave a changed installer for the next one.
 - **It is stored in parts of 8 MB,** because Cloudflare takes no upload over 100 MB and the server shouldn't hold 157 MB in memory.
   A version is offered only once all of it was read back with the right SHA-256, and never changes. The newest three are kept.
-- **One worker per PC still holds.** Setup stops when the sign-in task of `install-agent.ps1` is there.
-- **Removing it** (Installed apps) takes the key with it and leaves the data folder, unless asked. The key still has to be
+- **One worker per PC still holds.** Setup finds the sign-in agent of `install-agent.ps1`, also when it is stopped, and removes it
+  only if asked. It is switched off while the worker is installed, put back if that fails, and never stopped during a job. Its
+  settings and run history stay.
+- **Removing it** (Installed apps, or *Remove* in a newer setup) takes the key with it and leaves the data folder, unless asked. The key still has to be
   cancelled in the console.
 - **Not signed:** Windows shows "Windows protected your PC" for a file downloaded with a browser; More info, Run anyway. A
   certificate costs a few hundred dollars a year, for one user. The build prints the file's SHA-256 to compare.

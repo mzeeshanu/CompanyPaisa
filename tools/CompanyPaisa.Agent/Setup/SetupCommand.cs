@@ -22,7 +22,7 @@ public static class SetupCommand
             var instance = args.SkipWhile(a => a != "--instance").Skip(1).FirstOrDefault() ?? "";
             if (instance.Any(c => !char.IsAsciiLetterOrDigit(c))) throw new SetupException("--instance takes letters and digits only.");
             var service = new WindowsWorkerService(instance);
-            var installer = new WorkerInstaller(service, new SetupChecks(), new WindowsSecretProtector(wholePc: true), service.Folders, say);
+            var installer = new WorkerInstaller(service, new SignInTaskAgent(), new SetupChecks(), new WindowsSecretProtector(wholePc: true), service.Folders, say);
             switch (args)
             {
                 case ["install", ..]:

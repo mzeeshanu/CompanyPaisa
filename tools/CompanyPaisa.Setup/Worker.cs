@@ -30,6 +30,17 @@ internal sealed class Worker
     public string? InstalledVersion => Installed("DisplayVersion");
     public string? DataFolder => Installed("DataFolder");
 
+    /// <summary>Whether the agent of tools/install-agent.ps1 is on this PC, running or not.</summary>
+    public bool OldAgent()
+    {
+        if (_instance.Length > 0) return false;
+        using var process = Process.Start(new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "schtasks.exe"), "/query /tn CompanyPaisaAgent")
+            { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true });
+        process.StandardOutput.ReadToEnd();
+        process.WaitForExit();
+        return process.ExitCode == 0;
+    }
+
     private string? Installed(string value)
     {
         using var machine = RegistryKey.OpenBaseKey(RegistryHive.LocalMachine, RegistryView.Registry64);

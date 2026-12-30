@@ -13,6 +13,7 @@ public sealed class SetupTests : IDisposable
     private readonly string _folder = Directory.CreateTempSubdirectory("worker-setup").FullName;
     private readonly List<string> _said = [];
     private readonly Service _service = new();
+    private readonly Old _old = new();
     private readonly Checks _checks = new();
     private readonly WorkerFolders _folders;
 
@@ -22,7 +23,7 @@ public sealed class SetupTests : IDisposable
     private string Data => Path.Combine(_folder, "data-folder");
     private static readonly string Code = new ConnectionCode("https://console.test", "new-pc", "the-key", "cf-id", "cf-secret").Encode();
     private SetupRequest First => new(Code, ContactEmail: "someone@example.com", DataFolder: Data, Name: "New PC");
-    private WorkerInstaller Installer => new(_service, _checks, new Reversed(), _folders, _said.Add);
+    private WorkerInstaller Installer => new(_service, _old, _checks, new Reversed(), _folders, _said.Add);
 
     private string Version(string name)
     {
@@ -51,6 +52,19 @@ public sealed class SetupTests : IDisposable
     {
         public string? Refuse;
         public Task RunAsync(AgentOptions options, Action<string> say, CancellationToken ct) => Refuse is null ? Task.CompletedTask : throw new SetupException(Refuse);
+    }
+
+    /// <summary>The agent that starts when somebody signs in.</summary>
+    private sealed class Old : IOldAgent
+    {
+        public readonly List<string> Steps = [];
+        public string? Path;
+        public bool Job;
+        public string? Program() => Path;
+        public bool RunsJob() => Job;
+        public void SwitchOff() => Steps.Add("off");
+        public void PutBack() => Steps.Add("back");
+        public void Remove() { Path = null; Steps.Add("remove"); }
     }
 
     private sealed class Service : IWorkerService
@@ -184,6 +198,60 @@ public sealed class SetupTests : IDisposable
         _service.Other = true;
         Assert.Contains("only one", (await Assert.ThrowsAsync<SetupException>(() => InstallAsync("1"))).Message);
         Assert.Empty(_service.Steps);
+    }
+
+    [Fact]
+    public async Task The_old_agent_goes_only_when_asked_and_only_once_the_worker_runs()
+    {
+        _old.Path = @"C:\somewhere\agent\CompanyPaisa.Agent.exe";   // installed, not running
+        Assert.Contains("Choose to remove it", (await Assert.ThrowsAsync<SetupException>(() => InstallAsync("1"))).Message);
+        Assert.Empty(_old.Steps);
+        Assert.Empty(_service.Steps);
+
+        await InstallAsync("1", First with { ReplaceOldAgent = "true" });
+        Assert.True(_service.Running);
+        Assert.Equal(["off", "remove"], _old.Steps);
+    }
+
+    [Fact]
+    public async Task The_old_agent_is_put_back_when_the_worker_does_not_start()
+    {
+        _old.Path = @"C:\somewhere\agent\CompanyPaisa.Agent.exe";
+        _service.Broken = "1";
+        await Assert.ThrowsAsync<SetupException>(() => InstallAsync("1", First with { ReplaceOldAgent = "true" }));
+        Assert.Equal(["off", "back"], _old.Steps);
+        Assert.Null(_service.Program);
+    }
+
+    [Fact]
+    public async Task The_old_agent_is_not_stopped_during_a_job_or_when_a_check_fails()
+    {
+        (_old.Path, _old.Job) = (@"C:\somewhere\agent\CompanyPaisa.Agent.exe", true);
+        var replace = First with { ReplaceOldAgent = "true" };
+        Assert.Contains("running a job", (await Assert.ThrowsAsync<SetupException>(() => InstallAsync("1", replace))).Message);
+        (_old.Job, _checks.Refuse) = (false, "no");
+        await Assert.ThrowsAsync<SetupException>(() => InstallAsync("1", replace));
+        Assert.Empty(_old.Steps);
+    }
+
+    [Fact]
+    public async Task An_update_goes_on_beside_an_old_agent_but_says_so()
+    {
+        await InstallAsync("1");
+        _old.Path = @"C:\somewhere\agent\CompanyPaisa.Agent.exe";
+        await InstallAsync("2", new SetupRequest());
+        Assert.Contains(_said, line => line.Contains("old CompanyPaisa agent"));
+        Assert.Empty(_old.Steps);
+        await InstallAsync("3", new SetupRequest(ReplaceOldAgent: "True"));
+        Assert.Equal(["off", "remove"], _old.Steps);
+    }
+
+    [Fact]
+    public async Task A_trial_beside_the_real_agent_leaves_it_alone()
+    {
+        _old.Path = @"C:\somewhere\agent\CompanyPaisa.Agent.exe";
+        await Installer.InstallAsync(First with { ReplaceOldAgent = "true" }, Version("1"), "1", "Trial", CancellationToken.None);
+        Assert.Empty(_old.Steps);
     }
 
     [Fact]
