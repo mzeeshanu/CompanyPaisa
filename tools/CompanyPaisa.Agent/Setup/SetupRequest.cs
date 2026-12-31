@@ -8,9 +8,13 @@ namespace CompanyPaisa.Agent.Setup;
 /// <param name="AccessClientId">The Cloudflare service token, when the code comes without it.</param>
 /// <param name="ContactEmail">Sent to sec.gov only: the SEC wants to know who is downloading.</param>
 /// <param name="Name">How the console shows this PC.</param>
+/// <param name="ReplaceOldAgent">"true" to remove the agent of tools/install-agent.ps1 (<see cref="IOldAgent"/>).</param>
 public sealed record SetupRequest(string? ConnectionCode = null, string? AccessClientId = null, string? AccessClientSecret = null,
-    string? ContactEmail = null, string? DataFolder = null, string? Name = null)
+    string? ContactEmail = null, string? DataFolder = null, string? Name = null,
+    string? ReplaceOldAgent = null)
 {
+    public bool ReplacesOldAgent => bool.TryParse(ReplaceOldAgent, out var yes) && yes;
+
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
 
     /// <exception cref="SetupException">It isn't JSON.</exception>

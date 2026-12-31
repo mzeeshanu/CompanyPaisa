@@ -357,6 +357,9 @@ All of it is under *PCs & Install* in the ops console, on the PC that gets the w
   *Upload a new version* and pick the file from `artifacts\installer`. It holds no keys. The server keeps the newest three, in
   the bucket of the backups, under `installers/`. It needs `Backups__Enabled`.
 - **Update:** run a newer setup; it asks nothing. It refuses while a job runs.
+- **Remove:** Windows' Installed apps, or *Remove* in the setup. Then cancel the PC's key in the console.
+- **A PC with the old agent** (`install-agent.ps1`): tick *Remove the old agent*, or `"replaceOldAgent": "true"` in the JSON file.
+  To go back: remove the worker, then run `tools\install-agent.ps1`.
 - **Without a window:** `CompanyPaisaSetup.exe /quiet /settings answers.json /log setup.log`, with `connectionCode`, `contactEmail` and
   `dataFolder` in the JSON file. Delete that file afterwards: it holds the key.
 - **To put the Cloudflare token in every code,** set `Ops__WorkerAccess__ClientId` and `Ops__WorkerAccess__ClientSecret` on Railway.

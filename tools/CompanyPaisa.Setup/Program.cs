@@ -9,7 +9,7 @@ using System.Windows.Forms;
 namespace CompanyPaisa.Setup;
 
 /// <summary>
-/// CompanyPaisaSetup.exe                                     asks, then installs or updates
+/// CompanyPaisaSetup.exe                                     asks, then installs, updates or removes
 /// CompanyPaisaSetup.exe /quiet [/settings answers.json]     without a window; an update needs no answers
 /// CompanyPaisaSetup.exe /uninstall [/quiet] [/deletedata]
 /// Common: /log file (what happened, never the answers), /instance name (beside the real worker, to try a setup).
@@ -39,7 +39,11 @@ internal static class Program
         {
             using var window = new SetupWindow(worker, Has("/uninstall"), Log);
             Application.Run(window);
-            return window.Done ? 0 : 1;
+            if (!window.WantsRemoval) return window.Done ? 0 : 1;
+            if (RunFromCopy([.. args, "/uninstall"]) is { } copied) return copied;
+            using var removal = new SetupWindow(worker, true, Log);
+            Application.Run(removal);
+            return removal.Done ? 0 : 1;
         }
 
         try

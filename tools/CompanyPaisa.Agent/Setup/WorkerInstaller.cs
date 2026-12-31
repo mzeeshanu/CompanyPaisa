@@ -8,7 +8,7 @@ public interface IWorkerService
 {
     /// <summary>The program the installed service runs, or null when there is none.</summary>
     string? InstalledProgram();
-    /// <summary>An agent that isn't this service, such as the sign-in task of tools/install-agent.ps1.</summary>
+    /// <summary>An agent that isn't this service, however it was started.</summary>
     bool AnotherAgentRuns();
     void Create(string program, string settingsFile);
     void PointTo(string program, string settingsFile);
@@ -34,7 +34,7 @@ public sealed record WorkerFolders(string Settings)
 /// Installs, updates and removes the worker (CP-172). Each version has a folder of its own: an update only points the service
 /// to the new one, and back again if it doesn't start, so a failed update never leaves the worker stopped (CP-162).
 /// </summary>
-public sealed class WorkerInstaller(IWorkerService service, ISetupChecks checks, ISecretProtector protector, WorkerFolders folders, Action<string> say)
+public sealed class WorkerInstaller(IWorkerService service, IOldAgent oldAgent, ISetupChecks checks, ISecretProtector protector, WorkerFolders folders, Action<string> say)
 {
     /// <param name="program">This version's program, already in its own folder.</param>
     /// <param name="instance">Blank, except to try an installer beside the real worker.</param>
@@ -43,18 +43,35 @@ public sealed class WorkerInstaller(IWorkerService service, ISetupChecks checks,
         var before = service.InstalledProgram();
         var present = ReadSettings();
         var options = request.Apply(present);
-        if (before is null && service.AnotherAgentRuns())
-            throw new SetupException("Another CompanyPaisa agent is running on this PC, and there can be only one. Remove it first: tools\\install-agent.ps1 -Uninstall.");
+        // One worker is tried beside the real one, which it must leave alone.
+        var old = instance.Length == 0 ? oldAgent.Program() : null;
+        if (old is not null && !request.ReplacesOldAgent)
+        {
+            const string There = "The old CompanyPaisa agent, which starts when you sign in, is still on this PC, and there can be only one.";
+            if (before is null) throw new SetupException(There + " Choose to remove it, then try again.");
+            say("Note: " + There + " It can keep the worker from starting. Run setup again and choose to remove it.");
+            old = null;
+        }
+        if (before is null && old is null && service.AnotherAgentRuns()) throw new SetupException(AnotherRuns);
         await checks.RunAsync(options, say, ct);
         // Of the folder it uses now, which may not be the new one.
         if (before is not null && BusyMarker.Beside(DbPath(present?.DataFolder ?? options.DataFolder)).IsBusy())
             throw new SetupException("The worker is running a job. Let it finish, or cancel it in the ops console, then try again.");
+
+        if (old is not null && oldAgent.RunsJob())
+            throw new SetupException("The old agent is running a job. Let it finish, or cancel it in the ops console, then try again.");
 
         // From here on, either all of it happens or it is put back.
         var oldSettings = File.Exists(folders.SettingsFile) ? await File.ReadAllBytesAsync(folders.SettingsFile, ct) : null;
         var stopped = false;
         try
         {
+            if (old is not null)
+            {
+                say("Stopping the old agent…");
+                oldAgent.SwitchOff();
+                if (before is null && service.AnotherAgentRuns()) throw new SetupException(AnotherRuns);
+            }
             if (before is not null)
             {
                 say("Stopping the worker…");
@@ -74,13 +91,20 @@ public sealed class WorkerInstaller(IWorkerService service, ISetupChecks checks,
         catch (Exception ex)
         {
             say(before is null ? "It didn't work. Removing what was installed…" : "It didn't work. Putting the previous version back…");
-            Undo(before, oldSettings, stopped);
+            Undo(before, oldSettings, stopped, old is not null);
             if (ex is SetupException) throw;
             throw new SetupException($"The worker couldn't be installed: {ex.Message}", ex);
+        }
+        if (old is not null)
+        {
+            try { oldAgent.Remove(); say($"Removed the old agent. Its settings and run history are still in {Path.GetDirectoryName(Path.GetDirectoryName(old))}."); }
+            catch (Exception ex) { say($"The old agent is switched off, but its startup task couldn't be removed: {ex.Message}"); }
         }
         RemoveOtherVersions(program, before);
         say(before is null ? $"Installed. \"{options.Name}\" shows up in the ops console within a minute." : $"Updated to {version}.");
     }
+
+    private const string AnotherRuns = "Another CompanyPaisa agent is running on this PC, and there can be only one. Close it, then try again.";
 
     public void Uninstall(bool deleteData)
     {
@@ -150,7 +174,7 @@ public sealed class WorkerInstaller(IWorkerService service, ISetupChecks checks,
         string Secret(string value) => value.Length == 0 ? "" : ProtectedSettings.Prefix + protector.Protect(value);
     }
 
-    private void Undo(string? before, byte[]? oldSettings, bool stopped)
+    private void Undo(string? before, byte[]? oldSettings, bool stopped, bool oldAgentStopped)
     {
         // Every step is tried, whatever happened to the one before it.
         if (oldSettings is not null) Try("put the settings back", () => File.WriteAllBytes(folders.SettingsFile, oldSettings));
@@ -170,6 +194,7 @@ public sealed class WorkerInstaller(IWorkerService service, ISetupChecks checks,
             Try("go back to the previous version", () => service.PointTo(before, folders.SettingsFile));
             Try("start the previous version", () => { service.Start(); say("The previous version is running again."); });
         }
+        if (oldAgentStopped) Try("start the old agent again", () => { oldAgent.PutBack(); say("The old agent is back as it was."); });
 
         void Try(string what, Action step)
         {
